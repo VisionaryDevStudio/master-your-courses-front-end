@@ -57,6 +57,18 @@
             muted: {
               DEFAULT: "hsl(var(--muted) / <alpha-value>)",
               foreground: "hsl(var(--muted-foreground) / <alpha-value>)"
+            },
+            // Role colors (see COLORS.md). Each switches automatically between light and dark mode.
+            brand: "rgb(var(--color-brand) / <alpha-value>)",
+            accent: "rgb(var(--color-accent) / <alpha-value>)",
+            success: "rgb(var(--color-success) / <alpha-value>)",
+            rating: "rgb(var(--color-rating) / <alpha-value>)",
+            danger: "rgb(var(--color-danger) / <alpha-value>)",
+            // Dark surfaces, deepest to raised
+            navy: {
+              950: "#060b17",
+              900: "#0b1222",
+              800: "#121b30"
             }
           }
         }
@@ -74,6 +86,22 @@
       --surface-mist: 214 38% 93%;
       --surface-indigo: 235 42% 93%;
       --surface-warm: 32 30% 94%;
+    }
+    /* Role colors: light mode (RGB channels) */
+    :root {
+      --color-brand: 79 70 229; /* indigo-600 */
+      --color-accent: 124 58 237; /* violet-600 */
+      --color-success: 4 120 87; /* emerald-700, AA on white */
+      --color-rating: 245 158 11; /* amber-500 */
+      --color-danger: 225 29 72; /* rose-600 */
+    }
+    /* Role colors: dark mode */
+    .dark {
+      --color-brand: 129 140 248; /* indigo-400 */
+      --color-accent: 167 139 250; /* violet-400 */
+      --color-success: 52 211 153; /* emerald-400 */
+      --color-rating: 251 191 36; /* amber-400 */
+      --color-danger: 251 113 133; /* rose-400 */
     }
     .dark {
       --background: 222.2 84% 4.9%;
@@ -222,7 +250,7 @@
     }
     .dark .mega-item-card:hover {
       border-color: rgb(129 140 248 / 0.45);
-      background: #121d38;
+      background: #121b30;
       box-shadow: 0 8px 20px -6px rgb(0 0 0 / 0.5);
     }
     .mega-callout-banner {
@@ -264,7 +292,7 @@
     }
     .dark .mega-list-link:hover,
     .dark .mega-list-link:focus-visible {
-      background: #121d38;
+      background: #121b30;
       border-color: rgb(129 140 248 / 0.45);
       color: #818cf8;
     }
@@ -1133,7 +1161,7 @@
                       <p class="text-base font-bold font-display tracking-tight text-foreground leading-snug">AP Courses &amp; Exam Prep</p>
                       <p class="text-xs text-muted-foreground mt-0.5"><span class="phase-only-1">1-on-1 Mentorship &amp; Live Group Cohorts across 15 APs (plus On-Demand Practice for AP Biology).</span><span data-phase="2">Available via 1-on-1 Mentorship, Live Group Cohorts, and On-Demand Practice Courses.</span></p>
                     </div>
-                    <a href="./programs/ap-prep.html" class="text-[13px] font-bold text-indigo-600 dark:text-indigo-400 hover:underline shrink-0 whitespace-nowrap">AP Prep Overview &rarr;</a>
+                    <a href="./programs/ap-prep.html" class="text-[13px] font-bold text-brand hover:underline shrink-0 whitespace-nowrap">AP Prep Overview &rarr;</a>
                   </div>
                   <div class="grid grid-cols-3 gap-2.5 lg:gap-4 text-xs xl:text-[13px]">
                     <div>
@@ -1183,7 +1211,7 @@
                       <p class="text-base font-bold font-display tracking-tight text-foreground leading-snug">Digital SAT, PSAT / National Merit &amp; ACT Prep</p>
                       <p class="text-xs text-muted-foreground mt-0.5">Choose your exam to compare 1-on-1 Mentorship, Live Group Cohorts, and Practice Courses.</p>
                     </div>
-                    <a href="./programs/sat-act-prep.html" class="text-[13px] font-bold text-indigo-600 dark:text-indigo-400 hover:underline shrink-0 whitespace-nowrap">SAT vs. ACT Overview &rarr;</a>
+                    <a href="./programs/sat-act-prep.html" class="text-[13px] font-bold text-brand hover:underline shrink-0 whitespace-nowrap">SAT vs. ACT Overview &rarr;</a>
                   </div>
                   <div class="space-y-2">
                     <a href="./programs/sat-prep.html" class="mega-item-card group/card px-3.5 py-2.5 rounded-xl flex items-center justify-between gap-4">
@@ -1240,7 +1268,7 @@
                       <p class="text-base font-bold font-display tracking-tight text-foreground leading-snug">Math, Science &amp; Computing Olympiads</p>
                       <p class="text-xs text-muted-foreground mt-0.5">First-principles problem-solving and proof training across 12 national contests.</p>
                     </div>
-                    <a href="./programs/competition-prep.html" class="text-[13px] font-bold text-indigo-600 dark:text-indigo-400 hover:underline shrink-0 whitespace-nowrap">Competition Overview &rarr;</a>
+                    <a href="./programs/competition-prep.html" class="text-[13px] font-bold text-brand hover:underline shrink-0 whitespace-nowrap">Competition Overview &rarr;</a>
                   </div>
                   <div class="grid grid-cols-2 gap-3 lg:gap-5 text-xs xl:text-[13px]">
                     <div>
@@ -1275,7 +1303,7 @@
                       <p class="text-base font-bold font-display tracking-tight text-foreground leading-snug">MCAT &amp; DAT Pre-Health Prep</p>
                       <p class="text-xs text-muted-foreground mt-0.5">Choose your exam to compare 1-on-1 Mentorship, Live Group Cohorts, and Practice Courses.</p>
                     </div>
-                    <a href="./programs/mcat-dat-prep.html" class="text-[13px] font-bold text-indigo-600 dark:text-indigo-400 hover:underline shrink-0 whitespace-nowrap">Pre-Health Overview &rarr;</a>
+                    <a href="./programs/mcat-dat-prep.html" class="text-[13px] font-bold text-brand hover:underline shrink-0 whitespace-nowrap">Pre-Health Overview &rarr;</a>
                   </div>
                   <div class="space-y-2.5">
                     <a href="./programs/mcat-prep.html" class="mega-item-card group/card px-4 py-3 rounded-xl flex items-center justify-between gap-4">
@@ -1322,7 +1350,7 @@
                       <p class="text-base font-bold font-display tracking-tight text-foreground leading-snug">Syllabus-Matched &amp; IB Diploma Tutoring</p>
                       <p class="text-xs text-muted-foreground mt-0.5">Private 1-on-1 mentorship tailored to your exact school, IB, or university syllabus.</p>
                     </div>
-                    <a href="./programs/course-tutoring.html" class="text-[13px] font-bold text-indigo-600 dark:text-indigo-400 hover:underline shrink-0 whitespace-nowrap">Tutoring Overview &rarr;</a>
+                    <a href="./programs/course-tutoring.html" class="text-[13px] font-bold text-brand hover:underline shrink-0 whitespace-nowrap">Tutoring Overview &rarr;</a>
                   </div>
                   <div class="space-y-2">
                     <a href="./programs/high-school-tutoring.html" class="mega-item-card group/card px-3.5 py-2.5 rounded-xl flex items-center justify-between gap-4">
@@ -1379,7 +1407,7 @@
                       <p class="text-base font-bold font-display tracking-tight text-foreground leading-snug">STEM Research &amp; Selective Admissions Advising</p>
                       <p class="text-xs text-muted-foreground mt-0.5">1-on-1 mentorship with PhD researchers, MD/DMD faculty, and senior admissions advisors.</p>
                     </div>
-                    <a href="./programs/research-admissions.html" class="text-[13px] font-bold text-indigo-600 dark:text-indigo-400 hover:underline shrink-0 whitespace-nowrap">Research &amp; Admissions &rarr;</a>
+                    <a href="./programs/research-admissions.html" class="text-[13px] font-bold text-brand hover:underline shrink-0 whitespace-nowrap">Research &amp; Admissions &rarr;</a>
                   </div>
                   <div class="grid grid-cols-2 gap-3.5">
                     <div class="flex flex-col">
@@ -1469,7 +1497,7 @@
                     <p class="text-base font-bold font-display tracking-tight text-foreground leading-snug">Free AP Exam Resources &amp; Tools</p>
                     <p class="text-xs text-muted-foreground mt-0.5">Practice questions, readiness diagnostics, past FRQ walkthroughs, score calculators, and study guides.</p>
                   </div>
-                  <a href="./resources/index.html" class="text-[13px] font-bold text-indigo-600 dark:text-indigo-400 hover:underline shrink-0 whitespace-nowrap">View All Resources &rarr;</a>
+                  <a href="./resources/index.html" class="text-[13px] font-bold text-brand hover:underline shrink-0 whitespace-nowrap">View All Resources &rarr;</a>
                 </div>
 
                 <div class="resources-p1-bento-grid">
@@ -1477,7 +1505,7 @@
                   <div class="resources-p1-bento-col">
                     <div class="flex items-center gap-1.5 px-1 pb-0.5">
                       <span aria-hidden="true" class="w-1.5 h-1.5 rounded-full bg-indigo-500"></span>
-                      <p class="text-[11px] font-extrabold uppercase tracking-wider text-indigo-600 dark:text-indigo-400 font-display">Practice &amp; Past Exams</p>
+                      <p class="text-[11px] font-extrabold uppercase tracking-wider text-brand font-display">Practice &amp; Past Exams</p>
                     </div>
                     <a href="./practice/ap-practice-questions.html" class="mega-item-card group/card p-3.5 rounded-xl flex flex-col justify-between">
                       <div>
@@ -1511,8 +1539,8 @@
                   <!-- Col 2: Calculators & Planners -->
                   <div class="resources-p1-bento-col">
                     <div class="flex items-center gap-1.5 px-1 pb-0.5">
-                      <span aria-hidden="true" class="w-1.5 h-1.5 rounded-full bg-purple-500"></span>
-                      <p class="text-[11px] font-extrabold uppercase tracking-wider text-purple-600 dark:text-purple-400 font-display">Calculators &amp; Planners</p>
+                      <span aria-hidden="true" class="w-1.5 h-1.5 rounded-full bg-violet-500"></span>
+                      <p class="text-[11px] font-extrabold uppercase tracking-wider text-accent font-display">Calculators &amp; Planners</p>
                     </div>
                     <a href="./tools/ap-score-calculators.html" class="mega-item-card group/card p-3.5 rounded-xl flex flex-col justify-between">
                       <div>
@@ -1547,7 +1575,7 @@
                   <div class="resources-p1-bento-col">
                     <div class="flex items-center gap-1.5 px-1 pb-0.5">
                       <span aria-hidden="true" class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
-                      <p class="text-[11px] font-extrabold uppercase tracking-wider text-emerald-600 dark:text-emerald-400 font-display">Guides, Videos &amp; Live Review</p>
+                      <p class="text-[11px] font-extrabold uppercase tracking-wider text-success font-display">Guides, Videos &amp; Live Review</p>
                     </div>
                     <a href="./guides/ap-study-guides.html" class="mega-item-card group/card p-3.5 rounded-xl flex flex-col justify-between">
                       <div>
@@ -1638,7 +1666,7 @@
                         <p class="text-base font-bold font-display tracking-tight text-foreground leading-snug">Practice Questions<span class="phase-only-1"> &amp; Quizzes</span><span data-phase="2"> &amp; Flashcards</span></p>
                         <p class="text-xs text-muted-foreground mt-0.5"><span class="phase-only-1">Free AP unit quizzes and worked FRQ problems with step-by-step explanations.</span><span data-phase="2">Free topic quizzes, flashcards, and worked problems with step-by-step explanations.</span></p>
                       </div>
-                      <a href="./practice/index.html" class="text-[13px] font-bold text-indigo-600 dark:text-indigo-400 hover:underline shrink-0 whitespace-nowrap">View All Practice &rarr;</a>
+                      <a href="./practice/index.html" class="text-[13px] font-bold text-brand hover:underline shrink-0 whitespace-nowrap">View All Practice &rarr;</a>
                     </div>
                     <div class="grid grid-cols-2 gap-3 resource-grid-p1-one">
                       <a href="./practice/ap-practice-questions.html" class="mega-item-card group/card p-4 rounded-xl">
@@ -1686,7 +1714,7 @@
                         <p class="text-base font-bold font-display tracking-tight text-foreground leading-snug">Free Diagnostic Practice Tests</p>
                         <p class="text-xs text-muted-foreground mt-0.5">See where you stand today and find out which topics will raise your score fastest.</p>
                       </div>
-                      <a href="./mock-exams/index.html" class="text-[13px] font-bold text-indigo-600 dark:text-indigo-400 hover:underline shrink-0 whitespace-nowrap">View All Diagnostics &rarr;</a>
+                      <a href="./mock-exams/index.html" class="text-[13px] font-bold text-brand hover:underline shrink-0 whitespace-nowrap">View All Diagnostics &rarr;</a>
                     </div>
                     <div class="grid grid-cols-3 gap-3 resource-grid-p1-one">
                       <a href="./mock-exams/digital-sat-diagnostic.html" data-phase="2" class="mega-item-card group/card p-4 rounded-xl flex flex-col justify-between">
@@ -1742,7 +1770,7 @@
                         <p class="text-base font-bold font-display tracking-tight text-foreground leading-snug">Past Exam &amp; FRQ Solutions</p>
                         <p class="text-xs text-muted-foreground mt-0.5">Clear, step-by-step written and video walkthroughs for official past exams.</p>
                       </div>
-                      <a href="./solutions/index.html" class="text-[13px] font-bold text-indigo-600 dark:text-indigo-400 hover:underline shrink-0 whitespace-nowrap">View All Solutions &rarr;</a>
+                      <a href="./solutions/index.html" class="text-[13px] font-bold text-brand hover:underline shrink-0 whitespace-nowrap">View All Solutions &rarr;</a>
                     </div>
                     <div class="grid grid-cols-2 gap-3">
                       <a href="./solutions/ap-frq-solutions.html" class="mega-item-card group/card p-4 rounded-xl resource-span-p1-full">
@@ -1790,7 +1818,7 @@
                         <p class="text-base font-bold font-display tracking-tight text-foreground leading-snug">Score Calculators &amp; Study Planners</p>
                         <p class="text-xs text-muted-foreground mt-0.5">Estimate your exam score, calculate weighted GPA, or map out a weekly study schedule.</p>
                       </div>
-                      <a href="./tools/index.html" class="text-[13px] font-bold text-indigo-600 dark:text-indigo-400 hover:underline shrink-0 whitespace-nowrap">View All Tools &rarr;</a>
+                      <a href="./tools/index.html" class="text-[13px] font-bold text-brand hover:underline shrink-0 whitespace-nowrap">View All Tools &rarr;</a>
                     </div>
                     <div class="grid grid-cols-2 gap-3">
                       <a href="./tools/ap-score-calculators.html" class="mega-item-card group/card p-4 rounded-xl">
@@ -1838,7 +1866,7 @@
                         <p class="text-base font-bold font-display tracking-tight text-foreground leading-snug">Study Guides, Videos &amp; Free Workshops</p>
                         <p class="text-xs text-muted-foreground mt-0.5">Printable formula sheets, concept videos, and seasonal live review sessions.</p>
                       </div>
-                      <a href="./guides/index.html" class="text-[13px] font-bold text-indigo-600 dark:text-indigo-400 hover:underline shrink-0 whitespace-nowrap">View All Guides &rarr;</a>
+                      <a href="./guides/index.html" class="text-[13px] font-bold text-brand hover:underline shrink-0 whitespace-nowrap">View All Guides &rarr;</a>
                     </div>
                     <div class="grid grid-cols-3 gap-3">
                       <a href="./guides/ap-study-guides.html" class="mega-item-card group/card p-4 rounded-xl">
@@ -1900,7 +1928,7 @@
                         <p class="text-base font-bold font-display tracking-tight text-foreground leading-snug">College Admissions, Scholarships &amp; Summer Programs</p>
                         <p class="text-xs text-muted-foreground mt-0.5">Guides for parents and students planning competitive STEM applications, summer research, and merit aid.</p>
                       </div>
-                      <a href="./guides/college-and-scholarships.html" class="text-[13px] font-bold text-indigo-600 dark:text-indigo-400 hover:underline shrink-0 whitespace-nowrap">All College Guides &rarr;</a>
+                      <a href="./guides/college-and-scholarships.html" class="text-[13px] font-bold text-brand hover:underline shrink-0 whitespace-nowrap">All College Guides &rarr;</a>
                     </div>
                     <div class="grid grid-cols-2 gap-3">
                       <a href="./guides/stem-summer-programs.html" class="mega-item-card group/card p-4 rounded-xl">
@@ -2005,7 +2033,7 @@
           <ul id="mobile-nav-menu" class="mobile-nav-popover" popover="auto">
             <li class="px-3 pt-2 pb-1 flex items-center justify-between">
               <span class="text-[10px] font-extrabold uppercase tracking-widest text-muted-foreground font-display">Programs</span>
-              <a href="./programs/index.html" class="text-[11px] font-bold text-indigo-600 dark:text-indigo-400">View All &rarr;</a>
+              <a href="./programs/index.html" class="text-[11px] font-bold text-brand">View All &rarr;</a>
             </li>
             <li>
               <button type="button" class="mobile-submenu-trigger w-full flex items-center justify-between px-3 py-2 rounded-xl hover:bg-muted transition-colors text-left" aria-expanded="false" aria-controls="mobile-sub-ap">
@@ -2013,7 +2041,7 @@
                 <svg aria-hidden="true" class="lucide mobile-submenu-chevron w-4 h-4 text-muted-foreground transition-transform" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg>
               </button>
               <ul id="mobile-sub-ap" hidden class="pl-3 pr-1 py-1 space-y-1 border-l-2 border-indigo-500/30 ml-3 my-1 text-xs">
-                <li><a href="./programs/ap-prep.html" class="block px-2.5 py-1.5 rounded-lg font-bold text-indigo-600 dark:text-indigo-400 hover:bg-muted">AP Prep Overview &rarr;</a></li>
+                <li><a href="./programs/ap-prep.html" class="block px-2.5 py-1.5 rounded-lg font-bold text-brand hover:bg-muted">AP Prep Overview &rarr;</a></li>
                 <li><a href="./programs/ap-biology.html" class="block px-2.5 py-1 rounded-lg text-foreground hover:bg-muted">AP Biology</a></li>
                 <li><a href="./programs/ap-chemistry.html" class="block px-2.5 py-1 rounded-lg text-foreground hover:bg-muted">AP Chemistry</a></li>
                 <li><a href="./programs/ap-physics-1.html" class="block px-2.5 py-1 rounded-lg text-foreground hover:bg-muted">AP Physics 1</a></li>
@@ -2044,7 +2072,7 @@
                 <svg aria-hidden="true" class="lucide mobile-submenu-chevron w-4 h-4 text-muted-foreground transition-transform" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg>
               </button>
               <ul id="mobile-sub-sat" hidden class="pl-3 pr-1 py-1 space-y-1 border-l-2 border-indigo-500/30 ml-3 my-1 text-xs">
-                <li><a href="./programs/sat-act-prep.html" class="block px-2.5 py-1.5 rounded-lg font-bold text-indigo-600 dark:text-indigo-400 hover:bg-muted">SAT vs. ACT Overview &rarr;</a></li>
+                <li><a href="./programs/sat-act-prep.html" class="block px-2.5 py-1.5 rounded-lg font-bold text-brand hover:bg-muted">SAT vs. ACT Overview &rarr;</a></li>
                 <li><a href="./programs/sat-prep.html" class="block px-2.5 py-1 rounded-lg text-foreground hover:bg-muted">Digital SAT Prep</a></li>
                 <li><a href="./programs/act-prep.html" class="block px-2.5 py-1 rounded-lg text-foreground hover:bg-muted">ACT Prep</a></li>
                 <li><a href="./programs/psat-national-merit.html" class="block px-2.5 py-1 rounded-lg text-foreground hover:bg-muted">PSAT / National Merit Prep</a></li>
@@ -2056,7 +2084,7 @@
                 <svg aria-hidden="true" class="lucide mobile-submenu-chevron w-4 h-4 text-muted-foreground transition-transform" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg>
               </button>
               <ul id="mobile-sub-comp" hidden class="pl-3 pr-1 py-1 space-y-1 border-l-2 border-indigo-500/30 ml-3 my-1 text-xs">
-                <li><a href="./programs/competition-prep.html" class="block px-2.5 py-1.5 rounded-lg font-bold text-indigo-600 dark:text-indigo-400 hover:bg-muted">Competition Overview &rarr;</a></li>
+                <li><a href="./programs/competition-prep.html" class="block px-2.5 py-1.5 rounded-lg font-bold text-brand hover:bg-muted">Competition Overview &rarr;</a></li>
                 <li><a href="./programs/amc-8.html" class="block px-2.5 py-1 rounded-lg text-foreground hover:bg-muted">AMC 8 Prep</a></li>
                 <li><a href="./programs/mathcounts.html" class="block px-2.5 py-1 rounded-lg text-foreground hover:bg-muted">MATHCOUNTS Prep</a></li>
                 <li><a href="./programs/amc-10.html" class="block px-2.5 py-1 rounded-lg text-foreground hover:bg-muted">AMC 10 Prep</a></li>
@@ -2077,7 +2105,7 @@
                 <svg aria-hidden="true" class="lucide mobile-submenu-chevron w-4 h-4 text-muted-foreground transition-transform" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg>
               </button>
               <ul id="mobile-sub-mcat" hidden class="pl-3 pr-1 py-1 space-y-1 border-l-2 border-indigo-500/30 ml-3 my-1 text-xs">
-                <li><a href="./programs/mcat-dat-prep.html" class="block px-2.5 py-1.5 rounded-lg font-bold text-indigo-600 dark:text-indigo-400 hover:bg-muted">Pre-Health Overview &rarr;</a></li>
+                <li><a href="./programs/mcat-dat-prep.html" class="block px-2.5 py-1.5 rounded-lg font-bold text-brand hover:bg-muted">Pre-Health Overview &rarr;</a></li>
                 <li><a href="./programs/mcat-prep.html" class="block px-2.5 py-1 rounded-lg text-foreground hover:bg-muted">MCAT Prep</a></li>
                 <li><a href="./programs/dat-prep.html" class="block px-2.5 py-1 rounded-lg text-foreground hover:bg-muted">DAT Prep (Dental)</a></li>
               </ul>
@@ -2088,7 +2116,7 @@
                 <svg aria-hidden="true" class="lucide mobile-submenu-chevron w-4 h-4 text-muted-foreground transition-transform" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg>
               </button>
               <ul id="mobile-sub-tutor" hidden class="pl-3 pr-1 py-1 space-y-1 border-l-2 border-indigo-500/30 ml-3 my-1 text-xs">
-                <li><a href="./programs/course-tutoring.html" class="block px-2.5 py-1.5 rounded-lg font-bold text-indigo-600 dark:text-indigo-400 hover:bg-muted">Course &amp; IB Tutoring Overview &rarr;</a></li>
+                <li><a href="./programs/course-tutoring.html" class="block px-2.5 py-1.5 rounded-lg font-bold text-brand hover:bg-muted">Course &amp; IB Tutoring Overview &rarr;</a></li>
                 <li><a href="./programs/high-school-tutoring.html" class="block px-2.5 py-1 rounded-lg text-foreground hover:bg-muted">High School &amp; Honors Tutoring</a></li>
                 <li><a href="./programs/ib-diploma-prep.html" class="block px-2.5 py-1 rounded-lg text-foreground hover:bg-muted">IB Diploma (HL &amp; SL) Prep</a></li>
                 <li><a href="./programs/university-tutoring.html" class="block px-2.5 py-1 rounded-lg text-foreground hover:bg-muted">University &amp; Pre-Med STEM</a></li>
@@ -2100,7 +2128,7 @@
                 <svg aria-hidden="true" class="lucide mobile-submenu-chevron w-4 h-4 text-muted-foreground transition-transform" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg>
               </button>
               <ul id="mobile-sub-research" hidden class="pl-3 pr-1 py-1 space-y-1 border-l-2 border-indigo-500/30 ml-3 my-1 text-xs">
-                <li><a href="./programs/research-admissions.html" class="block px-2.5 py-1.5 rounded-lg font-bold text-indigo-600 dark:text-indigo-400 hover:bg-muted">Research &amp; Admissions Overview &rarr;</a></li>
+                <li><a href="./programs/research-admissions.html" class="block px-2.5 py-1.5 rounded-lg font-bold text-brand hover:bg-muted">Research &amp; Admissions Overview &rarr;</a></li>
                 <li><a href="./programs/stem-research-mentorship.html" class="block px-2.5 py-1 rounded-lg text-foreground hover:bg-muted">Independent Research &amp; Publication</a></li>
                 <li><a href="./programs/science-fair-isef-mentorship.html" class="block px-2.5 py-1 rounded-lg text-foreground hover:bg-muted">Science Fair, ISEF &amp; Regeneron STS</a></li>
                 <li><a href="./programs/early-admissions-summer-programs.html" class="block px-2.5 py-1 rounded-lg text-foreground hover:bg-muted">Grades 8–11 &amp; Summer Programs</a></li>
@@ -2109,7 +2137,7 @@
               </ul>
             </li>
             <li aria-hidden="true" class="my-1 border-t border-border"></li>
-            <li><a href="./programs/index.html" class="block px-3 py-1.5 rounded-xl text-xs font-bold text-indigo-600 dark:text-indigo-400 hover:bg-muted transition-colors">Explore All Programs &rarr;</a></li>
+            <li><a href="./programs/index.html" class="block px-3 py-1.5 rounded-xl text-xs font-bold text-brand hover:bg-muted transition-colors">Explore All Programs &rarr;</a></li>
             <li><a href="./pricing.html" class="block px-3 py-1.5 rounded-xl text-xs font-bold text-foreground hover:bg-muted transition-colors">Plans &amp; Tuition</a></li>
             <li aria-hidden="true" class="my-1 border-t border-border"></li>
             <li>
@@ -2118,7 +2146,7 @@
                 <svg aria-hidden="true" class="lucide mobile-submenu-chevron w-4 h-4 text-muted-foreground transition-transform" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg>
               </button>
               <ul id="mobile-sub-resources" hidden class="pl-3 pr-1 py-1 space-y-1 border-l-2 border-indigo-500/30 ml-3 my-1 text-xs">
-                <li><a href="./resources/index.html" class="block px-2.5 py-1.5 rounded-lg font-bold text-indigo-600 dark:text-indigo-400 hover:bg-muted">All Free Resources &rarr;</a></li>
+                <li><a href="./resources/index.html" class="block px-2.5 py-1.5 rounded-lg font-bold text-brand hover:bg-muted">All Free Resources &rarr;</a></li>
                 <li><a href="./practice/index.html" class="block px-2.5 py-1 rounded-lg text-foreground hover:bg-muted">AP Practice &amp; Quizzes<span data-phase="2"> &amp; Flashcards</span></a></li>
                 <li><a href="./mock-exams/index.html" class="block px-2.5 py-1 rounded-lg text-foreground hover:bg-muted">AP Diagnostic Mock Exams</a></li>
                 <li><a href="./solutions/index.html" class="block px-2.5 py-1 rounded-lg text-foreground hover:bg-muted">Past AP FRQ Solutions</a></li>
@@ -2144,7 +2172,7 @@
             <li><a href="./contact.html" class="block px-3 py-2 rounded-xl text-sm font-bold text-foreground hover:bg-muted transition-colors">Contact Us</a></li>
             <li aria-hidden="true" class="my-1 border-t border-border"></li>
             <li class="flex items-center justify-between gap-2 px-3 py-2.5 rounded-xl bg-muted/50">
-              <a href="./login.html" class="text-sm font-bold text-indigo-600 dark:text-indigo-400 hover:underline">Sign In &rarr;</a>
+              <a href="./login.html" class="text-sm font-bold text-brand hover:underline">Sign In &rarr;</a>
               <a href="./signup.html" class="text-xs font-bold text-muted-foreground hover:text-foreground transition-colors">New? Create Account</a>
             </li>
           </ul>
@@ -2158,7 +2186,7 @@
     <section class="results-hero-surface py-10 sm:py-14 px-6 border-b border-border/70">
       <div class="max-w-7xl mx-auto">
         <nav aria-label="Breadcrumb" class="text-[13px] sm:text-sm font-medium text-muted-foreground mb-6 flex flex-wrap items-center justify-center gap-2">
-          <a href="./index.html" class="hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors">Home</a>
+          <a href="./index.html" class="hover:text-brand transition-colors">Home</a>
           <span aria-hidden="true" class="text-slate-400">/</span>
           <span class="text-foreground font-bold" aria-current="page">Student Results</span>
         </nav>
@@ -2188,8 +2216,8 @@
         </div>
 
         <div class="mt-10 grid grid-cols-2 sm:grid-cols-3 gap-3 sm:gap-4 lg:gap-5 items-stretch">
-          <div class="col-span-2 sm:col-span-1 rounded-2xl border border-slate-200/90 dark:border-white/10 bg-white/95 dark:bg-[#0b1222] p-4 sm:p-6 text-center shadow-sm flex flex-col items-center justify-center">
-            <p class="results-numeral font-black font-display text-foreground">1,200<span class="text-emerald-600 dark:text-emerald-400">+</span></p>
+          <div class="col-span-2 sm:col-span-1 rounded-2xl border border-slate-200/90 dark:border-white/10 bg-white/95 dark:bg-navy-900 p-4 sm:p-6 text-center shadow-sm flex flex-col items-center justify-center">
+            <p class="results-numeral font-black font-display text-foreground">1,200<span class="text-success">+</span></p>
             <p class="mt-2 text-sm font-extrabold text-foreground font-display">Students Taught</p>
             <p class="mt-1 text-xs text-muted-foreground">Across U.S. &amp; Canadian high schools and universities</p>
           </div>
@@ -2200,8 +2228,8 @@
             <p class="mt-1.5 text-xs font-semibold text-emerald-300">Official May scores reported by our students</p>
           </div>
 
-          <div class="rounded-2xl border border-slate-200/90 dark:border-white/10 bg-white/95 dark:bg-[#0b1222] p-4 sm:p-6 text-center shadow-sm flex flex-col items-center justify-center">
-            <p class="results-numeral font-black font-display text-foreground">98<span class="text-emerald-600 dark:text-emerald-400">%</span></p>
+          <div class="rounded-2xl border border-slate-200/90 dark:border-white/10 bg-white/95 dark:bg-navy-900 p-4 sm:p-6 text-center shadow-sm flex flex-col items-center justify-center">
+            <p class="results-numeral font-black font-display text-foreground">98<span class="text-success">%</span></p>
             <p class="mt-2 text-sm font-extrabold text-foreground font-display">Scored a 4 or 5 on APs</p>
             <p class="mt-1 text-xs text-muted-foreground">Qualifying for college credit at most universities</p>
           </div>
@@ -3237,7 +3265,7 @@
         <div class="grid grid-cols-1 lg:grid-cols-3 gap-5 max-lg:max-w-2xl max-lg:mx-auto">
           
     <article
-      class="case-study-card rounded-3xl border border-slate-200/90 dark:border-white/10 bg-white dark:bg-[#0b1222] p-6 sm:p-7 shadow-sm flex flex-col justify-between gap-6"
+      class="case-study-card rounded-3xl border border-slate-200/90 dark:border-white/10 bg-white dark:bg-navy-900 p-6 sm:p-7 shadow-sm flex flex-col justify-between gap-6"
       
     >
       <header class="space-y-3.5">
@@ -3296,7 +3324,7 @@
           <button
             type="button"
             data-play-story="5"
-            class="inline-flex items-center gap-1.5 text-sm font-extrabold text-indigo-600 dark:text-indigo-400 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 rounded"
+            class="inline-flex items-center gap-1.5 text-sm font-extrabold text-brand hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 rounded"
           >
             <svg aria-hidden="true" class="w-3.5 h-3.5 fill-current" viewBox="0 0 24 24"><polygon points="5 3 19 12 5 21 5 3"/></svg>
             <span>Watch Shivam’s Video</span>
@@ -3308,7 +3336,7 @@
     </article>
   
     <article
-      class="case-study-card rounded-3xl border border-slate-200/90 dark:border-white/10 bg-white dark:bg-[#0b1222] p-6 sm:p-7 shadow-sm flex flex-col justify-between gap-6"
+      class="case-study-card rounded-3xl border border-slate-200/90 dark:border-white/10 bg-white dark:bg-navy-900 p-6 sm:p-7 shadow-sm flex flex-col justify-between gap-6"
       
     >
       <header class="space-y-3.5">
@@ -3367,7 +3395,7 @@
           <button
             type="button"
             data-play-story="4"
-            class="inline-flex items-center gap-1.5 text-sm font-extrabold text-indigo-600 dark:text-indigo-400 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 rounded"
+            class="inline-flex items-center gap-1.5 text-sm font-extrabold text-brand hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 rounded"
           >
             <svg aria-hidden="true" class="w-3.5 h-3.5 fill-current" viewBox="0 0 24 24"><polygon points="5 3 19 12 5 21 5 3"/></svg>
             <span>Watch Sawar’s Video</span>
@@ -3379,7 +3407,7 @@
     </article>
   
     <article
-      class="case-study-card rounded-3xl border border-slate-200/90 dark:border-white/10 bg-white dark:bg-[#0b1222] p-6 sm:p-7 shadow-sm flex flex-col justify-between gap-6"
+      class="case-study-card rounded-3xl border border-slate-200/90 dark:border-white/10 bg-white dark:bg-navy-900 p-6 sm:p-7 shadow-sm flex flex-col justify-between gap-6"
       
     >
       <header class="space-y-3.5">
@@ -3438,7 +3466,7 @@
           <button
             type="button"
             data-play-story="6"
-            class="inline-flex items-center gap-1.5 text-sm font-extrabold text-indigo-600 dark:text-indigo-400 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 rounded"
+            class="inline-flex items-center gap-1.5 text-sm font-extrabold text-brand hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 rounded"
           >
             <svg aria-hidden="true" class="w-3.5 h-3.5 fill-current" viewBox="0 0 24 24"><polygon points="5 3 19 12 5 21 5 3"/></svg>
             <span>Watch Aryan’s Video</span>
@@ -3465,7 +3493,7 @@
           <div class="space-y-4">
             
     <article
-      class="proof-snapshot-card rounded-3xl border border-slate-200/90 dark:border-white/10 bg-white dark:bg-[#0b1222] overflow-hidden shadow-sm md:grid md:grid-cols-12 md:items-stretch"
+      class="proof-snapshot-card rounded-3xl border border-slate-200/90 dark:border-white/10 bg-white dark:bg-navy-900 overflow-hidden shadow-sm md:grid md:grid-cols-12 md:items-stretch"
       
     >
       <div class="scorecard-ledger-top px-5 sm:px-6 py-5 md:col-span-3 md:border-r md:border-border/70 flex flex-col justify-center">
@@ -3486,21 +3514,21 @@
         </header>
 
         <ul class="space-y-1.5 text-[13px] sm:text-sm text-muted-foreground">
-          <li class="flex items-start gap-2"><span class="text-emerald-600 dark:text-emerald-400 font-bold" aria-hidden="true">&bull;</span><span>Struggling with difficult concepts in a higher-level university Mathematical Methods course</span></li><li class="flex items-start gap-2"><span class="text-emerald-600 dark:text-emerald-400 font-bold" aria-hidden="true">&bull;</span><span>Worked through weekly sessions with Masoud breaking down complex methods clearly</span></li><li class="flex items-start gap-2"><span class="text-emerald-600 dark:text-emerald-400 font-bold" aria-hidden="true">&bull;</span><span>Finished the university course with an A+ and real confidence in the material</span></li>
+          <li class="flex items-start gap-2"><span class="text-success font-bold" aria-hidden="true">&bull;</span><span>Struggling with difficult concepts in a higher-level university Mathematical Methods course</span></li><li class="flex items-start gap-2"><span class="text-success font-bold" aria-hidden="true">&bull;</span><span>Worked through weekly sessions with Masoud breaking down complex methods clearly</span></li><li class="flex items-start gap-2"><span class="text-success font-bold" aria-hidden="true">&bull;</span><span>Finished the university course with an A+ and real confidence in the material</span></li>
         </ul>
 
         <p class="text-sm text-foreground/85 italic leading-relaxed border-l-2 border-border pl-3.5">“My experience with Master Your Courses was excellent. Masoud was the reason I managed to pass, not to mention with a good grade, my mathematical methods course. He knew the material incredibly well and managed to explain the methods and concepts I was struggling with clearly. If need a tutor for higher level STEM courses in university, he is tutor you are looking for.”</p>
       </div>
 
       <footer class="px-5 sm:px-6 py-4 border-t border-border/70 bg-muted/20 flex items-center justify-between gap-3 md:col-span-2 md:border-t-0 md:border-l md:flex-col md:items-start md:justify-center">
-        <span class="inline-flex items-center gap-1 text-xs font-extrabold text-emerald-700 dark:text-emerald-400">
+        <span class="inline-flex items-center gap-1 text-xs font-extrabold text-success">
           <svg aria-hidden="true" class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
           Student Result
         </span>
         <button
           type="button"
           data-open-proof="0"
-          class="text-left text-sm font-extrabold text-indigo-600 dark:text-indigo-400 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 rounded"
+          class="text-left text-sm font-extrabold text-brand hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 rounded"
         >
           <span>Read Summary<span class="sr-only">: Mathematical Methods: From Struggling to A+</span></span>
         </button>
@@ -3508,7 +3536,7 @@
       </footer>
     </article>
     <article
-      class="proof-snapshot-card rounded-3xl border border-slate-200/90 dark:border-white/10 bg-white dark:bg-[#0b1222] overflow-hidden shadow-sm md:grid md:grid-cols-12 md:items-stretch"
+      class="proof-snapshot-card rounded-3xl border border-slate-200/90 dark:border-white/10 bg-white dark:bg-navy-900 overflow-hidden shadow-sm md:grid md:grid-cols-12 md:items-stretch"
       
     >
       <div class="scorecard-ledger-top px-5 sm:px-6 py-5 md:col-span-3 md:border-r md:border-border/70 flex flex-col justify-center">
@@ -3529,21 +3557,21 @@
         </header>
 
         <ul class="space-y-1.5 text-[13px] sm:text-sm text-muted-foreground">
-          <li class="flex items-start gap-2"><span class="text-emerald-600 dark:text-emerald-400 font-bold" aria-hidden="true">&bull;</span><span>Started the spring semester scoring around a 3 on practice checks</span></li><li class="flex items-start gap-2"><span class="text-emerald-600 dark:text-emerald-400 font-bold" aria-hidden="true">&bull;</span><span>Worked through unit quizzes and AP-style free-response questions at his own pace</span></li><li class="flex items-start gap-2"><span class="text-emerald-600 dark:text-emerald-400 font-bold" aria-hidden="true">&bull;</span><span>Earned a 5 out of 5 on the May AP Biology exam</span></li>
+          <li class="flex items-start gap-2"><span class="text-success font-bold" aria-hidden="true">&bull;</span><span>Started the spring semester scoring around a 3 on practice checks</span></li><li class="flex items-start gap-2"><span class="text-success font-bold" aria-hidden="true">&bull;</span><span>Worked through unit quizzes and AP-style free-response questions at his own pace</span></li><li class="flex items-start gap-2"><span class="text-success font-bold" aria-hidden="true">&bull;</span><span>Earned a 5 out of 5 on the May AP Biology exam</span></li>
         </ul>
 
         <p class="text-sm text-foreground/85 italic leading-relaxed border-l-2 border-border pl-3.5">“The practice course made studying actually fun.”</p>
       </div>
 
       <footer class="px-5 sm:px-6 py-4 border-t border-border/70 bg-muted/20 flex items-center justify-between gap-3 md:col-span-2 md:border-t-0 md:border-l md:flex-col md:items-start md:justify-center">
-        <span class="inline-flex items-center gap-1 text-xs font-extrabold text-emerald-700 dark:text-emerald-400">
+        <span class="inline-flex items-center gap-1 text-xs font-extrabold text-success">
           <svg aria-hidden="true" class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
           Student Result
         </span>
         <button
           type="button"
           data-open-proof="1"
-          class="text-left text-sm font-extrabold text-indigo-600 dark:text-indigo-400 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 rounded"
+          class="text-left text-sm font-extrabold text-brand hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 rounded"
         >
           <span>Read Summary<span class="sr-only">: AP Biology: Mid-Year 3 to a 5 in May</span></span>
         </button>
@@ -3551,7 +3579,7 @@
       </footer>
     </article>
     <article
-      class="proof-snapshot-card rounded-3xl border border-slate-200/90 dark:border-white/10 bg-white dark:bg-[#0b1222] overflow-hidden shadow-sm md:grid md:grid-cols-12 md:items-stretch"
+      class="proof-snapshot-card rounded-3xl border border-slate-200/90 dark:border-white/10 bg-white dark:bg-navy-900 overflow-hidden shadow-sm md:grid md:grid-cols-12 md:items-stretch"
       
     >
       <div class="scorecard-ledger-top px-5 sm:px-6 py-5 md:col-span-3 md:border-r md:border-border/70 flex flex-col justify-center">
@@ -3572,21 +3600,21 @@
         </header>
 
         <ul class="space-y-1.5 text-[13px] sm:text-sm text-muted-foreground">
-          <li class="flex items-start gap-2"><span class="text-emerald-600 dark:text-emerald-400 font-bold" aria-hidden="true">&bull;</span><span>Needed clearer explanations on fast-moving AP Biology chapters</span></li><li class="flex items-start gap-2"><span class="text-emerald-600 dark:text-emerald-400 font-bold" aria-hidden="true">&bull;</span><span>Worked through weekly sessions with Ms. Emily alongside unit videos and practice papers</span></li><li class="flex items-start gap-2"><span class="text-emerald-600 dark:text-emerald-400 font-bold" aria-hidden="true">&bull;</span><span>Raised her school grade in AP Biology from a B to an A</span></li>
+          <li class="flex items-start gap-2"><span class="text-success font-bold" aria-hidden="true">&bull;</span><span>Needed clearer explanations on fast-moving AP Biology chapters</span></li><li class="flex items-start gap-2"><span class="text-success font-bold" aria-hidden="true">&bull;</span><span>Worked through weekly sessions with Ms. Emily alongside unit videos and practice papers</span></li><li class="flex items-start gap-2"><span class="text-success font-bold" aria-hidden="true">&bull;</span><span>Raised her school grade in AP Biology from a B to an A</span></li>
         </ul>
 
         <p class="text-sm text-foreground/85 italic leading-relaxed border-l-2 border-border pl-3.5">“My tutor Emily has a clear passion for teaching and goes overtime to explain difficult topics. My grade went from a B to an A.”</p>
       </div>
 
       <footer class="px-5 sm:px-6 py-4 border-t border-border/70 bg-muted/20 flex items-center justify-between gap-3 md:col-span-2 md:border-t-0 md:border-l md:flex-col md:items-start md:justify-center">
-        <span class="inline-flex items-center gap-1 text-xs font-extrabold text-emerald-700 dark:text-emerald-400">
+        <span class="inline-flex items-center gap-1 text-xs font-extrabold text-success">
           <svg aria-hidden="true" class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
           Student Result
         </span>
         <button
           type="button"
           data-open-proof="2"
-          class="text-left text-sm font-extrabold text-indigo-600 dark:text-indigo-400 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 rounded"
+          class="text-left text-sm font-extrabold text-brand hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 rounded"
         >
           <span>Read Summary<span class="sr-only">: AP Biology: Raising a School Grade From B to A</span></span>
         </button>
@@ -3594,7 +3622,7 @@
       </footer>
     </article>
     <article
-      class="proof-snapshot-card rounded-3xl border border-slate-200/90 dark:border-white/10 bg-white dark:bg-[#0b1222] overflow-hidden shadow-sm md:grid md:grid-cols-12 md:items-stretch"
+      class="proof-snapshot-card rounded-3xl border border-slate-200/90 dark:border-white/10 bg-white dark:bg-navy-900 overflow-hidden shadow-sm md:grid md:grid-cols-12 md:items-stretch"
       
     >
       <div class="scorecard-ledger-top px-5 sm:px-6 py-5 md:col-span-3 md:border-r md:border-border/70 flex flex-col justify-center">
@@ -3615,21 +3643,21 @@
         </header>
 
         <ul class="space-y-1.5 text-[13px] sm:text-sm text-muted-foreground">
-          <li class="flex items-start gap-2"><span class="text-emerald-600 dark:text-emerald-400 font-bold" aria-hidden="true">&bull;</span><span>Started at a 420 in SAT Math and needed patient rebuilding of core concepts</span></li><li class="flex items-start gap-2"><span class="text-emerald-600 dark:text-emerald-400 font-bold" aria-hidden="true">&bull;</span><span>Worked step by step on foundational math skills and calm test-day pacing</span></li><li class="flex items-start gap-2"><span class="text-emerald-600 dark:text-emerald-400 font-bold" aria-hidden="true">&bull;</span><span>Reached a 740 (+320 points) and earned university merit scholarships</span></li>
+          <li class="flex items-start gap-2"><span class="text-success font-bold" aria-hidden="true">&bull;</span><span>Started at a 420 in SAT Math and needed patient rebuilding of core concepts</span></li><li class="flex items-start gap-2"><span class="text-success font-bold" aria-hidden="true">&bull;</span><span>Worked step by step on foundational math skills and calm test-day pacing</span></li><li class="flex items-start gap-2"><span class="text-success font-bold" aria-hidden="true">&bull;</span><span>Reached a 740 (+320 points) and earned university merit scholarships</span></li>
         </ul>
 
         <p class="text-sm text-foreground/85 italic leading-relaxed border-l-2 border-border pl-3.5">“My daughter&#39;s score improved from 420 to 740, and she even received scholarships as a result. I can&#39;t recommend them enough.”</p>
       </div>
 
       <footer class="px-5 sm:px-6 py-4 border-t border-border/70 bg-muted/20 flex items-center justify-between gap-3 md:col-span-2 md:border-t-0 md:border-l md:flex-col md:items-start md:justify-center">
-        <span class="inline-flex items-center gap-1 text-xs font-extrabold text-emerald-700 dark:text-emerald-400">
+        <span class="inline-flex items-center gap-1 text-xs font-extrabold text-success">
           <svg aria-hidden="true" class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
           Student Result
         </span>
         <button
           type="button"
           data-open-proof="3"
-          class="text-left text-sm font-extrabold text-indigo-600 dark:text-indigo-400 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 rounded"
+          class="text-left text-sm font-extrabold text-brand hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 rounded"
         >
           <span>Read Summary<span class="sr-only">: SAT Math: 420 to 740 and Merit Scholarships</span></span>
         </button>
@@ -3703,7 +3731,7 @@
         <div id="reviews-grid" class="max-w-5xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-5">
           
       <article
-        class="platform-review-card rounded-3xl border border-slate-200/90 dark:border-white/10 bg-white dark:bg-[#0b1222] p-6 shadow-sm flex flex-col gap-4"
+        class="platform-review-card rounded-3xl border border-slate-200/90 dark:border-white/10 bg-white dark:bg-navy-900 p-6 shadow-sm flex flex-col gap-4"
         data-review-platform="facebook"
         data-review-platforms="facebook"
         data-review-role="parent"
@@ -3759,7 +3787,7 @@
         <footer class="mt-auto pt-3 border-t border-border/60 flex items-center justify-between gap-2 text-xs font-semibold text-muted-foreground">
           <span>Parent Feedback</span>
           <div class="flex items-center gap-2">
-            <a href="https://www.facebook.com/Masteryourcourseswithmas/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 font-bold text-indigo-600 dark:text-indigo-400 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 rounded">
+            <a href="https://www.facebook.com/Masteryourcourseswithmas/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 font-bold text-brand hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 rounded">
               View on Facebook
             </a>
             
@@ -3767,7 +3795,7 @@
         </footer>
       </article>
       <article
-        class="platform-review-card rounded-3xl border border-slate-200/90 dark:border-white/10 bg-white dark:bg-[#0b1222] p-6 shadow-sm flex flex-col gap-4"
+        class="platform-review-card rounded-3xl border border-slate-200/90 dark:border-white/10 bg-white dark:bg-navy-900 p-6 shadow-sm flex flex-col gap-4"
         data-review-platform="trustpilot"
         data-review-platforms="trustpilot"
         data-review-role="parent"
@@ -3823,7 +3851,7 @@
         <footer class="mt-auto pt-3 border-t border-border/60 flex items-center justify-between gap-2 text-xs font-semibold text-muted-foreground">
           <span>Parent Feedback</span>
           <div class="flex items-center gap-2">
-            <a href="https://ca.trustpilot.com/review/masteryourcourses.com" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 font-bold text-indigo-600 dark:text-indigo-400 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 rounded">
+            <a href="https://ca.trustpilot.com/review/masteryourcourses.com" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 font-bold text-brand hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 rounded">
               View on Trustpilot
             </a>
             
@@ -3831,7 +3859,7 @@
         </footer>
       </article>
       <article
-        class="platform-review-card rounded-3xl border border-slate-200/90 dark:border-white/10 bg-white dark:bg-[#0b1222] p-6 shadow-sm flex flex-col gap-4"
+        class="platform-review-card rounded-3xl border border-slate-200/90 dark:border-white/10 bg-white dark:bg-navy-900 p-6 shadow-sm flex flex-col gap-4"
         data-review-platform="trustpilot"
         data-review-platforms="trustpilot"
         data-review-role="parent"
@@ -3887,7 +3915,7 @@
         <footer class="mt-auto pt-3 border-t border-border/60 flex items-center justify-between gap-2 text-xs font-semibold text-muted-foreground">
           <span>Parent Feedback</span>
           <div class="flex items-center gap-2">
-            <a href="https://ca.trustpilot.com/review/masteryourcourses.com" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 font-bold text-indigo-600 dark:text-indigo-400 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 rounded">
+            <a href="https://ca.trustpilot.com/review/masteryourcourses.com" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 font-bold text-brand hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 rounded">
               View on Trustpilot
             </a>
             
@@ -3895,7 +3923,7 @@
         </footer>
       </article>
       <article
-        class="platform-review-card rounded-3xl border border-slate-200/90 dark:border-white/10 bg-white dark:bg-[#0b1222] p-6 shadow-sm flex flex-col gap-4"
+        class="platform-review-card rounded-3xl border border-slate-200/90 dark:border-white/10 bg-white dark:bg-navy-900 p-6 shadow-sm flex flex-col gap-4"
         data-review-platform="facebook"
         data-review-platforms="facebook"
         data-review-role="parent"
@@ -3951,7 +3979,7 @@
         <footer class="mt-auto pt-3 border-t border-border/60 flex items-center justify-between gap-2 text-xs font-semibold text-muted-foreground">
           <span>Parent Feedback</span>
           <div class="flex items-center gap-2">
-            <a href="https://www.facebook.com/Masteryourcourseswithmas/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 font-bold text-indigo-600 dark:text-indigo-400 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 rounded">
+            <a href="https://www.facebook.com/Masteryourcourseswithmas/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 font-bold text-brand hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 rounded">
               View on Facebook
             </a>
             
@@ -3959,7 +3987,7 @@
         </footer>
       </article>
       <article
-        class="platform-review-card rounded-3xl border border-slate-200/90 dark:border-white/10 bg-white dark:bg-[#0b1222] p-6 shadow-sm flex flex-col gap-4"
+        class="platform-review-card rounded-3xl border border-slate-200/90 dark:border-white/10 bg-white dark:bg-navy-900 p-6 shadow-sm flex flex-col gap-4"
         data-review-platform="facebook"
         data-review-platforms="facebook"
         data-review-role="parent"
@@ -4015,7 +4043,7 @@
         <footer class="mt-auto pt-3 border-t border-border/60 flex items-center justify-between gap-2 text-xs font-semibold text-muted-foreground">
           <span>Parent Feedback</span>
           <div class="flex items-center gap-2">
-            <a href="https://www.facebook.com/Masteryourcourseswithmas/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 font-bold text-indigo-600 dark:text-indigo-400 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 rounded">
+            <a href="https://www.facebook.com/Masteryourcourseswithmas/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 font-bold text-brand hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 rounded">
               View on Facebook
             </a>
             
@@ -4023,7 +4051,7 @@
         </footer>
       </article>
       <article
-        class="platform-review-card rounded-3xl border border-slate-200/90 dark:border-white/10 bg-white dark:bg-[#0b1222] p-6 shadow-sm flex flex-col gap-4"
+        class="platform-review-card rounded-3xl border border-slate-200/90 dark:border-white/10 bg-white dark:bg-navy-900 p-6 shadow-sm flex flex-col gap-4"
         data-review-platform="trustpilot"
         data-review-platforms="trustpilot google"
         data-review-role="student"
@@ -4083,19 +4111,19 @@
         <footer class="mt-auto pt-3 border-t border-border/60 flex items-center justify-between gap-2 text-xs font-semibold text-muted-foreground">
           <span>Student Feedback</span>
           <div class="flex items-center gap-2">
-            <a href="https://ca.trustpilot.com/review/masteryourcourses.com" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 font-bold text-indigo-600 dark:text-indigo-400 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 rounded">
+            <a href="https://ca.trustpilot.com/review/masteryourcourses.com" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 font-bold text-brand hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 rounded">
               View on Trustpilot
             </a>
             
             <span aria-hidden="true" class="text-border">&bull;</span>
-            <a href="https://share.google/cBL2KtR6B1Tf5YcvD" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 font-bold text-indigo-600 dark:text-indigo-400 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 rounded">
+            <a href="https://share.google/cBL2KtR6B1Tf5YcvD" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 font-bold text-brand hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 rounded">
               Google
             </a>
           </div>
         </footer>
       </article>
       <article
-        class="platform-review-card rounded-3xl border border-slate-200/90 dark:border-white/10 bg-white dark:bg-[#0b1222] p-6 shadow-sm flex flex-col gap-4"
+        class="platform-review-card rounded-3xl border border-slate-200/90 dark:border-white/10 bg-white dark:bg-navy-900 p-6 shadow-sm flex flex-col gap-4"
         data-review-platform="facebook"
         data-review-platforms="facebook"
         data-review-role="student"
@@ -4151,7 +4179,7 @@
         <footer class="mt-auto pt-3 border-t border-border/60 flex items-center justify-between gap-2 text-xs font-semibold text-muted-foreground">
           <span>Student Feedback</span>
           <div class="flex items-center gap-2">
-            <a href="https://www.facebook.com/Masteryourcourseswithmas/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 font-bold text-indigo-600 dark:text-indigo-400 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 rounded">
+            <a href="https://www.facebook.com/Masteryourcourseswithmas/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 font-bold text-brand hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 rounded">
               View on Facebook
             </a>
             
@@ -4159,7 +4187,7 @@
         </footer>
       </article>
       <article
-        class="platform-review-card rounded-3xl border border-slate-200/90 dark:border-white/10 bg-white dark:bg-[#0b1222] p-6 shadow-sm flex flex-col gap-4"
+        class="platform-review-card rounded-3xl border border-slate-200/90 dark:border-white/10 bg-white dark:bg-navy-900 p-6 shadow-sm flex flex-col gap-4"
         data-review-platform="facebook"
         data-review-platforms="facebook google"
         data-review-role="student"
@@ -4219,19 +4247,19 @@
         <footer class="mt-auto pt-3 border-t border-border/60 flex items-center justify-between gap-2 text-xs font-semibold text-muted-foreground">
           <span>Student Feedback</span>
           <div class="flex items-center gap-2">
-            <a href="https://www.facebook.com/Masteryourcourseswithmas/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 font-bold text-indigo-600 dark:text-indigo-400 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 rounded">
+            <a href="https://www.facebook.com/Masteryourcourseswithmas/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 font-bold text-brand hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 rounded">
               View on Facebook
             </a>
             
             <span aria-hidden="true" class="text-border">&bull;</span>
-            <a href="https://share.google/cBL2KtR6B1Tf5YcvD" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 font-bold text-indigo-600 dark:text-indigo-400 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 rounded">
+            <a href="https://share.google/cBL2KtR6B1Tf5YcvD" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 font-bold text-brand hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 rounded">
               Google
             </a>
           </div>
         </footer>
       </article>
       <article
-        class="platform-review-card rounded-3xl border border-slate-200/90 dark:border-white/10 bg-white dark:bg-[#0b1222] p-6 shadow-sm flex flex-col gap-4"
+        class="platform-review-card rounded-3xl border border-slate-200/90 dark:border-white/10 bg-white dark:bg-navy-900 p-6 shadow-sm flex flex-col gap-4"
         data-review-platform="google"
         data-review-platforms="google"
         data-review-role="student"
@@ -4287,7 +4315,7 @@
         <footer class="mt-auto pt-3 border-t border-border/60 flex items-center justify-between gap-2 text-xs font-semibold text-muted-foreground">
           <span>Student Feedback</span>
           <div class="flex items-center gap-2">
-            <a href="https://share.google/cBL2KtR6B1Tf5YcvD" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 font-bold text-indigo-600 dark:text-indigo-400 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 rounded">
+            <a href="https://share.google/cBL2KtR6B1Tf5YcvD" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 font-bold text-brand hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 rounded">
               View on Google
             </a>
             
@@ -4295,7 +4323,7 @@
         </footer>
       </article>
       <article
-        class="platform-review-card rounded-3xl border border-slate-200/90 dark:border-white/10 bg-white dark:bg-[#0b1222] p-6 shadow-sm flex flex-col gap-4"
+        class="platform-review-card rounded-3xl border border-slate-200/90 dark:border-white/10 bg-white dark:bg-navy-900 p-6 shadow-sm flex flex-col gap-4"
         data-review-platform="facebook"
         data-review-platforms="facebook"
         data-review-role="student"
@@ -4351,7 +4379,7 @@
         <footer class="mt-auto pt-3 border-t border-border/60 flex items-center justify-between gap-2 text-xs font-semibold text-muted-foreground">
           <span>Student Feedback</span>
           <div class="flex items-center gap-2">
-            <a href="https://www.facebook.com/Masteryourcourseswithmas/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 font-bold text-indigo-600 dark:text-indigo-400 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 rounded">
+            <a href="https://www.facebook.com/Masteryourcourseswithmas/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 font-bold text-brand hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 rounded">
               View on Facebook
             </a>
             
@@ -4359,7 +4387,7 @@
         </footer>
       </article>
       <article
-        class="platform-review-card rounded-3xl border border-slate-200/90 dark:border-white/10 bg-white dark:bg-[#0b1222] p-6 shadow-sm flex flex-col gap-4"
+        class="platform-review-card rounded-3xl border border-slate-200/90 dark:border-white/10 bg-white dark:bg-navy-900 p-6 shadow-sm flex flex-col gap-4"
         data-review-platform="facebook"
         data-review-platforms="facebook"
         data-review-role="student"
@@ -4415,7 +4443,7 @@
         <footer class="mt-auto pt-3 border-t border-border/60 flex items-center justify-between gap-2 text-xs font-semibold text-muted-foreground">
           <span>Student Feedback</span>
           <div class="flex items-center gap-2">
-            <a href="https://www.facebook.com/Masteryourcourseswithmas/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 font-bold text-indigo-600 dark:text-indigo-400 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 rounded">
+            <a href="https://www.facebook.com/Masteryourcourseswithmas/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 font-bold text-brand hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 rounded">
               View on Facebook
             </a>
             
@@ -4423,7 +4451,7 @@
         </footer>
       </article>
       <article
-        class="platform-review-card rounded-3xl border border-slate-200/90 dark:border-white/10 bg-white dark:bg-[#0b1222] p-6 shadow-sm flex flex-col gap-4"
+        class="platform-review-card rounded-3xl border border-slate-200/90 dark:border-white/10 bg-white dark:bg-navy-900 p-6 shadow-sm flex flex-col gap-4"
         data-review-platform="trustpilot"
         data-review-platforms="trustpilot"
         data-review-role="student"
@@ -4479,7 +4507,7 @@
         <footer class="mt-auto pt-3 border-t border-border/60 flex items-center justify-between gap-2 text-xs font-semibold text-muted-foreground">
           <span>Student Feedback</span>
           <div class="flex items-center gap-2">
-            <a href="https://ca.trustpilot.com/review/masteryourcourses.com" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 font-bold text-indigo-600 dark:text-indigo-400 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 rounded">
+            <a href="https://ca.trustpilot.com/review/masteryourcourses.com" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 font-bold text-brand hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 rounded">
               View on Trustpilot
             </a>
             
@@ -4590,7 +4618,7 @@
         <div>
           <span id="message-proof-dialog-platform" class="inline-block text-xs font-bold text-muted-foreground font-display">Personal message</span>
           <h1 id="message-proof-dialog-title" class="text-lg sm:text-xl font-black font-display text-foreground mt-0.5">Result message</h1>
-          <p id="message-proof-dialog-result" class="text-xs font-extrabold text-emerald-700 dark:text-emerald-400 mt-1"></p>
+          <p id="message-proof-dialog-result" class="text-xs font-extrabold text-success mt-1"></p>
         </div>
         <form method="dialog">
           <button type="submit" value="close" autofocus aria-label="Close personal message" class="w-10 h-10 rounded-full border border-border flex items-center justify-center text-muted-foreground hover:bg-muted hover:text-foreground transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500">
@@ -4598,7 +4626,7 @@
           </button>
         </form>
       </div>
-      <div class="overflow-y-auto bg-slate-100 dark:bg-[#060b17] p-4 sm:p-6">
+      <div class="overflow-y-auto bg-slate-100 dark:bg-navy-950 p-4 sm:p-6">
         <img id="message-proof-dialog-image" src="" alt="" width="1320" height="2868" class="w-full max-w-md h-auto mx-auto rounded-2xl border border-border bg-white object-contain shadow-sm" />
       </div>
     </dialog>
@@ -4623,7 +4651,7 @@
         <img id="proof-lightbox-image" src="" alt="" hidden class="w-full rounded-2xl border border-border object-contain max-h-[52dvh]" />
         <div id="proof-lightbox-summary-card" class="rounded-2xl border border-emerald-500/30 bg-emerald-500/[0.07] p-5 space-y-3">
           <div class="flex flex-wrap items-baseline justify-between gap-2 pb-3 border-b border-emerald-500/20">
-            <span id="proof-lightbox-metric-primary" class="text-3xl sm:text-4xl font-black font-display text-emerald-700 dark:text-emerald-400 tabular-nums"></span>
+            <span id="proof-lightbox-metric-primary" class="text-3xl sm:text-4xl font-black font-display text-success tabular-nums"></span>
             <span id="proof-lightbox-metric-secondary" class="text-[13px] sm:text-sm font-bold text-foreground"></span>
           </div>
           <ul id="proof-lightbox-lines" class="space-y-2 text-sm text-foreground/90 font-medium"></ul>
@@ -4741,7 +4769,7 @@
                  <li><a href="./about.html" class="text-slate-400 hover:text-white transition-colors font-medium">About Us</a></li>
                  <li><a href="./methodology.html" class="text-slate-400 hover:text-white transition-colors font-medium">How It Works</a></li>
                  <li><a href="./mentors.html" class="text-slate-400 hover:text-white transition-colors font-medium">Meet Our Mentors</a></li>
-                 <li><a href="./results.html" class="text-slate-400 hover:text-white transition-colors font-medium">Student Results</a></li>
+                 <li><a href="./results.html" aria-current="page" class="text-slate-400 hover:text-white transition-colors font-medium">Student Results</a></li>
                  <li><a href="./faq.html" class="text-slate-400 hover:text-white transition-colors font-medium">FAQ</a></li>
                  <li><a href="./contact.html" class="text-slate-400 hover:text-white transition-colors font-medium">Contact Us</a></li>
                  <li><a href="./careers.html" class="text-slate-400 hover:text-white transition-colors font-medium">Become a Mentor</a></li>
@@ -4769,7 +4797,7 @@
   <dialog id="consultation-modal" closedby="any" aria-labelledby="consultation-modal-title">
     <div class="flex items-start justify-between gap-4 px-6 pt-6 pb-4 border-b border-border">
       <div>
-        <span class="inline-block text-[11px] font-extrabold uppercase tracking-widest text-indigo-600 dark:text-indigo-400 font-display mb-1">Academic Consultation</span>
+        <span class="inline-block text-[11px] font-extrabold uppercase tracking-widest text-brand font-display mb-1">Academic Consultation</span>
         <h2 id="consultation-modal-title" class="text-xl sm:text-2xl font-black font-display tracking-tight text-foreground">Book an Academic Consultation</h2>
         <p class="text-xs sm:text-sm text-muted-foreground mt-1">Answer a few quick questions so we can match you with the right advisor and program options.</p>
       </div>

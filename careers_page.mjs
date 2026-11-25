@@ -283,7 +283,7 @@ export function renderCareersPage() {
     }
     .dark .mentor-choice-label {
       border-color: rgb(148 163 184 / 0.2);
-      background: #070d1b;
+      background: #060b17;
     }
     .mentor-choice-label:hover {
       border-color: rgb(99 102 241 / 0.5);
@@ -462,7 +462,7 @@ export function renderCareersPage() {
     <section class="surface-hero surface-full-bleed relative overflow-hidden pt-12 pb-14 sm:pt-16 sm:pb-20 border-b border-slate-200/80 dark:border-white/10">
       <div class="max-w-7xl mx-auto px-6 relative z-10">
         <nav aria-label="Breadcrumb" class="text-xs sm:text-sm font-medium text-slate-500 dark:text-zinc-400 mb-6 flex flex-wrap items-center gap-2">
-          <a href="./index.html" class="hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors">Home</a>
+          <a href="./index.html" class="hover:text-brand transition-colors">Home</a>
           <span aria-hidden="true" class="text-slate-400">/</span>
           <span class="text-slate-900 dark:text-white font-bold" aria-current="page">Become a Mentor</span>
         </nav>
@@ -501,14 +501,14 @@ export function renderCareersPage() {
 
           <!-- Faculty Bench Highlight Card -->
           <div class="lg:col-span-5">
-            <div class="rounded-[2rem] border border-slate-200/90 dark:border-white/10 bg-[#060b17] text-white p-6 sm:p-8 shadow-2xl relative overflow-hidden">
+            <div class="rounded-[2rem] border border-slate-200/90 dark:border-white/10 bg-navy-950 text-white p-6 sm:p-8 shadow-2xl relative overflow-hidden">
               <div class="absolute -top-24 -right-20 w-56 h-56 rounded-full bg-indigo-500/25 blur-3xl pointer-events-none"></div>
               <div class="relative z-10 space-y-5">
                 <div class="flex items-center gap-3">
                   <div class="flex -space-x-2.5 shrink-0">
-                    <img src="./mentors/zoey.png" alt="Zoey, 2025–26 National Virtual Teacher of the Year" width="44" height="44" loading="lazy" class="w-11 h-11 rounded-full object-cover object-top ring-2 ring-[#060b17] bg-[#121b30]" />
-                    <img src="./mentors/Dr.piri.jpg" alt="Dr. Hossein Piri, UBC Killam Teaching Award recipient" width="44" height="44" loading="lazy" class="w-11 h-11 rounded-full object-cover object-top ring-2 ring-[#060b17] bg-[#121b30]" />
-                    <img src="./mentors/sherri.png" alt="Dr. Sherri Sadr, UBC Doctor of Dental Medicine" width="44" height="44" loading="lazy" class="w-11 h-11 rounded-full object-cover object-top ring-2 ring-[#060b17] bg-[#121b30]" />
+                    <img src="./mentors/zoey.png" alt="Zoey, 2025–26 National Virtual Teacher of the Year" width="44" height="44" loading="lazy" class="w-11 h-11 rounded-full object-cover object-top ring-2 ring-navy-950 bg-navy-800" />
+                    <img src="./mentors/Dr.piri.jpg" alt="Dr. Hossein Piri, UBC Killam Teaching Award recipient" width="44" height="44" loading="lazy" class="w-11 h-11 rounded-full object-cover object-top ring-2 ring-navy-950 bg-navy-800" />
+                    <img src="./mentors/sherri.png" alt="Dr. Sherri Sadr, UBC Doctor of Dental Medicine" width="44" height="44" loading="lazy" class="w-11 h-11 rounded-full object-cover object-top ring-2 ring-navy-950 bg-navy-800" />
                   </div>
                   <div>
                     <p class="text-xs font-extrabold uppercase tracking-widest text-indigo-300 font-display">Your Peer Faculty</p>
@@ -537,7 +537,7 @@ export function renderCareersPage() {
 
         <!-- 4 Mentor Pillars -->
         <div class="mt-12 grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
-          <article class="rounded-3xl border border-slate-200/90 dark:border-white/10 bg-white/95 dark:bg-[#0b1222] p-4 sm:p-6 shadow-sm">
+          <article class="rounded-3xl border border-slate-200/90 dark:border-white/10 bg-white/95 dark:bg-navy-900 p-4 sm:p-6 shadow-sm">
             <span class="w-10 h-10 rounded-xl bg-indigo-500/10 dark:bg-indigo-400/15 text-indigo-600 dark:text-indigo-300 inline-flex items-center justify-center mb-3.5">
               <svg aria-hidden="true" class="lucide w-5 h-5" viewBox="0 0 24 24"><path d="m12 3-1.912 5.813a2 2 0 0 1-1.275 1.275L3 12l5.813 1.912a2 2 0 0 1 1.275 1.275L12 21l1.912-5.813a2 2 0 0 1 1.275-1.275L21 12l-5.813-1.912a2 2 0 0 1-1.275-1.275L12 3Z"/></svg>
             </span>
@@ -547,7 +547,7 @@ export function renderCareersPage() {
             </p>
           </article>
 
-          <article class="rounded-3xl border border-slate-200/90 dark:border-white/10 bg-white/95 dark:bg-[#0b1222] p-4 sm:p-6 shadow-sm">
+          <article class="rounded-3xl border border-slate-200/90 dark:border-white/10 bg-white/95 dark:bg-navy-900 p-4 sm:p-6 shadow-sm">
             <span class="w-10 h-10 rounded-xl bg-emerald-500/10 dark:bg-emerald-400/15 text-emerald-600 dark:text-emerald-300 inline-flex items-center justify-center mb-3.5">
               <svg aria-hidden="true" class="lucide w-5 h-5" viewBox="0 0 24 24"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/></svg>
             </span>
@@ -557,8 +557,8 @@ export function renderCareersPage() {
             </p>
           </article>
 
-          <article class="rounded-3xl border border-slate-200/90 dark:border-white/10 bg-white/95 dark:bg-[#0b1222] p-4 sm:p-6 shadow-sm">
-            <span class="w-10 h-10 rounded-xl bg-purple-500/10 dark:bg-purple-400/15 text-purple-600 dark:text-purple-300 inline-flex items-center justify-center mb-3.5">
+          <article class="rounded-3xl border border-slate-200/90 dark:border-white/10 bg-white/95 dark:bg-navy-900 p-4 sm:p-6 shadow-sm">
+            <span class="w-10 h-10 rounded-xl bg-violet-500/10 dark:bg-violet-400/15 text-violet-600 dark:text-violet-300 inline-flex items-center justify-center mb-3.5">
               <svg aria-hidden="true" class="lucide w-5 h-5" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
             </span>
             <h2 class="text-[15px] sm:text-base leading-snug font-black font-display text-slate-950 dark:text-white">Consistent Flexible Blocks</h2>
@@ -567,7 +567,7 @@ export function renderCareersPage() {
             </p>
           </article>
 
-          <article class="rounded-3xl border border-slate-200/90 dark:border-white/10 bg-white/95 dark:bg-[#0b1222] p-4 sm:p-6 shadow-sm">
+          <article class="rounded-3xl border border-slate-200/90 dark:border-white/10 bg-white/95 dark:bg-navy-900 p-4 sm:p-6 shadow-sm">
             <span class="w-10 h-10 rounded-xl bg-amber-500/10 dark:bg-amber-400/15 text-amber-600 dark:text-amber-300 inline-flex items-center justify-center mb-3.5">
               <svg aria-hidden="true" class="lucide w-5 h-5" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
             </span>
@@ -629,7 +629,7 @@ export function renderCareersPage() {
             id="${escapeHtml(role.id)}"
             data-role-card
             data-role-department="${escapeHtml(role.department)}"
-            class="open-role-card w-full md:w-[calc(50%-0.625rem)] lg:w-[calc((100%-2.5rem)/3)] rounded-3xl border border-slate-200/90 dark:border-white/10 bg-white dark:bg-[#0b1222] p-6 shadow-sm hover:border-indigo-500/45 transition-colors flex flex-col justify-between"
+            class="open-role-card w-full md:w-[calc(50%-0.625rem)] lg:w-[calc((100%-2.5rem)/3)] rounded-3xl border border-slate-200/90 dark:border-white/10 bg-white dark:bg-navy-900 p-6 shadow-sm hover:border-indigo-500/45 transition-colors flex flex-col justify-between"
           >
             <header class="space-y-3">
               <span class="inline-flex text-xs font-extrabold uppercase tracking-wider px-2.5 py-1 rounded-full bg-indigo-500/10 text-indigo-700 dark:text-indigo-300 font-display">
@@ -678,10 +678,10 @@ export function renderCareersPage() {
       <div class="max-w-7xl mx-auto px-6">
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start">
           <!-- Left: YouTube Teaching Demo Instructions (7 cols) -->
-          <div class="lg:col-span-7 rounded-[2rem] border border-indigo-500/25 bg-white dark:bg-[#0b1222] p-6 sm:p-9 shadow-xl">
+          <div class="lg:col-span-7 rounded-[2rem] border border-indigo-500/25 bg-white dark:bg-navy-900 p-6 sm:p-9 shadow-xl">
             <div class="flex flex-wrap items-center justify-between gap-2 pb-5 mb-6 border-b border-slate-200/80 dark:border-white/10">
               <div>
-                <span class="text-xs font-extrabold uppercase tracking-widest text-indigo-600 dark:text-indigo-400 font-display">
+                <span class="text-xs font-extrabold uppercase tracking-widest text-brand font-display">
                   Required Teaching Audition
                 </span>
                 <h2 class="mt-1 text-2xl sm:text-3xl font-black font-display tracking-tight text-slate-950 dark:text-white">
@@ -698,7 +698,7 @@ export function renderCareersPage() {
             </p>
 
             <ol class="mt-6 space-y-4">
-              <li class="flex items-start gap-3.5 rounded-2xl border border-slate-200/85 dark:border-white/10 bg-slate-50/80 dark:bg-[#070d1b] p-4">
+              <li class="flex items-start gap-3.5 rounded-2xl border border-slate-200/85 dark:border-white/10 bg-slate-50/80 dark:bg-navy-950 p-4">
                 <span class="w-7 h-7 rounded-full bg-indigo-600 text-white text-xs font-black font-display inline-flex items-center justify-center shrink-0 mt-0.5">1</span>
                 <div>
                   <h3 class="text-sm sm:text-base font-black font-display text-slate-950 dark:text-white">Pick One Challenging Topic From Your Strongest Subject</h3>
@@ -708,7 +708,7 @@ export function renderCareersPage() {
                 </div>
               </li>
 
-              <li class="flex items-start gap-3.5 rounded-2xl border border-slate-200/85 dark:border-white/10 bg-slate-50/80 dark:bg-[#070d1b] p-4">
+              <li class="flex items-start gap-3.5 rounded-2xl border border-slate-200/85 dark:border-white/10 bg-slate-50/80 dark:bg-navy-950 p-4">
                 <span class="w-7 h-7 rounded-full bg-indigo-600 text-white text-xs font-black font-display inline-flex items-center justify-center shrink-0 mt-0.5">2</span>
                 <div>
                   <h3 class="text-sm sm:text-base font-black font-display text-slate-950 dark:text-white">Teach From First Principles Using Live Board Work</h3>
@@ -718,7 +718,7 @@ export function renderCareersPage() {
                 </div>
               </li>
 
-              <li class="flex items-start gap-3.5 rounded-2xl border border-slate-200/85 dark:border-white/10 bg-slate-50/80 dark:bg-[#070d1b] p-4">
+              <li class="flex items-start gap-3.5 rounded-2xl border border-slate-200/85 dark:border-white/10 bg-slate-50/80 dark:bg-navy-950 p-4">
                 <span class="w-7 h-7 rounded-full bg-indigo-600 text-white text-xs font-black font-display inline-flex items-center justify-center shrink-0 mt-0.5">3</span>
                 <div>
                   <h3 class="text-sm sm:text-base font-black font-display text-slate-950 dark:text-white">Call Out the Classic Student Misconception</h3>
@@ -742,8 +742,8 @@ export function renderCareersPage() {
 
           <!-- Right: What We Look For & 3-Step Hiring Timeline (5 cols) -->
           <div class="lg:col-span-5 space-y-6">
-            <div class="rounded-[2rem] border border-slate-200/90 dark:border-white/10 bg-white dark:bg-[#0b1222] p-6 sm:p-8 shadow-sm">
-              <span class="text-xs font-extrabold uppercase tracking-widest text-indigo-600 dark:text-indigo-400 font-display">
+            <div class="rounded-[2rem] border border-slate-200/90 dark:border-white/10 bg-white dark:bg-navy-900 p-6 sm:p-8 shadow-sm">
+              <span class="text-xs font-extrabold uppercase tracking-widest text-brand font-display">
                 Who Thrives Here
               </span>
               <h2 class="mt-1 text-xl sm:text-2xl font-black font-display text-slate-950 dark:text-white">
@@ -769,8 +769,8 @@ export function renderCareersPage() {
               </ul>
             </div>
 
-            <div class="rounded-[2rem] border border-slate-200/90 dark:border-white/10 bg-white dark:bg-[#0b1222] p-6 sm:p-8 shadow-sm">
-              <span class="text-xs font-extrabold uppercase tracking-widest text-indigo-600 dark:text-indigo-400 font-display">
+            <div class="rounded-[2rem] border border-slate-200/90 dark:border-white/10 bg-white dark:bg-navy-900 p-6 sm:p-8 shadow-sm">
+              <span class="text-xs font-extrabold uppercase tracking-widest text-brand font-display">
                 Selection Process
               </span>
               <h2 class="mt-1 text-xl font-black font-display text-slate-950 dark:text-white">
@@ -805,9 +805,9 @@ export function renderCareersPage() {
         </div>
 
         <!-- Pay & Terms: how pay works, without quoting role-specific rates -->
-        <div class="mt-8 rounded-[2rem] border border-slate-200/90 dark:border-white/10 bg-white dark:bg-[#0b1222] p-6 sm:p-8 shadow-sm grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 lg:gap-8">
+        <div class="mt-8 rounded-[2rem] border border-slate-200/90 dark:border-white/10 bg-white dark:bg-navy-900 p-6 sm:p-8 shadow-sm grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 lg:gap-8">
           <div>
-            <span class="text-xs font-extrabold uppercase tracking-widest text-indigo-600 dark:text-indigo-400 font-display">Pay &amp; Terms</span>
+            <span class="text-xs font-extrabold uppercase tracking-widest text-brand font-display">Pay &amp; Terms</span>
             <h2 class="mt-1 text-xl sm:text-2xl font-black font-display text-slate-950 dark:text-white">How Mentor Pay Works</h2>
             <p class="mt-2 text-[13px] font-semibold text-slate-700 dark:text-zinc-300 leading-relaxed">Your exact rate is confirmed in the faculty interview, before you commit.</p>
           </div>
@@ -832,16 +832,16 @@ export function renderCareersPage() {
     <!-- 5-Part Mentor Application Form -->
     <section id="mentor-application-section" class="surface-mist surface-full-bleed section-space-major border-b border-slate-200/80 dark:border-white/10">
       <div class="max-w-4xl mx-auto px-6">
-        <div class="rounded-[2rem] border border-slate-200/90 dark:border-white/10 bg-white dark:bg-[#0b1222] p-6 sm:p-10 lg:p-12 shadow-2xl">
+        <div class="rounded-[2rem] border border-slate-200/90 dark:border-white/10 bg-white dark:bg-navy-900 p-6 sm:p-10 lg:p-12 shadow-2xl">
           <div class="pb-6 mb-8 border-b border-slate-200/80 dark:border-white/10">
-            <span class="text-xs font-extrabold uppercase tracking-widest text-indigo-600 dark:text-indigo-400 font-display">
+            <span class="text-xs font-extrabold uppercase tracking-widest text-brand font-display">
               Mentor Application
             </span>
             <h2 id="mentor-form-heading" class="mt-1 text-2xl sm:text-4xl font-black font-display tracking-tight text-slate-950 dark:text-white">
               Apply to Teach With Master Your Courses
             </h2>
             <p class="mt-2 text-sm sm:text-base text-slate-600 dark:text-zinc-300 leading-relaxed">
-              Complete the five sections below, including your Unlisted YouTube teaching demo. Fields marked with <span class="text-rose-600 dark:text-rose-400 font-bold">*</span> are required.
+              Complete the five sections below, including your Unlisted YouTube teaching demo. Fields marked with <span class="text-danger font-bold">*</span> are required.
             </p>
           </div>
 
@@ -874,7 +874,7 @@ export function renderCareersPage() {
                 </div>
               </div>
               <div class="flex items-center gap-3 shrink-0">
-                <a href="#open-roles" class="text-xs font-bold text-indigo-600 dark:text-indigo-400 hover:underline">Switch role &uarr;</a>
+                <a href="#open-roles" class="text-xs font-bold text-brand hover:underline">Switch role &uarr;</a>
                 <button
                   type="button"
                   id="clear-selected-role"
@@ -895,7 +895,7 @@ export function renderCareersPage() {
               <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
                 <div class="mentor-field flex flex-col gap-1.5 sm:col-span-2">
                   <label for="mentor-name" class="text-sm font-extrabold text-slate-900 dark:text-white font-display">
-                    Full Name <span aria-hidden="true" class="text-rose-600 dark:text-rose-400">*</span>
+                    Full Name <span aria-hidden="true" class="text-danger">*</span>
                   </label>
                   <input
                     type="text"
@@ -906,9 +906,9 @@ export function renderCareersPage() {
                     maxlength="100"
                     required
                     data-error="mentor-name-error"
-                    class="mentor-app-control w-full rounded-xl border border-slate-300 dark:border-slate-400/25 bg-slate-50/70 dark:bg-[#060b17] px-4 py-3 text-slate-900 dark:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500"
+                    class="mentor-app-control w-full rounded-xl border border-slate-300 dark:border-slate-400/25 bg-slate-50/70 dark:bg-navy-950 px-4 py-3 text-slate-900 dark:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500"
                   />
-                  <p id="mentor-name-error" class="error-msg items-center gap-1.5 text-xs font-semibold text-rose-600 dark:text-rose-400 mt-0.5">
+                  <p id="mentor-name-error" class="error-msg items-center gap-1.5 text-xs font-semibold text-danger mt-0.5">
                     <span role="img" aria-label="Error">&#9888;</span>
                     <span>Please enter your full name.</span>
                   </p>
@@ -916,7 +916,7 @@ export function renderCareersPage() {
 
                 <div class="mentor-field flex flex-col gap-1.5">
                   <label for="mentor-email" class="text-sm font-extrabold text-slate-900 dark:text-white font-display">
-                    Email Address <span aria-hidden="true" class="text-rose-600 dark:text-rose-400">*</span>
+                    Email Address <span aria-hidden="true" class="text-danger">*</span>
                   </label>
                   <span id="mentor-email-hint" class="text-[13px] text-slate-500 dark:text-zinc-400">Format: name@example.com</span>
                   <input
@@ -932,9 +932,9 @@ export function renderCareersPage() {
                     required
                     aria-describedby="mentor-email-hint"
                     data-error="mentor-email-error"
-                    class="mentor-app-control w-full rounded-xl border border-slate-300 dark:border-slate-400/25 bg-slate-50/70 dark:bg-[#060b17] px-4 py-3 text-slate-900 dark:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500"
+                    class="mentor-app-control w-full rounded-xl border border-slate-300 dark:border-slate-400/25 bg-slate-50/70 dark:bg-navy-950 px-4 py-3 text-slate-900 dark:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500"
                   />
-                  <p id="mentor-email-error" class="error-msg items-center gap-1.5 text-xs font-semibold text-rose-600 dark:text-rose-400 mt-0.5">
+                  <p id="mentor-email-error" class="error-msg items-center gap-1.5 text-xs font-semibold text-danger mt-0.5">
                     <span role="img" aria-label="Error">&#9888;</span>
                     <span>Enter a valid email address in the format name@example.com.</span>
                   </p>
@@ -942,7 +942,7 @@ export function renderCareersPage() {
 
                 <div class="mentor-field flex flex-col gap-1.5">
                   <label for="mentor-phone" class="text-sm font-extrabold text-slate-900 dark:text-white font-display">
-                    Phone or WhatsApp Number <span aria-hidden="true" class="text-rose-600 dark:text-rose-400">*</span>
+                    Phone or WhatsApp Number <span aria-hidden="true" class="text-danger">*</span>
                   </label>
                   <span id="mentor-phone-hint" class="text-[13px] text-slate-500 dark:text-zinc-400">Include country/area code for interview coordination.</span>
                   <input
@@ -957,9 +957,9 @@ export function renderCareersPage() {
                     required
                     aria-describedby="mentor-phone-hint"
                     data-error="mentor-phone-error"
-                    class="mentor-app-control w-full rounded-xl border border-slate-300 dark:border-slate-400/25 bg-slate-50/70 dark:bg-[#060b17] px-4 py-3 text-slate-900 dark:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500"
+                    class="mentor-app-control w-full rounded-xl border border-slate-300 dark:border-slate-400/25 bg-slate-50/70 dark:bg-navy-950 px-4 py-3 text-slate-900 dark:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500"
                   />
-                  <p id="mentor-phone-error" class="error-msg items-center gap-1.5 text-xs font-semibold text-rose-600 dark:text-rose-400 mt-0.5">
+                  <p id="mentor-phone-error" class="error-msg items-center gap-1.5 text-xs font-semibold text-danger mt-0.5">
                     <span role="img" aria-label="Error">&#9888;</span>
                     <span>Please enter a reachable phone or WhatsApp number.</span>
                   </p>
@@ -967,7 +967,7 @@ export function renderCareersPage() {
 
                 <div class="mentor-field flex flex-col gap-1.5">
                   <label for="mentor-country" class="text-sm font-extrabold text-slate-900 dark:text-white font-display">
-                    Country of Residence <span aria-hidden="true" class="text-rose-600 dark:text-rose-400">*</span>
+                    Country of Residence <span aria-hidden="true" class="text-danger">*</span>
                   </label>
                   <select
                     id="mentor-country"
@@ -975,13 +975,13 @@ export function renderCareersPage() {
                     autocomplete="country-name"
                     required
                     data-error="mentor-country-error"
-                    class="mentor-app-control w-full rounded-xl border border-slate-300 dark:border-slate-400/25 bg-slate-50/70 dark:bg-[#060b17] px-4 py-3 text-slate-900 dark:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500"
+                    class="mentor-app-control w-full rounded-xl border border-slate-300 dark:border-slate-400/25 bg-slate-50/70 dark:bg-navy-950 px-4 py-3 text-slate-900 dark:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500"
                   >
                     <option value="">Select country...</option>
                     <option value="Canada">Canada</option>
                     <option value="United States">United States</option>
                   </select>
-                  <p id="mentor-country-error" class="error-msg items-center gap-1.5 text-xs font-semibold text-rose-600 dark:text-rose-400 mt-0.5">
+                  <p id="mentor-country-error" class="error-msg items-center gap-1.5 text-xs font-semibold text-danger mt-0.5">
                     <span role="img" aria-label="Error">&#9888;</span>
                     <span>Please select the country where you currently live.</span>
                   </p>
@@ -989,7 +989,7 @@ export function renderCareersPage() {
 
                 <div class="mentor-field flex flex-col gap-1.5">
                   <label for="mentor-location" class="text-sm font-extrabold text-slate-900 dark:text-white font-display">
-                    City &amp; State / Province <span aria-hidden="true" class="text-rose-600 dark:text-rose-400">*</span>
+                    City &amp; State / Province <span aria-hidden="true" class="text-danger">*</span>
                   </label>
                   <span id="mentor-location-hint" class="text-[13px] text-slate-500 dark:text-zinc-400">Example: Calgary, AB or Boston, MA</span>
                   <input
@@ -1002,9 +1002,9 @@ export function renderCareersPage() {
                     required
                     aria-describedby="mentor-location-hint"
                     data-error="mentor-location-error"
-                    class="mentor-app-control w-full rounded-xl border border-slate-300 dark:border-slate-400/25 bg-slate-50/70 dark:bg-[#060b17] px-4 py-3 text-slate-900 dark:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500"
+                    class="mentor-app-control w-full rounded-xl border border-slate-300 dark:border-slate-400/25 bg-slate-50/70 dark:bg-navy-950 px-4 py-3 text-slate-900 dark:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500"
                   />
-                  <p id="mentor-location-error" class="error-msg items-center gap-1.5 text-xs font-semibold text-rose-600 dark:text-rose-400 mt-0.5">
+                  <p id="mentor-location-error" class="error-msg items-center gap-1.5 text-xs font-semibold text-danger mt-0.5">
                     <span role="img" aria-label="Error">&#9888;</span>
                     <span>Please enter your city and state or province.</span>
                   </p>
@@ -1012,14 +1012,14 @@ export function renderCareersPage() {
 
                 <div class="mentor-field flex flex-col gap-1.5">
                   <label for="mentor-timezone" class="text-sm font-extrabold text-slate-900 dark:text-white font-display">
-                    Primary Time Zone <span aria-hidden="true" class="text-rose-600 dark:text-rose-400">*</span>
+                    Primary Time Zone <span aria-hidden="true" class="text-danger">*</span>
                   </label>
                   <select
                     id="mentor-timezone"
                     name="timezone"
                     required
                     data-error="mentor-timezone-error"
-                    class="mentor-app-control w-full rounded-xl border border-slate-300 dark:border-slate-400/25 bg-slate-50/70 dark:bg-[#060b17] px-4 py-3 text-slate-900 dark:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500"
+                    class="mentor-app-control w-full rounded-xl border border-slate-300 dark:border-slate-400/25 bg-slate-50/70 dark:bg-navy-950 px-4 py-3 text-slate-900 dark:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500"
                   >
                     <option value="">Select time zone...</option>
                     <option value="Pacific Time (PT)">Pacific (PT)</option>
@@ -1031,7 +1031,7 @@ export function renderCareersPage() {
                     <option value="Alaska Time (AKT)">Alaska (AKT)</option>
                     <option value="Hawaii Time (HT)">Hawaii (HT)</option>
                   </select>
-                  <p id="mentor-timezone-error" class="error-msg items-center gap-1.5 text-xs font-semibold text-rose-600 dark:text-rose-400 mt-0.5">
+                  <p id="mentor-timezone-error" class="error-msg items-center gap-1.5 text-xs font-semibold text-danger mt-0.5">
                     <span role="img" aria-label="Error">&#9888;</span>
                     <span>Please select your primary time zone.</span>
                   </p>
@@ -1039,21 +1039,21 @@ export function renderCareersPage() {
 
                 <div class="mentor-field flex flex-col gap-1.5">
                   <label for="mentor-work-auth" class="text-sm font-extrabold text-slate-900 dark:text-white font-display">
-                    Work / Contractor Eligibility <span aria-hidden="true" class="text-rose-600 dark:text-rose-400">*</span>
+                    Work / Contractor Eligibility <span aria-hidden="true" class="text-danger">*</span>
                   </label>
                   <select
                     id="mentor-work-auth"
                     name="work_authorization"
                     required
                     data-error="mentor-work-auth-error"
-                    class="mentor-app-control w-full rounded-xl border border-slate-300 dark:border-slate-400/25 bg-slate-50/70 dark:bg-[#060b17] px-4 py-3 text-slate-900 dark:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500"
+                    class="mentor-app-control w-full rounded-xl border border-slate-300 dark:border-slate-400/25 bg-slate-50/70 dark:bg-navy-950 px-4 py-3 text-slate-900 dark:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500"
                   >
                     <option value="">Select eligibility...</option>
                     <option value="Authorized in Canada">Authorized to contract / work in Canada</option>
                     <option value="Authorized in the United States">Authorized to contract / work in the United States</option>
                     <option value="Authorized in Both Canada & U.S.">Authorized in both Canada &amp; the United States</option>
                   </select>
-                  <p id="mentor-work-auth-error" class="error-msg items-center gap-1.5 text-xs font-semibold text-rose-600 dark:text-rose-400 mt-0.5">
+                  <p id="mentor-work-auth-error" class="error-msg items-center gap-1.5 text-xs font-semibold text-danger mt-0.5">
                     <span role="img" aria-label="Error">&#9888;</span>
                     <span>Please select your contractor or work eligibility.</span>
                   </p>
@@ -1070,7 +1070,7 @@ export function renderCareersPage() {
 
               <fieldset id="mentor-specialty-group" class="mentor-fieldset-group space-y-2.5">
                 <legend class="text-sm font-extrabold text-slate-900 dark:text-white font-display">
-                  What is your primary subject area? <span aria-hidden="true" class="text-rose-600 dark:text-rose-400">*</span>
+                  What is your primary subject area? <span aria-hidden="true" class="text-danger">*</span>
                 </legend>
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-1">
                   ${MENTOR_SPECIALTY_OPTIONS.map(opt => `
@@ -1093,7 +1093,7 @@ export function renderCareersPage() {
                     </label>
                   </div>`).join("")}
                 </div>
-                <p id="mentor-specialty-error" class="group-error-msg items-center gap-1.5 text-xs font-semibold text-rose-600 dark:text-rose-400 pt-1">
+                <p id="mentor-specialty-error" class="group-error-msg items-center gap-1.5 text-xs font-semibold text-danger pt-1">
                   <span role="img" aria-label="Error">&#9888;</span>
                   <span>Please choose your primary subject area.</span>
                 </p>
@@ -1101,7 +1101,7 @@ export function renderCareersPage() {
 
               <div class="mentor-field flex flex-col gap-1.5">
                 <label for="mentor-exact-subjects" class="text-sm font-extrabold text-slate-900 dark:text-white font-display">
-                  Your Specialty Course &amp; Scores / Distinctions <span aria-hidden="true" class="text-rose-600 dark:text-rose-400">*</span>
+                  Your Specialty Course &amp; Scores / Distinctions <span aria-hidden="true" class="text-danger">*</span>
                 </label>
                 <span id="mentor-exact-subjects-hint" class="text-[13px] text-slate-500 dark:text-zinc-400">
                   Name the specific course or exam you specialize in, plus your own exam scores or distinctions if applicable.
@@ -1115,9 +1115,9 @@ export function renderCareersPage() {
                   required
                   aria-describedby="mentor-exact-subjects-hint"
                   data-error="mentor-exact-subjects-error"
-                  class="mentor-app-control w-full rounded-xl border border-slate-300 dark:border-slate-400/25 bg-slate-50/70 dark:bg-[#060b17] px-4 py-3 text-slate-900 dark:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500"
+                  class="mentor-app-control w-full rounded-xl border border-slate-300 dark:border-slate-400/25 bg-slate-50/70 dark:bg-navy-950 px-4 py-3 text-slate-900 dark:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500"
                 />
-                <p id="mentor-exact-subjects-error" class="error-msg items-center gap-1.5 text-xs font-semibold text-rose-600 dark:text-rose-400 mt-0.5">
+                <p id="mentor-exact-subjects-error" class="error-msg items-center gap-1.5 text-xs font-semibold text-danger mt-0.5">
                   <span role="img" aria-label="Error">&#9888;</span>
                   <span>Please list the specific courses or exams you are applying to teach.</span>
                 </p>
@@ -1177,7 +1177,7 @@ export function renderCareersPage() {
 
               <fieldset class="space-y-2.5">
                 <legend class="text-sm font-extrabold text-slate-900 dark:text-white font-display">
-                  Are you a certified teacher? <span aria-hidden="true" class="text-rose-600 dark:text-rose-400">*</span>
+                  Are you a certified teacher? <span aria-hidden="true" class="text-danger">*</span>
                 </legend>
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-0.5">
                   <div class="mentor-choice-wrap">
@@ -1248,21 +1248,21 @@ export function renderCareersPage() {
                   enterkeyhint="next"
                   maxlength="200"
                   aria-describedby="mentor-cert-details-hint"
-                  class="mentor-app-control w-full rounded-xl border border-slate-300 dark:border-slate-400/25 bg-slate-50/70 dark:bg-[#060b17] px-4 py-3 text-slate-900 dark:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500"
+                  class="mentor-app-control w-full rounded-xl border border-slate-300 dark:border-slate-400/25 bg-slate-50/70 dark:bg-navy-950 px-4 py-3 text-slate-900 dark:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500"
                 />
               </div>
 
               <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
                 <div class="mentor-field flex flex-col gap-1.5">
                   <label for="mentor-degree" class="text-sm font-extrabold text-slate-900 dark:text-white font-display">
-                    Highest Academic Degree <span aria-hidden="true" class="text-rose-600 dark:text-rose-400">*</span>
+                    Highest Academic Degree <span aria-hidden="true" class="text-danger">*</span>
                   </label>
                   <select
                     id="mentor-degree"
                     name="highest_degree"
                     required
                     data-error="mentor-degree-error"
-                    class="mentor-app-control w-full rounded-xl border border-slate-300 dark:border-slate-400/25 bg-slate-50/70 dark:bg-[#060b17] px-4 py-3 text-slate-900 dark:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500"
+                    class="mentor-app-control w-full rounded-xl border border-slate-300 dark:border-slate-400/25 bg-slate-50/70 dark:bg-navy-950 px-4 py-3 text-slate-900 dark:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500"
                   >
                     <option value="">Select degree level...</option>
                     <option value="PhD / EdD / Doctorate">PhD / EdD / Doctorate (Completed or Candidate)</option>
@@ -1271,7 +1271,7 @@ export function renderCareersPage() {
                     <option value="Bachelor’s Degree (BSc, BA, BEd, BEng)">Bachelor’s Degree (BSc, BA, BEd, BEng)</option>
                     <option value="Current Undergraduate (Honors / Olympiad Medalist)">Current Undergraduate (Top-Percentile / Medalist)</option>
                   </select>
-                  <p id="mentor-degree-error" class="error-msg items-center gap-1.5 text-xs font-semibold text-rose-600 dark:text-rose-400 mt-0.5">
+                  <p id="mentor-degree-error" class="error-msg items-center gap-1.5 text-xs font-semibold text-danger mt-0.5">
                     <span role="img" aria-label="Error">&#9888;</span>
                     <span>Please select your highest academic degree.</span>
                   </p>
@@ -1279,7 +1279,7 @@ export function renderCareersPage() {
 
                 <div class="mentor-field flex flex-col gap-1.5">
                   <label for="mentor-university" class="text-sm font-extrabold text-slate-900 dark:text-white font-display">
-                    University / Institution &amp; Major <span aria-hidden="true" class="text-rose-600 dark:text-rose-400">*</span>
+                    University / Institution &amp; Major <span aria-hidden="true" class="text-danger">*</span>
                   </label>
                   <input
                     type="text"
@@ -1290,9 +1290,9 @@ export function renderCareersPage() {
                     maxlength="160"
                     required
                     data-error="mentor-university-error"
-                    class="mentor-app-control w-full rounded-xl border border-slate-300 dark:border-slate-400/25 bg-slate-50/70 dark:bg-[#060b17] px-4 py-3 text-slate-900 dark:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500"
+                    class="mentor-app-control w-full rounded-xl border border-slate-300 dark:border-slate-400/25 bg-slate-50/70 dark:bg-navy-950 px-4 py-3 text-slate-900 dark:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500"
                   />
-                  <p id="mentor-university-error" class="error-msg items-center gap-1.5 text-xs font-semibold text-rose-600 dark:text-rose-400 mt-0.5">
+                  <p id="mentor-university-error" class="error-msg items-center gap-1.5 text-xs font-semibold text-danger mt-0.5">
                     <span role="img" aria-label="Error">&#9888;</span>
                     <span>Please enter your university and field of study.</span>
                   </p>
@@ -1300,14 +1300,14 @@ export function renderCareersPage() {
 
                 <div class="mentor-field flex flex-col gap-1.5">
                   <label for="mentor-experience-years" class="text-sm font-extrabold text-slate-900 dark:text-white font-display">
-                    Years of Teaching / Tutoring Experience <span aria-hidden="true" class="text-rose-600 dark:text-rose-400">*</span>
+                    Years of Teaching / Tutoring Experience <span aria-hidden="true" class="text-danger">*</span>
                   </label>
                   <select
                     id="mentor-experience-years"
                     name="years_experience"
                     required
                     data-error="mentor-experience-years-error"
-                    class="mentor-app-control w-full rounded-xl border border-slate-300 dark:border-slate-400/25 bg-slate-50/70 dark:bg-[#060b17] px-4 py-3 text-slate-900 dark:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500"
+                    class="mentor-app-control w-full rounded-xl border border-slate-300 dark:border-slate-400/25 bg-slate-50/70 dark:bg-navy-950 px-4 py-3 text-slate-900 dark:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500"
                   >
                     <option value="">Select experience...</option>
                     <option value="Less than 1 year">Less than 1 year</option>
@@ -1316,7 +1316,7 @@ export function renderCareersPage() {
                     <option value="6–10 years">6–10 years</option>
                     <option value="10+ years">10+ years</option>
                   </select>
-                  <p id="mentor-experience-years-error" class="error-msg items-center gap-1.5 text-xs font-semibold text-rose-600 dark:text-rose-400 mt-0.5">
+                  <p id="mentor-experience-years-error" class="error-msg items-center gap-1.5 text-xs font-semibold text-danger mt-0.5">
                     <span role="img" aria-label="Error">&#9888;</span>
                     <span>Please select your years of teaching or tutoring experience.</span>
                   </p>
@@ -1337,9 +1337,9 @@ export function renderCareersPage() {
                     enterkeyhint="next"
                     maxlength="300"
                     data-error="mentor-profile-url-error"
-                    class="mentor-app-control w-full rounded-xl border border-slate-300 dark:border-slate-400/25 bg-slate-50/70 dark:bg-[#060b17] px-4 py-3 text-slate-900 dark:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500"
+                    class="mentor-app-control w-full rounded-xl border border-slate-300 dark:border-slate-400/25 bg-slate-50/70 dark:bg-navy-950 px-4 py-3 text-slate-900 dark:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500"
                   />
-                  <p id="mentor-profile-url-error" class="error-msg items-center gap-1.5 text-xs font-semibold text-rose-600 dark:text-rose-400 mt-0.5">
+                  <p id="mentor-profile-url-error" class="error-msg items-center gap-1.5 text-xs font-semibold text-danger mt-0.5">
                     <span role="img" aria-label="Error">&#9888;</span>
                     <span>Please include https:// at the start of your profile or CV link.</span>
                   </p>
@@ -1348,7 +1348,7 @@ export function renderCareersPage() {
 
               <div class="mentor-field flex flex-col gap-1.5">
                 <label for="mentor-track-record" class="text-sm font-extrabold text-slate-900 dark:text-white font-display">
-                  Teaching Track Record &amp; Student Outcomes <span aria-hidden="true" class="text-rose-600 dark:text-rose-400">*</span>
+                  Teaching Track Record &amp; Student Outcomes <span aria-hidden="true" class="text-danger">*</span>
                 </label>
                 <span id="mentor-track-record-hint" class="text-[13px] text-slate-500 dark:text-zinc-400">
                   Share where you have taught or tutored, notable student score/grade improvements you have guided, and any teaching awards or academic honors.
@@ -1362,9 +1362,9 @@ export function renderCareersPage() {
                   required
                   aria-describedby="mentor-track-record-hint"
                   data-error="mentor-track-record-error"
-                  class="mentor-app-control resize-y w-full rounded-xl border border-slate-300 dark:border-slate-400/25 bg-slate-50/70 dark:bg-[#060b17] px-4 py-3 text-slate-900 dark:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500"
+                  class="mentor-app-control resize-y w-full rounded-xl border border-slate-300 dark:border-slate-400/25 bg-slate-50/70 dark:bg-navy-950 px-4 py-3 text-slate-900 dark:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500"
                 ></textarea>
-                <p id="mentor-track-record-error" class="error-msg items-center gap-1.5 text-xs font-semibold text-rose-600 dark:text-rose-400 mt-0.5">
+                <p id="mentor-track-record-error" class="error-msg items-center gap-1.5 text-xs font-semibold text-danger mt-0.5">
                   <span role="img" aria-label="Error">&#9888;</span>
                   <span>Please write at least a couple of sentences (25+ characters) about your teaching background and student outcomes.</span>
                 </p>
@@ -1378,7 +1378,7 @@ export function renderCareersPage() {
                   <span class="w-7 h-7 rounded-full bg-indigo-600 text-white text-xs font-black font-display inline-flex items-center justify-center shrink-0">4</span>
                   <h3 class="text-lg sm:text-xl font-black font-display text-slate-950 dark:text-white">YouTube Teaching Demo Video</h3>
                 </div>
-                <a href="#youtube-demo-guide" class="text-xs font-bold text-indigo-600 dark:text-indigo-400 hover:underline">
+                <a href="#youtube-demo-guide" class="text-xs font-bold text-brand hover:underline">
                   Review recording checklist &uarr;
                 </a>
               </div>
@@ -1392,7 +1392,7 @@ export function renderCareersPage() {
               <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
                 <div class="mentor-field flex flex-col gap-1.5 sm:col-span-2">
                   <label for="mentor-youtube-url" class="text-sm font-extrabold text-slate-900 dark:text-white font-display">
-                    YouTube Teaching Demo URL <span aria-hidden="true" class="text-rose-600 dark:text-rose-400">*</span>
+                    YouTube Teaching Demo URL <span aria-hidden="true" class="text-danger">*</span>
                   </label>
                   <span id="mentor-youtube-hint" class="text-[13px] text-slate-500 dark:text-zinc-400">
                     Accepted formats: https://www.youtube.com/watch?v=... or https://youtu.be/... (Unlisted or Public)
@@ -1410,16 +1410,16 @@ export function renderCareersPage() {
                     required
                     aria-describedby="mentor-youtube-hint"
                     data-error="mentor-youtube-error"
-                    class="mentor-app-control w-full rounded-xl border border-slate-300 dark:border-white/15 bg-white dark:bg-[#060b17] px-4 py-3 text-slate-900 dark:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500"
+                    class="mentor-app-control w-full rounded-xl border border-slate-300 dark:border-white/15 bg-white dark:bg-navy-950 px-4 py-3 text-slate-900 dark:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500"
                   />
-                  <p id="mentor-youtube-error" class="error-msg items-center gap-1.5 text-xs font-semibold text-rose-600 dark:text-rose-400 mt-0.5">
+                  <p id="mentor-youtube-error" class="error-msg items-center gap-1.5 text-xs font-semibold text-danger mt-0.5">
                     <span role="img" aria-label="Error">&#9888;</span>
                     <span>Please enter a valid YouTube video URL (youtube.com/watch?v=... or youtu.be/...) set to Unlisted or Public.</span>
                   </p>
                 </div>
 
                 <!-- Instant Live YouTube Link Verification & Playback Check -->
-                <div id="mentor-youtube-preview" hidden class="hidden sm:col-span-2 rounded-2xl border border-emerald-500/35 bg-white dark:bg-[#060b17] p-4 space-y-3">
+                <div id="mentor-youtube-preview" hidden class="hidden sm:col-span-2 rounded-2xl border border-emerald-500/35 bg-white dark:bg-navy-950 p-4 space-y-3">
                   <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                     <div class="flex items-center gap-3 min-w-0">
                       <img
@@ -1429,10 +1429,10 @@ export function renderCareersPage() {
                         width="120"
                         height="68"
                         loading="lazy"
-                        class="w-24 h-14 rounded-lg object-cover bg-slate-200 dark:bg-[#121b30] shrink-0 border border-slate-200 dark:border-white/10"
+                        class="w-24 h-14 rounded-lg object-cover bg-slate-200 dark:bg-navy-800 shrink-0 border border-slate-200 dark:border-white/10"
                       />
                       <div class="min-w-0">
-                        <p class="text-xs font-extrabold uppercase tracking-wider text-emerald-700 dark:text-emerald-400 font-display">
+                        <p class="text-xs font-extrabold uppercase tracking-wider text-success font-display">
                           Valid YouTube Link Detected
                         </p>
                         <p id="mentor-youtube-id-note" class="text-xs text-slate-600 dark:text-zinc-400 mt-0.5 truncate"></p>
@@ -1453,7 +1453,7 @@ export function renderCareersPage() {
 
                 <div class="mentor-field flex flex-col gap-1.5 sm:col-span-2">
                   <label for="mentor-video-topic" class="text-sm font-extrabold text-slate-900 dark:text-white font-display">
-                    Course &amp; Concept Demonstrated in Your Video <span aria-hidden="true" class="text-rose-600 dark:text-rose-400">*</span>
+                    Course &amp; Concept Demonstrated in Your Video <span aria-hidden="true" class="text-danger">*</span>
                   </label>
                   <span id="mentor-video-topic-hint" class="text-[13px] text-slate-500 dark:text-zinc-400">
                     Example: AP Chemistry — Buffer Capacity &amp; Titration Curve FRQ, or AP Calculus BC — Lagrange Error Bound
@@ -1467,9 +1467,9 @@ export function renderCareersPage() {
                     required
                     aria-describedby="mentor-video-topic-hint"
                     data-error="mentor-video-topic-error"
-                    class="mentor-app-control w-full rounded-xl border border-slate-300 dark:border-white/15 bg-white dark:bg-[#060b17] px-4 py-3 text-slate-900 dark:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500"
+                    class="mentor-app-control w-full rounded-xl border border-slate-300 dark:border-white/15 bg-white dark:bg-navy-950 px-4 py-3 text-slate-900 dark:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500"
                   />
-                  <p id="mentor-video-topic-error" class="error-msg items-center gap-1.5 text-xs font-semibold text-rose-600 dark:text-rose-400 mt-0.5">
+                  <p id="mentor-video-topic-error" class="error-msg items-center gap-1.5 text-xs font-semibold text-danger mt-0.5">
                     <span role="img" aria-label="Error">&#9888;</span>
                     <span>Please share the course and topic covered in your YouTube teaching video.</span>
                   </p>
@@ -1487,14 +1487,14 @@ export function renderCareersPage() {
               <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
                 <div class="mentor-field flex flex-col gap-1.5">
                   <label for="mentor-weekly-hours" class="text-sm font-extrabold text-slate-900 dark:text-white font-display">
-                    Target Weekly Hours <span aria-hidden="true" class="text-rose-600 dark:text-rose-400">*</span>
+                    Target Weekly Hours <span aria-hidden="true" class="text-danger">*</span>
                   </label>
                   <select
                     id="mentor-weekly-hours"
                     name="weekly_hours"
                     required
                     data-error="mentor-weekly-hours-error"
-                    class="mentor-app-control w-full rounded-xl border border-slate-300 dark:border-slate-400/25 bg-slate-50/70 dark:bg-[#060b17] px-4 py-3 text-slate-900 dark:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500"
+                    class="mentor-app-control w-full rounded-xl border border-slate-300 dark:border-slate-400/25 bg-slate-50/70 dark:bg-navy-950 px-4 py-3 text-slate-900 dark:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500"
                   >
                     <option value="">Select weekly capacity...</option>
                     <option value="3–5 hours / week">3–5 hours / week</option>
@@ -1502,7 +1502,7 @@ export function renderCareersPage() {
                     <option value="11–20 hours / week">11–20 hours / week</option>
                     <option value="20+ hours / week">20+ hours / week</option>
                   </select>
-                  <p id="mentor-weekly-hours-error" class="error-msg items-center gap-1.5 text-xs font-semibold text-rose-600 dark:text-rose-400 mt-0.5">
+                  <p id="mentor-weekly-hours-error" class="error-msg items-center gap-1.5 text-xs font-semibold text-danger mt-0.5">
                     <span role="img" aria-label="Error">&#9888;</span>
                     <span>Please select how many hours per week you hope to teach.</span>
                   </p>
@@ -1510,21 +1510,21 @@ export function renderCareersPage() {
 
                 <div class="mentor-field flex flex-col gap-1.5">
                   <label for="mentor-stylus-setup" class="text-sm font-extrabold text-slate-900 dark:text-white font-display">
-                    Digital Whiteboard / Stylus Setup <span aria-hidden="true" class="text-rose-600 dark:text-rose-400">*</span>
+                    Digital Whiteboard / Stylus Setup <span aria-hidden="true" class="text-danger">*</span>
                   </label>
                   <select
                     id="mentor-stylus-setup"
                     name="stylus_setup"
                     required
                     data-error="mentor-stylus-setup-error"
-                    class="mentor-app-control w-full rounded-xl border border-slate-300 dark:border-slate-400/25 bg-slate-50/70 dark:bg-[#060b17] px-4 py-3 text-slate-900 dark:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500"
+                    class="mentor-app-control w-full rounded-xl border border-slate-300 dark:border-slate-400/25 bg-slate-50/70 dark:bg-navy-950 px-4 py-3 text-slate-900 dark:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500"
                   >
                     <option value="">Select setup...</option>
                     <option value="Yes — iPad / Apple Pencil, Wacom, or Surface stylus ready">Yes — iPad / Apple Pencil, Wacom, or Surface stylus ready</option>
                     <option value="Willing to set up a pen tablet prior to onboarding">Not yet — happy to set up a pen tablet before onboarding</option>
                     <option value="Humanities / Writing specialist (live document annotation)">Humanities / Writing specialist (live document annotation)</option>
                   </select>
-                  <p id="mentor-stylus-setup-error" class="error-msg items-center gap-1.5 text-xs font-semibold text-rose-600 dark:text-rose-400 mt-0.5">
+                  <p id="mentor-stylus-setup-error" class="error-msg items-center gap-1.5 text-xs font-semibold text-danger mt-0.5">
                     <span role="img" aria-label="Error">&#9888;</span>
                     <span>Please select your online whiteboard or stylus setup.</span>
                   </p>
@@ -1591,11 +1591,11 @@ export function renderCareersPage() {
                       <svg class="w-3 h-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
                     </span>
                     <span class="text-xs sm:text-sm text-slate-700 dark:text-zinc-200 leading-relaxed">
-                      <strong>Accuracy &amp; Student Safety Check <span aria-hidden="true" class="text-rose-600 dark:text-rose-400">*</span>:</strong> I confirm that the credentials and teaching video shared above are my own, and I am comfortable completing a standard background check prior to working with students.
+                      <strong>Accuracy &amp; Student Safety Check <span aria-hidden="true" class="text-danger">*</span>:</strong> I confirm that the credentials and teaching video shared above are my own, and I am comfortable completing a standard background check prior to working with students.
                     </span>
                   </label>
                 </div>
-                <p id="mentor-bg-consent-error" class="error-msg items-center gap-1.5 text-xs font-semibold text-rose-600 dark:text-rose-400 mt-0.5">
+                <p id="mentor-bg-consent-error" class="error-msg items-center gap-1.5 text-xs font-semibold text-danger mt-0.5">
                   <span role="img" aria-label="Error">&#9888;</span>
                   <span>Please confirm accuracy and standard background-check readiness to submit your application.</span>
                 </p>
@@ -1607,7 +1607,7 @@ export function renderCareersPage() {
             <div class="pt-4 border-t border-slate-200/80 dark:border-white/10 space-y-3.5">
               <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                 <p class="text-[13px] text-slate-500 dark:text-zinc-400 leading-relaxed">
-                  Questions about the role? Email our academic team at <a href="mailto:${escapeHtml(CONTACT_DETAILS.email)}" class="font-bold text-slate-800 dark:text-zinc-200 hover:text-indigo-600 dark:hover:text-indigo-400 underline underline-offset-2">${escapeHtml(CONTACT_DETAILS.email)}</a>
+                  Questions about the role? Email our academic team at <a href="mailto:${escapeHtml(CONTACT_DETAILS.email)}" class="font-bold text-slate-800 dark:text-zinc-200 hover:text-brand underline underline-offset-2">${escapeHtml(CONTACT_DETAILS.email)}</a>
                 </p>
                 <button
                   type="submit"
@@ -1619,7 +1619,7 @@ export function renderCareersPage() {
                 </button>
               </div>
               <p class="flex items-start sm:items-center gap-2 text-[13px] text-slate-500 dark:text-zinc-400 leading-relaxed">
-                <svg aria-hidden="true" class="lucide w-4 h-4 text-emerald-600 dark:text-emerald-400 shrink-0 mt-0.5 sm:mt-0" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>
+                <svg aria-hidden="true" class="lucide w-4 h-4 text-success shrink-0 mt-0.5 sm:mt-0" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>
                 <span>Your Unlisted YouTube teaching demo is viewed strictly by our internal faculty hiring committee and is never shared publicly.</span>
               </p>
             </div>
@@ -1658,7 +1658,7 @@ export function renderCareersPage() {
                 href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=${encodeURIComponent(CONTACT_DETAILS.email)}"
                 target="_blank"
                 rel="noopener noreferrer"
-                class="min-h-[46px] px-5 py-2.5 rounded-full border border-indigo-500/35 bg-white/90 dark:bg-[#0b1222] hover:bg-indigo-50 dark:hover:bg-indigo-950/50 text-indigo-700 dark:text-indigo-300 text-xs sm:text-sm font-bold inline-flex items-center justify-center gap-1.5 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500"
+                class="min-h-[46px] px-5 py-2.5 rounded-full border border-indigo-500/35 bg-white/90 dark:bg-navy-900 hover:bg-indigo-50 dark:hover:bg-indigo-950/50 text-indigo-700 dark:text-indigo-300 text-xs sm:text-sm font-bold inline-flex items-center justify-center gap-1.5 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500"
               >
                 <span>Compose in Gmail</span>
                 <svg aria-hidden="true" class="lucide w-3.5 h-3.5" viewBox="0 0 24 24"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>
@@ -1666,7 +1666,7 @@ export function renderCareersPage() {
               <button
                 type="button"
                 id="mentor-copy-packet"
-                class="min-h-[46px] px-4 py-2.5 rounded-full border border-slate-300 dark:border-white/15 bg-white/85 dark:bg-[#0b1222] hover:bg-white dark:hover:bg-[#121b30] text-xs sm:text-sm font-bold text-slate-800 dark:text-zinc-200 inline-flex items-center justify-center gap-1.5 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500"
+                class="min-h-[46px] px-4 py-2.5 rounded-full border border-slate-300 dark:border-white/15 bg-white/85 dark:bg-navy-900 hover:bg-white dark:hover:bg-navy-800 text-xs sm:text-sm font-bold text-slate-800 dark:text-zinc-200 inline-flex items-center justify-center gap-1.5 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500"
               >
                 <svg aria-hidden="true" class="lucide w-3.5 h-3.5" viewBox="0 0 24 24"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>
                 <span data-copy-packet-text>Copy Application Packet</span>
@@ -1677,7 +1677,7 @@ export function renderCareersPage() {
               <button
                 type="button"
                 id="mentor-edit-button"
-                class="text-xs sm:text-sm font-bold text-slate-600 dark:text-zinc-300 hover:text-indigo-600 dark:hover:text-indigo-400 underline underline-offset-4 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 rounded"
+                class="text-xs sm:text-sm font-bold text-slate-600 dark:text-zinc-300 hover:text-brand underline underline-offset-4 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 rounded"
               >
                 &larr; Edit application details
               </button>
@@ -1702,7 +1702,7 @@ export function renderCareersPage() {
 
       <div class="space-y-3.5">
         ${MENTOR_FAQS.map((faq, index) => `
-        <details${index === 0 ? " open" : ""} class="mentor-faq-item rounded-2xl border border-slate-200/90 dark:border-white/10 bg-white dark:bg-[#0b1222] px-6 py-5 shadow-sm">
+        <details${index === 0 ? " open" : ""} class="mentor-faq-item rounded-2xl border border-slate-200/90 dark:border-white/10 bg-white dark:bg-navy-900 px-6 py-5 shadow-sm">
           <summary class="cursor-pointer font-bold font-display text-base sm:text-lg text-slate-950 dark:text-white flex items-center justify-between gap-4 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 rounded-lg">
             <span>${escapeHtml(faq.question)}</span>
             <svg aria-hidden="true" class="lucide mentor-faq-chevron w-5 h-5 text-slate-400 shrink-0 transition-transform duration-200" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg>
@@ -1937,7 +1937,7 @@ export function renderCareersPage() {
         const selectedCert = form.querySelector('input[name="certification_status"]:checked')?.value || "";
         const isCertified = selectedCert.startsWith("Certified Teacher");
         certDetailsLabel.innerHTML = isCertified
-          ? 'Issuing State / Province &amp; Teaching Certificate Endorsement <span aria-hidden="true" class="text-rose-600 dark:text-rose-400">*</span>'
+          ? 'Issuing State / Province &amp; Teaching Certificate Endorsement <span aria-hidden="true" class="text-danger">*</span>'
           : 'Teaching Certificate, APSI, or Academic Credential Details <span class="font-medium text-slate-500 dark:text-zinc-400">(Optional)</span>';
         certDetailsInput.required = isCertified;
       };

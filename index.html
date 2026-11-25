@@ -521,6 +521,18 @@
             },
             'ap-teal': {
               500: '#10b981', // emerald-500
+            },
+            // Role colors (see COLORS.md). Each switches automatically between light and dark mode.
+            brand: 'rgb(var(--color-brand) / <alpha-value>)',
+            accent: 'rgb(var(--color-accent) / <alpha-value>)',
+            success: 'rgb(var(--color-success) / <alpha-value>)',
+            rating: 'rgb(var(--color-rating) / <alpha-value>)',
+            danger: 'rgb(var(--color-danger) / <alpha-value>)',
+            // Dark surfaces, deepest to raised
+            navy: {
+              950: '#060b17',
+              900: '#0b1222',
+              800: '#121b30',
             }
           },
           animation: {
@@ -556,9 +568,21 @@
       --surface-indigo: 235 42% 93%;
       --surface-warm: 32 30% 94%;
       --surface-track: 213 44% 92%;
+      /* Role colors: light mode (RGB channels) */
+      --color-brand: 79 70 229; /* indigo-600 */
+      --color-accent: 124 58 237; /* violet-600 */
+      --color-success: 4 120 87; /* emerald-700, AA on white */
+      --color-rating: 245 158 11; /* amber-500 */
+      --color-danger: 225 29 72; /* rose-600 */
     }
 
     .dark {
+      /* Role colors: dark mode */
+      --color-brand: 129 140 248; /* indigo-400 */
+      --color-accent: 167 139 250; /* violet-400 */
+      --color-success: 52 211 153; /* emerald-400 */
+      --color-rating: 251 191 36; /* amber-400 */
+      --color-danger: 251 113 133; /* rose-400 */
       --background: 222.2 84% 4.9%;
       --foreground: 210 40% 98%;
       --border: 217.2 32.6% 17.5%;
@@ -2119,7 +2143,7 @@
     }
     .dark .mega-item-card:hover {
       border-color: rgb(129 140 248 / 0.45);
-      background: #121d38;
+      background: #121b30;
       box-shadow: 0 8px 20px -6px rgb(0 0 0 / 0.5);
     }
     .mega-callout-banner {
@@ -2161,7 +2185,7 @@
     }
     .dark .mega-list-link:hover,
     .dark .mega-list-link:focus-visible {
-      background: #121d38;
+      background: #121b30;
       border-color: rgb(129 140 248 / 0.45);
       color: #818cf8;
     }
@@ -2713,7 +2737,7 @@
                       <p class="text-base font-bold font-display tracking-tight text-foreground leading-snug">AP Courses &amp; Exam Prep</p>
                       <p class="text-xs text-muted-foreground mt-0.5"><span class="phase-only-1">1-on-1 Mentorship &amp; Live Group Cohorts across 15 APs (plus On-Demand Practice for AP Biology).</span><span data-phase="2">Available via 1-on-1 Mentorship, Live Group Cohorts, and On-Demand Practice Courses.</span></p>
                     </div>
-                    <a href="programs/ap-prep.html" class="text-[13px] font-bold text-indigo-600 dark:text-indigo-400 hover:underline shrink-0 whitespace-nowrap">AP Prep Overview &rarr;</a>
+                    <a href="programs/ap-prep.html" class="text-[13px] font-bold text-brand hover:underline shrink-0 whitespace-nowrap">AP Prep Overview &rarr;</a>
                   </div>
                   <div class="grid grid-cols-3 gap-2.5 lg:gap-4 text-xs xl:text-[13px]">
                     <div>
@@ -2763,7 +2787,7 @@
                       <p class="text-base font-bold font-display tracking-tight text-foreground leading-snug">Digital SAT, PSAT / National Merit &amp; ACT Prep</p>
                       <p class="text-xs text-muted-foreground mt-0.5">Choose your exam to compare 1-on-1 Mentorship, Live Group Cohorts, and Practice Courses.</p>
                     </div>
-                    <a href="programs/sat-act-prep.html" class="text-[13px] font-bold text-indigo-600 dark:text-indigo-400 hover:underline shrink-0 whitespace-nowrap">SAT vs. ACT Overview &rarr;</a>
+                    <a href="programs/sat-act-prep.html" class="text-[13px] font-bold text-brand hover:underline shrink-0 whitespace-nowrap">SAT vs. ACT Overview &rarr;</a>
                   </div>
                   <div class="space-y-2">
                     <a href="programs/sat-prep.html" class="mega-item-card group/card px-3.5 py-2.5 rounded-xl flex items-center justify-between gap-4">
@@ -2820,7 +2844,7 @@
                       <p class="text-base font-bold font-display tracking-tight text-foreground leading-snug">Math, Science &amp; Computing Olympiads</p>
                       <p class="text-xs text-muted-foreground mt-0.5">First-principles problem-solving and proof training across 12 national contests.</p>
                     </div>
-                    <a href="programs/competition-prep.html" class="text-[13px] font-bold text-indigo-600 dark:text-indigo-400 hover:underline shrink-0 whitespace-nowrap">Competition Overview &rarr;</a>
+                    <a href="programs/competition-prep.html" class="text-[13px] font-bold text-brand hover:underline shrink-0 whitespace-nowrap">Competition Overview &rarr;</a>
                   </div>
                   <div class="grid grid-cols-2 gap-3 lg:gap-5 text-xs xl:text-[13px]">
                     <div>
@@ -2855,7 +2879,7 @@
                       <p class="text-base font-bold font-display tracking-tight text-foreground leading-snug">MCAT &amp; DAT Pre-Health Prep</p>
                       <p class="text-xs text-muted-foreground mt-0.5">Choose your exam to compare 1-on-1 Mentorship, Live Group Cohorts, and Practice Courses.</p>
                     </div>
-                    <a href="programs/mcat-dat-prep.html" class="text-[13px] font-bold text-indigo-600 dark:text-indigo-400 hover:underline shrink-0 whitespace-nowrap">Pre-Health Overview &rarr;</a>
+                    <a href="programs/mcat-dat-prep.html" class="text-[13px] font-bold text-brand hover:underline shrink-0 whitespace-nowrap">Pre-Health Overview &rarr;</a>
                   </div>
                   <div class="space-y-2.5">
                     <a href="programs/mcat-prep.html" class="mega-item-card group/card px-4 py-3 rounded-xl flex items-center justify-between gap-4">
@@ -2902,7 +2926,7 @@
                       <p class="text-base font-bold font-display tracking-tight text-foreground leading-snug">Syllabus-Matched &amp; IB Diploma Tutoring</p>
                       <p class="text-xs text-muted-foreground mt-0.5">Private 1-on-1 mentorship tailored to your exact school, IB, or university syllabus.</p>
                     </div>
-                    <a href="programs/course-tutoring.html" class="text-[13px] font-bold text-indigo-600 dark:text-indigo-400 hover:underline shrink-0 whitespace-nowrap">Tutoring Overview &rarr;</a>
+                    <a href="programs/course-tutoring.html" class="text-[13px] font-bold text-brand hover:underline shrink-0 whitespace-nowrap">Tutoring Overview &rarr;</a>
                   </div>
                   <div class="space-y-2">
                     <a href="programs/high-school-tutoring.html" class="mega-item-card group/card px-3.5 py-2.5 rounded-xl flex items-center justify-between gap-4">
@@ -2959,7 +2983,7 @@
                       <p class="text-base font-bold font-display tracking-tight text-foreground leading-snug">STEM Research &amp; Selective Admissions Advising</p>
                       <p class="text-xs text-muted-foreground mt-0.5">1-on-1 mentorship with PhD researchers, MD/DMD faculty, and senior admissions advisors.</p>
                     </div>
-                    <a href="programs/research-admissions.html" class="text-[13px] font-bold text-indigo-600 dark:text-indigo-400 hover:underline shrink-0 whitespace-nowrap">Research &amp; Admissions &rarr;</a>
+                    <a href="programs/research-admissions.html" class="text-[13px] font-bold text-brand hover:underline shrink-0 whitespace-nowrap">Research &amp; Admissions &rarr;</a>
                   </div>
                   <div class="grid grid-cols-2 gap-3.5">
                     <div class="flex flex-col">
@@ -3049,7 +3073,7 @@
                     <p class="text-base font-bold font-display tracking-tight text-foreground leading-snug">Free AP Exam Resources &amp; Tools</p>
                     <p class="text-xs text-muted-foreground mt-0.5">Practice questions, readiness diagnostics, past FRQ walkthroughs, score calculators, and study guides.</p>
                   </div>
-                  <a href="resources/index.html" class="text-[13px] font-bold text-indigo-600 dark:text-indigo-400 hover:underline shrink-0 whitespace-nowrap">View All Resources &rarr;</a>
+                  <a href="resources/index.html" class="text-[13px] font-bold text-brand hover:underline shrink-0 whitespace-nowrap">View All Resources &rarr;</a>
                 </div>
 
                 <div class="resources-p1-bento-grid">
@@ -3057,7 +3081,7 @@
                   <div class="resources-p1-bento-col">
                     <div class="flex items-center gap-1.5 px-1 pb-0.5">
                       <span aria-hidden="true" class="w-1.5 h-1.5 rounded-full bg-indigo-500"></span>
-                      <p class="text-[11px] font-extrabold uppercase tracking-wider text-indigo-600 dark:text-indigo-400 font-display">Practice &amp; Past Exams</p>
+                      <p class="text-[11px] font-extrabold uppercase tracking-wider text-brand font-display">Practice &amp; Past Exams</p>
                     </div>
                     <a href="practice/ap-practice-questions.html" class="mega-item-card group/card p-3.5 rounded-xl flex flex-col justify-between">
                       <div>
@@ -3091,8 +3115,8 @@
                   <!-- Col 2: Calculators & Planners -->
                   <div class="resources-p1-bento-col">
                     <div class="flex items-center gap-1.5 px-1 pb-0.5">
-                      <span aria-hidden="true" class="w-1.5 h-1.5 rounded-full bg-purple-500"></span>
-                      <p class="text-[11px] font-extrabold uppercase tracking-wider text-purple-600 dark:text-purple-400 font-display">Calculators &amp; Planners</p>
+                      <span aria-hidden="true" class="w-1.5 h-1.5 rounded-full bg-violet-500"></span>
+                      <p class="text-[11px] font-extrabold uppercase tracking-wider text-accent font-display">Calculators &amp; Planners</p>
                     </div>
                     <a href="tools/ap-score-calculators.html" class="mega-item-card group/card p-3.5 rounded-xl flex flex-col justify-between">
                       <div>
@@ -3127,7 +3151,7 @@
                   <div class="resources-p1-bento-col">
                     <div class="flex items-center gap-1.5 px-1 pb-0.5">
                       <span aria-hidden="true" class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
-                      <p class="text-[11px] font-extrabold uppercase tracking-wider text-emerald-600 dark:text-emerald-400 font-display">Guides, Videos &amp; Live Review</p>
+                      <p class="text-[11px] font-extrabold uppercase tracking-wider text-success font-display">Guides, Videos &amp; Live Review</p>
                     </div>
                     <a href="guides/ap-study-guides.html" class="mega-item-card group/card p-3.5 rounded-xl flex flex-col justify-between">
                       <div>
@@ -3218,7 +3242,7 @@
                         <p class="text-base font-bold font-display tracking-tight text-foreground leading-snug">Practice Questions<span class="phase-only-1"> &amp; Quizzes</span><span data-phase="2"> &amp; Flashcards</span></p>
                         <p class="text-xs text-muted-foreground mt-0.5"><span class="phase-only-1">Free AP unit quizzes and worked FRQ problems with step-by-step explanations.</span><span data-phase="2">Free topic quizzes, flashcards, and worked problems with step-by-step explanations.</span></p>
                       </div>
-                      <a href="practice/index.html" class="text-[13px] font-bold text-indigo-600 dark:text-indigo-400 hover:underline shrink-0 whitespace-nowrap">View All Practice &rarr;</a>
+                      <a href="practice/index.html" class="text-[13px] font-bold text-brand hover:underline shrink-0 whitespace-nowrap">View All Practice &rarr;</a>
                     </div>
                     <div class="grid grid-cols-2 gap-3 resource-grid-p1-one">
                       <a href="practice/ap-practice-questions.html" class="mega-item-card group/card p-4 rounded-xl">
@@ -3266,7 +3290,7 @@
                         <p class="text-base font-bold font-display tracking-tight text-foreground leading-snug">Free Diagnostic Practice Tests</p>
                         <p class="text-xs text-muted-foreground mt-0.5">See where you stand today and find out which topics will raise your score fastest.</p>
                       </div>
-                      <a href="mock-exams/index.html" class="text-[13px] font-bold text-indigo-600 dark:text-indigo-400 hover:underline shrink-0 whitespace-nowrap">View All Diagnostics &rarr;</a>
+                      <a href="mock-exams/index.html" class="text-[13px] font-bold text-brand hover:underline shrink-0 whitespace-nowrap">View All Diagnostics &rarr;</a>
                     </div>
                     <div class="grid grid-cols-3 gap-3 resource-grid-p1-one">
                       <a href="mock-exams/digital-sat-diagnostic.html" data-phase="2" class="mega-item-card group/card p-4 rounded-xl flex flex-col justify-between">
@@ -3322,7 +3346,7 @@
                         <p class="text-base font-bold font-display tracking-tight text-foreground leading-snug">Past Exam &amp; FRQ Solutions</p>
                         <p class="text-xs text-muted-foreground mt-0.5">Clear, step-by-step written and video walkthroughs for official past exams.</p>
                       </div>
-                      <a href="solutions/index.html" class="text-[13px] font-bold text-indigo-600 dark:text-indigo-400 hover:underline shrink-0 whitespace-nowrap">View All Solutions &rarr;</a>
+                      <a href="solutions/index.html" class="text-[13px] font-bold text-brand hover:underline shrink-0 whitespace-nowrap">View All Solutions &rarr;</a>
                     </div>
                     <div class="grid grid-cols-2 gap-3">
                       <a href="solutions/ap-frq-solutions.html" class="mega-item-card group/card p-4 rounded-xl resource-span-p1-full">
@@ -3370,7 +3394,7 @@
                         <p class="text-base font-bold font-display tracking-tight text-foreground leading-snug">Score Calculators &amp; Study Planners</p>
                         <p class="text-xs text-muted-foreground mt-0.5">Estimate your exam score, calculate weighted GPA, or map out a weekly study schedule.</p>
                       </div>
-                      <a href="tools/index.html" class="text-[13px] font-bold text-indigo-600 dark:text-indigo-400 hover:underline shrink-0 whitespace-nowrap">View All Tools &rarr;</a>
+                      <a href="tools/index.html" class="text-[13px] font-bold text-brand hover:underline shrink-0 whitespace-nowrap">View All Tools &rarr;</a>
                     </div>
                     <div class="grid grid-cols-2 gap-3">
                       <a href="tools/ap-score-calculators.html" class="mega-item-card group/card p-4 rounded-xl">
@@ -3418,7 +3442,7 @@
                         <p class="text-base font-bold font-display tracking-tight text-foreground leading-snug">Study Guides, Videos &amp; Free Workshops</p>
                         <p class="text-xs text-muted-foreground mt-0.5">Printable formula sheets, concept videos, and seasonal live review sessions.</p>
                       </div>
-                      <a href="guides/index.html" class="text-[13px] font-bold text-indigo-600 dark:text-indigo-400 hover:underline shrink-0 whitespace-nowrap">View All Guides &rarr;</a>
+                      <a href="guides/index.html" class="text-[13px] font-bold text-brand hover:underline shrink-0 whitespace-nowrap">View All Guides &rarr;</a>
                     </div>
                     <div class="grid grid-cols-3 gap-3">
                       <a href="guides/ap-study-guides.html" class="mega-item-card group/card p-4 rounded-xl">
@@ -3480,7 +3504,7 @@
                         <p class="text-base font-bold font-display tracking-tight text-foreground leading-snug">College Admissions, Scholarships &amp; Summer Programs</p>
                         <p class="text-xs text-muted-foreground mt-0.5">Guides for parents and students planning competitive STEM applications, summer research, and merit aid.</p>
                       </div>
-                      <a href="guides/college-and-scholarships.html" class="text-[13px] font-bold text-indigo-600 dark:text-indigo-400 hover:underline shrink-0 whitespace-nowrap">All College Guides &rarr;</a>
+                      <a href="guides/college-and-scholarships.html" class="text-[13px] font-bold text-brand hover:underline shrink-0 whitespace-nowrap">All College Guides &rarr;</a>
                     </div>
                     <div class="grid grid-cols-2 gap-3">
                       <a href="guides/stem-summer-programs.html" class="mega-item-card group/card p-4 rounded-xl">
@@ -3585,7 +3609,7 @@
           <ul id="mobile-nav-menu" class="mobile-nav-popover" popover="auto">
             <li class="px-3 pt-2 pb-1 flex items-center justify-between">
               <span class="text-[10px] font-extrabold uppercase tracking-widest text-muted-foreground font-display">Programs</span>
-              <a href="programs/index.html" class="text-[11px] font-bold text-indigo-600 dark:text-indigo-400">View All &rarr;</a>
+              <a href="programs/index.html" class="text-[11px] font-bold text-brand">View All &rarr;</a>
             </li>
             <li>
               <button type="button" class="mobile-submenu-trigger w-full flex items-center justify-between px-3 py-2 rounded-xl hover:bg-muted transition-colors text-left" aria-expanded="false" aria-controls="mobile-sub-ap">
@@ -3593,7 +3617,7 @@
                 <svg aria-hidden="true" class="lucide mobile-submenu-chevron w-4 h-4 text-muted-foreground transition-transform" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg>
               </button>
               <ul id="mobile-sub-ap" hidden class="pl-3 pr-1 py-1 space-y-1 border-l-2 border-indigo-500/30 ml-3 my-1 text-xs">
-                <li><a href="programs/ap-prep.html" class="block px-2.5 py-1.5 rounded-lg font-bold text-indigo-600 dark:text-indigo-400 hover:bg-muted">AP Prep Overview &rarr;</a></li>
+                <li><a href="programs/ap-prep.html" class="block px-2.5 py-1.5 rounded-lg font-bold text-brand hover:bg-muted">AP Prep Overview &rarr;</a></li>
                 <li><a href="programs/ap-biology.html" class="block px-2.5 py-1 rounded-lg text-foreground hover:bg-muted">AP Biology</a></li>
                 <li><a href="programs/ap-chemistry.html" class="block px-2.5 py-1 rounded-lg text-foreground hover:bg-muted">AP Chemistry</a></li>
                 <li><a href="programs/ap-physics-1.html" class="block px-2.5 py-1 rounded-lg text-foreground hover:bg-muted">AP Physics 1</a></li>
@@ -3624,7 +3648,7 @@
                 <svg aria-hidden="true" class="lucide mobile-submenu-chevron w-4 h-4 text-muted-foreground transition-transform" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg>
               </button>
               <ul id="mobile-sub-sat" hidden class="pl-3 pr-1 py-1 space-y-1 border-l-2 border-indigo-500/30 ml-3 my-1 text-xs">
-                <li><a href="programs/sat-act-prep.html" class="block px-2.5 py-1.5 rounded-lg font-bold text-indigo-600 dark:text-indigo-400 hover:bg-muted">SAT vs. ACT Overview &rarr;</a></li>
+                <li><a href="programs/sat-act-prep.html" class="block px-2.5 py-1.5 rounded-lg font-bold text-brand hover:bg-muted">SAT vs. ACT Overview &rarr;</a></li>
                 <li><a href="programs/sat-prep.html" class="block px-2.5 py-1 rounded-lg text-foreground hover:bg-muted">Digital SAT Prep</a></li>
                 <li><a href="programs/act-prep.html" class="block px-2.5 py-1 rounded-lg text-foreground hover:bg-muted">ACT Prep</a></li>
                 <li><a href="programs/psat-national-merit.html" class="block px-2.5 py-1 rounded-lg text-foreground hover:bg-muted">PSAT / National Merit Prep</a></li>
@@ -3636,7 +3660,7 @@
                 <svg aria-hidden="true" class="lucide mobile-submenu-chevron w-4 h-4 text-muted-foreground transition-transform" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg>
               </button>
               <ul id="mobile-sub-comp" hidden class="pl-3 pr-1 py-1 space-y-1 border-l-2 border-indigo-500/30 ml-3 my-1 text-xs">
-                <li><a href="programs/competition-prep.html" class="block px-2.5 py-1.5 rounded-lg font-bold text-indigo-600 dark:text-indigo-400 hover:bg-muted">Competition Overview &rarr;</a></li>
+                <li><a href="programs/competition-prep.html" class="block px-2.5 py-1.5 rounded-lg font-bold text-brand hover:bg-muted">Competition Overview &rarr;</a></li>
                 <li><a href="programs/amc-8.html" class="block px-2.5 py-1 rounded-lg text-foreground hover:bg-muted">AMC 8 Prep</a></li>
                 <li><a href="programs/mathcounts.html" class="block px-2.5 py-1 rounded-lg text-foreground hover:bg-muted">MATHCOUNTS Prep</a></li>
                 <li><a href="programs/amc-10.html" class="block px-2.5 py-1 rounded-lg text-foreground hover:bg-muted">AMC 10 Prep</a></li>
@@ -3657,7 +3681,7 @@
                 <svg aria-hidden="true" class="lucide mobile-submenu-chevron w-4 h-4 text-muted-foreground transition-transform" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg>
               </button>
               <ul id="mobile-sub-mcat" hidden class="pl-3 pr-1 py-1 space-y-1 border-l-2 border-indigo-500/30 ml-3 my-1 text-xs">
-                <li><a href="programs/mcat-dat-prep.html" class="block px-2.5 py-1.5 rounded-lg font-bold text-indigo-600 dark:text-indigo-400 hover:bg-muted">Pre-Health Overview &rarr;</a></li>
+                <li><a href="programs/mcat-dat-prep.html" class="block px-2.5 py-1.5 rounded-lg font-bold text-brand hover:bg-muted">Pre-Health Overview &rarr;</a></li>
                 <li><a href="programs/mcat-prep.html" class="block px-2.5 py-1 rounded-lg text-foreground hover:bg-muted">MCAT Prep</a></li>
                 <li><a href="programs/dat-prep.html" class="block px-2.5 py-1 rounded-lg text-foreground hover:bg-muted">DAT Prep (Dental)</a></li>
               </ul>
@@ -3668,7 +3692,7 @@
                 <svg aria-hidden="true" class="lucide mobile-submenu-chevron w-4 h-4 text-muted-foreground transition-transform" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg>
               </button>
               <ul id="mobile-sub-tutor" hidden class="pl-3 pr-1 py-1 space-y-1 border-l-2 border-indigo-500/30 ml-3 my-1 text-xs">
-                <li><a href="programs/course-tutoring.html" class="block px-2.5 py-1.5 rounded-lg font-bold text-indigo-600 dark:text-indigo-400 hover:bg-muted">Course &amp; IB Tutoring Overview &rarr;</a></li>
+                <li><a href="programs/course-tutoring.html" class="block px-2.5 py-1.5 rounded-lg font-bold text-brand hover:bg-muted">Course &amp; IB Tutoring Overview &rarr;</a></li>
                 <li><a href="programs/high-school-tutoring.html" class="block px-2.5 py-1 rounded-lg text-foreground hover:bg-muted">High School &amp; Honors Tutoring</a></li>
                 <li><a href="programs/ib-diploma-prep.html" class="block px-2.5 py-1 rounded-lg text-foreground hover:bg-muted">IB Diploma (HL &amp; SL) Prep</a></li>
                 <li><a href="programs/university-tutoring.html" class="block px-2.5 py-1 rounded-lg text-foreground hover:bg-muted">University &amp; Pre-Med STEM</a></li>
@@ -3680,7 +3704,7 @@
                 <svg aria-hidden="true" class="lucide mobile-submenu-chevron w-4 h-4 text-muted-foreground transition-transform" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg>
               </button>
               <ul id="mobile-sub-research" hidden class="pl-3 pr-1 py-1 space-y-1 border-l-2 border-indigo-500/30 ml-3 my-1 text-xs">
-                <li><a href="programs/research-admissions.html" class="block px-2.5 py-1.5 rounded-lg font-bold text-indigo-600 dark:text-indigo-400 hover:bg-muted">Research &amp; Admissions Overview &rarr;</a></li>
+                <li><a href="programs/research-admissions.html" class="block px-2.5 py-1.5 rounded-lg font-bold text-brand hover:bg-muted">Research &amp; Admissions Overview &rarr;</a></li>
                 <li><a href="programs/stem-research-mentorship.html" class="block px-2.5 py-1 rounded-lg text-foreground hover:bg-muted">Independent Research &amp; Publication</a></li>
                 <li><a href="programs/science-fair-isef-mentorship.html" class="block px-2.5 py-1 rounded-lg text-foreground hover:bg-muted">Science Fair, ISEF &amp; Regeneron STS</a></li>
                 <li><a href="programs/early-admissions-summer-programs.html" class="block px-2.5 py-1 rounded-lg text-foreground hover:bg-muted">Grades 8–11 &amp; Summer Programs</a></li>
@@ -3689,7 +3713,7 @@
               </ul>
             </li>
             <li aria-hidden="true" class="my-1 border-t border-border"></li>
-            <li><a href="programs/index.html" class="block px-3 py-1.5 rounded-xl text-xs font-bold text-indigo-600 dark:text-indigo-400 hover:bg-muted transition-colors">Explore All Programs &rarr;</a></li>
+            <li><a href="programs/index.html" class="block px-3 py-1.5 rounded-xl text-xs font-bold text-brand hover:bg-muted transition-colors">Explore All Programs &rarr;</a></li>
             <li><a href="pricing.html" class="block px-3 py-1.5 rounded-xl text-xs font-bold text-foreground hover:bg-muted transition-colors">Plans &amp; Tuition</a></li>
             <li aria-hidden="true" class="my-1 border-t border-border"></li>
             <li>
@@ -3698,7 +3722,7 @@
                 <svg aria-hidden="true" class="lucide mobile-submenu-chevron w-4 h-4 text-muted-foreground transition-transform" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg>
               </button>
               <ul id="mobile-sub-resources" hidden class="pl-3 pr-1 py-1 space-y-1 border-l-2 border-indigo-500/30 ml-3 my-1 text-xs">
-                <li><a href="resources/index.html" class="block px-2.5 py-1.5 rounded-lg font-bold text-indigo-600 dark:text-indigo-400 hover:bg-muted">All Free Resources &rarr;</a></li>
+                <li><a href="resources/index.html" class="block px-2.5 py-1.5 rounded-lg font-bold text-brand hover:bg-muted">All Free Resources &rarr;</a></li>
                 <li><a href="practice/index.html" class="block px-2.5 py-1 rounded-lg text-foreground hover:bg-muted">AP Practice &amp; Quizzes<span data-phase="2"> &amp; Flashcards</span></a></li>
                 <li><a href="mock-exams/index.html" class="block px-2.5 py-1 rounded-lg text-foreground hover:bg-muted">AP Diagnostic Mock Exams</a></li>
                 <li><a href="solutions/index.html" class="block px-2.5 py-1 rounded-lg text-foreground hover:bg-muted">Past AP FRQ Solutions</a></li>
@@ -3724,7 +3748,7 @@
             <li><a href="contact.html" class="block px-3 py-2 rounded-xl text-sm font-bold text-foreground hover:bg-muted transition-colors">Contact Us</a></li>
             <li aria-hidden="true" class="my-1 border-t border-border"></li>
             <li class="flex items-center justify-between gap-2 px-3 py-2.5 rounded-xl bg-muted/50">
-              <a href="login.html" class="text-sm font-bold text-indigo-600 dark:text-indigo-400 hover:underline">Sign In &rarr;</a>
+              <a href="login.html" class="text-sm font-bold text-brand hover:underline">Sign In &rarr;</a>
               <a href="signup.html" class="text-xs font-bold text-muted-foreground hover:text-foreground transition-colors">New? Create Account</a>
             </li>
           </ul>
@@ -3746,7 +3770,7 @@
         <div class="absolute inset-0 bg-grid-pattern opacity-[0.03] dark:opacity-[0.05]"></div>
         
         <!-- Complex Gradient Mesh -->
-        <div class="absolute top-1/2 right-0 translate-x-1/4 -translate-y-1/2 w-[600px] h-[800px] bg-gradient-to-br from-indigo-500/30 via-purple-500/20 to-transparent rounded-full blur-[120px] opacity-70 dark:opacity-30"></div>
+        <div class="absolute top-1/2 right-0 translate-x-1/4 -translate-y-1/2 w-[600px] h-[800px] bg-gradient-to-br from-indigo-500/30 via-violet-500/20 to-transparent rounded-full blur-[120px] opacity-70 dark:opacity-30"></div>
         <div class="absolute top-1/4 right-[10%] w-[400px] h-[400px] bg-emerald-500/10 rounded-full blur-[100px] opacity-60 dark:opacity-20"></div>
       </div>
       
@@ -3765,7 +3789,7 @@
           
           <h1 class="text-5xl lg:text-[68px] xl:text-7xl font-extrabold leading-[1.02] xl:leading-[1.02] mb-6 font-display tracking-[-0.04em]">
             True STEM <br/> mastery. <br/>
-            <span class="font-black text-transparent bg-clip-text bg-gradient-to-r from-indigo-500 via-purple-500 to-indigo-500">
+            <span class="font-black text-transparent bg-clip-text bg-gradient-to-r from-indigo-500 via-violet-500 to-indigo-500">
               Top AP, SAT &amp; <br class="hidden md:block" /> Olympiad&nbsp;scores.
             </span>
           </h1>
@@ -3810,17 +3834,17 @@
             
             <div class="flex items-center justify-between gap-4">
               <div class="flex items-center gap-4">
-                <div class="w-14 h-14 rounded-full bg-gradient-to-br from-indigo-400 to-purple-600 p-1 shrink-0">
+                <div class="w-14 h-14 rounded-full bg-gradient-to-br from-indigo-400 to-violet-600 p-1 shrink-0">
                    <div class="w-full h-full rounded-full bg-background flex items-center justify-center overflow-hidden">
                       <img src="testimonies/seema.png" alt="Seema" width="56" height="56" fetchpriority="high" class="w-full h-full object-cover object-center" />
                    </div>
                 </div>
                 <div>
                   <p class="font-black text-base text-foreground">Seema</p>
-                  <p class="text-xs font-bold uppercase tracking-widest text-emerald-600 dark:text-emerald-400 mt-1 font-display">Parent of Sameepa &bull; AP Physics</p>
+                  <p class="text-xs font-bold uppercase tracking-widest text-success mt-1 font-display">Parent of Sameepa &bull; AP Physics</p>
                 </div>
               </div>
-              <div class="w-12 h-12 rounded-full bg-emerald-500/10 flex items-center justify-center border border-emerald-500/20 text-emerald-600 dark:text-emerald-400 shrink-0" aria-hidden="true">
+              <div class="w-12 h-12 rounded-full bg-emerald-500/10 flex items-center justify-center border border-emerald-500/20 text-success shrink-0" aria-hidden="true">
                  <svg class="lucide w-6 h-6" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>
               </div>
             </div>
@@ -3853,7 +3877,7 @@
            
            <h1 class="text-4xl sm:text-5xl font-extrabold leading-[1.08] sm:leading-[1.08] mb-5 font-display tracking-[-0.035em]">
              True STEM&nbsp;mastery. <br class="block" />
-             <span class="font-black text-transparent bg-clip-text bg-gradient-to-r from-indigo-500 via-purple-500 to-indigo-500 inline-block mt-2">
+             <span class="font-black text-transparent bg-clip-text bg-gradient-to-r from-indigo-500 via-violet-500 to-indigo-500 inline-block mt-2">
                Top AP, SAT &amp; <br/> Olympiad&nbsp;scores.
              </span>
            </h1>
@@ -3892,14 +3916,14 @@
             </p>
             
             <div class="flex items-center gap-4">
-              <div class="w-10 h-10 rounded-full bg-gradient-to-br from-indigo-400 to-purple-600 p-1 shrink-0">
+              <div class="w-10 h-10 rounded-full bg-gradient-to-br from-indigo-400 to-violet-600 p-1 shrink-0">
                  <div class="w-full h-full rounded-full bg-background flex items-center justify-center overflow-hidden">
                     <img src="testimonies/seema.png" alt="Seema" width="40" height="40" fetchpriority="high" class="w-full h-full object-cover object-center" />
                  </div>
               </div>
               <div>
                 <p class="font-black text-sm text-foreground">Seema</p>
-                <p class="text-[10px] font-bold uppercase tracking-widest text-emerald-600 dark:text-emerald-400 mt-0.5 font-display">Parent of Sameepa &bull; AP Physics</p>
+                <p class="text-[10px] font-bold uppercase tracking-widest text-success mt-0.5 font-display">Parent of Sameepa &bull; AP Physics</p>
               </div>
             </div>
             
@@ -3943,21 +3967,21 @@
             </div>
             <!-- Stat 3 -->
             <div class="results-card-secondary p-6 lg:p-8 rounded-[2rem] md:rounded-[2.5rem] text-center flex flex-col items-center justify-center">
-               <div class="results-stat-value font-black font-display text-foreground mb-2 md:mb-3"><span class="count-up" data-target="98">98</span><span class="text-purple-500">%</span></div>
+               <div class="results-stat-value font-black font-display text-foreground mb-2 md:mb-3"><span class="count-up" data-target="98">98</span><span class="text-violet-500">%</span></div>
                <p class="text-xs md:text-sm font-bold uppercase tracking-widest text-muted-foreground font-display">Score a 4 or 5 on APs</p>
             </div>
          </div>
          
          <div class="mt-8 md:mt-12 text-center">
             <p class="inline-flex items-center justify-center gap-2.5 text-xs sm:text-sm font-bold bg-emerald-500/10 text-emerald-700 dark:text-emerald-300 px-4 py-2.5 sm:px-6 sm:py-3 rounded-2xl sm:rounded-full border border-emerald-500/25 tracking-wide sm:tracking-wider uppercase font-display max-w-2xl">
-               <svg aria-hidden="true" class="lucide w-4 h-4 sm:w-5 sm:h-5 shrink-0 text-emerald-600 dark:text-emerald-400" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg>
+               <svg aria-hidden="true" class="lucide w-4 h-4 sm:w-5 sm:h-5 shrink-0 text-success" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg>
                <span>Plus 1500+ SAT breakthroughs &amp; national STEM Olympiad qualifiers.</span>
             </p>
          </div>
          <div class="mt-3.5 flex flex-col sm:flex-row items-center justify-center gap-1.5 sm:gap-3 text-center text-xs font-medium text-muted-foreground">
            <p>Based on AP exam outcomes reported by participating students.</p>
            <span aria-hidden="true" class="hidden sm:inline text-border">&bull;</span>
-           <a href="results.html" class="inline-flex items-center gap-1 font-bold text-indigo-600 dark:text-indigo-400 hover:underline">Explore student score jumps &amp; stories &rarr;</a>
+           <a href="results.html" class="inline-flex items-center gap-1 font-bold text-brand hover:underline">Explore student score jumps &amp; stories &rarr;</a>
          </div>
       </div>
     </section>
@@ -4044,7 +4068,7 @@
         </div>
         <div class="hidden lg:grid grid-cols-12 gap-24 items-center">
           <div class="lg:col-span-5 flex flex-col gap-4 relative" id="programs-list" role="group" aria-label="Choose a program" onmouseenter="isPaused = true" onmouseleave="isPaused = false">
-            <button class="program-list-item w-full appearance-none p-6 text-left rounded-2xl cursor-pointer transition-all duration-300 border relative overflow-hidden focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 focus-visible:ring-offset-4 focus-visible:ring-offset-background bg-muted/50 border-border shadow-sm" type="button" data-index="0" aria-label="Select AP Prep" aria-pressed="true" tabindex="0" onmouseenter="setActiveProgram(0)" onclick="setActiveProgram(0, this)" onkeydown="handleProgramListKeydown(event, 0, this)"><div class="flex items-start gap-4 relative z-10"><div class="program-list-icon w-10 h-10 rounded-lg flex items-center justify-center transition-colors shrink-0 text-emerald-600 dark:text-emerald-400 bg-background shadow-sm border border-border"><svg class="lucide w-5 h-5" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg></div><div><h3 class="program-list-title font-bold text-lg transition-colors text-foreground font-display tracking-tight">AP Prep</h3><p class="program-list-coverage text-xs font-bold text-foreground/75 mt-1">22 AP courses — Sciences, Math, CS, Econ, English &amp; History</p><div class="program-list-detail overflow-hidden transition-all duration-300" style="max-height: 160px; opacity: 1;"><div class="program-list-formats flex flex-wrap gap-1.5 mt-2.5"></div><p class="program-list-desc text-sm text-muted-foreground mt-2 leading-relaxed">Unit-by-unit practice courses, live exam cohorts, and private 1-on-1 mentorship engineered to turn tough AP classes into 5s.</p></div></div></div><div class="program-progress absolute bottom-0 left-0 h-[2px] bg-indigo-500/50 z-0 transition-none" style="width: 0%"></div></button>
+            <button class="program-list-item w-full appearance-none p-6 text-left rounded-2xl cursor-pointer transition-all duration-300 border relative overflow-hidden focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 focus-visible:ring-offset-4 focus-visible:ring-offset-background bg-muted/50 border-border shadow-sm" type="button" data-index="0" aria-label="Select AP Prep" aria-pressed="true" tabindex="0" onmouseenter="setActiveProgram(0)" onclick="setActiveProgram(0, this)" onkeydown="handleProgramListKeydown(event, 0, this)"><div class="flex items-start gap-4 relative z-10"><div class="program-list-icon w-10 h-10 rounded-lg flex items-center justify-center transition-colors shrink-0 text-success bg-background shadow-sm border border-border"><svg class="lucide w-5 h-5" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg></div><div><h3 class="program-list-title font-bold text-lg transition-colors text-foreground font-display tracking-tight">AP Prep</h3><p class="program-list-coverage text-xs font-bold text-foreground/75 mt-1">22 AP courses — Sciences, Math, CS, Econ, English &amp; History</p><div class="program-list-detail overflow-hidden transition-all duration-300" style="max-height: 160px; opacity: 1;"><div class="program-list-formats flex flex-wrap gap-1.5 mt-2.5"></div><p class="program-list-desc text-sm text-muted-foreground mt-2 leading-relaxed">Unit-by-unit practice courses, live exam cohorts, and private 1-on-1 mentorship engineered to turn tough AP classes into 5s.</p></div></div></div><div class="program-progress absolute bottom-0 left-0 h-[2px] bg-indigo-500/50 z-0 transition-none" style="width: 0%"></div></button>
             <button class="program-list-item w-full appearance-none p-6 text-left rounded-2xl cursor-pointer transition-all duration-300 border relative overflow-hidden focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 focus-visible:ring-offset-4 focus-visible:ring-offset-background border-transparent hover:bg-muted/20 opacity-60 hover:opacity-100" type="button" data-index="1" aria-label="Select SAT Prep" aria-pressed="false" tabindex="-1" onmouseenter="setActiveProgram(1)" onclick="setActiveProgram(1, this)" onkeydown="handleProgramListKeydown(event, 1, this)"><div class="flex items-start gap-4 relative z-10"><div class="program-list-icon w-10 h-10 rounded-lg flex items-center justify-center transition-colors shrink-0 text-muted-foreground bg-muted"><svg class="lucide w-5 h-5" viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="m19 9-5 5-4-4-3 3"/></svg></div><div><h3 class="program-list-title font-bold text-lg transition-colors text-muted-foreground font-display tracking-tight">SAT Prep</h3><p class="program-list-coverage text-xs font-bold text-muted-foreground mt-1">Full Digital SAT — Reading &amp; Writing + Math</p><div class="program-list-detail overflow-hidden transition-all duration-300" style="max-height: 0px; opacity: 0;"><div class="program-list-formats flex flex-wrap gap-1.5 mt-2.5"></div><p class="program-list-desc text-sm text-muted-foreground mt-2 leading-relaxed">Diagnostic-driven strategy, high-yield verbal and math drills, and full-length practice courses to break 1500+.</p></div></div></div><div class="program-progress absolute bottom-0 left-0 h-[2px] bg-indigo-500/50 z-0 transition-none" style="width: 0%"></div></button>
             <button class="program-list-item w-full appearance-none p-6 text-left rounded-2xl cursor-pointer transition-all duration-300 border relative overflow-hidden focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 focus-visible:ring-offset-4 focus-visible:ring-offset-background border-transparent hover:bg-muted/20 opacity-60 hover:opacity-100" type="button" data-index="2" aria-label="Select Competition Prep" aria-pressed="false" tabindex="-1" onmouseenter="setActiveProgram(2)" onclick="setActiveProgram(2, this)" onkeydown="handleProgramListKeydown(event, 2, this)"><div class="flex items-start gap-4 relative z-10"><div class="program-list-icon w-10 h-10 rounded-lg flex items-center justify-center transition-colors shrink-0 text-muted-foreground bg-muted"><svg class="lucide w-5 h-5" viewBox="0 0 24 24"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/></svg></div><div><h3 class="program-list-title font-bold text-lg transition-colors text-muted-foreground font-display tracking-tight">Competition Prep</h3><p class="program-list-coverage text-xs font-bold text-muted-foreground mt-1">AMC 8/10/12, AIME, USAMO, F=ma &amp; Olympiads</p><div class="program-list-detail overflow-hidden transition-all duration-300" style="max-height: 0px; opacity: 0;"><div class="program-list-formats flex flex-wrap gap-1.5 mt-2.5"></div><p class="program-list-desc text-sm text-muted-foreground mt-2 leading-relaxed">Proof-level problem sets, live Olympiad cohorts, and 1-on-1 coaching that teach students to crack unfamiliar competition questions.</p></div></div></div><div class="program-progress absolute bottom-0 left-0 h-[2px] bg-indigo-500/50 z-0 transition-none" style="width: 0%"></div></button>
             <button class="program-list-item w-full appearance-none p-6 text-left rounded-2xl cursor-pointer transition-all duration-300 border relative overflow-hidden focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 focus-visible:ring-offset-4 focus-visible:ring-offset-background border-transparent hover:bg-muted/20 opacity-60 hover:opacity-100" type="button" data-index="3" aria-label="Select Course Tutoring" aria-pressed="false" tabindex="-1" onmouseenter="setActiveProgram(3)" onclick="setActiveProgram(3, this)" onkeydown="handleProgramListKeydown(event, 3, this)"><div class="flex items-start gap-4 relative z-10"><div class="program-list-icon w-10 h-10 rounded-lg flex items-center justify-center transition-colors shrink-0 text-muted-foreground bg-muted"><svg class="lucide w-5 h-5" viewBox="0 0 24 24"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg></div><div><h3 class="program-list-title font-bold text-lg transition-colors text-muted-foreground font-display tracking-tight">Course Tutoring</h3><p class="program-list-coverage text-xs font-bold text-muted-foreground mt-1">High-school Honors/AP &amp; university STEM courses</p><div class="program-list-detail overflow-hidden transition-all duration-300" style="max-height: 0px; opacity: 0;"><div class="program-list-formats flex flex-wrap gap-1.5 mt-2.5"></div><p class="program-list-desc text-sm text-muted-foreground mt-2 leading-relaxed">Private 1-on-1 mentorship matched to your exact school or university syllabus—turning Cs and Bs into confident As.</p></div></div></div><div class="program-progress absolute bottom-0 left-0 h-[2px] bg-indigo-500/50 z-0 transition-none" style="width: 0%"></div></button>
@@ -4060,7 +4084,7 @@
         {"title":"Competition Prep","coverage":"AMC 8/10/12, AIME, USAMO, F=ma & Olympiads","formats":["1-on-1 Mentorship","Live Group Cohort","On-Demand Practice Course"],"desc":"Proof-level problem sets, live Olympiad cohorts, and 1-on-1 coaching that teach students to crack unfamiliar competition questions.","iconColor":"text-rose-600 dark:text-rose-400","glowColor":"rgba(244, 63, 94, 0.12)","cta":"Explore Competition Prep","href":"programs/competition-prep.html","proof":"Olympiad & AMC Training"},
         {"title":"Course Tutoring","coverage":"High-school Honors/AP & university STEM courses","formats":["1-on-1 Mentorship"],"desc":"Private 1-on-1 mentorship matched to your exact school or university syllabus—turning Cs and Bs into confident As.","iconColor":"text-violet-600 dark:text-violet-400","glowColor":"rgba(139, 92, 246, 0.12)","cta":"Find Your Tutor","href":"programs/course-tutoring.html","proof":"High School & University"}
       ];
-      const PROGRAMS_MOCKUPS = ["\n        <div class=\"w-full h-full p-4 flex flex-col gap-3 z-10 text-foreground bg-slate-50/90 dark:bg-zinc-900/90 backdrop-blur-xl rounded-xl shadow-[0_8px_30px_rgb(0,0,0,0.08)] border border-black/10 dark:border-white/10\">\n          <div class=\"flex items-center justify-between\"><div class=\"font-bold text-sm\">AP Pathway</div><a href=\"programs/ap-prep.html\" class=\"text-[9px] font-bold text-emerald-600 dark:text-emerald-400 hover:underline\">22 AP courses &rarr;</a></div>\n          <div class=\"flex flex-wrap gap-1.5\"><a href=\"programs/ap-biology.html\"><span class=\"rounded-full bg-emerald-500/10 hover:bg-emerald-500/20 transition-colors px-2 py-1 text-[9px] font-bold text-emerald-700 dark:text-emerald-300\">Biology</span></a><a href=\"programs/ap-chemistry.html\"><span class=\"rounded-full bg-emerald-500/10 hover:bg-emerald-500/20 transition-colors px-2 py-1 text-[9px] font-bold text-emerald-700 dark:text-emerald-300\">Chemistry</span></a><a href=\"programs/ap-physics-1.html\"><span class=\"rounded-full bg-emerald-500/10 hover:bg-emerald-500/20 transition-colors px-2 py-1 text-[9px] font-bold text-emerald-700 dark:text-emerald-300\">Physics</span></a><a href=\"programs/ap-calculus-bc.html\"><span class=\"rounded-full bg-emerald-500/10 hover:bg-emerald-500/20 transition-colors px-2 py-1 text-[9px] font-bold text-emerald-700 dark:text-emerald-300\">Calculus</span></a><a href=\"programs/ap-statistics.html\"><span class=\"rounded-full bg-emerald-500/10 hover:bg-emerald-500/20 transition-colors px-2 py-1 text-[9px] font-bold text-emerald-700 dark:text-emerald-300\">Statistics</span></a><a href=\"programs/ap-computer-science-a.html\"><span class=\"rounded-full bg-emerald-500/10 hover:bg-emerald-500/20 transition-colors px-2 py-1 text-[9px] font-bold text-emerald-700 dark:text-emerald-300\">Computer Science</span></a><a href=\"programs/ap-prep.html\"><span class=\"rounded-full bg-indigo-500/10 hover:bg-indigo-500/20 transition-colors px-2 py-1 text-[9px] font-bold text-indigo-700 dark:text-indigo-300\">+16 More APs</span></a></div>\n          <div class=\"space-y-2 text-[10px]\"><div class=\"flex justify-between rounded-lg border border-border/60 bg-background/70 px-3 py-2\"><span class=\"font-bold\">1-on-1 Mentorship</span><span class=\"text-muted-foreground\">Private coaching</span></div><div class=\"flex justify-between rounded-lg border border-border/60 bg-background/70 px-3 py-2\"><span class=\"font-bold\">Live Group Cohort</span><span class=\"text-muted-foreground\">Instructor-led</span></div><div class=\"flex justify-between rounded-lg border border-border/60 bg-background/70 px-3 py-2\"><span class=\"font-bold\">On-Demand Practice Course</span><span class=\"text-muted-foreground\">Unit problem sets</span></div></div>\n        </div>\n    ","\n        <div class=\"w-full h-full p-4 flex flex-col gap-3 z-10 bg-white/90 dark:bg-zinc-900/90 backdrop-blur-xl rounded-xl shadow-[0_8px_30px_rgb(0,0,0,0.08)] border border-black/10 dark:border-white/10\">\n           <!-- Header -->\n           <div class=\"flex justify-between items-end border-b border-border/50 pb-2\">\n              <div class=\"text-left\">\n                 <div class=\"text-xs font-bold\">Digital SAT Score</div>\n                 <div class=\"text-[10px] text-muted-foreground mt-0.5\">Diagnostic to Current</div>\n              </div>\n              <div class=\"text-right\">\n                 <div class=\"font-black text-xl text-foreground leading-none\">1550<span class=\"text-xs font-medium text-muted-foreground\">/1600</span></div>\n                 <div class=\"text-[9px] font-bold text-emerald-500 mt-1\">+210 Points</div>\n              </div>\n           </div>\n           \n           <!-- Chart Area -->\n           <div class=\"flex-1 flex items-end gap-2 relative mt-2\">\n             <!-- Target Line -->\n             <div class=\"absolute left-7 right-0 top-[12%] border-t border-dashed border-emerald-500/50 z-0\">\n               <span class=\"absolute -top-3.5 right-0 text-[8px] font-bold text-emerald-500 bg-background/80 px-1\">Goal: 1550+</span>\n             </div>\n             <!-- Y-axis labels -->\n             <div class=\"absolute left-0 top-0 bottom-4 flex flex-col justify-between text-[8px] font-mono text-muted-foreground z-0\">\n                <span>1600</span>\n                <span>1500</span>\n                <span>1400</span>\n                <span>1300</span>\n             </div>\n             <!-- Bars -->\n             <div class=\"ml-8 flex-1 flex items-end gap-2 h-full z-10\">\n               <div class=\"flex-1 flex flex-col items-center gap-1.5 h-full justify-end relative group\">\n                 <div class=\"absolute -top-5 text-[9px] font-bold transition-all px-1.5 py-0.5 rounded border shadow-sm z-20 opacity-0 group-hover:opacity-100 bg-background text-foreground border-border\">1340</div>\n                 <div class=\"w-full rounded-t-md relative transition-all opacity-40 hover:opacity-80 text-blue-600 dark:text-blue-400\" style=\"height: 45%; background-color: currentColor\"></div>\n                 <span class=\"text-[8px] font-bold uppercase text-muted-foreground\">PT1</span>\n               </div>\n               <div class=\"flex-1 flex flex-col items-center gap-1.5 h-full justify-end relative group\">\n                 <div class=\"absolute -top-5 text-[9px] font-bold transition-all px-1.5 py-0.5 rounded border shadow-sm z-20 opacity-0 group-hover:opacity-100 bg-background text-foreground border-border\">1390</div>\n                 <div class=\"w-full rounded-t-md relative transition-all opacity-40 hover:opacity-80 text-blue-600 dark:text-blue-400\" style=\"height: 58%; background-color: currentColor\"></div>\n                 <span class=\"text-[8px] font-bold uppercase text-muted-foreground\">PT2</span>\n               </div>\n               <div class=\"flex-1 flex flex-col items-center gap-1.5 h-full justify-end relative group\">\n                 <div class=\"absolute -top-5 text-[9px] font-bold transition-all px-1.5 py-0.5 rounded border shadow-sm z-20 opacity-0 group-hover:opacity-100 bg-background text-foreground border-border\">1440</div>\n                 <div class=\"w-full rounded-t-md relative transition-all opacity-40 hover:opacity-80 text-blue-600 dark:text-blue-400\" style=\"height: 70%; background-color: currentColor\"></div>\n                 <span class=\"text-[8px] font-bold uppercase text-muted-foreground\">PT3</span>\n               </div>\n               <div class=\"flex-1 flex flex-col items-center gap-1.5 h-full justify-end relative group\">\n                 <div class=\"absolute -top-5 text-[9px] font-bold transition-all px-1.5 py-0.5 rounded border shadow-sm z-20 opacity-0 group-hover:opacity-100 bg-background text-foreground border-border\">1480</div>\n                 <div class=\"w-full rounded-t-md relative transition-all opacity-40 hover:opacity-80 text-blue-600 dark:text-blue-400\" style=\"height: 80%; background-color: currentColor\"></div>\n                 <span class=\"text-[8px] font-bold uppercase text-muted-foreground\">PT4</span>\n               </div>\n               <div class=\"flex-1 flex flex-col items-center gap-1.5 h-full justify-end relative group\">\n                 <div class=\"absolute -top-5 text-[9px] font-bold transition-all px-1.5 py-0.5 rounded border shadow-sm z-20 opacity-0 group-hover:opacity-100 bg-background text-foreground border-border\">1520</div>\n                 <div class=\"w-full rounded-t-md relative transition-all opacity-40 hover:opacity-80 text-blue-600 dark:text-blue-400\" style=\"height: 89%; background-color: currentColor\"></div>\n                 <span class=\"text-[8px] font-bold uppercase text-muted-foreground\">PT5</span>\n               </div>\n               <div class=\"flex-1 flex flex-col items-center gap-1.5 h-full justify-end relative group\">\n                 <div class=\"absolute -top-5 text-[9px] font-bold transition-all px-1.5 py-0.5 rounded border shadow-sm z-20 opacity-100 bg-foreground text-background border-foreground\">1550</div>\n                 <div class=\"w-full rounded-t-md relative transition-all opacity-100 text-blue-600 dark:text-blue-400\" style=\"height: 96%; background-color: currentColor\"></div>\n                 <span class=\"text-[8px] font-bold uppercase text-foreground\">PT6</span>\n               </div>\n             </div>\n           </div>\n\n           <!-- Section Breakdown Footer -->\n           <div class=\"grid grid-cols-2 gap-3 mt-1 border-t border-border/50 pt-2 text-left\">\n             <div class=\"flex flex-col gap-0.5\">\n                <div class=\"flex justify-between text-[8px] font-bold\"><span class=\"text-muted-foreground\">Reading &amp; Writing</span><span class=\"text-foreground\">760</span></div>\n                <div class=\"w-full h-1 bg-muted rounded-full overflow-hidden\"><div class=\"h-full w-[95%] bg-indigo-500\"></div></div>\n             </div>\n             <div class=\"flex flex-col gap-0.5\">\n                <div class=\"flex justify-between text-[8px] font-bold\"><span class=\"text-muted-foreground\">Math</span><span class=\"text-foreground\">790</span></div>\n                <div class=\"w-full h-1 bg-muted rounded-full overflow-hidden\"><div class=\"h-full w-[98%] bg-emerald-500\"></div></div>\n             </div>\n           </div>\n        </div>\n    ","\n        <div class=\"w-full h-full p-4 flex flex-col z-10 bg-white dark:bg-zinc-950 rounded-xl shadow-[0_8px_30px_rgb(0,0,0,0.12)] border border-black/10 dark:border-white/10 overflow-hidden relative font-sans\">\n           <div class=\"absolute top-0 right-0 w-64 h-64 bg-purple-500/10 rounded-full blur-3xl pointer-events-none\"></div>\n           \n           <div class=\"flex justify-between items-center mb-4 relative z-10\">\n              <div class=\"flex items-center gap-2\">\n                 <div class=\"w-6 h-6 rounded bg-purple-500/10 flex items-center justify-center border border-purple-500/20 shadow-inner\">\n                    <svg class=\"lucide w-3.5 h-3.5 text-purple-500\" viewBox=\"0 0 24 24\"><path d=\"M6 9H4.5a2.5 2.5 0 0 1 0-5H6\"/><path d=\"M18 9h1.5a2.5 2.5 0 0 0 0-5H18\"/><path d=\"M4 22h16\"/><path d=\"M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22\"/><path d=\"M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22\"/><path d=\"M18 2H6v7a6 6 0 0 0 12 0V2Z\"/></svg>\n                 </div>\n                 <span class=\"text-xs font-bold text-foreground\">USAPhO Simulator</span>\n              </div>\n              <div class=\"bg-gray-100 dark:bg-zinc-800 border border-black/5 dark:border-white/5 text-[9px] font-bold text-muted-foreground px-2 py-1 rounded-md shadow-sm\">\n                 Difficulty: <span class=\"text-red-500\">Hard</span>\n              </div>\n           </div>\n\n           <div class=\"flex-1 bg-gradient-to-br from-slate-700 via-slate-700 to-slate-800 rounded-[1.25rem] border border-slate-600 p-5 flex flex-col relative overflow-hidden shadow-inner text-left\">\n              <div class=\"relative z-10\">\n                 <h4 class=\"text-[10px] font-bold text-purple-400 uppercase tracking-wider mb-2\">Problem 2: Rotational Dynamics</h4>\n                 <p class=\"text-[11px] text-slate-300 leading-relaxed font-medium\">\n                    A uniform solid cylinder of mass <span class=\"font-mono text-purple-300\">M</span> and radius <span class=\"font-mono text-purple-300\">R</span> rolls without slipping down an inclined plane of angle <span class=\"font-mono text-purple-300\">θ</span>. Determine the minimum coefficient of static friction <span class=\"font-mono text-purple-300\">μ_s</span> required.\n                 </p>\n                 \n                 <div class=\"mt-4 bg-slate-950/80 rounded-md p-3 border border-slate-800 shadow-inner\">\n                    <div class=\"text-[10px] text-slate-400 font-mono flex flex-col gap-2\">\n                       <div class=\"flex gap-2 items-center\">\n                          <span class=\"text-slate-600 select-none\">1</span>\n                          <span class=\"text-slate-200\">Mg sin(θ) - f = Ma</span>\n                       </div>\n                       <div class=\"flex gap-2 items-center\">\n                          <span class=\"text-slate-600 select-none\">2</span>\n                          <span class=\"text-slate-200\">fR = Iα = (1/2 MR²) (a/R)</span>\n                       </div>\n                       <div class=\"flex gap-2 items-center\">\n                          <span class=\"text-slate-600 select-none\">3</span>\n                          <span class=\"text-emerald-400 font-bold bg-emerald-500/10 px-1.5 py-0.5 rounded border border-emerald-500/20\">f = (1/3) Mg sin(θ)</span>\n                       </div>\n                    </div>\n                 </div>\n              </div>\n\n              <div class=\"mt-auto relative z-10 flex gap-2 pt-4\">\n                 <div class=\"flex-1 bg-slate-950 border border-slate-700 rounded text-[10px] text-slate-300 px-3 py-2 font-mono flex items-center shadow-inner\">\n                    μ_s ≥ (1/3) tan(θ)\n                    <div class=\"w-1.5 h-3 bg-purple-400 animate-pulse ml-1\"></div>\n                 </div>\n                 <div class=\"bg-purple-600 hover:bg-purple-500 text-white rounded px-4 py-2 text-[10px] font-bold cursor-pointer transition-colors shadow-lg shadow-purple-500/20 flex items-center justify-center\">\n                    Verify\n                 </div>\n              </div>\n           </div>\n        </div>\n    ","\n        <div class=\"w-full h-full p-4 flex flex-col items-center justify-center gap-4 z-10 bg-white/90 dark:bg-zinc-900/90 backdrop-blur-xl rounded-xl shadow-[0_8px_30px_rgb(0,0,0,0.12)] border border-black/10 dark:border-white/10 text-center relative overflow-hidden\">\n           <div class=\"absolute top-0 right-0 w-64 h-64 bg-emerald-500/10 rounded-full blur-3xl pointer-events-none\"></div>\n           <div class=\"absolute bottom-0 left-0 w-64 h-64 bg-blue-500/10 rounded-full blur-3xl pointer-events-none\"></div>\n           \n           <div class=\"w-[95%] max-w-[400px] bg-background border border-black/10 dark:border-white/10 rounded-2xl shadow-xl overflow-hidden relative z-10 flex group hover:border-emerald-500/30 transition-all duration-500 hover:shadow-emerald-500/10 hover:-translate-y-1\">\n              \n              <!-- Left Side: Avatar & Name -->\n              <div class=\"w-2/5 bg-gray-50 dark:bg-zinc-950 p-4 flex flex-col items-center justify-center border-r border-black/10 dark:border-white/10 relative\">\n                 <div class=\"absolute top-2 left-2\">\n                    <div class=\"w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse\"></div>\n                 </div>\n                 <div class=\"relative mb-2\">\n                    <div class=\"w-16 h-16 rounded-full overflow-hidden border-2 border-emerald-500/30 shadow-md p-0.5\">\n                       <div class=\"w-full h-full rounded-full overflow-hidden bg-muted\">\n                          <img src=\"mentors/sherri.png\" alt=\"Dr. Sherri Sadr\" class=\"w-full h-full object-cover object-[center_10%]\"/>\n                       </div>\n                    </div>\n                    <!-- Rating Badge -->\n                    <div class=\"absolute -bottom-2 left-1/2 -translate-x-1/2 bg-background border border-black/10 shadow-sm rounded-full px-1.5 py-0.5 flex items-center gap-0.5\">\n                       <svg class=\"lucide w-2 h-2 fill-emerald-500 text-emerald-500\" viewBox=\"0 0 24 24\"><polygon points=\"12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2\"/></svg>\n                       <span class=\"text-[8px] font-bold text-foreground\">5.0</span>\n                    </div>\n                 </div>\n                 <h3 class=\"font-bold text-xs text-foreground mt-2 text-center\">Dr. Sherri Sadr</h3>\n                 <p class=\"text-[8px] text-emerald-600 dark:text-emerald-400 font-bold mt-0.5 uppercase tracking-wide\">D.M.D. &bull; UBC</p>\n              </div>\n\n              <!-- Right Side: Info & Button -->\n              <div class=\"w-3/5 p-4 flex flex-col justify-center text-left\">\n                 <div class=\"flex flex-wrap gap-1.5 mb-2\">\n                    <span class=\"bg-gray-100 dark:bg-zinc-900 px-2 py-0.5 rounded text-[8px] font-bold text-gray-600 dark:text-gray-300 border border-black/5 dark:border-white/5 uppercase tracking-wider\">High School</span>\n                    <span class=\"bg-gray-100 dark:bg-zinc-900 px-2 py-0.5 rounded text-[8px] font-bold text-gray-600 dark:text-gray-300 border border-black/5 dark:border-white/5 uppercase tracking-wider\">University</span>\n                 </div>\n                 <p class=\"text-[9px] text-muted-foreground leading-relaxed italic line-clamp-2 mb-3\">\"Private 1-on-1 mentorship tailored to your exact syllabus and exams.\"</p>\n                 <div class=\"w-full h-8 rounded-lg bg-emerald-500 hover:bg-emerald-600 text-white flex items-center justify-center gap-1.5 cursor-pointer transition-colors shadow-md shadow-emerald-500/20\">\n                    <span class=\"text-[10px] font-bold tracking-wide\">Find Your Tutor</span>\n                 </div>\n              </div>\n           </div>\n        </div>\n    "];
+      const PROGRAMS_MOCKUPS = ["\n        <div class=\"w-full h-full p-4 flex flex-col gap-3 z-10 text-foreground bg-slate-50/90 dark:bg-zinc-900/90 backdrop-blur-xl rounded-xl shadow-[0_8px_30px_rgb(0,0,0,0.08)] border border-black/10 dark:border-white/10\">\n          <div class=\"flex items-center justify-between\"><div class=\"font-bold text-sm\">AP Pathway</div><a href=\"programs/ap-prep.html\" class=\"text-[9px] font-bold text-emerald-600 dark:text-emerald-400 hover:underline\">22 AP courses &rarr;</a></div>\n          <div class=\"flex flex-wrap gap-1.5\"><a href=\"programs/ap-biology.html\"><span class=\"rounded-full bg-emerald-500/10 hover:bg-emerald-500/20 transition-colors px-2 py-1 text-[9px] font-bold text-emerald-700 dark:text-emerald-300\">Biology</span></a><a href=\"programs/ap-chemistry.html\"><span class=\"rounded-full bg-emerald-500/10 hover:bg-emerald-500/20 transition-colors px-2 py-1 text-[9px] font-bold text-emerald-700 dark:text-emerald-300\">Chemistry</span></a><a href=\"programs/ap-physics-1.html\"><span class=\"rounded-full bg-emerald-500/10 hover:bg-emerald-500/20 transition-colors px-2 py-1 text-[9px] font-bold text-emerald-700 dark:text-emerald-300\">Physics</span></a><a href=\"programs/ap-calculus-bc.html\"><span class=\"rounded-full bg-emerald-500/10 hover:bg-emerald-500/20 transition-colors px-2 py-1 text-[9px] font-bold text-emerald-700 dark:text-emerald-300\">Calculus</span></a><a href=\"programs/ap-statistics.html\"><span class=\"rounded-full bg-emerald-500/10 hover:bg-emerald-500/20 transition-colors px-2 py-1 text-[9px] font-bold text-emerald-700 dark:text-emerald-300\">Statistics</span></a><a href=\"programs/ap-computer-science-a.html\"><span class=\"rounded-full bg-emerald-500/10 hover:bg-emerald-500/20 transition-colors px-2 py-1 text-[9px] font-bold text-emerald-700 dark:text-emerald-300\">Computer Science</span></a><a href=\"programs/ap-prep.html\"><span class=\"rounded-full bg-indigo-500/10 hover:bg-indigo-500/20 transition-colors px-2 py-1 text-[9px] font-bold text-indigo-700 dark:text-indigo-300\">+16 More APs</span></a></div>\n          <div class=\"space-y-2 text-[10px]\"><div class=\"flex justify-between rounded-lg border border-border/60 bg-background/70 px-3 py-2\"><span class=\"font-bold\">1-on-1 Mentorship</span><span class=\"text-muted-foreground\">Private coaching</span></div><div class=\"flex justify-between rounded-lg border border-border/60 bg-background/70 px-3 py-2\"><span class=\"font-bold\">Live Group Cohort</span><span class=\"text-muted-foreground\">Instructor-led</span></div><div class=\"flex justify-between rounded-lg border border-border/60 bg-background/70 px-3 py-2\"><span class=\"font-bold\">On-Demand Practice Course</span><span class=\"text-muted-foreground\">Unit problem sets</span></div></div>\n        </div>\n    ","\n        <div class=\"w-full h-full p-4 flex flex-col gap-3 z-10 bg-white/90 dark:bg-zinc-900/90 backdrop-blur-xl rounded-xl shadow-[0_8px_30px_rgb(0,0,0,0.08)] border border-black/10 dark:border-white/10\">\n           <!-- Header -->\n           <div class=\"flex justify-between items-end border-b border-border/50 pb-2\">\n              <div class=\"text-left\">\n                 <div class=\"text-xs font-bold\">Digital SAT Score</div>\n                 <div class=\"text-[10px] text-muted-foreground mt-0.5\">Diagnostic to Current</div>\n              </div>\n              <div class=\"text-right\">\n                 <div class=\"font-black text-xl text-foreground leading-none\">1550<span class=\"text-xs font-medium text-muted-foreground\">/1600</span></div>\n                 <div class=\"text-[9px] font-bold text-emerald-500 mt-1\">+210 Points</div>\n              </div>\n           </div>\n           \n           <!-- Chart Area -->\n           <div class=\"flex-1 flex items-end gap-2 relative mt-2\">\n             <!-- Target Line -->\n             <div class=\"absolute left-7 right-0 top-[12%] border-t border-dashed border-emerald-500/50 z-0\">\n               <span class=\"absolute -top-3.5 right-0 text-[8px] font-bold text-emerald-500 bg-background/80 px-1\">Goal: 1550+</span>\n             </div>\n             <!-- Y-axis labels -->\n             <div class=\"absolute left-0 top-0 bottom-4 flex flex-col justify-between text-[8px] font-mono text-muted-foreground z-0\">\n                <span>1600</span>\n                <span>1500</span>\n                <span>1400</span>\n                <span>1300</span>\n             </div>\n             <!-- Bars -->\n             <div class=\"ml-8 flex-1 flex items-end gap-2 h-full z-10\">\n               <div class=\"flex-1 flex flex-col items-center gap-1.5 h-full justify-end relative group\">\n                 <div class=\"absolute -top-5 text-[9px] font-bold transition-all px-1.5 py-0.5 rounded border shadow-sm z-20 opacity-0 group-hover:opacity-100 bg-background text-foreground border-border\">1340</div>\n                 <div class=\"w-full rounded-t-md relative transition-all opacity-40 hover:opacity-80 text-blue-600 dark:text-blue-400\" style=\"height: 45%; background-color: currentColor\"></div>\n                 <span class=\"text-[8px] font-bold uppercase text-muted-foreground\">PT1</span>\n               </div>\n               <div class=\"flex-1 flex flex-col items-center gap-1.5 h-full justify-end relative group\">\n                 <div class=\"absolute -top-5 text-[9px] font-bold transition-all px-1.5 py-0.5 rounded border shadow-sm z-20 opacity-0 group-hover:opacity-100 bg-background text-foreground border-border\">1390</div>\n                 <div class=\"w-full rounded-t-md relative transition-all opacity-40 hover:opacity-80 text-blue-600 dark:text-blue-400\" style=\"height: 58%; background-color: currentColor\"></div>\n                 <span class=\"text-[8px] font-bold uppercase text-muted-foreground\">PT2</span>\n               </div>\n               <div class=\"flex-1 flex flex-col items-center gap-1.5 h-full justify-end relative group\">\n                 <div class=\"absolute -top-5 text-[9px] font-bold transition-all px-1.5 py-0.5 rounded border shadow-sm z-20 opacity-0 group-hover:opacity-100 bg-background text-foreground border-border\">1440</div>\n                 <div class=\"w-full rounded-t-md relative transition-all opacity-40 hover:opacity-80 text-blue-600 dark:text-blue-400\" style=\"height: 70%; background-color: currentColor\"></div>\n                 <span class=\"text-[8px] font-bold uppercase text-muted-foreground\">PT3</span>\n               </div>\n               <div class=\"flex-1 flex flex-col items-center gap-1.5 h-full justify-end relative group\">\n                 <div class=\"absolute -top-5 text-[9px] font-bold transition-all px-1.5 py-0.5 rounded border shadow-sm z-20 opacity-0 group-hover:opacity-100 bg-background text-foreground border-border\">1480</div>\n                 <div class=\"w-full rounded-t-md relative transition-all opacity-40 hover:opacity-80 text-blue-600 dark:text-blue-400\" style=\"height: 80%; background-color: currentColor\"></div>\n                 <span class=\"text-[8px] font-bold uppercase text-muted-foreground\">PT4</span>\n               </div>\n               <div class=\"flex-1 flex flex-col items-center gap-1.5 h-full justify-end relative group\">\n                 <div class=\"absolute -top-5 text-[9px] font-bold transition-all px-1.5 py-0.5 rounded border shadow-sm z-20 opacity-0 group-hover:opacity-100 bg-background text-foreground border-border\">1520</div>\n                 <div class=\"w-full rounded-t-md relative transition-all opacity-40 hover:opacity-80 text-blue-600 dark:text-blue-400\" style=\"height: 89%; background-color: currentColor\"></div>\n                 <span class=\"text-[8px] font-bold uppercase text-muted-foreground\">PT5</span>\n               </div>\n               <div class=\"flex-1 flex flex-col items-center gap-1.5 h-full justify-end relative group\">\n                 <div class=\"absolute -top-5 text-[9px] font-bold transition-all px-1.5 py-0.5 rounded border shadow-sm z-20 opacity-100 bg-foreground text-background border-foreground\">1550</div>\n                 <div class=\"w-full rounded-t-md relative transition-all opacity-100 text-blue-600 dark:text-blue-400\" style=\"height: 96%; background-color: currentColor\"></div>\n                 <span class=\"text-[8px] font-bold uppercase text-foreground\">PT6</span>\n               </div>\n             </div>\n           </div>\n\n           <!-- Section Breakdown Footer -->\n           <div class=\"grid grid-cols-2 gap-3 mt-1 border-t border-border/50 pt-2 text-left\">\n             <div class=\"flex flex-col gap-0.5\">\n                <div class=\"flex justify-between text-[8px] font-bold\"><span class=\"text-muted-foreground\">Reading &amp; Writing</span><span class=\"text-foreground\">760</span></div>\n                <div class=\"w-full h-1 bg-muted rounded-full overflow-hidden\"><div class=\"h-full w-[95%] bg-indigo-500\"></div></div>\n             </div>\n             <div class=\"flex flex-col gap-0.5\">\n                <div class=\"flex justify-between text-[8px] font-bold\"><span class=\"text-muted-foreground\">Math</span><span class=\"text-foreground\">790</span></div>\n                <div class=\"w-full h-1 bg-muted rounded-full overflow-hidden\"><div class=\"h-full w-[98%] bg-emerald-500\"></div></div>\n             </div>\n           </div>\n        </div>\n    ","\n        <div class=\"w-full h-full p-4 flex flex-col z-10 bg-white dark:bg-zinc-950 rounded-xl shadow-[0_8px_30px_rgb(0,0,0,0.12)] border border-black/10 dark:border-white/10 overflow-hidden relative font-sans\">\n           <div class=\"absolute top-0 right-0 w-64 h-64 bg-violet-500/10 rounded-full blur-3xl pointer-events-none\"></div>\n           \n           <div class=\"flex justify-between items-center mb-4 relative z-10\">\n              <div class=\"flex items-center gap-2\">\n                 <div class=\"w-6 h-6 rounded bg-violet-500/10 flex items-center justify-center border border-violet-500/20 shadow-inner\">\n                    <svg class=\"lucide w-3.5 h-3.5 text-violet-500\" viewBox=\"0 0 24 24\"><path d=\"M6 9H4.5a2.5 2.5 0 0 1 0-5H6\"/><path d=\"M18 9h1.5a2.5 2.5 0 0 0 0-5H18\"/><path d=\"M4 22h16\"/><path d=\"M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22\"/><path d=\"M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22\"/><path d=\"M18 2H6v7a6 6 0 0 0 12 0V2Z\"/></svg>\n                 </div>\n                 <span class=\"text-xs font-bold text-foreground\">USAPhO Simulator</span>\n              </div>\n              <div class=\"bg-gray-100 dark:bg-zinc-800 border border-black/5 dark:border-white/5 text-[9px] font-bold text-muted-foreground px-2 py-1 rounded-md shadow-sm\">\n                 Difficulty: <span class=\"text-red-500\">Hard</span>\n              </div>\n           </div>\n\n           <div class=\"flex-1 bg-gradient-to-br from-slate-700 via-slate-700 to-slate-800 rounded-[1.25rem] border border-slate-600 p-5 flex flex-col relative overflow-hidden shadow-inner text-left\">\n              <div class=\"relative z-10\">\n                 <h4 class=\"text-[10px] font-bold text-violet-400 uppercase tracking-wider mb-2\">Problem 2: Rotational Dynamics</h4>\n                 <p class=\"text-[11px] text-slate-300 leading-relaxed font-medium\">\n                    A uniform solid cylinder of mass <span class=\"font-mono text-violet-300\">M</span> and radius <span class=\"font-mono text-violet-300\">R</span> rolls without slipping down an inclined plane of angle <span class=\"font-mono text-violet-300\">θ</span>. Determine the minimum coefficient of static friction <span class=\"font-mono text-violet-300\">μ_s</span> required.\n                 </p>\n                 \n                 <div class=\"mt-4 bg-slate-950/80 rounded-md p-3 border border-slate-800 shadow-inner\">\n                    <div class=\"text-[10px] text-slate-400 font-mono flex flex-col gap-2\">\n                       <div class=\"flex gap-2 items-center\">\n                          <span class=\"text-slate-600 select-none\">1</span>\n                          <span class=\"text-slate-200\">Mg sin(θ) - f = Ma</span>\n                       </div>\n                       <div class=\"flex gap-2 items-center\">\n                          <span class=\"text-slate-600 select-none\">2</span>\n                          <span class=\"text-slate-200\">fR = Iα = (1/2 MR²) (a/R)</span>\n                       </div>\n                       <div class=\"flex gap-2 items-center\">\n                          <span class=\"text-slate-600 select-none\">3</span>\n                          <span class=\"text-emerald-400 font-bold bg-emerald-500/10 px-1.5 py-0.5 rounded border border-emerald-500/20\">f = (1/3) Mg sin(θ)</span>\n                       </div>\n                    </div>\n                 </div>\n              </div>\n\n              <div class=\"mt-auto relative z-10 flex gap-2 pt-4\">\n                 <div class=\"flex-1 bg-slate-950 border border-slate-700 rounded text-[10px] text-slate-300 px-3 py-2 font-mono flex items-center shadow-inner\">\n                    μ_s ≥ (1/3) tan(θ)\n                    <div class=\"w-1.5 h-3 bg-violet-400 animate-pulse ml-1\"></div>\n                 </div>\n                 <div class=\"bg-violet-600 hover:bg-violet-500 text-white rounded px-4 py-2 text-[10px] font-bold cursor-pointer transition-colors shadow-lg shadow-violet-500/20 flex items-center justify-center\">\n                    Verify\n                 </div>\n              </div>\n           </div>\n        </div>\n    ","\n        <div class=\"w-full h-full p-4 flex flex-col items-center justify-center gap-4 z-10 bg-white/90 dark:bg-zinc-900/90 backdrop-blur-xl rounded-xl shadow-[0_8px_30px_rgb(0,0,0,0.12)] border border-black/10 dark:border-white/10 text-center relative overflow-hidden\">\n           <div class=\"absolute top-0 right-0 w-64 h-64 bg-emerald-500/10 rounded-full blur-3xl pointer-events-none\"></div>\n           <div class=\"absolute bottom-0 left-0 w-64 h-64 bg-blue-500/10 rounded-full blur-3xl pointer-events-none\"></div>\n           \n           <div class=\"w-[95%] max-w-[400px] bg-background border border-black/10 dark:border-white/10 rounded-2xl shadow-xl overflow-hidden relative z-10 flex group hover:border-emerald-500/30 transition-all duration-500 hover:shadow-emerald-500/10 hover:-translate-y-1\">\n              \n              <!-- Left Side: Avatar & Name -->\n              <div class=\"w-2/5 bg-gray-50 dark:bg-zinc-950 p-4 flex flex-col items-center justify-center border-r border-black/10 dark:border-white/10 relative\">\n                 <div class=\"absolute top-2 left-2\">\n                    <div class=\"w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse\"></div>\n                 </div>\n                 <div class=\"relative mb-2\">\n                    <div class=\"w-16 h-16 rounded-full overflow-hidden border-2 border-emerald-500/30 shadow-md p-0.5\">\n                       <div class=\"w-full h-full rounded-full overflow-hidden bg-muted\">\n                          <img src=\"mentors/sherri.png\" alt=\"Dr. Sherri Sadr\" class=\"w-full h-full object-cover object-[center_10%]\"/>\n                       </div>\n                    </div>\n                    <!-- Rating Badge -->\n                    <div class=\"absolute -bottom-2 left-1/2 -translate-x-1/2 bg-background border border-black/10 shadow-sm rounded-full px-1.5 py-0.5 flex items-center gap-0.5\">\n                       <svg class=\"lucide w-2 h-2 fill-emerald-500 text-emerald-500\" viewBox=\"0 0 24 24\"><polygon points=\"12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2\"/></svg>\n                       <span class=\"text-[8px] font-bold text-foreground\">5.0</span>\n                    </div>\n                 </div>\n                 <h3 class=\"font-bold text-xs text-foreground mt-2 text-center\">Dr. Sherri Sadr</h3>\n                 <p class=\"text-[8px] text-emerald-600 dark:text-emerald-400 font-bold mt-0.5 uppercase tracking-wide\">D.M.D. &bull; UBC</p>\n              </div>\n\n              <!-- Right Side: Info & Button -->\n              <div class=\"w-3/5 p-4 flex flex-col justify-center text-left\">\n                 <div class=\"flex flex-wrap gap-1.5 mb-2\">\n                    <span class=\"bg-gray-100 dark:bg-zinc-900 px-2 py-0.5 rounded text-[8px] font-bold text-gray-600 dark:text-gray-300 border border-black/5 dark:border-white/5 uppercase tracking-wider\">High School</span>\n                    <span class=\"bg-gray-100 dark:bg-zinc-900 px-2 py-0.5 rounded text-[8px] font-bold text-gray-600 dark:text-gray-300 border border-black/5 dark:border-white/5 uppercase tracking-wider\">University</span>\n                 </div>\n                 <p class=\"text-[9px] text-muted-foreground leading-relaxed italic line-clamp-2 mb-3\">\"Private 1-on-1 mentorship tailored to your exact syllabus and exams.\"</p>\n                 <div class=\"w-full h-8 rounded-lg bg-emerald-500 hover:bg-emerald-600 text-white flex items-center justify-center gap-1.5 cursor-pointer transition-colors shadow-md shadow-emerald-500/20\">\n                    <span class=\"text-[10px] font-bold tracking-wide\">Find Your Tutor</span>\n                 </div>\n              </div>\n           </div>\n        </div>\n    "];
       let activeProgram = 0;
       let isPaused = false;
       let progressTimer;
@@ -4350,10 +4374,10 @@
                          <!-- Floating Accolade Badges -->
                          <div class="mentor-card-credentials mt-6 md:mt-8 pt-5 md:pt-6 border-t border-border/50">
                             <div class="flex flex-wrap gap-2">
-                               <div class="text-[10px] font-bold text-muted-foreground bg-muted/50 border border-border/50 px-2.5 py-1.5 rounded-md flex items-center gap-1.5 group-hover:bg-indigo-500/10 group-hover:text-indigo-600 dark:group-hover:text-indigo-400 group-hover:border-indigo-500/20 transition-colors">
+                               <div class="text-[10px] font-bold text-muted-foreground bg-muted/50 border border-border/50 px-2.5 py-1.5 rounded-md flex items-center gap-1.5 group-hover:bg-indigo-500/10 group-hover:text-brand group-hover:border-indigo-500/20 transition-colors">
          <svg class="lucide w-3 h-3 text-amber-400 group-hover:rotate-12 transition-transform duration-500" viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
          2025–26 National Virtual Teacher of the Year
-       </div><div class="text-[10px] font-bold text-muted-foreground bg-muted/50 border border-border/50 px-2.5 py-1.5 rounded-md flex items-center gap-1.5 group-hover:bg-indigo-500/10 group-hover:text-indigo-600 dark:group-hover:text-indigo-400 group-hover:border-indigo-500/20 transition-colors">
+       </div><div class="text-[10px] font-bold text-muted-foreground bg-muted/50 border border-border/50 px-2.5 py-1.5 rounded-md flex items-center gap-1.5 group-hover:bg-indigo-500/10 group-hover:text-brand group-hover:border-indigo-500/20 transition-colors">
          <svg class="lucide w-3 h-3 text-amber-400 group-hover:rotate-12 transition-transform duration-500" viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
          Master’s, Johns Hopkins University — 4.0 GPA
        </div>
@@ -4384,10 +4408,10 @@
                          <!-- Floating Accolade Badges -->
                          <div class="mentor-card-credentials mt-6 md:mt-8 pt-5 md:pt-6 border-t border-border/50">
                             <div class="flex flex-wrap gap-2">
-                               <div class="text-[10px] font-bold text-muted-foreground bg-muted/50 border border-border/50 px-2.5 py-1.5 rounded-md flex items-center gap-1.5 group-hover:bg-indigo-500/10 group-hover:text-indigo-600 dark:group-hover:text-indigo-400 group-hover:border-indigo-500/20 transition-colors">
+                               <div class="text-[10px] font-bold text-muted-foreground bg-muted/50 border border-border/50 px-2.5 py-1.5 rounded-md flex items-center gap-1.5 group-hover:bg-indigo-500/10 group-hover:text-brand group-hover:border-indigo-500/20 transition-colors">
          <svg class="lucide w-3 h-3 text-amber-400 group-hover:rotate-12 transition-transform duration-500" viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
          Killam Teaching Award — UBC
-       </div><div class="text-[10px] font-bold text-muted-foreground bg-muted/50 border border-border/50 px-2.5 py-1.5 rounded-md flex items-center gap-1.5 group-hover:bg-indigo-500/10 group-hover:text-indigo-600 dark:group-hover:text-indigo-400 group-hover:border-indigo-500/20 transition-colors">
+       </div><div class="text-[10px] font-bold text-muted-foreground bg-muted/50 border border-border/50 px-2.5 py-1.5 rounded-md flex items-center gap-1.5 group-hover:bg-indigo-500/10 group-hover:text-brand group-hover:border-indigo-500/20 transition-colors">
          <svg class="lucide w-3 h-3 text-amber-400 group-hover:rotate-12 transition-transform duration-500" viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
          40 Under 40 (2026)
        </div>
@@ -4418,10 +4442,10 @@
                          <!-- Floating Accolade Badges -->
                          <div class="mentor-card-credentials mt-6 md:mt-8 pt-5 md:pt-6 border-t border-border/50">
                             <div class="flex flex-wrap gap-2">
-                               <div class="text-[10px] font-bold text-muted-foreground bg-muted/50 border border-border/50 px-2.5 py-1.5 rounded-md flex items-center gap-1.5 group-hover:bg-indigo-500/10 group-hover:text-indigo-600 dark:group-hover:text-indigo-400 group-hover:border-indigo-500/20 transition-colors">
+                               <div class="text-[10px] font-bold text-muted-foreground bg-muted/50 border border-border/50 px-2.5 py-1.5 rounded-md flex items-center gap-1.5 group-hover:bg-indigo-500/10 group-hover:text-brand group-hover:border-indigo-500/20 transition-colors">
          <svg class="lucide w-3 h-3 text-amber-400 group-hover:rotate-12 transition-transform duration-500" viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
          Doctor of Dental Medicine — UBC
-       </div><div class="text-[10px] font-bold text-muted-foreground bg-muted/50 border border-border/50 px-2.5 py-1.5 rounded-md flex items-center gap-1.5 group-hover:bg-indigo-500/10 group-hover:text-indigo-600 dark:group-hover:text-indigo-400 group-hover:border-indigo-500/20 transition-colors">
+       </div><div class="text-[10px] font-bold text-muted-foreground bg-muted/50 border border-border/50 px-2.5 py-1.5 rounded-md flex items-center gap-1.5 group-hover:bg-indigo-500/10 group-hover:text-brand group-hover:border-indigo-500/20 transition-colors">
          <svg class="lucide w-3 h-3 text-amber-400 group-hover:rotate-12 transition-transform duration-500" viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
          Research Experience (REX) Mentor — UBC
        </div>
@@ -5601,7 +5625,7 @@
         </div>
 
         <div class="mt-8 text-center">
-          <a href="faq.html" class="inline-flex items-center gap-1.5 text-sm font-bold text-indigo-600 dark:text-indigo-400 hover:underline">
+          <a href="faq.html" class="inline-flex items-center gap-1.5 text-sm font-bold text-brand hover:underline">
             Have another question? Browse our full FAQ
             <svg aria-hidden="true" class="lucide w-4 h-4" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
           </a>
@@ -5637,12 +5661,12 @@
   <section id="closing-cta" class="section-space-major bg-zinc-950 relative overflow-hidden border-t border-white/5">
     <!-- Background Accents -->
     <div class="absolute top-0 left-1/2 -translate-x-1/2 w-full max-w-6xl h-full opacity-40 pointer-events-none">
-      <div class="absolute inset-0 bg-gradient-to-r from-indigo-500/20 via-purple-500/20 to-emerald-500/20 blur-3xl rounded-[100%]"></div>
+      <div class="absolute inset-0 bg-gradient-to-r from-indigo-500/20 via-violet-500/20 to-emerald-500/20 blur-3xl rounded-[100%]"></div>
     </div>
     
     <!-- Decorative Elements -->
     <div class="absolute -top-32 -right-32 w-96 h-96 bg-indigo-500 rounded-full blur-[100px] opacity-30 pointer-events-none"></div>
-    <div class="absolute -bottom-32 -left-32 w-96 h-96 bg-purple-500 rounded-full blur-[100px] opacity-20 pointer-events-none"></div>
+    <div class="absolute -bottom-32 -left-32 w-96 h-96 bg-violet-500 rounded-full blur-[100px] opacity-20 pointer-events-none"></div>
     <div class="max-w-4xl mx-auto px-6 text-center relative z-10">
       <div class="flex flex-col items-center">
         <h2 class="closing-cta-stage closing-cta-stage-heading text-4xl sm:text-5xl md:text-6xl font-black text-white font-display tracking-tight leading-[1.1] mb-6">
@@ -5852,7 +5876,7 @@
   <dialog id="consultation-modal" closedby="any" aria-labelledby="consultation-modal-title">
     <div class="flex items-start justify-between gap-4 px-6 pt-6 pb-4 border-b border-border">
       <div>
-        <span class="inline-block text-[11px] font-extrabold uppercase tracking-widest text-indigo-600 dark:text-indigo-400 font-display mb-1">Academic Consultation</span>
+        <span class="inline-block text-[11px] font-extrabold uppercase tracking-widest text-brand font-display mb-1">Academic Consultation</span>
         <h2 id="consultation-modal-title" class="text-xl sm:text-2xl font-black font-display tracking-tight text-foreground">Book an Academic Consultation</h2>
         <p class="text-xs sm:text-sm text-muted-foreground mt-1">Answer a few quick questions so we can match you with the right advisor and program options.</p>
       </div>
@@ -6273,7 +6297,7 @@
     <!-- Main Toggle Button -->
     <button id="floating-cta-toggle" onclick="toggleFloatingCTA()" aria-expanded="false" aria-label="Speak with an Academic Advisor" class="advisor-trigger-control pointer-events-auto w-full md:w-auto relative group overflow-hidden rounded-full shadow-[0_8px_30px_rgb(0,0,0,0.12)] hover:shadow-[0_8px_40px_rgba(99,102,241,0.25)] transition-all duration-300">
       <!-- Animated gradient background -->
-      <div class="absolute inset-0 bg-gradient-to-r from-indigo-600 via-purple-600 to-indigo-600 bg-[length:200%_auto] animate-gradient"></div>
+      <div class="absolute inset-0 bg-gradient-to-r from-indigo-600 via-violet-600 to-indigo-600 bg-[length:200%_auto] animate-gradient"></div>
       
       <div id="floating-cta-toggle-content" class="relative px-6 py-4 flex items-center justify-center gap-3">
         <span class="advisor-trigger-icon">

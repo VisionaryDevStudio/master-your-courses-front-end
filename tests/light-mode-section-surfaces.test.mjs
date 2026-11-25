@@ -3681,3 +3681,101 @@ test("renders live Become a Mentor page at careers.html with specialty, certific
   const sitemapXml = readFileSync(new URL("../sitemap.xml", import.meta.url), "utf8");
   assert.match(sitemapXml, /<loc>https:\/\/masteryourcourses\.com\/careers\.html<\/loc>/);
 });
+
+test("renders live About Us page at about.html with founder story, three pillars, formats, mentors, verified reviews, and Calgary home base", () => {
+  const aboutUrl = new URL("../about.html", import.meta.url);
+  assert.equal(existsSync(aboutUrl), true, "about.html must exist on disk");
+  const aboutHtml = readFileSync(aboutUrl, "utf8");
+
+  assert.doesNotMatch(aboutHtml, /Coming Soon/, "about.html must be a live page, not Coming Soon");
+  assert.match(aboutHtml, /<meta name="robots" content="index, follow/);
+  assert.match(aboutHtml, /<link rel="canonical" href="https:\/\/masteryourcourses\.com\/about\.html"\s*\/?>/);
+  assert.match(aboutHtml, /<h1 id="main-heading" tabindex="-1"/);
+  assert.match(aboutHtml, /<a href="\.\/about\.html" aria-current="page"/, "Header About Us link must set aria-current=page");
+  assert.match(aboutHtml, /#phase-switcher-dock\s*\{\s*display:\s*none\s*!important;/);
+
+  const aboutMain = aboutHtml.slice(aboutHtml.indexOf("<main"), aboutHtml.indexOf("</main>"));
+  assert.doesNotMatch(aboutMain, /\bonclick=/i);
+
+  // Mission + EdTech vision + who we are
+  assert.match(aboutMain, /Making Learning[\s\S]*Simpler[\s\S]*Personalized[\s\S]*Collaborative/);
+  assert.match(aboutMain, /over the past century/);
+  assert.match(aboutMain, /reach their full potential/);
+  assert.match(aboutMain, /Founded in Calgary in 2021/);
+  assert.match(aboutMain, /Inside Our Learning Platform/);
+  assert.doesNotMatch(aboutMain, /Small live classes/i, "Group cohorts copy must not restrict cohorts to 'small'");
+  assert.doesNotMatch(aboutMain, /—/, "About Us main prose must stay free of AI-style editorial em-dashes");
+  assert.match(aboutMain, /src="\.\/assets\/about\/live-session\.jpg(?:\?v=\d+)?"[^>]*width="2000" height="888"/);
+  assert.doesNotMatch(aboutMain, /id="our-difference"/);
+
+  // Founder story
+  assert.match(aboutMain, /id="our-story"/);
+  assert.match(aboutMain, /Masoud Habibidavijani/);
+  assert.match(aboutMain, /15 years teaching math, physics &amp; computer science/);
+  assert.match(aboutMain, /M\.Sc\. in Quantum Computing, University of Calgary/);
+  assert.match(aboutMain, /src="\.\/assets\/about\/founder-portrait\.jpg(?:\?v=\d+)?"/);
+  assert.match(aboutMain, /src="\.\/assets\/about\/live-session\.jpg(?:\?v=\d+)?"/);
+  assert.match(aboutMain, /src="\.\/assets\/about\/calgary-office\.jpg(?:\?v=\d+)?"/);
+
+  // Old Way vs. New Way comparison section
+  assert.match(aboutMain, /id="why-we-built-myc"/);
+  assert.match(aboutMain, /The Old Way/);
+  assert.match(aboutMain, /The New Way &bull; Master Your Courses/);
+  assert.match(aboutMain, /Why Traditional Classrooms and Hourly Tutoring Fall Short/);
+
+  // Three pillars with cited sources, no unverifiable product telemetry
+  assert.match(aboutMain, />Strong Foundation<\/h3>/);
+  assert.match(aboutMain, />Learning by Example<\/h3>/);
+  assert.match(aboutMain, />The Right Type of Support<\/h3>/);
+  assert.match(aboutMain, /<cite[^>]*>What Do You Care What Other People Think\?<\/cite>/);
+  assert.match(aboutMain, /<cite[^>]*>Ten Lessons I Wish I Had Been Taught<\/cite>/);
+  assert.match(aboutMain, /<cite[^>]*>All Our Children Learning<\/cite>/);
+  assert.doesNotMatch(aboutMain, /MYC Mastery OS|2-Sigma|98th Percentile|role="tablist"/);
+
+  // Four formats, specialist mentors, selection standard
+  for (const format of ["1-on-1 Mentorship", "Live Group Cohorts", "On-Demand Courses", "Live Webinars"]) {
+    assert.match(aboutMain, new RegExp(">" + format + "</h3>"));
+  }
+  assert.match(aboutMain, /src="\.\/mentors\/zoey\.png"/);
+  assert.match(aboutMain, /src="\.\/mentors\/Dr\.piri\.jpg"/);
+  assert.match(aboutMain, /src="\.\/mentors\/sherri\.png"/);
+  assert.match(aboutMain, /Killam Teaching Award, UBC/);
+  assert.match(aboutMain, /Fewer than 3% of applicants join our team/);
+
+  // Verified reviews + beyond-AP outcomes + Calgary home base
+  assert.match(aboutMain, /Shivam Maji/);
+  assert.match(aboutMain, /Bobby Kapoor/);
+  assert.match(aboutMain, /Arushi Ajmera/);
+  assert.match(aboutMain, /AIME and USAPhO/);
+  assert.match(aboutMain, /MIT, Stanford, Johns Hopkins, NYU, U of T, UBC, and Waterloo/);
+  assert.match(aboutMain, /id="our-goals"/);
+  assert.match(aboutMain, /Suite 3016, Canada Trust Centre/);
+  assert.doesNotMatch(aboutMain, /Regus/);
+
+  // Scroll storytelling: founder timeline + guided reading, pillar deck, goals line, mobile swipe rails
+  assert.match(aboutMain, /data-story-timeline/);
+  assert.equal((aboutMain.match(/data-tl-step/g) ?? []).length, 4);
+  assert.match(aboutMain, /data-story-flow/);
+  assert.equal((aboutMain.match(/data-pillar-card/g) ?? []).length, 3);
+  assert.match(aboutMain, /lg:sticky lg:top-\[var\(--stack-top\)\]/);
+  assert.equal((aboutMain.match(/data-about-rail="/g) ?? []).length, 3);
+  assert.equal((aboutMain.match(/data-rail-dots="/g) ?? []).length, 3);
+  assert.equal((aboutMain.match(/data-goal-dot/g) ?? []).length, 3);
+  assert.match(aboutHtml, /prefers-reduced-motion: no-preference\)"\)\?\.matches/);
+
+  // Reduced-motion-safe reveal
+  assert.match(aboutHtml, /@media \(prefers-reduced-motion: no-preference\)\s*\{\s*\.about-reveal-ready \[data-about-reveal\]:not\(\.is-revealed\)/);
+
+  // JSON-LD: AboutPage, founder + 3 faculty, 3-item FAQPage
+  const ldMatch = aboutHtml.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/);
+  assert.ok(ldMatch, "about.html must include JSON-LD structured data");
+  const ld = JSON.parse(ldMatch[1]);
+  assert.ok(ld["@graph"].some(n => n["@type"] === "AboutPage"));
+  assert.equal(ld["@graph"].filter(n => n["@type"] === "Person").length, 4, "founder + 3 lead faculty Person entities");
+  assert.ok(ld["@graph"].some(n => n["@type"] === "Person" && n.name === "Masoud Habibidavijani" && n.jobTitle === "Founder & CEO"));
+  assert.ok(ld["@graph"].some(n => n["@type"] === "EducationalOrganization" && n.foundingDate === "2021"));
+  assert.ok(ld["@graph"].some(n => n["@type"] === "FAQPage" && n.mainEntity.length === 4));
+
+  const sitemapXml = readFileSync(new URL("../sitemap.xml", import.meta.url), "utf8");
+  assert.match(sitemapXml, /<loc>https:\/\/masteryourcourses\.com\/about\.html<\/loc>/);
+});

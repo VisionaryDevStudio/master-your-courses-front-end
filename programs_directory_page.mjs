@@ -256,11 +256,11 @@ export function renderProgramsDirectoryPage() {
     <section id="section-${escapeHtml(section.id)}" data-directory-section="${escapeHtml(section.id)}"${section.phase ? ` data-phase="${section.phase}"` : ""} class="scroll-mt-28">
       <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-5 mb-6 border-b border-border">
         <div>
-          <span class="inline-block text-xs font-extrabold uppercase tracking-widest text-indigo-600 dark:text-indigo-400 font-display mb-1.5"${section.id === "ap" ? ` data-ap-eyebrow` : ""}>${escapeHtml(section.eyebrow)}</span>
+          <span class="inline-block text-xs font-extrabold uppercase tracking-widest text-brand font-display mb-1.5"${section.id === "ap" ? ` data-ap-eyebrow` : ""}>${escapeHtml(section.eyebrow)}</span>
           <h2 class="text-2xl sm:text-3xl font-black font-display tracking-tight text-foreground">${escapeHtml(section.heading)}</h2>
           <p class="text-sm sm:text-base text-muted-foreground mt-1 max-w-2xl">${escapeHtml(section.description)}</p>
         </div>
-        <a href="${escapeHtml(section.overviewHref)}" class="shrink-0 text-sm font-bold text-indigo-600 dark:text-indigo-400 hover:underline">${escapeHtml(section.overviewLabel)} &rarr;</a>
+        <a href="${escapeHtml(section.overviewHref)}" class="shrink-0 text-sm font-bold text-brand hover:underline">${escapeHtml(section.overviewLabel)} &rarr;</a>
       </div>
 
       <ul role="list" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5">
@@ -302,7 +302,7 @@ export function renderProgramsDirectoryPage() {
                 <span class="text-xs font-bold text-muted-foreground">${escapeHtml(item.family)}</span>
                 <svg aria-hidden="true" class="lucide w-4 h-4 text-muted-foreground/60 group-hover:text-indigo-500 group-hover:translate-x-0.5 transition-all" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
               </div>
-              <h3 class="text-lg font-black font-display tracking-tight text-foreground group-hover:text-indigo-600 dark:group-hover:text-indigo-400 transition-colors">
+              <h3 class="text-lg font-black font-display tracking-tight text-foreground group-hover:text-brand transition-colors">
                 <a href="${escapeHtml(item.href)}" class="program-card-primary-link focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 rounded-md">${escapeHtml(item.title)}</a>
               </h3>
               <p class="text-sm text-muted-foreground mt-2 leading-relaxed">${escapeHtml(item.summary)}</p>
@@ -386,7 +386,7 @@ export function renderProgramsDirectoryPage() {
               <div class="lg:col-span-5 flex items-center justify-between lg:justify-end gap-3 pt-1">
                 <p id="programs-visible-count" class="text-sm font-bold text-muted-foreground" aria-hidden="true">Showing all ${totalCount} programs</p>
                 <p id="programs-live-announcer" class="visually-hidden" role="status" aria-live="polite" aria-atomic="true"></p>
-                <button type="button" id="programs-reset-btn" hidden class="text-xs font-bold text-indigo-600 dark:text-indigo-400 hover:underline px-2 py-1">
+                <button type="button" id="programs-reset-btn" hidden class="text-xs font-bold text-brand hover:underline px-2 py-1">
                   Reset filters
                 </button>
               </div>
@@ -446,7 +446,7 @@ export function renderProgramsDirectoryPage() {
     <section id="compare-formats" class="surface-indigo section-space-major px-6 border-t border-border/60 scroll-mt-20">
       <div class="max-w-7xl mx-auto">
         <div class="max-w-3xl mb-10 sm:mb-12">
-          <span class="inline-block text-xs font-extrabold uppercase tracking-widest text-indigo-600 dark:text-indigo-400 font-display mb-2">Three Ways to Learn</span>
+          <span class="inline-block text-xs font-extrabold uppercase tracking-widest text-brand font-display mb-2">Three Ways to Learn</span>
           <h2 class="text-3xl sm:text-4xl font-black font-display tracking-tight text-foreground">Choose How Your Student Learns Best</h2>
           <p class="text-base sm:text-lg text-muted-foreground mt-3 leading-relaxed">
             Every exam pathway is built on the same first-principles curriculum and exam-calibrated question banks—offered in three flexible formats.
@@ -468,7 +468,7 @@ export function renderProgramsDirectoryPage() {
             </div>
             <div class="mt-7 pt-5 border-t border-border/70 flex flex-col gap-2.5">
               <button type="button" onclick="openConsultationModal()" class="w-full py-3 px-5 rounded-full bg-foreground text-background font-bold text-sm hover:opacity-90 transition-opacity">Book a Consultation</button>
-              <a href="./1-on-1-mentorship.html" class="text-center text-xs font-bold text-indigo-600 dark:text-indigo-400 hover:underline py-1">How 1-on-1 Mentorship Works &rarr;</a>
+              <a href="./1-on-1-mentorship.html" class="text-center text-xs font-bold text-brand hover:underline py-1">How 1-on-1 Mentorship Works &rarr;</a>
             </div>
           </div>
 
@@ -504,7 +504,7 @@ export function renderProgramsDirectoryPage() {
             </div>
             <div class="mt-7 pt-5 border-t border-border/70 flex flex-col gap-2.5">
               <a href="./practice-courses.html" class="w-full py-3 px-5 rounded-full border border-border bg-muted/60 hover:bg-muted text-foreground font-bold text-sm text-center transition-colors">Browse Practice Courses</a>
-              <a href="../pricing.html" class="text-center text-xs font-bold text-indigo-600 dark:text-indigo-400 hover:underline py-1">View Plans &amp; Tuition &rarr;</a>
+              <a href="../pricing.html" class="text-center text-xs font-bold text-brand hover:underline py-1">View Plans &amp; Tuition &rarr;</a>
             </div>
           </div>
         </div>

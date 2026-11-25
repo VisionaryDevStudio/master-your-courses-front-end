@@ -64,6 +64,9 @@ export const ORGANIZATION_ENTITY = Object.freeze({
     postalCode: CONTACT_DETAILS.postalCode,
     addressCountry: CONTACT_DETAILS.countryCode
   },
+  foundingDate: "2021",
+  foundingLocation: { "@type": "Place", name: "Calgary, Alberta, Canada" },
+  founder: { "@id": `${SITE_ORIGIN}/about.html#founder` },
   logo: {
     "@type": "ImageObject",
     "@id": `${SITE_ORIGIN}/#logo`,
@@ -125,6 +128,16 @@ export const WEBSITE_ENTITY = Object.freeze({
     },
     "query-input": "required name=search_term_string"
   }
+});
+
+export const FOUNDER_ENTITY = Object.freeze({
+  "@type": "Person",
+  "@id": `${SITE_ORIGIN}/about.html#founder`,
+  name: "Masoud Habibidavijani",
+  jobTitle: "Founder & CEO",
+  worksFor: { "@id": ORG_ID },
+  alumniOf: { "@type": "CollegeOrUniversity", name: "University of Calgary" },
+  knowsAbout: ["Physics", "Mathematics", "Computer Science", "Quantum Computing"]
 });
 
 export const FACULTY_ENTITIES = Object.freeze([
@@ -573,6 +586,41 @@ export function buildCareersPageGraph({
         inLanguage: "en-US",
         isPartOf: { "@id": WEBSITE_ID },
         about: { "@id": ORG_ID },
+        breadcrumb: { "@id": `${pageUrl}#breadcrumb` }
+      },
+      ...(faqs.length ? [buildFaqSchema(routePath, faqs)] : [])
+    ]
+  };
+}
+
+/**
+ * AboutPage + Organization + Faculty Entities + BreadcrumbList + FAQPage schema graph for /about.html.
+ */
+export function buildAboutPageGraph({
+  routePath = "about.html",
+  breadcrumb = ["About Us"],
+  title = "About Master Your Courses",
+  description = "",
+  faqs = []
+}) {
+  const pageUrl = toCanonicalUrl(routePath);
+  return {
+    "@context": "https://schema.org",
+    "@graph": [
+      ORGANIZATION_ENTITY,
+      WEBSITE_ENTITY,
+      ...FACULTY_ENTITIES,
+      FOUNDER_ENTITY,
+      buildBreadcrumbSchema(routePath, breadcrumb),
+      {
+        "@type": "AboutPage",
+        "@id": `${pageUrl}#webpage`,
+        url: pageUrl,
+        name: `${title} — Master Your Courses`,
+        description,
+        inLanguage: "en-US",
+        isPartOf: { "@id": WEBSITE_ID },
+        mainEntity: { "@id": ORG_ID },
         breadcrumb: { "@id": `${pageUrl}#breadcrumb` }
       },
       ...(faqs.length ? [buildFaqSchema(routePath, faqs)] : [])

@@ -38,6 +38,18 @@
             muted: {
               DEFAULT: "hsl(var(--muted) / <alpha-value>)",
               foreground: "hsl(var(--muted-foreground) / <alpha-value>)"
+            },
+            // Role colors (see COLORS.md). Each switches automatically between light and dark mode.
+            brand: "rgb(var(--color-brand) / <alpha-value>)",
+            accent: "rgb(var(--color-accent) / <alpha-value>)",
+            success: "rgb(var(--color-success) / <alpha-value>)",
+            rating: "rgb(var(--color-rating) / <alpha-value>)",
+            danger: "rgb(var(--color-danger) / <alpha-value>)",
+            // Dark surfaces, deepest to raised
+            navy: {
+              950: "#060b17",
+              900: "#0b1222",
+              800: "#121b30"
             }
           }
         }
@@ -70,6 +82,22 @@
       --border: 216 26% 88%;
       --muted: 216 32% 93%;
       --muted-foreground: 215.4 16.3% 43%;
+    }
+    /* Role colors: light mode (RGB channels) */
+    :root {
+      --color-brand: 79 70 229; /* indigo-600 */
+      --color-accent: 124 58 237; /* violet-600 */
+      --color-success: 4 120 87; /* emerald-700, AA on white */
+      --color-rating: 245 158 11; /* amber-500 */
+      --color-danger: 225 29 72; /* rose-600 */
+    }
+    /* Role colors: dark mode */
+    .dark {
+      --color-brand: 129 140 248; /* indigo-400 */
+      --color-accent: 167 139 250; /* violet-400 */
+      --color-success: 52 211 153; /* emerald-400 */
+      --color-rating: 251 191 36; /* amber-400 */
+      --color-danger: 251 113 133; /* rose-400 */
     }
     .dark {
       --background: 224 50% 5%;
@@ -588,7 +616,7 @@
         </blockquote>
 
         <figcaption class="mt-8 pt-6 border-t border-white/10 flex items-center gap-3.5">
-          <div class="w-13 h-13 w-[52px] h-[52px] rounded-full bg-gradient-to-br from-indigo-400 via-purple-500 to-emerald-400 p-[2px] shrink-0 shadow-lg">
+          <div class="w-13 h-13 w-[52px] h-[52px] rounded-full bg-gradient-to-br from-indigo-400 via-violet-500 to-emerald-400 p-[2px] shrink-0 shadow-lg">
             <div class="w-full h-full rounded-full bg-zinc-950 flex items-center justify-center overflow-hidden relative">
               <img
                 src="./testimonies/Masumeh_Rajaie.jpeg"
@@ -598,7 +626,7 @@
                 class="w-full h-full object-cover object-top"
                 onerror="this.hidden=true; this.nextElementSibling.hidden=false;"
               />
-              <span hidden aria-hidden="true" class="w-full h-full flex items-center justify-center bg-gradient-to-br from-indigo-500 to-purple-600 text-white text-xs font-black font-display tracking-wider">MR</span>
+              <span hidden aria-hidden="true" class="w-full h-full flex items-center justify-center bg-gradient-to-br from-indigo-500 to-violet-600 text-white text-xs font-black font-display tracking-wider">MR</span>
             </div>
           </div>
           <div class="min-w-0">
@@ -655,7 +683,7 @@
         
     <div class="rounded-[1.75rem] border border-slate-200/90 dark:border-white/[0.09] bg-white dark:bg-zinc-900/90 p-6 sm:p-9 shadow-[0_1px_2px_rgba(15,23,42,0.04),0_24px_54px_-14px_rgba(15,23,42,0.09)] dark:shadow-[inset_0_1px_0_rgba(255,255,255,0.05),0_28px_64px_-16px_rgba(0,0,0,0.65)]">
       <div class="mb-6">
-        <span class="inline-block text-[11px] font-extrabold uppercase tracking-widest text-indigo-600 dark:text-indigo-400 font-display mb-1.5">Student &amp; Parent Portal</span>
+        <span class="inline-block text-[11px] font-extrabold uppercase tracking-widest text-brand font-display mb-1.5">Student &amp; Parent Portal</span>
         <h1 id="main-heading" tabindex="-1" class="text-2xl sm:text-[1.85rem] font-black font-display tracking-tight text-foreground leading-tight">
           Sign in to your account
         </h1>
@@ -698,7 +726,7 @@
             placeholder="you@example.com"
             class="auth-control w-full rounded-xl border border-slate-200/95 dark:border-white/12 bg-slate-50/75 dark:bg-zinc-950/60 hover:border-slate-300 dark:hover:border-white/20 focus:bg-white dark:focus:bg-zinc-950 focus:border-indigo-500 dark:focus:border-indigo-400 focus:ring-4 focus:ring-indigo-500/15 focus:outline-none px-4 py-3 text-foreground placeholder:text-slate-400 dark:placeholder:text-zinc-500 transition-all"
           />
-          <div id="signin-email-error" class="error-msg items-center gap-1.5 text-xs font-semibold text-rose-600 dark:text-rose-400 mt-0.5">
+          <div id="signin-email-error" class="error-msg items-center gap-1.5 text-xs font-semibold text-danger mt-0.5">
             <span role="img" aria-label="Error">&#9888;</span>
             <span>Enter a valid email address (for example, you@example.com).</span>
           </div>
@@ -712,7 +740,7 @@
               id="forgot-password-trigger"
               aria-expanded="false"
               aria-controls="forgot-password-panel"
-              class="text-xs font-semibold text-indigo-600 dark:text-indigo-400 hover:text-indigo-500 hover:underline"
+              class="text-xs font-semibold text-brand hover:text-indigo-500 hover:underline"
             >
               Forgot password?
             </button>
@@ -744,7 +772,7 @@
               <span data-toggle-password-text>Show</span>
             </button>
           </div>
-          <div id="signin-password-error" class="error-msg items-center gap-1.5 text-xs font-semibold text-rose-600 dark:text-rose-400 mt-0.5">
+          <div id="signin-password-error" class="error-msg items-center gap-1.5 text-xs font-semibold text-danger mt-0.5">
             <span role="img" aria-label="Error">&#9888;</span>
             <span>Please enter your password to sign in.</span>
           </div>
@@ -752,7 +780,7 @@
 
         <div id="forgot-password-panel" hidden class="rounded-xl border border-indigo-500/25 bg-indigo-500/[0.06] p-3.5 text-xs text-muted-foreground leading-relaxed">
           <p class="font-bold text-foreground mb-0.5">Need a password reset?</p>
-          <p>Reset emails connect directly to your auth provider in production—or <a href="./contact.html" class="font-semibold text-indigo-600 dark:text-indigo-400 hover:underline">contact support</a> for immediate help.</p>
+          <p>Reset emails connect directly to your auth provider in production—or <a href="./contact.html" class="font-semibold text-brand hover:underline">contact support</a> for immediate help.</p>
         </div>
 
         <div
@@ -776,7 +804,7 @@
 
       <div class="mt-6 pt-5 border-t border-slate-200/80 dark:border-white/10 flex items-center justify-between gap-3 text-sm">
         <span class="text-muted-foreground">New here?</span>
-        <a href="./signup.html" class="font-bold text-indigo-600 dark:text-indigo-400 hover:text-indigo-500 hover:underline">
+        <a href="./signup.html" class="font-bold text-brand hover:text-indigo-500 hover:underline">
           Create a free account &rarr;
         </a>
       </div>
@@ -793,10 +821,10 @@
           <p>&ldquo;I highly recommend MasterYourCourses. Very friendly staff. Very fast responds. Sumit one of the tutors helped me a lot with my work. Thank you so much to everyone for this amazing opportunity to get help and learn better.&rdquo;</p>
         </blockquote>
         <figcaption class="mt-4 pt-4 border-t border-white/10 flex items-center gap-3">
-          <div class="w-11 h-11 rounded-full bg-gradient-to-br from-indigo-400 to-purple-500 p-[2px] shrink-0">
+          <div class="w-11 h-11 rounded-full bg-gradient-to-br from-indigo-400 to-violet-500 p-[2px] shrink-0">
             <div class="w-full h-full rounded-full bg-zinc-950 flex items-center justify-center overflow-hidden">
               <img src="./testimonies/Masumeh_Rajaie.jpeg" alt="Portrait of Masumeh Rajaie" width="44" height="44" class="w-full h-full object-cover object-top" onerror="this.hidden=true; this.nextElementSibling.hidden=false;" />
-              <span hidden aria-hidden="true" class="w-full h-full flex items-center justify-center bg-gradient-to-br from-indigo-500 to-purple-600 text-white text-xs font-black font-display">MR</span>
+              <span hidden aria-hidden="true" class="w-full h-full flex items-center justify-center bg-gradient-to-br from-indigo-500 to-violet-600 text-white text-xs font-black font-display">MR</span>
             </div>
           </div>
           <div>

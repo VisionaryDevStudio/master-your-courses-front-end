@@ -24,6 +24,41 @@ const rawDialog = extractBetween(indexHtml, '<dialog id="consultation-modal"', "
 export const rawPhaseHead = extractBetween(indexHtml, "<!-- Release Phase Head -->", "<!-- /Release Phase Head -->");
 export const rawPhaseDock = extractBetween(indexHtml, "<!-- Release Phase Switcher -->", "<!-- /Release Phase Switcher -->");
 
+/*
+ * Color system (see COLORS.md). Single source for every generated page:
+ * the shared shell and the auth pages both inject these.
+ * index.html is hand-written and carries a copy that must match.
+ */
+export const COLOR_TOKENS_TAILWIND = `// Role colors (see COLORS.md). Each switches automatically between light and dark mode.
+            brand: "rgb(var(--color-brand) / <alpha-value>)",
+            accent: "rgb(var(--color-accent) / <alpha-value>)",
+            success: "rgb(var(--color-success) / <alpha-value>)",
+            rating: "rgb(var(--color-rating) / <alpha-value>)",
+            danger: "rgb(var(--color-danger) / <alpha-value>)",
+            // Dark surfaces, deepest to raised
+            navy: {
+              950: "#060b17",
+              900: "#0b1222",
+              800: "#121b30"
+            }`;
+
+export const COLOR_ROLE_CSS = `/* Role colors: light mode (RGB channels) */
+    :root {
+      --color-brand: 79 70 229; /* indigo-600 */
+      --color-accent: 124 58 237; /* violet-600 */
+      --color-success: 4 120 87; /* emerald-700, AA on white */
+      --color-rating: 245 158 11; /* amber-500 */
+      --color-danger: 225 29 72; /* rose-600 */
+    }
+    /* Role colors: dark mode */
+    .dark {
+      --color-brand: 129 140 248; /* indigo-400 */
+      --color-accent: 167 139 250; /* violet-400 */
+      --color-success: 52 211 153; /* emerald-400 */
+      --color-rating: 251 191 36; /* amber-400 */
+      --color-danger: 251 113 133; /* rose-400 */
+    }`;
+
 export function escapeHtml(value) {
   return String(value).replace(/[&<>"']/g, ch => ({
     "&": "&amp;",
@@ -84,13 +119,15 @@ export function renderSharedShell({
     : "";
 
   const targetCurrentHref = canonicalPath ? `${prefix}${canonicalPath}` : "";
-  const headerHtml = targetCurrentHref
-    ? rewriteRelativePaths(rawHeader, prefix).replace(
-        new RegExp(`(<a\\s+href="${targetCurrentHref.replace(/[.*+?^${}()|[\\]\\\\]/g, "\\\\$&")}")(?![^>]*aria-current=)`, "g"),
-        '$1 aria-current="page"'
-      )
+  const currentLinkRe = targetCurrentHref
+    ? new RegExp(`(<a\\s+href="${targetCurrentHref.replace(/[.*+?^${}()|[\\]\\\\]/g, "\\\\$&")}")(?![^>]*aria-current=)`, "g")
+    : null;
+  const headerHtml = currentLinkRe
+    ? rewriteRelativePaths(rawHeader, prefix).replace(currentLinkRe, '$1 aria-current="page"')
     : rewriteRelativePaths(rawHeader, prefix);
-  const footerHtml = rewriteRelativePaths(rawFooter, prefix);
+  const footerHtml = currentLinkRe
+    ? rewriteRelativePaths(rawFooter, prefix).replace(currentLinkRe, '$1 aria-current="page"')
+    : rewriteRelativePaths(rawFooter, prefix);
   const dialogHtml = rewriteRelativePaths(rawDialog, prefix);
 
   return `<!DOCTYPE html>
@@ -137,7 +174,8 @@ export function renderSharedShell({
             muted: {
               DEFAULT: "hsl(var(--muted) / <alpha-value>)",
               foreground: "hsl(var(--muted-foreground) / <alpha-value>)"
-            }
+            },
+            ${COLOR_TOKENS_TAILWIND}
           }
         }
       }
@@ -155,6 +193,7 @@ export function renderSharedShell({
       --surface-indigo: 235 42% 93%;
       --surface-warm: 32 30% 94%;
     }
+    ${COLOR_ROLE_CSS}
     .dark {
       --background: 222.2 84% 4.9%;
       --foreground: 210 40% 98%;
@@ -302,7 +341,7 @@ export function renderSharedShell({
     }
     .dark .mega-item-card:hover {
       border-color: rgb(129 140 248 / 0.45);
-      background: #121d38;
+      background: #121b30;
       box-shadow: 0 8px 20px -6px rgb(0 0 0 / 0.5);
     }
     .mega-callout-banner {
@@ -344,7 +383,7 @@ export function renderSharedShell({
     }
     .dark .mega-list-link:hover,
     .dark .mega-list-link:focus-visible {
-      background: #121d38;
+      background: #121b30;
       border-color: rgb(129 140 248 / 0.45);
       color: #818cf8;
     }

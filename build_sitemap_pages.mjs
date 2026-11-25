@@ -4,6 +4,7 @@ import { fileURLToPath } from "node:url";
 import { escapeHtml, renderSharedShell } from "./site_shell.mjs";
 import { renderProgramsDirectoryPage } from "./programs_directory_page.mjs";
 import { renderResultsPage } from "./results_page.mjs";
+import { renderAboutPage } from "./about_page.mjs";
 import { renderContactPage } from "./contact_page.mjs";
 import { renderCareersPage } from "./careers_page.mjs";
 import { renderLoginPage, renderSignupPage } from "./auth_pages.mjs";
@@ -330,15 +331,16 @@ export const SITEMAP_PAGES = [
   // Root Company, Conversion, Portal & Legal Pages (15)
   {
     path: "about.html",
+    status: "live",
     group: "Company & Proof",
     breadcrumb: ["About Us"],
     title: "About Master Your Courses",
-    subtitle: "Our academic mission, founder story, and why we built a first-principles alternative to formula-memorization tutoring.",
+    subtitle: "Our story, our teaching approach, and the specialist mentors behind Master Your Courses, founded in Calgary in 2021.",
     formats: [],
     planned: [
-      "Origin story & educational philosophy behind Master Your Courses",
-      "Academic leadership & <3% mentor selection standards",
-      "By-the-numbers student outcomes & institutional values"
+      "Founder story: Masoud Habibidavijani and why Master Your Courses began",
+      "Three ideas behind everything we teach: strong foundation, learning by example, the right support",
+      "Award-winning mentors, verified family reviews, and our Calgary home base"
     ]
   },
   {
@@ -1159,7 +1161,7 @@ function renderSectionChildren(page, prefix) {
   return `
         <div class="mt-6 text-left rounded-3xl border border-slate-200/90 dark:border-white/10 bg-white/90 dark:bg-zinc-900/90 shadow-xl p-6 sm:p-8">
           <div class="flex items-center justify-between gap-4 border-b border-slate-200/80 dark:border-white/10 pb-4 mb-5">
-            <h2 class="text-sm sm:text-base font-extrabold uppercase tracking-wider font-display text-indigo-600 dark:text-indigo-400">${escapeHtml(heading)}</h2>
+            <h2 class="text-sm sm:text-base font-extrabold uppercase tracking-wider font-display text-brand">${escapeHtml(heading)}</h2>
             <span class="shrink-0 text-xs font-bold px-3 py-1 rounded-full bg-indigo-500/10 text-indigo-600 dark:text-indigo-300">${children.length} ${children.length === 1 ? "page" : "pages"}</span>
           </div>
           <div class="space-y-5">
@@ -1171,7 +1173,7 @@ function renderSectionChildren(page, prefix) {
               <ul role="list" class="grid grid-cols-1 sm:grid-cols-2 gap-2">
                 ${pages.map(child => `
                 <li${(child.phase || 1) > 1 ? ` data-phase="${child.phase}"` : ""}>
-                  <a href="${prefix}${child.path}" class="group flex items-center justify-between gap-3 h-full rounded-xl border border-slate-200/80 dark:border-white/10 bg-slate-50/70 dark:bg-zinc-950/60 px-4 py-3 text-sm font-bold text-slate-800 dark:text-zinc-100 hover:border-indigo-500/50 hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors">
+                  <a href="${prefix}${child.path}" class="group flex items-center justify-between gap-3 h-full rounded-xl border border-slate-200/80 dark:border-white/10 bg-slate-50/70 dark:bg-zinc-950/60 px-4 py-3 text-sm font-bold text-slate-800 dark:text-zinc-100 hover:border-indigo-500/50 hover:text-brand transition-colors">
                     <span>${escapeHtml(child.title)}</span>
                     <span aria-hidden="true" class="text-indigo-500/60 group-hover:translate-x-0.5 transition-transform">&rarr;</span>
                   </a>
@@ -1198,14 +1200,14 @@ function renderNotFoundPage() {
     <section class="relative overflow-hidden py-16 sm:py-24 px-6">
       <div class="absolute top-0 left-1/2 -translate-x-1/2 w-[42rem] h-[24rem] bg-indigo-500/15 dark:bg-indigo-500/20 rounded-full blur-[110px] pointer-events-none"></div>
       <div class="max-w-3xl mx-auto relative z-10 text-center">
-        <p class="text-7xl sm:text-8xl font-black font-display tracking-tight text-indigo-600 dark:text-indigo-400" aria-hidden="true">404</p>
+        <p class="text-7xl sm:text-8xl font-black font-display tracking-tight text-brand" aria-hidden="true">404</p>
         <h1 id="main-heading" tabindex="-1" class="mt-4 text-3xl sm:text-5xl font-black font-display tracking-tight leading-[1.08]">Page Not Found</h1>
         <p class="mt-5 text-base sm:text-xl text-slate-600 dark:text-zinc-300 max-w-2xl mx-auto leading-relaxed">The page you’re looking for may have moved or no longer exists. Here are the most popular places to continue.</p>
         <ul role="list" class="mt-10 grid grid-cols-1 sm:grid-cols-2 gap-3 text-left">
           ${links.map(([href, label, desc]) => `
           <li>
             <a href="${prefix}${href}" class="group flex flex-col h-full rounded-2xl border border-slate-200/90 dark:border-white/10 bg-white/90 dark:bg-zinc-900/90 p-4 hover:border-indigo-500/50 transition-colors">
-              <span class="font-bold text-sm text-slate-900 dark:text-white group-hover:text-indigo-600 dark:group-hover:text-indigo-400 transition-colors">${escapeHtml(label)} &rarr;</span>
+              <span class="font-bold text-sm text-slate-900 dark:text-white group-hover:text-brand transition-colors">${escapeHtml(label)} &rarr;</span>
               <span class="mt-1 text-xs text-slate-500 dark:text-zinc-400">${escapeHtml(desc)}</span>
             </a>
           </li>`).join("")}
@@ -1296,7 +1298,7 @@ function renderApPathChooser(page, prefix) {
         <div id="ap-delivery-paths" class="mt-10 text-left rounded-3xl border border-indigo-500/25 bg-white/95 dark:bg-zinc-900/95 shadow-xl p-6 sm:p-8">
           <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2 border-b border-slate-200/80 dark:border-white/10 pb-4 mb-5">
             <div>
-              <p class="text-[11px] font-extrabold uppercase tracking-widest text-indigo-600 dark:text-indigo-400 font-display">Step 1: Compare &amp; Choose Your Format</p>
+              <p class="text-[11px] font-extrabold uppercase tracking-widest text-brand font-display">Step 1: Compare &amp; Choose Your Format</p>
               <h2 class="text-lg sm:text-xl font-black font-display text-slate-900 dark:text-white mt-0.5">${waysHeading}</h2>
             </div>
             <span class="text-xs font-semibold text-slate-500 dark:text-zinc-400">Dedicated page for each format</span>
@@ -1305,11 +1307,11 @@ function renderApPathChooser(page, prefix) {
             ${modes.map(m => `
             <a href="${m.href}"${m.phase > 1 ? ` data-phase="${m.phase}"` : ""} class="group rounded-2xl border border-slate-200/90 dark:border-white/10 bg-slate-50/80 dark:bg-zinc-950/70 p-4 flex flex-col justify-between hover:border-indigo-500/50 hover:bg-indigo-500/[0.04] transition-all">
               <div>
-                <span class="text-[10px] font-extrabold uppercase tracking-widest text-indigo-600 dark:text-indigo-400 font-display">${escapeHtml(m.eyebrow)}</span>
-                <h3 class="text-base font-black font-display text-slate-900 dark:text-white mt-1 group-hover:text-indigo-600 dark:group-hover:text-indigo-400 transition-colors">${escapeHtml(m.label)}</h3>
+                <span class="text-[10px] font-extrabold uppercase tracking-widest text-brand font-display">${escapeHtml(m.eyebrow)}</span>
+                <h3 class="text-base font-black font-display text-slate-900 dark:text-white mt-1 group-hover:text-brand transition-colors">${escapeHtml(m.label)}</h3>
                 <p class="text-xs text-slate-600 dark:text-zinc-400 mt-1.5 leading-relaxed">${escapeHtml(m.desc)}</p>
               </div>
-              <span class="mt-4 pt-3 border-t border-slate-200/70 dark:border-white/10 inline-flex items-center justify-between text-xs font-bold text-indigo-600 dark:text-indigo-400">
+              <span class="mt-4 pt-3 border-t border-slate-200/70 dark:border-white/10 inline-flex items-center justify-between text-xs font-bold text-brand">
                 <span>${escapeHtml(m.cta)}</span>
                 <span aria-hidden="true" class="group-hover:translate-x-0.5 transition-transform">&rarr;</span>
               </span>
@@ -1323,10 +1325,10 @@ function renderApPathChooser(page, prefix) {
         <div id="ap-sibling-paths" class="mt-6 text-left rounded-3xl border border-slate-200/90 dark:border-white/10 bg-white/90 dark:bg-zinc-900/90 shadow-xl p-6 sm:p-8">
           <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-slate-200/80 dark:border-white/10 pb-4 mb-4">
             <div>
-              <p class="text-[11px] font-extrabold uppercase tracking-widest text-indigo-600 dark:text-indigo-400 font-display">${escapeHtml(cfg.subject)} Formats</p>
+              <p class="text-[11px] font-extrabold uppercase tracking-widest text-brand font-display">${escapeHtml(cfg.subject)} Formats</p>
               <h2 class="text-base sm:text-lg font-black font-display text-slate-900 dark:text-white mt-0.5">Compare or Switch ${escapeHtml(cfg.subject)} Learning Path</h2>
             </div>
-            <a href="${prefix}programs/${cfg.hubFile}" class="text-xs font-bold text-indigo-600 dark:text-indigo-400 hover:underline shrink-0">&larr; All ${escapeHtml(cfg.subject)} Options</a>
+            <a href="${prefix}programs/${cfg.hubFile}" class="text-xs font-bold text-brand hover:underline shrink-0">&larr; All ${escapeHtml(cfg.subject)} Options</a>
           </div>
           <div class="grid grid-cols-1 sm:grid-cols-3${siblingTwoInPhase1 ? " exam-paths-grid-p1-two" : ""} gap-2.5">
             ${modes.map(m => m.key === cfg.mode
@@ -1336,7 +1338,7 @@ function renderApPathChooser(page, prefix) {
                 </div>`
               : `<a href="${m.href}"${(siblingTwoInPhase1 && m.phase > 1) ? ` data-phase="${m.phase}"` : ""} class="group rounded-xl border border-slate-200/85 dark:border-white/10 bg-slate-50/70 dark:bg-zinc-950/60 px-3.5 py-3 hover:border-indigo-500/50 transition-colors flex flex-col justify-between">
                   <span class="block text-[10px] font-extrabold uppercase tracking-widest text-slate-500 dark:text-zinc-400 font-display">${escapeHtml(m.eyebrow)}</span>
-                  <span class="mt-0.5 flex items-center justify-between gap-2 text-sm font-bold font-display text-slate-900 dark:text-white group-hover:text-indigo-600 dark:group-hover:text-indigo-400 transition-colors">
+                  <span class="mt-0.5 flex items-center justify-between gap-2 text-sm font-bold font-display text-slate-900 dark:text-white group-hover:text-brand transition-colors">
                     <span>${escapeHtml(m.label)}</span>
                     <span aria-hidden="true">&rarr;</span>
                   </span>
@@ -1412,7 +1414,7 @@ function renderComingSoonPage(page) {
       ? `
       <div class="mt-8 rounded-2xl border border-indigo-500/25 bg-indigo-500/[0.07] p-5 sm:p-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-left">
         <div>
-          <p class="text-xs font-extrabold uppercase tracking-widest text-indigo-600 dark:text-indigo-400 font-display">New to Master Your Courses?</p>
+          <p class="text-xs font-extrabold uppercase tracking-widest text-brand font-display">New to Master Your Courses?</p>
           <p class="text-sm text-slate-700 dark:text-zinc-200 mt-1">Create a free student or parent account to save diagnostic &amp; quiz progress, access courses, or follow your child’s academic progress.</p>
         </div>
         <a href="${prefix}signup.html" class="shrink-0 w-full sm:w-auto px-5 py-2.5 rounded-full bg-indigo-600 hover:bg-indigo-500 text-white text-xs sm:text-sm font-bold transition-colors text-center">Create Free Account &rarr;</a>
@@ -1431,13 +1433,13 @@ function renderComingSoonPage(page) {
       </div>
       <div class="mt-3 rounded-2xl border border-slate-300/80 dark:border-white/10 bg-white/70 dark:bg-zinc-900/70 px-4 py-3 flex flex-col sm:flex-row items-center justify-between gap-2 text-left">
         <p class="text-xs sm:text-sm text-slate-700 dark:text-zinc-300">Already have a Student or Parent account?</p>
-        <a href="${prefix}login.html" class="shrink-0 text-xs sm:text-sm font-bold text-indigo-600 dark:text-indigo-400 hover:underline">Sign In Here &rarr;</a>
+        <a href="${prefix}login.html" class="shrink-0 text-xs sm:text-sm font-bold text-brand hover:underline">Sign In Here &rarr;</a>
       </div>`
         : page.isSchoolsDestination
           ? `
       <div class="mt-8 rounded-2xl border border-slate-300/80 dark:border-white/10 bg-white/70 dark:bg-zinc-900/70 px-5 py-3.5 flex flex-col sm:flex-row items-center justify-between gap-2 text-left">
         <p class="text-xs sm:text-sm text-slate-700 dark:text-zinc-300">Looking to teach 1-on-1 or lead cohorts with our faculty?</p>
-        <a href="${prefix}careers.html" class="shrink-0 text-xs sm:text-sm font-bold text-indigo-600 dark:text-indigo-400 hover:underline">Apply as a Mentor &rarr;</a>
+        <a href="${prefix}careers.html" class="shrink-0 text-xs sm:text-sm font-bold text-brand hover:underline">Apply as a Mentor &rarr;</a>
       </div>`
           : page.isSocialDestination
       ? `<script>
@@ -1479,7 +1481,7 @@ function renderComingSoonPage(page) {
 
         <div class="${(page.isApComparisonHub || page.isExamComparisonHub) ? "mt-6" : "mt-10"} text-left rounded-3xl border border-slate-200/90 dark:border-white/10 bg-white/90 dark:bg-zinc-900/90 shadow-xl p-6 sm:p-8">
           <div class="border-b border-slate-200/80 dark:border-white/10 pb-4 mb-5">
-            <h2 class="text-sm sm:text-base font-extrabold uppercase tracking-wider font-display text-indigo-600 dark:text-indigo-400">
+            <h2 class="text-sm sm:text-base font-extrabold uppercase tracking-wider font-display text-brand">
               What You’ll Find on This Page
             </h2>
           </div>
@@ -1552,7 +1554,7 @@ function renderSitemapOverviewPage() {
             <a href="./${escapeHtml(p.path)}" class="group flex flex-col justify-between h-full rounded-2xl border border-slate-200/80 dark:border-white/10 bg-slate-50/70 dark:bg-zinc-950/60 p-4 hover:border-indigo-500/50 hover:bg-indigo-500/[0.04] transition-all">
               <div>
                 <div class="flex items-center justify-between gap-2 mb-1.5">
-                  <span class="font-bold text-sm text-slate-900 dark:text-white group-hover:text-indigo-600 dark:group-hover:text-indigo-400 transition-colors">${escapeHtml(p.title)}</span>
+                  <span class="font-bold text-sm text-slate-900 dark:text-white group-hover:text-brand transition-colors">${escapeHtml(p.title)}</span>
                   <span class="flex items-center gap-1 shrink-0">${phaseBadge}${badge}</span>
                 </div>
                 <p class="text-xs text-slate-500 dark:text-zinc-400 line-clamp-2 leading-relaxed">${escapeHtml(p.subtitle)}</p>
@@ -1655,15 +1657,17 @@ for (const page of SITEMAP_PAGES) {
     ? renderProgramsDirectoryPage()
     : page.path === "results.html"
       ? renderResultsPage()
-      : page.path === "contact.html"
-        ? renderContactPage()
-        : page.path === "careers.html"
-          ? renderCareersPage()
-          : page.path === "login.html"
-            ? renderLoginPage()
-            : page.path === "signup.html"
-              ? renderSignupPage()
-              : renderComingSoonPage(page);
+      : page.path === "about.html"
+        ? renderAboutPage()
+        : page.path === "contact.html"
+          ? renderContactPage()
+          : page.path === "careers.html"
+            ? renderCareersPage()
+            : page.path === "login.html"
+              ? renderLoginPage()
+              : page.path === "signup.html"
+                ? renderSignupPage()
+                : renderComingSoonPage(page);
   writeFileSync(fullPath, htmlOutput, "utf8");
 }
 

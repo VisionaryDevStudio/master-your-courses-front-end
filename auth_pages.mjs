@@ -1,4 +1,4 @@
-import { escapeHtml, rawPhaseDock, rawPhaseHead } from "./site_shell.mjs";
+import { COLOR_ROLE_CSS, COLOR_TOKENS_TAILWIND, escapeHtml, rawPhaseDock, rawPhaseHead } from "./site_shell.mjs";
 import {
   DEFAULT_SOCIAL_IMAGE,
   DEFAULT_SOCIAL_IMAGE_ALT,
@@ -56,7 +56,8 @@ function renderMinimalAuthShell({
             muted: {
               DEFAULT: "hsl(var(--muted) / <alpha-value>)",
               foreground: "hsl(var(--muted-foreground) / <alpha-value>)"
-            }
+            },
+            ${COLOR_TOKENS_TAILWIND}
           }
         }
       }
@@ -89,6 +90,7 @@ function renderMinimalAuthShell({
       --muted: 216 32% 93%;
       --muted-foreground: 215.4 16.3% 43%;
     }
+    ${COLOR_ROLE_CSS}
     .dark {
       --background: 224 50% 5%;
       --foreground: 210 40% 98%;
@@ -300,7 +302,7 @@ function renderMinimalAuthShell({
         </blockquote>
 
         <figcaption class="mt-8 pt-6 border-t border-white/10 flex items-center gap-3.5">
-          <div class="w-13 h-13 w-[52px] h-[52px] rounded-full bg-gradient-to-br from-indigo-400 via-purple-500 to-emerald-400 p-[2px] shrink-0 shadow-lg">
+          <div class="w-13 h-13 w-[52px] h-[52px] rounded-full bg-gradient-to-br from-indigo-400 via-violet-500 to-emerald-400 p-[2px] shrink-0 shadow-lg">
             <div class="w-full h-full rounded-full bg-zinc-950 flex items-center justify-center overflow-hidden relative">
               <img
                 src="./testimonies/Masumeh_Rajaie.jpeg"
@@ -310,7 +312,7 @@ function renderMinimalAuthShell({
                 class="w-full h-full object-cover object-top"
                 onerror="this.hidden=true; this.nextElementSibling.hidden=false;"
               />
-              <span hidden aria-hidden="true" class="w-full h-full flex items-center justify-center bg-gradient-to-br from-indigo-500 to-purple-600 text-white text-xs font-black font-display tracking-wider">MR</span>
+              <span hidden aria-hidden="true" class="w-full h-full flex items-center justify-center bg-gradient-to-br from-indigo-500 to-violet-600 text-white text-xs font-black font-display tracking-wider">MR</span>
             </div>
           </div>
           <div class="min-w-0">
@@ -376,10 +378,10 @@ function renderMinimalAuthShell({
           <p>&ldquo;I highly recommend MasterYourCourses. Very friendly staff. Very fast responds. Sumit one of the tutors helped me a lot with my work. Thank you so much to everyone for this amazing opportunity to get help and learn better.&rdquo;</p>
         </blockquote>
         <figcaption class="mt-4 pt-4 border-t border-white/10 flex items-center gap-3">
-          <div class="w-11 h-11 rounded-full bg-gradient-to-br from-indigo-400 to-purple-500 p-[2px] shrink-0">
+          <div class="w-11 h-11 rounded-full bg-gradient-to-br from-indigo-400 to-violet-500 p-[2px] shrink-0">
             <div class="w-full h-full rounded-full bg-zinc-950 flex items-center justify-center overflow-hidden">
               <img src="./testimonies/Masumeh_Rajaie.jpeg" alt="Portrait of Masumeh Rajaie" width="44" height="44" class="w-full h-full object-cover object-top" onerror="this.hidden=true; this.nextElementSibling.hidden=false;" />
-              <span hidden aria-hidden="true" class="w-full h-full flex items-center justify-center bg-gradient-to-br from-indigo-500 to-purple-600 text-white text-xs font-black font-display">MR</span>
+              <span hidden aria-hidden="true" class="w-full h-full flex items-center justify-center bg-gradient-to-br from-indigo-500 to-violet-600 text-white text-xs font-black font-display">MR</span>
             </div>
           </div>
           <div>
@@ -627,7 +629,7 @@ export function renderLoginPage() {
   const formColumnHtml = `
     <div class="${CARD_SURFACE_CLASSES}">
       <div class="mb-6">
-        <span class="inline-block text-[11px] font-extrabold uppercase tracking-widest text-indigo-600 dark:text-indigo-400 font-display mb-1.5">Student &amp; Parent Portal</span>
+        <span class="inline-block text-[11px] font-extrabold uppercase tracking-widest text-brand font-display mb-1.5">Student &amp; Parent Portal</span>
         <h1 id="main-heading" tabindex="-1" class="text-2xl sm:text-[1.85rem] font-black font-display tracking-tight text-foreground leading-tight">
           Sign in to your account
         </h1>
@@ -670,7 +672,7 @@ export function renderLoginPage() {
             placeholder="you@example.com"
             class="${INPUT_SURFACE_CLASSES}"
           />
-          <div id="signin-email-error" class="error-msg items-center gap-1.5 text-xs font-semibold text-rose-600 dark:text-rose-400 mt-0.5">
+          <div id="signin-email-error" class="error-msg items-center gap-1.5 text-xs font-semibold text-danger mt-0.5">
             <span role="img" aria-label="Error">&#9888;</span>
             <span>Enter a valid email address (for example, you@example.com).</span>
           </div>
@@ -684,7 +686,7 @@ export function renderLoginPage() {
               id="forgot-password-trigger"
               aria-expanded="false"
               aria-controls="forgot-password-panel"
-              class="text-xs font-semibold text-indigo-600 dark:text-indigo-400 hover:text-indigo-500 hover:underline"
+              class="text-xs font-semibold text-brand hover:text-indigo-500 hover:underline"
             >
               Forgot password?
             </button>
@@ -713,7 +715,7 @@ export function renderLoginPage() {
               <span data-toggle-password-text>Show</span>
             </button>
           </div>
-          <div id="signin-password-error" class="error-msg items-center gap-1.5 text-xs font-semibold text-rose-600 dark:text-rose-400 mt-0.5">
+          <div id="signin-password-error" class="error-msg items-center gap-1.5 text-xs font-semibold text-danger mt-0.5">
             <span role="img" aria-label="Error">&#9888;</span>
             <span>Please enter your password to sign in.</span>
           </div>
@@ -721,7 +723,7 @@ export function renderLoginPage() {
 
         <div id="forgot-password-panel" hidden class="rounded-xl border border-indigo-500/25 bg-indigo-500/[0.06] p-3.5 text-xs text-muted-foreground leading-relaxed">
           <p class="font-bold text-foreground mb-0.5">Need a password reset?</p>
-          <p>Reset emails connect directly to your auth provider in production—or <a href="./contact.html" class="font-semibold text-indigo-600 dark:text-indigo-400 hover:underline">contact support</a> for immediate help.</p>
+          <p>Reset emails connect directly to your auth provider in production—or <a href="./contact.html" class="font-semibold text-brand hover:underline">contact support</a> for immediate help.</p>
         </div>
 
         <div
@@ -745,7 +747,7 @@ export function renderLoginPage() {
 
       <div class="mt-6 pt-5 border-t border-slate-200/80 dark:border-white/10 flex items-center justify-between gap-3 text-sm">
         <span class="text-muted-foreground">New here?</span>
-        <a href="./signup.html" class="font-bold text-indigo-600 dark:text-indigo-400 hover:text-indigo-500 hover:underline">
+        <a href="./signup.html" class="font-bold text-brand hover:text-indigo-500 hover:underline">
           Create a free account &rarr;
         </a>
       </div>
@@ -768,7 +770,7 @@ export function renderSignupPage() {
   const formColumnHtml = `
     <div class="${CARD_SURFACE_CLASSES}">
       <div class="mb-5">
-        <span class="inline-block text-[11px] font-extrabold uppercase tracking-widest text-emerald-600 dark:text-emerald-400 font-display mb-1">Free Student &amp; Parent Access</span>
+        <span class="inline-block text-[11px] font-extrabold uppercase tracking-widest text-success font-display mb-1">Free Student &amp; Parent Access</span>
         <h1 id="main-heading" tabindex="-1" class="text-2xl sm:text-[1.85rem] font-black font-display tracking-tight text-foreground leading-tight">
           Create your free account
         </h1>
@@ -839,7 +841,7 @@ export function renderSignupPage() {
             placeholder="Student full name"
             class="${INPUT_SURFACE_CLASSES}"
           />
-          <div id="signup-name-error" class="error-msg items-center gap-1.5 text-xs font-semibold text-rose-600 dark:text-rose-400 mt-0.5">
+          <div id="signup-name-error" class="error-msg items-center gap-1.5 text-xs font-semibold text-danger mt-0.5">
             <span role="img" aria-label="Error">&#9888;</span>
             <span>Please enter your full name.</span>
           </div>
@@ -863,7 +865,7 @@ export function renderSignupPage() {
             placeholder="you@example.com"
             class="${INPUT_SURFACE_CLASSES}"
           />
-          <div id="signup-email-error" class="error-msg items-center gap-1.5 text-xs font-semibold text-rose-600 dark:text-rose-400 mt-0.5">
+          <div id="signup-email-error" class="error-msg items-center gap-1.5 text-xs font-semibold text-danger mt-0.5">
             <span role="img" aria-label="Error">&#9888;</span>
             <span>Enter a valid email address (for example, you@example.com).</span>
           </div>
@@ -902,7 +904,7 @@ export function renderSignupPage() {
               <span data-toggle-password-text>Show</span>
             </button>
           </div>
-          <div id="signup-password-error" class="error-msg items-center gap-1.5 text-xs font-semibold text-rose-600 dark:text-rose-400 mt-0.5">
+          <div id="signup-password-error" class="error-msg items-center gap-1.5 text-xs font-semibold text-danger mt-0.5">
             <span role="img" aria-label="Error">&#9888;</span>
             <span>Include 8+ characters, uppercase &amp; lowercase letters, and a number.</span>
           </div>
@@ -933,7 +935,7 @@ export function renderSignupPage() {
 
       <div class="mt-5 pt-4 border-t border-slate-200/80 dark:border-white/10 flex items-center justify-between gap-3 text-sm">
         <span class="text-muted-foreground">Already have an account?</span>
-        <a href="./login.html" class="font-bold text-indigo-600 dark:text-indigo-400 hover:text-indigo-500 hover:underline">
+        <a href="./login.html" class="font-bold text-brand hover:text-indigo-500 hover:underline">
           Sign in &rarr;
         </a>
       </div>

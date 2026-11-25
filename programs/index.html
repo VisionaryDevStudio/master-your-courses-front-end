@@ -57,6 +57,18 @@
             muted: {
               DEFAULT: "hsl(var(--muted) / <alpha-value>)",
               foreground: "hsl(var(--muted-foreground) / <alpha-value>)"
+            },
+            // Role colors (see COLORS.md). Each switches automatically between light and dark mode.
+            brand: "rgb(var(--color-brand) / <alpha-value>)",
+            accent: "rgb(var(--color-accent) / <alpha-value>)",
+            success: "rgb(var(--color-success) / <alpha-value>)",
+            rating: "rgb(var(--color-rating) / <alpha-value>)",
+            danger: "rgb(var(--color-danger) / <alpha-value>)",
+            // Dark surfaces, deepest to raised
+            navy: {
+              950: "#060b17",
+              900: "#0b1222",
+              800: "#121b30"
             }
           }
         }
@@ -74,6 +86,22 @@
       --surface-mist: 214 38% 93%;
       --surface-indigo: 235 42% 93%;
       --surface-warm: 32 30% 94%;
+    }
+    /* Role colors: light mode (RGB channels) */
+    :root {
+      --color-brand: 79 70 229; /* indigo-600 */
+      --color-accent: 124 58 237; /* violet-600 */
+      --color-success: 4 120 87; /* emerald-700, AA on white */
+      --color-rating: 245 158 11; /* amber-500 */
+      --color-danger: 225 29 72; /* rose-600 */
+    }
+    /* Role colors: dark mode */
+    .dark {
+      --color-brand: 129 140 248; /* indigo-400 */
+      --color-accent: 167 139 250; /* violet-400 */
+      --color-success: 52 211 153; /* emerald-400 */
+      --color-rating: 251 191 36; /* amber-400 */
+      --color-danger: 251 113 133; /* rose-400 */
     }
     .dark {
       --background: 222.2 84% 4.9%;
@@ -222,7 +250,7 @@
     }
     .dark .mega-item-card:hover {
       border-color: rgb(129 140 248 / 0.45);
-      background: #121d38;
+      background: #121b30;
       box-shadow: 0 8px 20px -6px rgb(0 0 0 / 0.5);
     }
     .mega-callout-banner {
@@ -264,7 +292,7 @@
     }
     .dark .mega-list-link:hover,
     .dark .mega-list-link:focus-visible {
-      background: #121d38;
+      background: #121b30;
       border-color: rgb(129 140 248 / 0.45);
       color: #818cf8;
     }
@@ -961,7 +989,7 @@
                       <p class="text-base font-bold font-display tracking-tight text-foreground leading-snug">AP Courses &amp; Exam Prep</p>
                       <p class="text-xs text-muted-foreground mt-0.5"><span class="phase-only-1">1-on-1 Mentorship &amp; Live Group Cohorts across 15 APs (plus On-Demand Practice for AP Biology).</span><span data-phase="2">Available via 1-on-1 Mentorship, Live Group Cohorts, and On-Demand Practice Courses.</span></p>
                     </div>
-                    <a href="../programs/ap-prep.html" class="text-[13px] font-bold text-indigo-600 dark:text-indigo-400 hover:underline shrink-0 whitespace-nowrap">AP Prep Overview &rarr;</a>
+                    <a href="../programs/ap-prep.html" class="text-[13px] font-bold text-brand hover:underline shrink-0 whitespace-nowrap">AP Prep Overview &rarr;</a>
                   </div>
                   <div class="grid grid-cols-3 gap-2.5 lg:gap-4 text-xs xl:text-[13px]">
                     <div>
@@ -1011,7 +1039,7 @@
                       <p class="text-base font-bold font-display tracking-tight text-foreground leading-snug">Digital SAT, PSAT / National Merit &amp; ACT Prep</p>
                       <p class="text-xs text-muted-foreground mt-0.5">Choose your exam to compare 1-on-1 Mentorship, Live Group Cohorts, and Practice Courses.</p>
                     </div>
-                    <a href="../programs/sat-act-prep.html" class="text-[13px] font-bold text-indigo-600 dark:text-indigo-400 hover:underline shrink-0 whitespace-nowrap">SAT vs. ACT Overview &rarr;</a>
+                    <a href="../programs/sat-act-prep.html" class="text-[13px] font-bold text-brand hover:underline shrink-0 whitespace-nowrap">SAT vs. ACT Overview &rarr;</a>
                   </div>
                   <div class="space-y-2">
                     <a href="../programs/sat-prep.html" class="mega-item-card group/card px-3.5 py-2.5 rounded-xl flex items-center justify-between gap-4">
@@ -1068,7 +1096,7 @@
                       <p class="text-base font-bold font-display tracking-tight text-foreground leading-snug">Math, Science &amp; Computing Olympiads</p>
                       <p class="text-xs text-muted-foreground mt-0.5">First-principles problem-solving and proof training across 12 national contests.</p>
                     </div>
-                    <a href="../programs/competition-prep.html" class="text-[13px] font-bold text-indigo-600 dark:text-indigo-400 hover:underline shrink-0 whitespace-nowrap">Competition Overview &rarr;</a>
+                    <a href="../programs/competition-prep.html" class="text-[13px] font-bold text-brand hover:underline shrink-0 whitespace-nowrap">Competition Overview &rarr;</a>
                   </div>
                   <div class="grid grid-cols-2 gap-3 lg:gap-5 text-xs xl:text-[13px]">
                     <div>
@@ -1103,7 +1131,7 @@
                       <p class="text-base font-bold font-display tracking-tight text-foreground leading-snug">MCAT &amp; DAT Pre-Health Prep</p>
                       <p class="text-xs text-muted-foreground mt-0.5">Choose your exam to compare 1-on-1 Mentorship, Live Group Cohorts, and Practice Courses.</p>
                     </div>
-                    <a href="../programs/mcat-dat-prep.html" class="text-[13px] font-bold text-indigo-600 dark:text-indigo-400 hover:underline shrink-0 whitespace-nowrap">Pre-Health Overview &rarr;</a>
+                    <a href="../programs/mcat-dat-prep.html" class="text-[13px] font-bold text-brand hover:underline shrink-0 whitespace-nowrap">Pre-Health Overview &rarr;</a>
                   </div>
                   <div class="space-y-2.5">
                     <a href="../programs/mcat-prep.html" class="mega-item-card group/card px-4 py-3 rounded-xl flex items-center justify-between gap-4">
@@ -1150,7 +1178,7 @@
                       <p class="text-base font-bold font-display tracking-tight text-foreground leading-snug">Syllabus-Matched &amp; IB Diploma Tutoring</p>
                       <p class="text-xs text-muted-foreground mt-0.5">Private 1-on-1 mentorship tailored to your exact school, IB, or university syllabus.</p>
                     </div>
-                    <a href="../programs/course-tutoring.html" class="text-[13px] font-bold text-indigo-600 dark:text-indigo-400 hover:underline shrink-0 whitespace-nowrap">Tutoring Overview &rarr;</a>
+                    <a href="../programs/course-tutoring.html" class="text-[13px] font-bold text-brand hover:underline shrink-0 whitespace-nowrap">Tutoring Overview &rarr;</a>
                   </div>
                   <div class="space-y-2">
                     <a href="../programs/high-school-tutoring.html" class="mega-item-card group/card px-3.5 py-2.5 rounded-xl flex items-center justify-between gap-4">
@@ -1207,7 +1235,7 @@
                       <p class="text-base font-bold font-display tracking-tight text-foreground leading-snug">STEM Research &amp; Selective Admissions Advising</p>
                       <p class="text-xs text-muted-foreground mt-0.5">1-on-1 mentorship with PhD researchers, MD/DMD faculty, and senior admissions advisors.</p>
                     </div>
-                    <a href="../programs/research-admissions.html" class="text-[13px] font-bold text-indigo-600 dark:text-indigo-400 hover:underline shrink-0 whitespace-nowrap">Research &amp; Admissions &rarr;</a>
+                    <a href="../programs/research-admissions.html" class="text-[13px] font-bold text-brand hover:underline shrink-0 whitespace-nowrap">Research &amp; Admissions &rarr;</a>
                   </div>
                   <div class="grid grid-cols-2 gap-3.5">
                     <div class="flex flex-col">
@@ -1297,7 +1325,7 @@
                     <p class="text-base font-bold font-display tracking-tight text-foreground leading-snug">Free AP Exam Resources &amp; Tools</p>
                     <p class="text-xs text-muted-foreground mt-0.5">Practice questions, readiness diagnostics, past FRQ walkthroughs, score calculators, and study guides.</p>
                   </div>
-                  <a href="../resources/index.html" class="text-[13px] font-bold text-indigo-600 dark:text-indigo-400 hover:underline shrink-0 whitespace-nowrap">View All Resources &rarr;</a>
+                  <a href="../resources/index.html" class="text-[13px] font-bold text-brand hover:underline shrink-0 whitespace-nowrap">View All Resources &rarr;</a>
                 </div>
 
                 <div class="resources-p1-bento-grid">
@@ -1305,7 +1333,7 @@
                   <div class="resources-p1-bento-col">
                     <div class="flex items-center gap-1.5 px-1 pb-0.5">
                       <span aria-hidden="true" class="w-1.5 h-1.5 rounded-full bg-indigo-500"></span>
-                      <p class="text-[11px] font-extrabold uppercase tracking-wider text-indigo-600 dark:text-indigo-400 font-display">Practice &amp; Past Exams</p>
+                      <p class="text-[11px] font-extrabold uppercase tracking-wider text-brand font-display">Practice &amp; Past Exams</p>
                     </div>
                     <a href="../practice/ap-practice-questions.html" class="mega-item-card group/card p-3.5 rounded-xl flex flex-col justify-between">
                       <div>
@@ -1339,8 +1367,8 @@
                   <!-- Col 2: Calculators & Planners -->
                   <div class="resources-p1-bento-col">
                     <div class="flex items-center gap-1.5 px-1 pb-0.5">
-                      <span aria-hidden="true" class="w-1.5 h-1.5 rounded-full bg-purple-500"></span>
-                      <p class="text-[11px] font-extrabold uppercase tracking-wider text-purple-600 dark:text-purple-400 font-display">Calculators &amp; Planners</p>
+                      <span aria-hidden="true" class="w-1.5 h-1.5 rounded-full bg-violet-500"></span>
+                      <p class="text-[11px] font-extrabold uppercase tracking-wider text-accent font-display">Calculators &amp; Planners</p>
                     </div>
                     <a href="../tools/ap-score-calculators.html" class="mega-item-card group/card p-3.5 rounded-xl flex flex-col justify-between">
                       <div>
@@ -1375,7 +1403,7 @@
                   <div class="resources-p1-bento-col">
                     <div class="flex items-center gap-1.5 px-1 pb-0.5">
                       <span aria-hidden="true" class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
-                      <p class="text-[11px] font-extrabold uppercase tracking-wider text-emerald-600 dark:text-emerald-400 font-display">Guides, Videos &amp; Live Review</p>
+                      <p class="text-[11px] font-extrabold uppercase tracking-wider text-success font-display">Guides, Videos &amp; Live Review</p>
                     </div>
                     <a href="../guides/ap-study-guides.html" class="mega-item-card group/card p-3.5 rounded-xl flex flex-col justify-between">
                       <div>
@@ -1466,7 +1494,7 @@
                         <p class="text-base font-bold font-display tracking-tight text-foreground leading-snug">Practice Questions<span class="phase-only-1"> &amp; Quizzes</span><span data-phase="2"> &amp; Flashcards</span></p>
                         <p class="text-xs text-muted-foreground mt-0.5"><span class="phase-only-1">Free AP unit quizzes and worked FRQ problems with step-by-step explanations.</span><span data-phase="2">Free topic quizzes, flashcards, and worked problems with step-by-step explanations.</span></p>
                       </div>
-                      <a href="../practice/index.html" class="text-[13px] font-bold text-indigo-600 dark:text-indigo-400 hover:underline shrink-0 whitespace-nowrap">View All Practice &rarr;</a>
+                      <a href="../practice/index.html" class="text-[13px] font-bold text-brand hover:underline shrink-0 whitespace-nowrap">View All Practice &rarr;</a>
                     </div>
                     <div class="grid grid-cols-2 gap-3 resource-grid-p1-one">
                       <a href="../practice/ap-practice-questions.html" class="mega-item-card group/card p-4 rounded-xl">
@@ -1514,7 +1542,7 @@
                         <p class="text-base font-bold font-display tracking-tight text-foreground leading-snug">Free Diagnostic Practice Tests</p>
                         <p class="text-xs text-muted-foreground mt-0.5">See where you stand today and find out which topics will raise your score fastest.</p>
                       </div>
-                      <a href="../mock-exams/index.html" class="text-[13px] font-bold text-indigo-600 dark:text-indigo-400 hover:underline shrink-0 whitespace-nowrap">View All Diagnostics &rarr;</a>
+                      <a href="../mock-exams/index.html" class="text-[13px] font-bold text-brand hover:underline shrink-0 whitespace-nowrap">View All Diagnostics &rarr;</a>
                     </div>
                     <div class="grid grid-cols-3 gap-3 resource-grid-p1-one">
                       <a href="../mock-exams/digital-sat-diagnostic.html" data-phase="2" class="mega-item-card group/card p-4 rounded-xl flex flex-col justify-between">
@@ -1570,7 +1598,7 @@
                         <p class="text-base font-bold font-display tracking-tight text-foreground leading-snug">Past Exam &amp; FRQ Solutions</p>
                         <p class="text-xs text-muted-foreground mt-0.5">Clear, step-by-step written and video walkthroughs for official past exams.</p>
                       </div>
-                      <a href="../solutions/index.html" class="text-[13px] font-bold text-indigo-600 dark:text-indigo-400 hover:underline shrink-0 whitespace-nowrap">View All Solutions &rarr;</a>
+                      <a href="../solutions/index.html" class="text-[13px] font-bold text-brand hover:underline shrink-0 whitespace-nowrap">View All Solutions &rarr;</a>
                     </div>
                     <div class="grid grid-cols-2 gap-3">
                       <a href="../solutions/ap-frq-solutions.html" class="mega-item-card group/card p-4 rounded-xl resource-span-p1-full">
@@ -1618,7 +1646,7 @@
                         <p class="text-base font-bold font-display tracking-tight text-foreground leading-snug">Score Calculators &amp; Study Planners</p>
                         <p class="text-xs text-muted-foreground mt-0.5">Estimate your exam score, calculate weighted GPA, or map out a weekly study schedule.</p>
                       </div>
-                      <a href="../tools/index.html" class="text-[13px] font-bold text-indigo-600 dark:text-indigo-400 hover:underline shrink-0 whitespace-nowrap">View All Tools &rarr;</a>
+                      <a href="../tools/index.html" class="text-[13px] font-bold text-brand hover:underline shrink-0 whitespace-nowrap">View All Tools &rarr;</a>
                     </div>
                     <div class="grid grid-cols-2 gap-3">
                       <a href="../tools/ap-score-calculators.html" class="mega-item-card group/card p-4 rounded-xl">
@@ -1666,7 +1694,7 @@
                         <p class="text-base font-bold font-display tracking-tight text-foreground leading-snug">Study Guides, Videos &amp; Free Workshops</p>
                         <p class="text-xs text-muted-foreground mt-0.5">Printable formula sheets, concept videos, and seasonal live review sessions.</p>
                       </div>
-                      <a href="../guides/index.html" class="text-[13px] font-bold text-indigo-600 dark:text-indigo-400 hover:underline shrink-0 whitespace-nowrap">View All Guides &rarr;</a>
+                      <a href="../guides/index.html" class="text-[13px] font-bold text-brand hover:underline shrink-0 whitespace-nowrap">View All Guides &rarr;</a>
                     </div>
                     <div class="grid grid-cols-3 gap-3">
                       <a href="../guides/ap-study-guides.html" class="mega-item-card group/card p-4 rounded-xl">
@@ -1728,7 +1756,7 @@
                         <p class="text-base font-bold font-display tracking-tight text-foreground leading-snug">College Admissions, Scholarships &amp; Summer Programs</p>
                         <p class="text-xs text-muted-foreground mt-0.5">Guides for parents and students planning competitive STEM applications, summer research, and merit aid.</p>
                       </div>
-                      <a href="../guides/college-and-scholarships.html" class="text-[13px] font-bold text-indigo-600 dark:text-indigo-400 hover:underline shrink-0 whitespace-nowrap">All College Guides &rarr;</a>
+                      <a href="../guides/college-and-scholarships.html" class="text-[13px] font-bold text-brand hover:underline shrink-0 whitespace-nowrap">All College Guides &rarr;</a>
                     </div>
                     <div class="grid grid-cols-2 gap-3">
                       <a href="../guides/stem-summer-programs.html" class="mega-item-card group/card p-4 rounded-xl">
@@ -1833,7 +1861,7 @@
           <ul id="mobile-nav-menu" class="mobile-nav-popover" popover="auto">
             <li class="px-3 pt-2 pb-1 flex items-center justify-between">
               <span class="text-[10px] font-extrabold uppercase tracking-widest text-muted-foreground font-display">Programs</span>
-              <a href="../programs/index.html" aria-current="page" class="text-[11px] font-bold text-indigo-600 dark:text-indigo-400">View All &rarr;</a>
+              <a href="../programs/index.html" aria-current="page" class="text-[11px] font-bold text-brand">View All &rarr;</a>
             </li>
             <li>
               <button type="button" class="mobile-submenu-trigger w-full flex items-center justify-between px-3 py-2 rounded-xl hover:bg-muted transition-colors text-left" aria-expanded="false" aria-controls="mobile-sub-ap">
@@ -1841,7 +1869,7 @@
                 <svg aria-hidden="true" class="lucide mobile-submenu-chevron w-4 h-4 text-muted-foreground transition-transform" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg>
               </button>
               <ul id="mobile-sub-ap" hidden class="pl-3 pr-1 py-1 space-y-1 border-l-2 border-indigo-500/30 ml-3 my-1 text-xs">
-                <li><a href="../programs/ap-prep.html" class="block px-2.5 py-1.5 rounded-lg font-bold text-indigo-600 dark:text-indigo-400 hover:bg-muted">AP Prep Overview &rarr;</a></li>
+                <li><a href="../programs/ap-prep.html" class="block px-2.5 py-1.5 rounded-lg font-bold text-brand hover:bg-muted">AP Prep Overview &rarr;</a></li>
                 <li><a href="../programs/ap-biology.html" class="block px-2.5 py-1 rounded-lg text-foreground hover:bg-muted">AP Biology</a></li>
                 <li><a href="../programs/ap-chemistry.html" class="block px-2.5 py-1 rounded-lg text-foreground hover:bg-muted">AP Chemistry</a></li>
                 <li><a href="../programs/ap-physics-1.html" class="block px-2.5 py-1 rounded-lg text-foreground hover:bg-muted">AP Physics 1</a></li>
@@ -1872,7 +1900,7 @@
                 <svg aria-hidden="true" class="lucide mobile-submenu-chevron w-4 h-4 text-muted-foreground transition-transform" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg>
               </button>
               <ul id="mobile-sub-sat" hidden class="pl-3 pr-1 py-1 space-y-1 border-l-2 border-indigo-500/30 ml-3 my-1 text-xs">
-                <li><a href="../programs/sat-act-prep.html" class="block px-2.5 py-1.5 rounded-lg font-bold text-indigo-600 dark:text-indigo-400 hover:bg-muted">SAT vs. ACT Overview &rarr;</a></li>
+                <li><a href="../programs/sat-act-prep.html" class="block px-2.5 py-1.5 rounded-lg font-bold text-brand hover:bg-muted">SAT vs. ACT Overview &rarr;</a></li>
                 <li><a href="../programs/sat-prep.html" class="block px-2.5 py-1 rounded-lg text-foreground hover:bg-muted">Digital SAT Prep</a></li>
                 <li><a href="../programs/act-prep.html" class="block px-2.5 py-1 rounded-lg text-foreground hover:bg-muted">ACT Prep</a></li>
                 <li><a href="../programs/psat-national-merit.html" class="block px-2.5 py-1 rounded-lg text-foreground hover:bg-muted">PSAT / National Merit Prep</a></li>
@@ -1884,7 +1912,7 @@
                 <svg aria-hidden="true" class="lucide mobile-submenu-chevron w-4 h-4 text-muted-foreground transition-transform" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg>
               </button>
               <ul id="mobile-sub-comp" hidden class="pl-3 pr-1 py-1 space-y-1 border-l-2 border-indigo-500/30 ml-3 my-1 text-xs">
-                <li><a href="../programs/competition-prep.html" class="block px-2.5 py-1.5 rounded-lg font-bold text-indigo-600 dark:text-indigo-400 hover:bg-muted">Competition Overview &rarr;</a></li>
+                <li><a href="../programs/competition-prep.html" class="block px-2.5 py-1.5 rounded-lg font-bold text-brand hover:bg-muted">Competition Overview &rarr;</a></li>
                 <li><a href="../programs/amc-8.html" class="block px-2.5 py-1 rounded-lg text-foreground hover:bg-muted">AMC 8 Prep</a></li>
                 <li><a href="../programs/mathcounts.html" class="block px-2.5 py-1 rounded-lg text-foreground hover:bg-muted">MATHCOUNTS Prep</a></li>
                 <li><a href="../programs/amc-10.html" class="block px-2.5 py-1 rounded-lg text-foreground hover:bg-muted">AMC 10 Prep</a></li>
@@ -1905,7 +1933,7 @@
                 <svg aria-hidden="true" class="lucide mobile-submenu-chevron w-4 h-4 text-muted-foreground transition-transform" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg>
               </button>
               <ul id="mobile-sub-mcat" hidden class="pl-3 pr-1 py-1 space-y-1 border-l-2 border-indigo-500/30 ml-3 my-1 text-xs">
-                <li><a href="../programs/mcat-dat-prep.html" class="block px-2.5 py-1.5 rounded-lg font-bold text-indigo-600 dark:text-indigo-400 hover:bg-muted">Pre-Health Overview &rarr;</a></li>
+                <li><a href="../programs/mcat-dat-prep.html" class="block px-2.5 py-1.5 rounded-lg font-bold text-brand hover:bg-muted">Pre-Health Overview &rarr;</a></li>
                 <li><a href="../programs/mcat-prep.html" class="block px-2.5 py-1 rounded-lg text-foreground hover:bg-muted">MCAT Prep</a></li>
                 <li><a href="../programs/dat-prep.html" class="block px-2.5 py-1 rounded-lg text-foreground hover:bg-muted">DAT Prep (Dental)</a></li>
               </ul>
@@ -1916,7 +1944,7 @@
                 <svg aria-hidden="true" class="lucide mobile-submenu-chevron w-4 h-4 text-muted-foreground transition-transform" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg>
               </button>
               <ul id="mobile-sub-tutor" hidden class="pl-3 pr-1 py-1 space-y-1 border-l-2 border-indigo-500/30 ml-3 my-1 text-xs">
-                <li><a href="../programs/course-tutoring.html" class="block px-2.5 py-1.5 rounded-lg font-bold text-indigo-600 dark:text-indigo-400 hover:bg-muted">Course &amp; IB Tutoring Overview &rarr;</a></li>
+                <li><a href="../programs/course-tutoring.html" class="block px-2.5 py-1.5 rounded-lg font-bold text-brand hover:bg-muted">Course &amp; IB Tutoring Overview &rarr;</a></li>
                 <li><a href="../programs/high-school-tutoring.html" class="block px-2.5 py-1 rounded-lg text-foreground hover:bg-muted">High School &amp; Honors Tutoring</a></li>
                 <li><a href="../programs/ib-diploma-prep.html" class="block px-2.5 py-1 rounded-lg text-foreground hover:bg-muted">IB Diploma (HL &amp; SL) Prep</a></li>
                 <li><a href="../programs/university-tutoring.html" class="block px-2.5 py-1 rounded-lg text-foreground hover:bg-muted">University &amp; Pre-Med STEM</a></li>
@@ -1928,7 +1956,7 @@
                 <svg aria-hidden="true" class="lucide mobile-submenu-chevron w-4 h-4 text-muted-foreground transition-transform" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg>
               </button>
               <ul id="mobile-sub-research" hidden class="pl-3 pr-1 py-1 space-y-1 border-l-2 border-indigo-500/30 ml-3 my-1 text-xs">
-                <li><a href="../programs/research-admissions.html" class="block px-2.5 py-1.5 rounded-lg font-bold text-indigo-600 dark:text-indigo-400 hover:bg-muted">Research &amp; Admissions Overview &rarr;</a></li>
+                <li><a href="../programs/research-admissions.html" class="block px-2.5 py-1.5 rounded-lg font-bold text-brand hover:bg-muted">Research &amp; Admissions Overview &rarr;</a></li>
                 <li><a href="../programs/stem-research-mentorship.html" class="block px-2.5 py-1 rounded-lg text-foreground hover:bg-muted">Independent Research &amp; Publication</a></li>
                 <li><a href="../programs/science-fair-isef-mentorship.html" class="block px-2.5 py-1 rounded-lg text-foreground hover:bg-muted">Science Fair, ISEF &amp; Regeneron STS</a></li>
                 <li><a href="../programs/early-admissions-summer-programs.html" class="block px-2.5 py-1 rounded-lg text-foreground hover:bg-muted">Grades 8–11 &amp; Summer Programs</a></li>
@@ -1937,7 +1965,7 @@
               </ul>
             </li>
             <li aria-hidden="true" class="my-1 border-t border-border"></li>
-            <li><a href="../programs/index.html" aria-current="page" class="block px-3 py-1.5 rounded-xl text-xs font-bold text-indigo-600 dark:text-indigo-400 hover:bg-muted transition-colors">Explore All Programs &rarr;</a></li>
+            <li><a href="../programs/index.html" aria-current="page" class="block px-3 py-1.5 rounded-xl text-xs font-bold text-brand hover:bg-muted transition-colors">Explore All Programs &rarr;</a></li>
             <li><a href="../pricing.html" class="block px-3 py-1.5 rounded-xl text-xs font-bold text-foreground hover:bg-muted transition-colors">Plans &amp; Tuition</a></li>
             <li aria-hidden="true" class="my-1 border-t border-border"></li>
             <li>
@@ -1946,7 +1974,7 @@
                 <svg aria-hidden="true" class="lucide mobile-submenu-chevron w-4 h-4 text-muted-foreground transition-transform" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg>
               </button>
               <ul id="mobile-sub-resources" hidden class="pl-3 pr-1 py-1 space-y-1 border-l-2 border-indigo-500/30 ml-3 my-1 text-xs">
-                <li><a href="../resources/index.html" class="block px-2.5 py-1.5 rounded-lg font-bold text-indigo-600 dark:text-indigo-400 hover:bg-muted">All Free Resources &rarr;</a></li>
+                <li><a href="../resources/index.html" class="block px-2.5 py-1.5 rounded-lg font-bold text-brand hover:bg-muted">All Free Resources &rarr;</a></li>
                 <li><a href="../practice/index.html" class="block px-2.5 py-1 rounded-lg text-foreground hover:bg-muted">AP Practice &amp; Quizzes<span data-phase="2"> &amp; Flashcards</span></a></li>
                 <li><a href="../mock-exams/index.html" class="block px-2.5 py-1 rounded-lg text-foreground hover:bg-muted">AP Diagnostic Mock Exams</a></li>
                 <li><a href="../solutions/index.html" class="block px-2.5 py-1 rounded-lg text-foreground hover:bg-muted">Past AP FRQ Solutions</a></li>
@@ -1972,7 +2000,7 @@
             <li><a href="../contact.html" class="block px-3 py-2 rounded-xl text-sm font-bold text-foreground hover:bg-muted transition-colors">Contact Us</a></li>
             <li aria-hidden="true" class="my-1 border-t border-border"></li>
             <li class="flex items-center justify-between gap-2 px-3 py-2.5 rounded-xl bg-muted/50">
-              <a href="../login.html" class="text-sm font-bold text-indigo-600 dark:text-indigo-400 hover:underline">Sign In &rarr;</a>
+              <a href="../login.html" class="text-sm font-bold text-brand hover:underline">Sign In &rarr;</a>
               <a href="../signup.html" class="text-xs font-bold text-muted-foreground hover:text-foreground transition-colors">New? Create Account</a>
             </li>
           </ul>
@@ -2046,7 +2074,7 @@
               <div class="lg:col-span-5 flex items-center justify-between lg:justify-end gap-3 pt-1">
                 <p id="programs-visible-count" class="text-sm font-bold text-muted-foreground" aria-hidden="true">Showing all 47 programs</p>
                 <p id="programs-live-announcer" class="visually-hidden" role="status" aria-live="polite" aria-atomic="true"></p>
-                <button type="button" id="programs-reset-btn" hidden class="text-xs font-bold text-indigo-600 dark:text-indigo-400 hover:underline px-2 py-1">
+                <button type="button" id="programs-reset-btn" hidden class="text-xs font-bold text-brand hover:underline px-2 py-1">
                   Reset filters
                 </button>
               </div>
@@ -2123,11 +2151,11 @@
     <section id="section-ap" data-directory-section="ap" class="scroll-mt-28">
       <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-5 mb-6 border-b border-border">
         <div>
-          <span class="inline-block text-xs font-extrabold uppercase tracking-widest text-indigo-600 dark:text-indigo-400 font-display mb-1.5" data-ap-eyebrow>22 AP Subjects</span>
+          <span class="inline-block text-xs font-extrabold uppercase tracking-widest text-brand font-display mb-1.5" data-ap-eyebrow>22 AP Subjects</span>
           <h2 class="text-2xl sm:text-3xl font-black font-display tracking-tight text-foreground">AP Courses &amp; Exam Prep</h2>
           <p class="text-sm sm:text-base text-muted-foreground mt-1 max-w-2xl">Build deep conceptual mastery for both your school grade all year and a 5 in May.</p>
         </div>
-        <a href="./ap-prep.html" class="shrink-0 text-sm font-bold text-indigo-600 dark:text-indigo-400 hover:underline">AP Prep Overview &rarr;</a>
+        <a href="./ap-prep.html" class="shrink-0 text-sm font-bold text-brand hover:underline">AP Prep Overview &rarr;</a>
       </div>
 
       <ul role="list" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5">
@@ -2145,7 +2173,7 @@
                 <span class="text-xs font-bold text-muted-foreground">Sciences</span>
                 <svg aria-hidden="true" class="lucide w-4 h-4 text-muted-foreground/60 group-hover:text-indigo-500 group-hover:translate-x-0.5 transition-all" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
               </div>
-              <h3 class="text-lg font-black font-display tracking-tight text-foreground group-hover:text-indigo-600 dark:group-hover:text-indigo-400 transition-colors">
+              <h3 class="text-lg font-black font-display tracking-tight text-foreground group-hover:text-brand transition-colors">
                 <a href="./ap-biology.html" class="program-card-primary-link focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 rounded-md">AP Biology</a>
               </h3>
               <p class="text-sm text-muted-foreground mt-2 leading-relaxed">Cellular energetics, genetics, gene expression, ecology, and data-driven FRQs without rote memorization.</p>
@@ -2168,7 +2196,7 @@
                 <span class="text-xs font-bold text-muted-foreground">Sciences</span>
                 <svg aria-hidden="true" class="lucide w-4 h-4 text-muted-foreground/60 group-hover:text-indigo-500 group-hover:translate-x-0.5 transition-all" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
               </div>
-              <h3 class="text-lg font-black font-display tracking-tight text-foreground group-hover:text-indigo-600 dark:group-hover:text-indigo-400 transition-colors">
+              <h3 class="text-lg font-black font-display tracking-tight text-foreground group-hover:text-brand transition-colors">
                 <a href="./ap-chemistry.html" class="program-card-primary-link focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 rounded-md">AP Chemistry</a>
               </h3>
               <p class="text-sm text-muted-foreground mt-2 leading-relaxed">Thermodynamics, kinetics, equilibrium, acids and bases, buffers, and electrochemistry from first principles.</p>
@@ -2191,7 +2219,7 @@
                 <span class="text-xs font-bold text-muted-foreground">Sciences</span>
                 <svg aria-hidden="true" class="lucide w-4 h-4 text-muted-foreground/60 group-hover:text-indigo-500 group-hover:translate-x-0.5 transition-all" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
               </div>
-              <h3 class="text-lg font-black font-display tracking-tight text-foreground group-hover:text-indigo-600 dark:group-hover:text-indigo-400 transition-colors">
+              <h3 class="text-lg font-black font-display tracking-tight text-foreground group-hover:text-brand transition-colors">
                 <a href="./ap-physics-1.html" class="program-card-primary-link focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 rounded-md">AP Physics 1</a>
               </h3>
               <p class="text-sm text-muted-foreground mt-2 leading-relaxed">Algebra-based kinematics, forces, energy, momentum, rotation, oscillations, and fluids.</p>
@@ -2214,7 +2242,7 @@
                 <span class="text-xs font-bold text-muted-foreground">Sciences</span>
                 <svg aria-hidden="true" class="lucide w-4 h-4 text-muted-foreground/60 group-hover:text-indigo-500 group-hover:translate-x-0.5 transition-all" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
               </div>
-              <h3 class="text-lg font-black font-display tracking-tight text-foreground group-hover:text-indigo-600 dark:group-hover:text-indigo-400 transition-colors">
+              <h3 class="text-lg font-black font-display tracking-tight text-foreground group-hover:text-brand transition-colors">
                 <a href="./ap-physics-2.html" class="program-card-primary-link focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 rounded-md">AP Physics 2</a>
               </h3>
               <p class="text-sm text-muted-foreground mt-2 leading-relaxed">Thermodynamics, electric circuits, electromagnetism, geometric optics, waves, and modern physics.</p>
@@ -2237,7 +2265,7 @@
                 <span class="text-xs font-bold text-muted-foreground">Sciences</span>
                 <svg aria-hidden="true" class="lucide w-4 h-4 text-muted-foreground/60 group-hover:text-indigo-500 group-hover:translate-x-0.5 transition-all" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
               </div>
-              <h3 class="text-lg font-black font-display tracking-tight text-foreground group-hover:text-indigo-600 dark:group-hover:text-indigo-400 transition-colors">
+              <h3 class="text-lg font-black font-display tracking-tight text-foreground group-hover:text-brand transition-colors">
                 <a href="./ap-physics-c-mechanics.html" class="program-card-primary-link focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 rounded-md">AP Physics C: Mechanics</a>
               </h3>
               <p class="text-sm text-muted-foreground mt-2 leading-relaxed">Calculus-based motion, differential equations, rotational dynamics, oscillations, and gravitation.</p>
@@ -2260,7 +2288,7 @@
                 <span class="text-xs font-bold text-muted-foreground">Sciences</span>
                 <svg aria-hidden="true" class="lucide w-4 h-4 text-muted-foreground/60 group-hover:text-indigo-500 group-hover:translate-x-0.5 transition-all" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
               </div>
-              <h3 class="text-lg font-black font-display tracking-tight text-foreground group-hover:text-indigo-600 dark:group-hover:text-indigo-400 transition-colors">
+              <h3 class="text-lg font-black font-display tracking-tight text-foreground group-hover:text-brand transition-colors">
                 <a href="./ap-physics-c-em.html" class="program-card-primary-link focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 rounded-md">AP Physics C: E&amp;M</a>
               </h3>
               <p class="text-sm text-muted-foreground mt-2 leading-relaxed">Gauss’s law, electric potential, RC and RL circuits, magnetic induction, and Maxwell’s equations.</p>
@@ -2283,7 +2311,7 @@
                 <span class="text-xs font-bold text-muted-foreground">Sciences</span>
                 <svg aria-hidden="true" class="lucide w-4 h-4 text-muted-foreground/60 group-hover:text-indigo-500 group-hover:translate-x-0.5 transition-all" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
               </div>
-              <h3 class="text-lg font-black font-display tracking-tight text-foreground group-hover:text-indigo-600 dark:group-hover:text-indigo-400 transition-colors">
+              <h3 class="text-lg font-black font-display tracking-tight text-foreground group-hover:text-brand transition-colors">
                 <a href="./ap-environmental-science.html" class="program-card-primary-link focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 rounded-md">AP Environmental Science</a>
               </h3>
               <p class="text-sm text-muted-foreground mt-2 leading-relaxed">Ecosystems, earth systems, energy calculations, pollution models, and solution-design FRQs.</p>
@@ -2306,7 +2334,7 @@
                 <span class="text-xs font-bold text-muted-foreground">Math &amp; CS</span>
                 <svg aria-hidden="true" class="lucide w-4 h-4 text-muted-foreground/60 group-hover:text-indigo-500 group-hover:translate-x-0.5 transition-all" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
               </div>
-              <h3 class="text-lg font-black font-display tracking-tight text-foreground group-hover:text-indigo-600 dark:group-hover:text-indigo-400 transition-colors">
+              <h3 class="text-lg font-black font-display tracking-tight text-foreground group-hover:text-brand transition-colors">
                 <a href="./ap-precalculus.html" class="program-card-primary-link focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 rounded-md">AP Precalculus</a>
               </h3>
               <p class="text-sm text-muted-foreground mt-2 leading-relaxed">Polynomial, rational, exponential, logarithmic, trigonometric, and polar function modeling.</p>
@@ -2329,7 +2357,7 @@
                 <span class="text-xs font-bold text-muted-foreground">Math &amp; CS</span>
                 <svg aria-hidden="true" class="lucide w-4 h-4 text-muted-foreground/60 group-hover:text-indigo-500 group-hover:translate-x-0.5 transition-all" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
               </div>
-              <h3 class="text-lg font-black font-display tracking-tight text-foreground group-hover:text-indigo-600 dark:group-hover:text-indigo-400 transition-colors">
+              <h3 class="text-lg font-black font-display tracking-tight text-foreground group-hover:text-brand transition-colors">
                 <a href="./ap-calculus-ab.html" class="program-card-primary-link focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 rounded-md">AP Calculus AB</a>
               </h3>
               <p class="text-sm text-muted-foreground mt-2 leading-relaxed">Limits, derivatives, optimization, accumulation integrals, and differential equations.</p>
@@ -2352,7 +2380,7 @@
                 <span class="text-xs font-bold text-muted-foreground">Math &amp; CS</span>
                 <svg aria-hidden="true" class="lucide w-4 h-4 text-muted-foreground/60 group-hover:text-indigo-500 group-hover:translate-x-0.5 transition-all" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
               </div>
-              <h3 class="text-lg font-black font-display tracking-tight text-foreground group-hover:text-indigo-600 dark:group-hover:text-indigo-400 transition-colors">
+              <h3 class="text-lg font-black font-display tracking-tight text-foreground group-hover:text-brand transition-colors">
                 <a href="./ap-calculus-bc.html" class="program-card-primary-link focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 rounded-md">AP Calculus BC</a>
               </h3>
               <p class="text-sm text-muted-foreground mt-2 leading-relaxed">Integration techniques, parametric, polar, and vector calculus, Euler’s method, and Taylor series.</p>
@@ -2375,7 +2403,7 @@
                 <span class="text-xs font-bold text-muted-foreground">Math &amp; CS</span>
                 <svg aria-hidden="true" class="lucide w-4 h-4 text-muted-foreground/60 group-hover:text-indigo-500 group-hover:translate-x-0.5 transition-all" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
               </div>
-              <h3 class="text-lg font-black font-display tracking-tight text-foreground group-hover:text-indigo-600 dark:group-hover:text-indigo-400 transition-colors">
+              <h3 class="text-lg font-black font-display tracking-tight text-foreground group-hover:text-brand transition-colors">
                 <a href="./ap-statistics.html" class="program-card-primary-link focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 rounded-md">AP Statistics</a>
               </h3>
               <p class="text-sm text-muted-foreground mt-2 leading-relaxed">Probability distributions, experimental design, confidence intervals, hypothesis tests, and FRQ 6.</p>
@@ -2398,7 +2426,7 @@
                 <span class="text-xs font-bold text-muted-foreground">Math &amp; CS</span>
                 <svg aria-hidden="true" class="lucide w-4 h-4 text-muted-foreground/60 group-hover:text-indigo-500 group-hover:translate-x-0.5 transition-all" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
               </div>
-              <h3 class="text-lg font-black font-display tracking-tight text-foreground group-hover:text-indigo-600 dark:group-hover:text-indigo-400 transition-colors">
+              <h3 class="text-lg font-black font-display tracking-tight text-foreground group-hover:text-brand transition-colors">
                 <a href="./ap-computer-science-a.html" class="program-card-primary-link focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 rounded-md">AP Computer Science A</a>
               </h3>
               <p class="text-sm text-muted-foreground mt-2 leading-relaxed">Object-oriented Java programming across classes, arrays, ArrayLists, 2D arrays, inheritance, and recursion.</p>
@@ -2421,7 +2449,7 @@
                 <span class="text-xs font-bold text-muted-foreground">Math &amp; CS</span>
                 <svg aria-hidden="true" class="lucide w-4 h-4 text-muted-foreground/60 group-hover:text-indigo-500 group-hover:translate-x-0.5 transition-all" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
               </div>
-              <h3 class="text-lg font-black font-display tracking-tight text-foreground group-hover:text-indigo-600 dark:group-hover:text-indigo-400 transition-colors">
+              <h3 class="text-lg font-black font-display tracking-tight text-foreground group-hover:text-brand transition-colors">
                 <a href="./ap-computer-science-principles.html" class="program-card-primary-link focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 rounded-md">AP CS Principles</a>
               </h3>
               <p class="text-sm text-muted-foreground mt-2 leading-relaxed">Algorithmic logic, pseudocode tracing, data systems, networks, and the Create Performance Task.</p>
@@ -2444,7 +2472,7 @@
                 <span class="text-xs font-bold text-muted-foreground">Econ, English &amp; History</span>
                 <svg aria-hidden="true" class="lucide w-4 h-4 text-muted-foreground/60 group-hover:text-indigo-500 group-hover:translate-x-0.5 transition-all" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
               </div>
-              <h3 class="text-lg font-black font-display tracking-tight text-foreground group-hover:text-indigo-600 dark:group-hover:text-indigo-400 transition-colors">
+              <h3 class="text-lg font-black font-display tracking-tight text-foreground group-hover:text-brand transition-colors">
                 <a href="./ap-microeconomics.html" class="program-card-primary-link focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 rounded-md">AP Microeconomics</a>
               </h3>
               <p class="text-sm text-muted-foreground mt-2 leading-relaxed">Supply and demand elasticity, cost curves, market structures, game theory, and factor markets.</p>
@@ -2467,7 +2495,7 @@
                 <span class="text-xs font-bold text-muted-foreground">Econ, English &amp; History</span>
                 <svg aria-hidden="true" class="lucide w-4 h-4 text-muted-foreground/60 group-hover:text-indigo-500 group-hover:translate-x-0.5 transition-all" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
               </div>
-              <h3 class="text-lg font-black font-display tracking-tight text-foreground group-hover:text-indigo-600 dark:group-hover:text-indigo-400 transition-colors">
+              <h3 class="text-lg font-black font-display tracking-tight text-foreground group-hover:text-brand transition-colors">
                 <a href="./ap-macroeconomics.html" class="program-card-primary-link focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 rounded-md">AP Macroeconomics</a>
               </h3>
               <p class="text-sm text-muted-foreground mt-2 leading-relaxed">AD-AS models, fiscal and monetary policy, reserve banking, Phillips curves, and foreign exchange.</p>
@@ -2490,7 +2518,7 @@
                 <span class="text-xs font-bold text-muted-foreground">Econ, English &amp; History</span>
                 <svg aria-hidden="true" class="lucide w-4 h-4 text-muted-foreground/60 group-hover:text-indigo-500 group-hover:translate-x-0.5 transition-all" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
               </div>
-              <h3 class="text-lg font-black font-display tracking-tight text-foreground group-hover:text-indigo-600 dark:group-hover:text-indigo-400 transition-colors">
+              <h3 class="text-lg font-black font-display tracking-tight text-foreground group-hover:text-brand transition-colors">
                 <a href="./ap-psychology.html" class="program-card-primary-link focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 rounded-md">AP Psychology</a>
               </h3>
               <p class="text-sm text-muted-foreground mt-2 leading-relaxed">Biological bases of behavior, cognition, development, clinical psychology, and research-design FRQs.</p>
@@ -2513,7 +2541,7 @@
                 <span class="text-xs font-bold text-muted-foreground">Econ, English &amp; History</span>
                 <svg aria-hidden="true" class="lucide w-4 h-4 text-muted-foreground/60 group-hover:text-indigo-500 group-hover:translate-x-0.5 transition-all" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
               </div>
-              <h3 class="text-lg font-black font-display tracking-tight text-foreground group-hover:text-indigo-600 dark:group-hover:text-indigo-400 transition-colors">
+              <h3 class="text-lg font-black font-display tracking-tight text-foreground group-hover:text-brand transition-colors">
                 <a href="./ap-english-language.html" class="program-card-primary-link focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 rounded-md">AP English Language</a>
               </h3>
               <p class="text-sm text-muted-foreground mt-2 leading-relaxed">Synthesis, Rhetorical Analysis, and Argument essays paired with close-reading multiple choice.</p>
@@ -2536,7 +2564,7 @@
                 <span class="text-xs font-bold text-muted-foreground">Econ, English &amp; History</span>
                 <svg aria-hidden="true" class="lucide w-4 h-4 text-muted-foreground/60 group-hover:text-indigo-500 group-hover:translate-x-0.5 transition-all" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
               </div>
-              <h3 class="text-lg font-black font-display tracking-tight text-foreground group-hover:text-indigo-600 dark:group-hover:text-indigo-400 transition-colors">
+              <h3 class="text-lg font-black font-display tracking-tight text-foreground group-hover:text-brand transition-colors">
                 <a href="./ap-english-literature.html" class="program-card-primary-link focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 rounded-md">AP English Literature</a>
               </h3>
               <p class="text-sm text-muted-foreground mt-2 leading-relaxed">Analytical essays on poetry, prose fiction, and literary argument under timed exam conditions.</p>
@@ -2559,7 +2587,7 @@
                 <span class="text-xs font-bold text-muted-foreground">Econ, English &amp; History</span>
                 <svg aria-hidden="true" class="lucide w-4 h-4 text-muted-foreground/60 group-hover:text-indigo-500 group-hover:translate-x-0.5 transition-all" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
               </div>
-              <h3 class="text-lg font-black font-display tracking-tight text-foreground group-hover:text-indigo-600 dark:group-hover:text-indigo-400 transition-colors">
+              <h3 class="text-lg font-black font-display tracking-tight text-foreground group-hover:text-brand transition-colors">
                 <a href="./ap-us-history.html" class="program-card-primary-link focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 rounded-md">AP U.S. History</a>
               </h3>
               <p class="text-sm text-muted-foreground mt-2 leading-relaxed">Causal historical reasoning across Periods 1–9 with structured practice on SAQs, DBQs, and LEQs.</p>
@@ -2582,7 +2610,7 @@
                 <span class="text-xs font-bold text-muted-foreground">Econ, English &amp; History</span>
                 <svg aria-hidden="true" class="lucide w-4 h-4 text-muted-foreground/60 group-hover:text-indigo-500 group-hover:translate-x-0.5 transition-all" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
               </div>
-              <h3 class="text-lg font-black font-display tracking-tight text-foreground group-hover:text-indigo-600 dark:group-hover:text-indigo-400 transition-colors">
+              <h3 class="text-lg font-black font-display tracking-tight text-foreground group-hover:text-brand transition-colors">
                 <a href="./ap-world-history.html" class="program-card-primary-link focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 rounded-md">AP World History</a>
               </h3>
               <p class="text-sm text-muted-foreground mt-2 leading-relaxed">Global networks, empires, revolutions, and modern shifts from 1200 CE to the present.</p>
@@ -2605,7 +2633,7 @@
                 <span class="text-xs font-bold text-muted-foreground">Econ, English &amp; History</span>
                 <svg aria-hidden="true" class="lucide w-4 h-4 text-muted-foreground/60 group-hover:text-indigo-500 group-hover:translate-x-0.5 transition-all" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
               </div>
-              <h3 class="text-lg font-black font-display tracking-tight text-foreground group-hover:text-indigo-600 dark:group-hover:text-indigo-400 transition-colors">
+              <h3 class="text-lg font-black font-display tracking-tight text-foreground group-hover:text-brand transition-colors">
                 <a href="./ap-us-government.html" class="program-card-primary-link focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 rounded-md">AP U.S. Government</a>
               </h3>
               <p class="text-sm text-muted-foreground mt-2 leading-relaxed">Foundational documents, required Supreme Court cases, quantitative data analysis, and argument essays.</p>
@@ -2628,7 +2656,7 @@
                 <span class="text-xs font-bold text-muted-foreground">Econ, English &amp; History</span>
                 <svg aria-hidden="true" class="lucide w-4 h-4 text-muted-foreground/60 group-hover:text-indigo-500 group-hover:translate-x-0.5 transition-all" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
               </div>
-              <h3 class="text-lg font-black font-display tracking-tight text-foreground group-hover:text-indigo-600 dark:group-hover:text-indigo-400 transition-colors">
+              <h3 class="text-lg font-black font-display tracking-tight text-foreground group-hover:text-brand transition-colors">
                 <a href="./ap-human-geography.html" class="program-card-primary-link focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 rounded-md">AP Human Geography</a>
               </h3>
               <p class="text-sm text-muted-foreground mt-2 leading-relaxed">Population, culture, political organization, agriculture, and urban spatial models.</p>
@@ -2645,11 +2673,11 @@
     <section id="section-sat-act" data-directory-section="sat-act" data-phase="2" class="scroll-mt-28">
       <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-5 mb-6 border-b border-border">
         <div>
-          <span class="inline-block text-xs font-extrabold uppercase tracking-widest text-indigo-600 dark:text-indigo-400 font-display mb-1.5">3 College Entrance &amp; Merit Exams</span>
+          <span class="inline-block text-xs font-extrabold uppercase tracking-widest text-brand font-display mb-1.5">3 College Entrance &amp; Merit Exams</span>
           <h2 class="text-2xl sm:text-3xl font-black font-display tracking-tight text-foreground">Digital SAT, PSAT &amp; ACT Prep</h2>
           <p class="text-sm sm:text-base text-muted-foreground mt-1 max-w-2xl">Diagnostic-driven preparation across Reading, Writing, Math, and Science to reach top-percentile and National Merit scores.</p>
         </div>
-        <a href="./sat-act-prep.html" class="shrink-0 text-sm font-bold text-indigo-600 dark:text-indigo-400 hover:underline">SAT vs. ACT Overview &rarr;</a>
+        <a href="./sat-act-prep.html" class="shrink-0 text-sm font-bold text-brand hover:underline">SAT vs. ACT Overview &rarr;</a>
       </div>
 
       <ul role="list" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5">
@@ -2667,7 +2695,7 @@
                 <span class="text-xs font-bold text-muted-foreground">Digital SAT</span>
                 <svg aria-hidden="true" class="lucide w-4 h-4 text-muted-foreground/60 group-hover:text-indigo-500 group-hover:translate-x-0.5 transition-all" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
               </div>
-              <h3 class="text-lg font-black font-display tracking-tight text-foreground group-hover:text-indigo-600 dark:group-hover:text-indigo-400 transition-colors">
+              <h3 class="text-lg font-black font-display tracking-tight text-foreground group-hover:text-brand transition-colors">
                 <a href="./sat-prep.html" class="program-card-primary-link focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 rounded-md">Digital SAT Prep</a>
               </h3>
               <p class="text-sm text-muted-foreground mt-2 leading-relaxed">Adaptive Module 1 and Module 2 preparation across Reading &amp; Writing and Desmos Math—engineered for 1500–1580+.</p>
@@ -2690,7 +2718,7 @@
                 <span class="text-xs font-bold text-muted-foreground">ACT</span>
                 <svg aria-hidden="true" class="lucide w-4 h-4 text-muted-foreground/60 group-hover:text-indigo-500 group-hover:translate-x-0.5 transition-all" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
               </div>
-              <h3 class="text-lg font-black font-display tracking-tight text-foreground group-hover:text-indigo-600 dark:group-hover:text-indigo-400 transition-colors">
+              <h3 class="text-lg font-black font-display tracking-tight text-foreground group-hover:text-brand transition-colors">
                 <a href="./act-prep.html" class="program-card-primary-link focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 rounded-md">ACT Prep</a>
               </h3>
               <p class="text-sm text-muted-foreground mt-2 leading-relaxed">Targeted preparation across ACT English, Math, Reading, and Science reasoning with sharp pacing discipline for 34–36 composite targets.</p>
@@ -2713,7 +2741,7 @@
                 <span class="text-xs font-bold text-muted-foreground">National Merit</span>
                 <svg aria-hidden="true" class="lucide w-4 h-4 text-muted-foreground/60 group-hover:text-indigo-500 group-hover:translate-x-0.5 transition-all" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
               </div>
-              <h3 class="text-lg font-black font-display tracking-tight text-foreground group-hover:text-indigo-600 dark:group-hover:text-indigo-400 transition-colors">
+              <h3 class="text-lg font-black font-display tracking-tight text-foreground group-hover:text-brand transition-colors">
                 <a href="./psat-national-merit.html" class="program-card-primary-link focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 rounded-md">PSAT / NMSQT &amp; National Merit Prep</a>
               </h3>
               <p class="text-sm text-muted-foreground mt-2 leading-relaxed">Selection Index optimization across Reading &amp; Writing and Math to clear state Semifinalist cutoffs and unlock merit scholarships.</p>
@@ -2730,11 +2758,11 @@
     <section id="section-competition" data-directory-section="competition" data-phase="2" class="scroll-mt-28">
       <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-5 mb-6 border-b border-border">
         <div>
-          <span class="inline-block text-xs font-extrabold uppercase tracking-widest text-indigo-600 dark:text-indigo-400 font-display mb-1.5">12 Competition Tracks</span>
+          <span class="inline-block text-xs font-extrabold uppercase tracking-widest text-brand font-display mb-1.5">12 Competition Tracks</span>
           <h2 class="text-2xl sm:text-3xl font-black font-display tracking-tight text-foreground">Math, Science &amp; Computing Olympiads</h2>
           <p class="text-sm sm:text-base text-muted-foreground mt-1 max-w-2xl">First-principles problem-solving and proof training for students aiming for national distinction.</p>
         </div>
-        <a href="./competition-prep.html" class="shrink-0 text-sm font-bold text-indigo-600 dark:text-indigo-400 hover:underline">Competition Overview &rarr;</a>
+        <a href="./competition-prep.html" class="shrink-0 text-sm font-bold text-brand hover:underline">Competition Overview &rarr;</a>
       </div>
 
       <ul role="list" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5">
@@ -2752,7 +2780,7 @@
                 <span class="text-xs font-bold text-muted-foreground">Math Contests</span>
                 <svg aria-hidden="true" class="lucide w-4 h-4 text-muted-foreground/60 group-hover:text-indigo-500 group-hover:translate-x-0.5 transition-all" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
               </div>
-              <h3 class="text-lg font-black font-display tracking-tight text-foreground group-hover:text-indigo-600 dark:group-hover:text-indigo-400 transition-colors">
+              <h3 class="text-lg font-black font-display tracking-tight text-foreground group-hover:text-brand transition-colors">
                 <a href="./amc-8.html" class="program-card-primary-link focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 rounded-md">AMC 8 Prep</a>
               </h3>
               <p class="text-sm text-muted-foreground mt-2 leading-relaxed">Counting, number theory, plane geometry, and algebraic speed for the 40-minute MAA AMC 8.</p>
@@ -2775,7 +2803,7 @@
                 <span class="text-xs font-bold text-muted-foreground">Math Contests</span>
                 <svg aria-hidden="true" class="lucide w-4 h-4 text-muted-foreground/60 group-hover:text-indigo-500 group-hover:translate-x-0.5 transition-all" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
               </div>
-              <h3 class="text-lg font-black font-display tracking-tight text-foreground group-hover:text-indigo-600 dark:group-hover:text-indigo-400 transition-colors">
+              <h3 class="text-lg font-black font-display tracking-tight text-foreground group-hover:text-brand transition-colors">
                 <a href="./mathcounts.html" class="program-card-primary-link focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 rounded-md">MATHCOUNTS Prep</a>
               </h3>
               <p class="text-sm text-muted-foreground mt-2 leading-relaxed">Round-specific middle-school coaching across Sprint, Target (with calculator), Team, and Countdown.</p>
@@ -2798,7 +2826,7 @@
                 <span class="text-xs font-bold text-muted-foreground">Math Contests</span>
                 <svg aria-hidden="true" class="lucide w-4 h-4 text-muted-foreground/60 group-hover:text-indigo-500 group-hover:translate-x-0.5 transition-all" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
               </div>
-              <h3 class="text-lg font-black font-display tracking-tight text-foreground group-hover:text-indigo-600 dark:group-hover:text-indigo-400 transition-colors">
+              <h3 class="text-lg font-black font-display tracking-tight text-foreground group-hover:text-brand transition-colors">
                 <a href="./amc-10.html" class="program-card-primary-link focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 rounded-md">AMC 10 Prep</a>
               </h3>
               <p class="text-sm text-muted-foreground mt-2 leading-relaxed">Non-routine algebra, Euclidean geometry, combinatorics, and number theory to qualify for the AIME.</p>
@@ -2821,7 +2849,7 @@
                 <span class="text-xs font-bold text-muted-foreground">Math Contests</span>
                 <svg aria-hidden="true" class="lucide w-4 h-4 text-muted-foreground/60 group-hover:text-indigo-500 group-hover:translate-x-0.5 transition-all" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
               </div>
-              <h3 class="text-lg font-black font-display tracking-tight text-foreground group-hover:text-indigo-600 dark:group-hover:text-indigo-400 transition-colors">
+              <h3 class="text-lg font-black font-display tracking-tight text-foreground group-hover:text-brand transition-colors">
                 <a href="./amc-12.html" class="program-card-primary-link focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 rounded-md">AMC 12 Prep</a>
               </h3>
               <p class="text-sm text-muted-foreground mt-2 leading-relaxed">Complex numbers, trigonometry, logarithms, 3D geometry, and advanced combinatorics for AIME &amp; Honor Roll.</p>
@@ -2844,7 +2872,7 @@
                 <span class="text-xs font-bold text-muted-foreground">Math Contests</span>
                 <svg aria-hidden="true" class="lucide w-4 h-4 text-muted-foreground/60 group-hover:text-indigo-500 group-hover:translate-x-0.5 transition-all" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
               </div>
-              <h3 class="text-lg font-black font-display tracking-tight text-foreground group-hover:text-indigo-600 dark:group-hover:text-indigo-400 transition-colors">
+              <h3 class="text-lg font-black font-display tracking-tight text-foreground group-hover:text-brand transition-colors">
                 <a href="./aime.html" class="program-card-primary-link focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 rounded-md">AIME Prep</a>
               </h3>
               <p class="text-sm text-muted-foreground mt-2 leading-relaxed">Multi-step 3-hour AIME I &amp; II integer problem-solving (000–999) to build a qualifying Olympiad index.</p>
@@ -2867,7 +2895,7 @@
                 <span class="text-xs font-bold text-muted-foreground">Math Contests</span>
                 <svg aria-hidden="true" class="lucide w-4 h-4 text-muted-foreground/60 group-hover:text-indigo-500 group-hover:translate-x-0.5 transition-all" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
               </div>
-              <h3 class="text-lg font-black font-display tracking-tight text-foreground group-hover:text-indigo-600 dark:group-hover:text-indigo-400 transition-colors">
+              <h3 class="text-lg font-black font-display tracking-tight text-foreground group-hover:text-brand transition-colors">
                 <a href="./usamo.html" class="program-card-primary-link focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 rounded-md">USA(J)MO &amp; USAMO Prep</a>
               </h3>
               <p class="text-sm text-muted-foreground mt-2 leading-relaxed">Rigorous two-day, 9-hour Olympiad theorem discovery and 7-point essay proof writing.</p>
@@ -2890,7 +2918,7 @@
                 <span class="text-xs font-bold text-muted-foreground">Math Contests</span>
                 <svg aria-hidden="true" class="lucide w-4 h-4 text-muted-foreground/60 group-hover:text-indigo-500 group-hover:translate-x-0.5 transition-all" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
               </div>
-              <h3 class="text-lg font-black font-display tracking-tight text-foreground group-hover:text-indigo-600 dark:group-hover:text-indigo-400 transition-colors">
+              <h3 class="text-lg font-black font-display tracking-tight text-foreground group-hover:text-brand transition-colors">
                 <a href="./waterloo-cemc-contests.html" class="program-card-primary-link focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 rounded-md">Waterloo / CEMC Contests</a>
               </h3>
               <p class="text-sm text-muted-foreground mt-2 leading-relaxed">Targeted preparation for Gauss, Pascal, Cayley, Fermat, Fryer, Galois, Hypatia, and Euclid contests.</p>
@@ -2913,7 +2941,7 @@
                 <span class="text-xs font-bold text-muted-foreground">Science &amp; CS Olympiads</span>
                 <svg aria-hidden="true" class="lucide w-4 h-4 text-muted-foreground/60 group-hover:text-indigo-500 group-hover:translate-x-0.5 transition-all" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
               </div>
-              <h3 class="text-lg font-black font-display tracking-tight text-foreground group-hover:text-indigo-600 dark:group-hover:text-indigo-400 transition-colors">
+              <h3 class="text-lg font-black font-display tracking-tight text-foreground group-hover:text-brand transition-colors">
                 <a href="./fma-physics.html" class="program-card-primary-link focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 rounded-md">F=ma Physics Exam Prep</a>
               </h3>
               <p class="text-sm text-muted-foreground mt-2 leading-relaxed">75-minute Round 1 classical mechanics speed, conserved quantities, and dimensional shortcuts to qualify for USAPhO.</p>
@@ -2936,7 +2964,7 @@
                 <span class="text-xs font-bold text-muted-foreground">Science &amp; CS Olympiads</span>
                 <svg aria-hidden="true" class="lucide w-4 h-4 text-muted-foreground/60 group-hover:text-indigo-500 group-hover:translate-x-0.5 transition-all" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
               </div>
-              <h3 class="text-lg font-black font-display tracking-tight text-foreground group-hover:text-indigo-600 dark:group-hover:text-indigo-400 transition-colors">
+              <h3 class="text-lg font-black font-display tracking-tight text-foreground group-hover:text-brand transition-colors">
                 <a href="./usapho-physics-olympiad.html" class="program-card-primary-link focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 rounded-md">USAPhO Physics Olympiad</a>
               </h3>
               <p class="text-sm text-muted-foreground mt-2 leading-relaxed">3-hour calculus-based Semifinal derivations across mechanics, E&amp;M, thermodynamics, waves, and relativity.</p>
@@ -2959,7 +2987,7 @@
                 <span class="text-xs font-bold text-muted-foreground">Science &amp; CS Olympiads</span>
                 <svg aria-hidden="true" class="lucide w-4 h-4 text-muted-foreground/60 group-hover:text-indigo-500 group-hover:translate-x-0.5 transition-all" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
               </div>
-              <h3 class="text-lg font-black font-display tracking-tight text-foreground group-hover:text-indigo-600 dark:group-hover:text-indigo-400 transition-colors">
+              <h3 class="text-lg font-black font-display tracking-tight text-foreground group-hover:text-brand transition-colors">
                 <a href="./usnco-chemistry-olympiad.html" class="program-card-primary-link focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 rounded-md">USNCO Chemistry Olympiad</a>
               </h3>
               <p class="text-sm text-muted-foreground mt-2 leading-relaxed">Local and National exam training across physical, organic, inorganic, analytical, and lab chemistry.</p>
@@ -2982,7 +3010,7 @@
                 <span class="text-xs font-bold text-muted-foreground">Science &amp; CS Olympiads</span>
                 <svg aria-hidden="true" class="lucide w-4 h-4 text-muted-foreground/60 group-hover:text-indigo-500 group-hover:translate-x-0.5 transition-all" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
               </div>
-              <h3 class="text-lg font-black font-display tracking-tight text-foreground group-hover:text-indigo-600 dark:group-hover:text-indigo-400 transition-colors">
+              <h3 class="text-lg font-black font-display tracking-tight text-foreground group-hover:text-brand transition-colors">
                 <a href="./usabo-biology-olympiad.html" class="program-card-primary-link focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 rounded-md">USABO Biology Olympiad</a>
               </h3>
               <p class="text-sm text-muted-foreground mt-2 leading-relaxed">University-level physiology, biochemistry, genetics, plant biology, and experimental data analysis.</p>
@@ -3005,7 +3033,7 @@
                 <span class="text-xs font-bold text-muted-foreground">Science &amp; CS Olympiads</span>
                 <svg aria-hidden="true" class="lucide w-4 h-4 text-muted-foreground/60 group-hover:text-indigo-500 group-hover:translate-x-0.5 transition-all" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
               </div>
-              <h3 class="text-lg font-black font-display tracking-tight text-foreground group-hover:text-indigo-600 dark:group-hover:text-indigo-400 transition-colors">
+              <h3 class="text-lg font-black font-display tracking-tight text-foreground group-hover:text-brand transition-colors">
                 <a href="./usaco-computing-olympiad.html" class="program-card-primary-link focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 rounded-md">USACO Computing Olympiad</a>
               </h3>
               <p class="text-sm text-muted-foreground mt-2 leading-relaxed">Algorithmic problem-solving in C++, Java, or Python from Bronze through Silver, Gold, and Platinum.</p>
@@ -3022,11 +3050,11 @@
     <section id="section-mcat-dat" data-directory-section="mcat-dat" data-phase="2" class="scroll-mt-28">
       <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-5 mb-6 border-b border-border">
         <div>
-          <span class="inline-block text-xs font-extrabold uppercase tracking-widest text-indigo-600 dark:text-indigo-400 font-display mb-1.5">Medical &amp; Dental Admissions</span>
+          <span class="inline-block text-xs font-extrabold uppercase tracking-widest text-brand font-display mb-1.5">Medical &amp; Dental Admissions</span>
           <h2 class="text-2xl sm:text-3xl font-black font-display tracking-tight text-foreground">MCAT &amp; DAT Pre-Health Prep</h2>
           <p class="text-sm sm:text-base text-muted-foreground mt-1 max-w-2xl">Concept-first science review, experimental passage dissection, CARS, and Perceptual Ability coaching.</p>
         </div>
-        <a href="./mcat-dat-prep.html" class="shrink-0 text-sm font-bold text-indigo-600 dark:text-indigo-400 hover:underline">Pre-Health Overview &rarr;</a>
+        <a href="./mcat-dat-prep.html" class="shrink-0 text-sm font-bold text-brand hover:underline">Pre-Health Overview &rarr;</a>
       </div>
 
       <ul role="list" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5">
@@ -3044,7 +3072,7 @@
                 <span class="text-xs font-bold text-muted-foreground">Pre-Med</span>
                 <svg aria-hidden="true" class="lucide w-4 h-4 text-muted-foreground/60 group-hover:text-indigo-500 group-hover:translate-x-0.5 transition-all" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
               </div>
-              <h3 class="text-lg font-black font-display tracking-tight text-foreground group-hover:text-indigo-600 dark:group-hover:text-indigo-400 transition-colors">
+              <h3 class="text-lg font-black font-display tracking-tight text-foreground group-hover:text-brand transition-colors">
                 <a href="./mcat-prep.html" class="program-card-primary-link focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 rounded-md">MCAT Prep — Medical College Admission Test</a>
               </h3>
               <p class="text-sm text-muted-foreground mt-2 leading-relaxed">Concept-first science review, experimental passage dissection, and CARS reasoning across Chem/Phys, CARS, Bio/Biochem, and Psych/Soc.</p>
@@ -3067,7 +3095,7 @@
                 <span class="text-xs font-bold text-muted-foreground">Pre-Dental</span>
                 <svg aria-hidden="true" class="lucide w-4 h-4 text-muted-foreground/60 group-hover:text-indigo-500 group-hover:translate-x-0.5 transition-all" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
               </div>
-              <h3 class="text-lg font-black font-display tracking-tight text-foreground group-hover:text-indigo-600 dark:group-hover:text-indigo-400 transition-colors">
+              <h3 class="text-lg font-black font-display tracking-tight text-foreground group-hover:text-brand transition-colors">
                 <a href="./dat-prep.html" class="program-card-primary-link focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 rounded-md">DAT Prep — Dental Admission Test</a>
               </h3>
               <p class="text-sm text-muted-foreground mt-2 leading-relaxed">Survey of Natural Sciences, Perceptual Ability (PAT), Reading Comprehension, and Quantitative Reasoning guided by dental faculty.</p>
@@ -3084,11 +3112,11 @@
     <section id="section-tutoring" data-directory-section="tutoring" data-phase="2" class="scroll-mt-28">
       <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-5 mb-6 border-b border-border">
         <div>
-          <span class="inline-block text-xs font-extrabold uppercase tracking-widest text-indigo-600 dark:text-indigo-400 font-display mb-1.5">High School, IB &amp; University</span>
+          <span class="inline-block text-xs font-extrabold uppercase tracking-widest text-brand font-display mb-1.5">High School, IB &amp; University</span>
           <h2 class="text-2xl sm:text-3xl font-black font-display tracking-tight text-foreground">Course &amp; IB Diploma Tutoring</h2>
           <p class="text-sm sm:text-base text-muted-foreground mt-1 max-w-2xl">Private 1-on-1 mentorship matched directly to your school teacher’s, IB coordinator’s, or university professor’s syllabus.</p>
         </div>
-        <a href="./course-tutoring.html" class="shrink-0 text-sm font-bold text-indigo-600 dark:text-indigo-400 hover:underline">Tutoring Overview &rarr;</a>
+        <a href="./course-tutoring.html" class="shrink-0 text-sm font-bold text-brand hover:underline">Tutoring Overview &rarr;</a>
       </div>
 
       <ul role="list" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5">
@@ -3106,7 +3134,7 @@
                 <span class="text-xs font-bold text-muted-foreground">Grades 8–12</span>
                 <svg aria-hidden="true" class="lucide w-4 h-4 text-muted-foreground/60 group-hover:text-indigo-500 group-hover:translate-x-0.5 transition-all" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
               </div>
-              <h3 class="text-lg font-black font-display tracking-tight text-foreground group-hover:text-indigo-600 dark:group-hover:text-indigo-400 transition-colors">
+              <h3 class="text-lg font-black font-display tracking-tight text-foreground group-hover:text-brand transition-colors">
                 <a href="./high-school-tutoring.html" class="program-card-primary-link focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 rounded-md">High School &amp; Honors Tutoring</a>
               </h3>
               <p class="text-sm text-muted-foreground mt-2 leading-relaxed">Syllabus-matched support across Algebra, Geometry, Precalculus, Biology, Chemistry, Physics, and Humanities.</p>
@@ -3129,7 +3157,7 @@
                 <span class="text-xs font-bold text-muted-foreground">IB Diploma</span>
                 <svg aria-hidden="true" class="lucide w-4 h-4 text-muted-foreground/60 group-hover:text-indigo-500 group-hover:translate-x-0.5 transition-all" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
               </div>
-              <h3 class="text-lg font-black font-display tracking-tight text-foreground group-hover:text-indigo-600 dark:group-hover:text-indigo-400 transition-colors">
+              <h3 class="text-lg font-black font-display tracking-tight text-foreground group-hover:text-brand transition-colors">
                 <a href="./ib-diploma-prep.html" class="program-card-primary-link focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 rounded-md">IB Diploma (HL &amp; SL) 1-on-1 Tutoring</a>
               </h3>
               <p class="text-sm text-muted-foreground mt-2 leading-relaxed">1-on-1 mentorship for IB Math AA/AI, Physics, Chemistry, Biology, and Economics—covering Papers 1–3, Internal Assessments (IAs), and Level-7 mastery.</p>
@@ -3152,7 +3180,7 @@
                 <span class="text-xs font-bold text-muted-foreground">Undergraduate</span>
                 <svg aria-hidden="true" class="lucide w-4 h-4 text-muted-foreground/60 group-hover:text-indigo-500 group-hover:translate-x-0.5 transition-all" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
               </div>
-              <h3 class="text-lg font-black font-display tracking-tight text-foreground group-hover:text-indigo-600 dark:group-hover:text-indigo-400 transition-colors">
+              <h3 class="text-lg font-black font-display tracking-tight text-foreground group-hover:text-brand transition-colors">
                 <a href="./university-tutoring.html" class="program-card-primary-link focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 rounded-md">University &amp; Pre-Med STEM Tutoring</a>
               </h3>
               <p class="text-sm text-muted-foreground mt-2 leading-relaxed">1-on-1 coaching for Calculus I–III, Linear Algebra, Differential Equations, General &amp; Organic Chemistry, Physics, and Statistics.</p>
@@ -3169,11 +3197,11 @@
     <section id="section-research-admissions" data-directory-section="research-admissions" data-phase="2" class="scroll-mt-28">
       <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-5 mb-6 border-b border-border">
         <div>
-          <span class="inline-block text-xs font-extrabold uppercase tracking-widest text-indigo-600 dark:text-indigo-400 font-display mb-1.5">5 Dedicated 1-on-1 Tracks</span>
+          <span class="inline-block text-xs font-extrabold uppercase tracking-widest text-brand font-display mb-1.5">5 Dedicated 1-on-1 Tracks</span>
           <h2 class="text-2xl sm:text-3xl font-black font-display tracking-tight text-foreground">STEM Research &amp; Selective Admissions Mentorship</h2>
           <p class="text-sm sm:text-base text-muted-foreground mt-1 max-w-2xl">Work 1-on-1 with PhD researchers, MD/DMD faculty, and senior advisors across original research, ISEF/STS competitions, and U.S., Canadian, and medical/dental admissions.</p>
         </div>
-        <a href="./research-admissions.html" class="shrink-0 text-sm font-bold text-indigo-600 dark:text-indigo-400 hover:underline">Research &amp; Admissions Overview &rarr;</a>
+        <a href="./research-admissions.html" class="shrink-0 text-sm font-bold text-brand hover:underline">Research &amp; Admissions Overview &rarr;</a>
       </div>
 
       <ul role="list" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5">
@@ -3191,7 +3219,7 @@
                 <span class="text-xs font-bold text-muted-foreground">1-on-1 Research</span>
                 <svg aria-hidden="true" class="lucide w-4 h-4 text-muted-foreground/60 group-hover:text-indigo-500 group-hover:translate-x-0.5 transition-all" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
               </div>
-              <h3 class="text-lg font-black font-display tracking-tight text-foreground group-hover:text-indigo-600 dark:group-hover:text-indigo-400 transition-colors">
+              <h3 class="text-lg font-black font-display tracking-tight text-foreground group-hover:text-brand transition-colors">
                 <a href="./stem-research-mentorship.html" class="program-card-primary-link focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 rounded-md">Independent Research &amp; Paper Publication</a>
               </h3>
               <p class="text-sm text-muted-foreground mt-2 leading-relaxed">Scope, model, and write an original research paper or preprint with PhD faculty across AI/CS, Math, Physics, Chemistry, Bio, or Economics.</p>
@@ -3214,7 +3242,7 @@
                 <span class="text-xs font-bold text-muted-foreground">1-on-1 Research</span>
                 <svg aria-hidden="true" class="lucide w-4 h-4 text-muted-foreground/60 group-hover:text-indigo-500 group-hover:translate-x-0.5 transition-all" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
               </div>
-              <h3 class="text-lg font-black font-display tracking-tight text-foreground group-hover:text-indigo-600 dark:group-hover:text-indigo-400 transition-colors">
+              <h3 class="text-lg font-black font-display tracking-tight text-foreground group-hover:text-brand transition-colors">
                 <a href="./science-fair-isef-mentorship.html" class="program-card-primary-link focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 rounded-md">Science Fair, ISEF &amp; Regeneron STS Mentorship</a>
               </h3>
               <p class="text-sm text-muted-foreground mt-2 leading-relaxed">Experimental rigor, statistical validation, competition quad-charts/reports, and live judge Q&amp;A defense for Regeneron STS, ISEF, JSHS, and CWSF.</p>
@@ -3237,7 +3265,7 @@
                 <span class="text-xs font-bold text-muted-foreground">1-on-1 Admissions</span>
                 <svg aria-hidden="true" class="lucide w-4 h-4 text-muted-foreground/60 group-hover:text-indigo-500 group-hover:translate-x-0.5 transition-all" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
               </div>
-              <h3 class="text-lg font-black font-display tracking-tight text-foreground group-hover:text-indigo-600 dark:group-hover:text-indigo-400 transition-colors">
+              <h3 class="text-lg font-black font-display tracking-tight text-foreground group-hover:text-brand transition-colors">
                 <a href="./early-admissions-summer-programs.html" class="program-card-primary-link focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 rounded-md">Grades 8–11 Roadmap &amp; Summer Programs</a>
               </h3>
               <p class="text-sm text-muted-foreground mt-2 leading-relaxed">Multi-year course, AP, and Olympiad positioning plus selective summer program applications (MIT RSI, MITES, SSP, Simons, PROMYS).</p>
@@ -3260,7 +3288,7 @@
                 <span class="text-xs font-bold text-muted-foreground">1-on-1 Admissions</span>
                 <svg aria-hidden="true" class="lucide w-4 h-4 text-muted-foreground/60 group-hover:text-indigo-500 group-hover:translate-x-0.5 transition-all" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
               </div>
-              <h3 class="text-lg font-black font-display tracking-tight text-foreground group-hover:text-indigo-600 dark:group-hover:text-indigo-400 transition-colors">
+              <h3 class="text-lg font-black font-display tracking-tight text-foreground group-hover:text-brand transition-colors">
                 <a href="./college-admissions-counseling.html" class="program-card-primary-link focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 rounded-md">Undergraduate Admissions (U.S. &amp; Canada)</a>
               </h3>
               <p class="text-sm text-muted-foreground mt-2 leading-relaxed">School lists, Common App / UC essays, Waterloo AIF, U of T &amp; UBC supplements, and interview prep for top North American universities.</p>
@@ -3283,7 +3311,7 @@
                 <span class="text-xs font-bold text-muted-foreground">1-on-1 Admissions</span>
                 <svg aria-hidden="true" class="lucide w-4 h-4 text-muted-foreground/60 group-hover:text-indigo-500 group-hover:translate-x-0.5 transition-all" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
               </div>
-              <h3 class="text-lg font-black font-display tracking-tight text-foreground group-hover:text-indigo-600 dark:group-hover:text-indigo-400 transition-colors">
+              <h3 class="text-lg font-black font-display tracking-tight text-foreground group-hover:text-brand transition-colors">
                 <a href="./medical-dental-admissions.html" class="program-card-primary-link focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 rounded-md">BS/MD, Medical &amp; Dental School Admissions</a>
               </h3>
               <p class="text-sm text-muted-foreground mt-2 leading-relaxed">Direct BS/MD pathways plus AMCAS, OMSAS &amp; AADSAS medical/dental applications, personal statements, secondaries, CASPer, and MMI prep.</p>
@@ -3318,7 +3346,7 @@
     <section id="compare-formats" class="surface-indigo section-space-major px-6 border-t border-border/60 scroll-mt-20">
       <div class="max-w-7xl mx-auto">
         <div class="max-w-3xl mb-10 sm:mb-12">
-          <span class="inline-block text-xs font-extrabold uppercase tracking-widest text-indigo-600 dark:text-indigo-400 font-display mb-2">Three Ways to Learn</span>
+          <span class="inline-block text-xs font-extrabold uppercase tracking-widest text-brand font-display mb-2">Three Ways to Learn</span>
           <h2 class="text-3xl sm:text-4xl font-black font-display tracking-tight text-foreground">Choose How Your Student Learns Best</h2>
           <p class="text-base sm:text-lg text-muted-foreground mt-3 leading-relaxed">
             Every exam pathway is built on the same first-principles curriculum and exam-calibrated question banks—offered in three flexible formats.
@@ -3340,7 +3368,7 @@
             </div>
             <div class="mt-7 pt-5 border-t border-border/70 flex flex-col gap-2.5">
               <button type="button" onclick="openConsultationModal()" class="w-full py-3 px-5 rounded-full bg-foreground text-background font-bold text-sm hover:opacity-90 transition-opacity">Book a Consultation</button>
-              <a href="./1-on-1-mentorship.html" class="text-center text-xs font-bold text-indigo-600 dark:text-indigo-400 hover:underline py-1">How 1-on-1 Mentorship Works &rarr;</a>
+              <a href="./1-on-1-mentorship.html" class="text-center text-xs font-bold text-brand hover:underline py-1">How 1-on-1 Mentorship Works &rarr;</a>
             </div>
           </div>
 
@@ -3376,7 +3404,7 @@
             </div>
             <div class="mt-7 pt-5 border-t border-border/70 flex flex-col gap-2.5">
               <a href="./practice-courses.html" class="w-full py-3 px-5 rounded-full border border-border bg-muted/60 hover:bg-muted text-foreground font-bold text-sm text-center transition-colors">Browse Practice Courses</a>
-              <a href="../pricing.html" class="text-center text-xs font-bold text-indigo-600 dark:text-indigo-400 hover:underline py-1">View Plans &amp; Tuition &rarr;</a>
+              <a href="../pricing.html" class="text-center text-xs font-bold text-brand hover:underline py-1">View Plans &amp; Tuition &rarr;</a>
             </div>
           </div>
         </div>
@@ -3576,7 +3604,7 @@
   <dialog id="consultation-modal" closedby="any" aria-labelledby="consultation-modal-title">
     <div class="flex items-start justify-between gap-4 px-6 pt-6 pb-4 border-b border-border">
       <div>
-        <span class="inline-block text-[11px] font-extrabold uppercase tracking-widest text-indigo-600 dark:text-indigo-400 font-display mb-1">Academic Consultation</span>
+        <span class="inline-block text-[11px] font-extrabold uppercase tracking-widest text-brand font-display mb-1">Academic Consultation</span>
         <h2 id="consultation-modal-title" class="text-xl sm:text-2xl font-black font-display tracking-tight text-foreground">Book an Academic Consultation</h2>
         <p class="text-xs sm:text-sm text-muted-foreground mt-1">Answer a few quick questions so we can match you with the right advisor and program options.</p>
       </div>

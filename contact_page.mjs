@@ -99,7 +99,7 @@ export function renderContactPage() {
     }
     .dark .contact-role-label {
       border-color: rgb(148 163 184 / 0.2);
-      background: #070d1b;
+      background: #060b17;
     }
     .contact-role-label:hover {
       border-color: rgb(99 102 241 / 0.5);
@@ -232,7 +232,7 @@ export function renderContactPage() {
     <section class="surface-hero surface-full-bleed relative overflow-hidden pt-12 pb-14 sm:pt-16 sm:pb-20 border-b border-slate-200/80 dark:border-white/10">
       <div class="max-w-7xl mx-auto px-6 relative z-10">
         <nav aria-label="Breadcrumb" class="text-xs sm:text-sm font-medium text-slate-500 dark:text-zinc-400 mb-6 flex flex-wrap items-center gap-2">
-          <a href="./index.html" class="hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors">Home</a>
+          <a href="./index.html" class="hover:text-brand transition-colors">Home</a>
           <span aria-hidden="true" class="text-slate-400">/</span>
           <span class="text-slate-900 dark:text-white font-bold" aria-current="page">Contact Us</span>
         </nav>
@@ -255,12 +255,12 @@ export function renderContactPage() {
 
         <!-- Desktop: human availability panel balancing the hero -->
         <aside aria-label="Who replies and when" class="hidden lg:block lg:col-span-6 xl:col-span-5">
-          <div class="rounded-[1.75rem] border border-slate-200/90 dark:border-white/10 bg-white/90 dark:bg-[#0b1222] p-7 shadow-xl shadow-indigo-500/5 dark:shadow-black/30 backdrop-blur">
+          <div class="rounded-[1.75rem] border border-slate-200/90 dark:border-white/10 bg-white/90 dark:bg-navy-900 p-7 shadow-xl shadow-indigo-500/5 dark:shadow-black/30 backdrop-blur">
             <div class="flex flex-wrap items-center justify-between gap-3">
               <div class="flex -space-x-2.5 shrink-0">
-                <img src="./mentors/zoey.png" alt="Zoey, AP Biology specialist" width="44" height="44" class="w-11 h-11 rounded-full object-cover object-top ring-2 ring-white dark:ring-[#0b1222] bg-slate-200 dark:bg-[#121b30]" />
-                <img src="./mentors/Dr.piri.jpg" alt="Dr. Hossein Piri, Mathematics and AI mentor" width="44" height="44" class="w-11 h-11 rounded-full object-cover object-top ring-2 ring-white dark:ring-[#0b1222] bg-slate-200 dark:bg-[#121b30]" />
-                <img src="./mentors/sherri.png" alt="Dr. Sherri Sadr, Pre-Health science mentor" width="44" height="44" class="w-11 h-11 rounded-full object-cover object-top ring-2 ring-white dark:ring-[#0b1222] bg-slate-200 dark:bg-[#121b30]" />
+                <img src="./mentors/zoey.png" alt="Zoey, AP Biology specialist" width="44" height="44" class="w-11 h-11 rounded-full object-cover object-top ring-2 ring-white dark:ring-navy-900 bg-slate-200 dark:bg-navy-800" />
+                <img src="./mentors/Dr.piri.jpg" alt="Dr. Hossein Piri, Mathematics and AI mentor" width="44" height="44" class="w-11 h-11 rounded-full object-cover object-top ring-2 ring-white dark:ring-navy-900 bg-slate-200 dark:bg-navy-800" />
+                <img src="./mentors/sherri.png" alt="Dr. Sherri Sadr, Pre-Health science mentor" width="44" height="44" class="w-11 h-11 rounded-full object-cover object-top ring-2 ring-white dark:ring-navy-900 bg-slate-200 dark:bg-navy-800" />
               </div>
               <span data-calgary-live class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full border border-slate-200 dark:border-white/10 bg-slate-50 dark:bg-white/5 text-xs font-bold text-slate-700 dark:text-zinc-300 tabular-nums whitespace-nowrap">
                 <span data-live-dot class="w-2 h-2 rounded-full bg-emerald-500" aria-hidden="true"></span>
@@ -276,7 +276,7 @@ export function renderContactPage() {
               </div>
               <div class="rounded-2xl bg-slate-50 dark:bg-white/[0.04] border border-slate-200/80 dark:border-white/10 px-2 py-3">
                 <dt class="text-xs font-semibold text-slate-500 dark:text-zinc-400">Enrolled families</dt>
-                <dd class="mt-1 text-sm font-black font-display text-emerald-700 dark:text-emerald-400">Same day</dd>
+                <dd class="mt-1 text-sm font-black font-display text-success">Same day</dd>
               </div>
               <div class="rounded-2xl bg-slate-50 dark:bg-white/[0.04] border border-slate-200/80 dark:border-white/10 px-2 py-3">
                 <dt class="text-xs font-semibold text-slate-500 dark:text-zinc-400">Open</dt>
@@ -294,7 +294,7 @@ export function renderContactPage() {
         <!-- 3 Direct Channel Cards -->
         <div class="mt-10 lg:mt-12 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5">
           <!-- Card 1: Email -->
-          <article class="rounded-3xl border border-slate-200/90 dark:border-white/10 bg-white/95 dark:bg-[#0b1222] p-6 shadow-sm flex flex-col justify-between">
+          <article class="rounded-3xl border border-slate-200/90 dark:border-white/10 bg-white/95 dark:bg-navy-900 p-6 shadow-sm flex flex-col justify-between">
             <div>
               <div class="flex flex-wrap items-center justify-between gap-3 mb-4 lg:max-xl:flex-col lg:max-xl:items-start">
                 <span class="w-11 h-11 rounded-2xl bg-indigo-500/10 dark:bg-indigo-400/15 text-indigo-600 dark:text-indigo-300 inline-flex items-center justify-center shrink-0">
@@ -307,7 +307,7 @@ export function renderContactPage() {
               <h2 class="text-xs font-extrabold uppercase tracking-widest text-slate-500 dark:text-zinc-400 font-display">Email Our Team</h2>
               <a
                 href="mailto:${escapeHtml(CONTACT_DETAILS.email)}"
-                class="mt-1.5 inline-block text-lg md:text-[1.05rem] xl:text-[1.15rem] font-black font-display text-slate-950 dark:text-white hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors [overflow-wrap:anywhere] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 rounded"
+                class="mt-1.5 inline-block text-lg md:text-[1.05rem] xl:text-[1.15rem] font-black font-display text-slate-950 dark:text-white hover:text-brand transition-colors [overflow-wrap:anywhere] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 rounded"
               >
                 ${escapeHtml(CONTACT_DETAILS.email)}
               </a>
@@ -318,7 +318,7 @@ export function renderContactPage() {
             <div class="mt-5 pt-4 border-t border-slate-200/80 dark:border-white/10 flex flex-wrap items-center justify-between gap-x-3 gap-y-2">
               <a
                 href="mailto:${escapeHtml(CONTACT_DETAILS.email)}"
-                class="text-sm font-bold text-indigo-600 dark:text-indigo-400 hover:underline inline-flex items-center gap-1.5 whitespace-nowrap"
+                class="text-sm font-bold text-brand hover:underline inline-flex items-center gap-1.5 whitespace-nowrap"
               >
                 <span>Write an email</span>
                 <span aria-hidden="true">&rarr;</span>
@@ -336,7 +336,7 @@ export function renderContactPage() {
           </article>
 
           <!-- Card 2: Toll-Free Phone -->
-          <article class="rounded-3xl border border-slate-200/90 dark:border-white/10 bg-white/95 dark:bg-[#0b1222] p-6 shadow-sm flex flex-col justify-between">
+          <article class="rounded-3xl border border-slate-200/90 dark:border-white/10 bg-white/95 dark:bg-navy-900 p-6 shadow-sm flex flex-col justify-between">
             <div>
               <div class="flex flex-wrap items-center justify-between gap-3 mb-4 lg:max-xl:flex-col lg:max-xl:items-start">
                 <span class="w-11 h-11 rounded-2xl bg-indigo-500/10 dark:bg-indigo-400/15 text-indigo-600 dark:text-indigo-300 inline-flex items-center justify-center shrink-0">
@@ -349,7 +349,7 @@ export function renderContactPage() {
               <h2 class="text-xs font-extrabold uppercase tracking-widest text-slate-500 dark:text-zinc-400 font-display">Call Family Support</h2>
               <a
                 href="${escapeHtml(CONTACT_DETAILS.phoneHref)}"
-                class="mt-1.5 inline-block text-lg sm:text-[1.25rem] font-black font-display tabular-nums text-slate-950 dark:text-white hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 rounded"
+                class="mt-1.5 inline-block text-lg sm:text-[1.25rem] font-black font-display tabular-nums text-slate-950 dark:text-white hover:text-brand transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 rounded"
               >
                 ${escapeHtml(CONTACT_DETAILS.phoneDisplay)}
               </a>
@@ -360,7 +360,7 @@ export function renderContactPage() {
             <div class="mt-5 pt-4 border-t border-slate-200/80 dark:border-white/10 flex flex-wrap items-center justify-between gap-x-3 gap-y-2">
               <a
                 href="${escapeHtml(CONTACT_DETAILS.phoneHref)}"
-                class="text-sm font-bold text-indigo-600 dark:text-indigo-400 hover:underline inline-flex items-center gap-1.5 whitespace-nowrap"
+                class="text-sm font-bold text-brand hover:underline inline-flex items-center gap-1.5 whitespace-nowrap"
               >
                 <span>Call toll-free line</span>
                 <span aria-hidden="true">&rarr;</span>
@@ -378,7 +378,7 @@ export function renderContactPage() {
           </article>
 
           <!-- Card 3: Calgary Headquarters -->
-          <article class="md:col-span-2 lg:col-span-1 rounded-3xl border border-slate-200/90 dark:border-white/10 bg-white/95 dark:bg-[#0b1222] p-6 shadow-sm flex flex-col justify-between">
+          <article class="md:col-span-2 lg:col-span-1 rounded-3xl border border-slate-200/90 dark:border-white/10 bg-white/95 dark:bg-navy-900 p-6 shadow-sm flex flex-col justify-between">
             <div>
               <div class="flex flex-wrap items-center justify-between gap-3 mb-4 lg:max-xl:flex-col lg:max-xl:items-start">
                 <span class="w-11 h-11 rounded-2xl bg-indigo-500/10 dark:bg-indigo-400/15 text-indigo-600 dark:text-indigo-300 inline-flex items-center justify-center shrink-0">
@@ -398,7 +398,7 @@ export function renderContactPage() {
             <div class="mt-5 pt-4 border-t border-slate-200/80 dark:border-white/10 flex flex-wrap items-center justify-between gap-x-3 gap-y-2">
               <a
                 href="#calgary-office-map"
-                class="text-sm font-bold text-indigo-600 dark:text-indigo-400 hover:underline inline-flex items-center gap-1.5 whitespace-nowrap"
+                class="text-sm font-bold text-brand hover:underline inline-flex items-center gap-1.5 whitespace-nowrap"
               >
                 <span>View office map &amp; directions</span>
                 <span aria-hidden="true">&darr;</span>
@@ -415,14 +415,14 @@ export function renderContactPage() {
       <div class="max-w-7xl mx-auto px-6">
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start">
           <!-- Left Column: Accessible Contact Form -->
-          <div class="lg:col-span-7 rounded-[2rem] border border-slate-200/90 dark:border-white/10 bg-white dark:bg-[#0b1222] p-6 sm:p-9 lg:p-10 shadow-xl">
+          <div class="lg:col-span-7 rounded-[2rem] border border-slate-200/90 dark:border-white/10 bg-white dark:bg-navy-900 p-6 sm:p-9 lg:p-10 shadow-xl">
             <div class="pb-6 mb-7 border-b border-slate-200/80 dark:border-white/10">
-              <span class="text-xs font-extrabold uppercase tracking-widest text-indigo-600 dark:text-indigo-400 font-display">Send a Message</span>
+              <span class="text-xs font-extrabold uppercase tracking-widest text-brand font-display">Send a Message</span>
               <h2 id="contact-form-heading" class="mt-1 text-2xl sm:text-3xl font-black font-display tracking-tight text-slate-950 dark:text-white">
                 Write to Our Academic Team
               </h2>
               <p class="mt-2 text-sm sm:text-base text-slate-600 dark:text-zinc-300 leading-relaxed">
-                Tell us a little about how we can help and the right advisor or support coordinator will get back to you within one business day. Fields marked with <span class="text-rose-600 dark:text-rose-400 font-bold">*</span> are required.
+                Tell us a little about how we can help and the right advisor or support coordinator will get back to you within one business day. Fields marked with <span class="text-danger font-bold">*</span> are required.
               </p>
             </div>
 
@@ -444,7 +444,7 @@ export function renderContactPage() {
               <!-- 1. Role radio group (4 mutually exclusive choices) -->
               <fieldset class="space-y-2.5">
                 <legend class="text-sm font-extrabold text-slate-900 dark:text-white font-display">
-                  Who is reaching out? <span aria-hidden="true" class="text-rose-600 dark:text-rose-400">*</span>
+                  Who is reaching out? <span aria-hidden="true" class="text-danger">*</span>
                 </legend>
                 <div class="grid grid-cols-2 gap-2 sm:gap-2.5 pt-0.5">
                   <div class="contact-role-option">
@@ -492,7 +492,7 @@ export function renderContactPage() {
               <!-- 2. Full Name -->
               <div class="contact-field flex flex-col gap-1.5">
                 <label for="contact-name" class="text-sm font-extrabold text-slate-900 dark:text-white font-display">
-                  Full Name <span aria-hidden="true" class="text-rose-600 dark:text-rose-400">*</span>
+                  Full Name <span aria-hidden="true" class="text-danger">*</span>
                 </label>
                 <input
                   type="text"
@@ -503,9 +503,9 @@ export function renderContactPage() {
                   maxlength="100"
                   required
                   data-error="contact-name-error"
-                  class="contact-control w-full rounded-xl border border-slate-300 dark:border-slate-400/25 bg-slate-50/70 dark:bg-[#060b17] px-4 py-3 text-slate-900 dark:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500"
+                  class="contact-control w-full rounded-xl border border-slate-300 dark:border-slate-400/25 bg-slate-50/70 dark:bg-navy-950 px-4 py-3 text-slate-900 dark:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500"
                 />
-                <p id="contact-name-error" class="error-msg items-center gap-1.5 text-xs font-semibold text-rose-600 dark:text-rose-400 mt-0.5">
+                <p id="contact-name-error" class="error-msg items-center gap-1.5 text-xs font-semibold text-danger mt-0.5">
                   <span role="img" aria-label="Error">&#9888;</span>
                   <span>Please enter your full name so we know how to address our reply.</span>
                 </p>
@@ -515,7 +515,7 @@ export function renderContactPage() {
               <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
                 <div class="contact-field flex flex-col gap-1.5">
                   <label for="contact-email" class="text-sm font-extrabold text-slate-900 dark:text-white font-display">
-                    Email Address <span aria-hidden="true" class="text-rose-600 dark:text-rose-400">*</span>
+                    Email Address <span aria-hidden="true" class="text-danger">*</span>
                   </label>
                   <span id="contact-email-hint" class="text-[13px] text-slate-500 dark:text-zinc-400">Format: name@example.com</span>
                   <input
@@ -531,9 +531,9 @@ export function renderContactPage() {
                     required
                     aria-describedby="contact-email-hint"
                     data-error="contact-email-error"
-                    class="contact-control w-full rounded-xl border border-slate-300 dark:border-slate-400/25 bg-slate-50/70 dark:bg-[#060b17] px-4 py-3 text-slate-900 dark:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500"
+                    class="contact-control w-full rounded-xl border border-slate-300 dark:border-slate-400/25 bg-slate-50/70 dark:bg-navy-950 px-4 py-3 text-slate-900 dark:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500"
                   />
-                  <p id="contact-email-error" class="error-msg items-center gap-1.5 text-xs font-semibold text-rose-600 dark:text-rose-400 mt-0.5">
+                  <p id="contact-email-error" class="error-msg items-center gap-1.5 text-xs font-semibold text-danger mt-0.5">
                     <span role="img" aria-label="Error">&#9888;</span>
                     <span>Enter a valid email address in the format name@example.com.</span>
                   </p>
@@ -553,7 +553,7 @@ export function renderContactPage() {
                     enterkeyhint="next"
                     maxlength="30"
                     aria-describedby="contact-phone-hint"
-                    class="contact-control w-full rounded-xl border border-slate-300 dark:border-slate-400/25 bg-slate-50/70 dark:bg-[#060b17] px-4 py-3 text-slate-900 dark:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500"
+                    class="contact-control w-full rounded-xl border border-slate-300 dark:border-slate-400/25 bg-slate-50/70 dark:bg-navy-950 px-4 py-3 text-slate-900 dark:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500"
                   />
                 </div>
               </div>
@@ -561,14 +561,14 @@ export function renderContactPage() {
               <!-- 4. Topic (6+ options -> native select) -->
               <div class="contact-field flex flex-col gap-1.5">
                 <label for="contact-topic" class="text-sm font-extrabold text-slate-900 dark:text-white font-display">
-                  How Can We Help? <span aria-hidden="true" class="text-rose-600 dark:text-rose-400">*</span>
+                  How Can We Help? <span aria-hidden="true" class="text-danger">*</span>
                 </label>
                 <select
                   id="contact-topic"
                   name="topic"
                   required
                   data-error="contact-topic-error"
-                  class="contact-control w-full rounded-xl border border-slate-300 dark:border-slate-400/25 bg-slate-50/70 dark:bg-[#060b17] px-4 py-3 text-slate-900 dark:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500"
+                  class="contact-control w-full rounded-xl border border-slate-300 dark:border-slate-400/25 bg-slate-50/70 dark:bg-navy-950 px-4 py-3 text-slate-900 dark:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500"
                 >
                   <option value="">Choose a topic...</option>
                   <option value="Program Questions & Course Fit">Program Questions &amp; Course Fit</option>
@@ -579,7 +579,7 @@ export function renderContactPage() {
                   <option value="School, Club, or District Partnership">School, Club, or District Partnership</option>
                   <option value="General Question">General Question</option>
                 </select>
-                <p id="contact-topic-error" class="error-msg items-center gap-1.5 text-xs font-semibold text-rose-600 dark:text-rose-400 mt-0.5">
+                <p id="contact-topic-error" class="error-msg items-center gap-1.5 text-xs font-semibold text-danger mt-0.5">
                   <span role="img" aria-label="Error">&#9888;</span>
                   <span>Please choose a topic so we can route your message to the right team.</span>
                 </p>
@@ -588,7 +588,7 @@ export function renderContactPage() {
               <!-- 5. Message -->
               <div class="contact-field flex flex-col gap-1.5">
                 <label for="contact-message" class="text-sm font-extrabold text-slate-900 dark:text-white font-display">
-                  Your Message <span aria-hidden="true" class="text-rose-600 dark:text-rose-400">*</span>
+                  Your Message <span aria-hidden="true" class="text-danger">*</span>
                 </label>
                 <span id="contact-message-hint" class="text-[13px] text-slate-500 dark:text-zinc-400">Share your child’s grade, course or target exam, and any timeline details that would be helpful.</span>
                 <textarea
@@ -600,9 +600,9 @@ export function renderContactPage() {
                   required
                   aria-describedby="contact-message-hint"
                   data-error="contact-message-error"
-                  class="contact-control resize-y w-full rounded-xl border border-slate-300 dark:border-slate-400/25 bg-slate-50/70 dark:bg-[#060b17] px-4 py-3 text-slate-900 dark:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500"
+                  class="contact-control resize-y w-full rounded-xl border border-slate-300 dark:border-slate-400/25 bg-slate-50/70 dark:bg-navy-950 px-4 py-3 text-slate-900 dark:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500"
                 ></textarea>
-                <p id="contact-message-error" class="error-msg items-center gap-1.5 text-xs font-semibold text-rose-600 dark:text-rose-400 mt-0.5">
+                <p id="contact-message-error" class="error-msg items-center gap-1.5 text-xs font-semibold text-danger mt-0.5">
                   <span role="img" aria-label="Error">&#9888;</span>
                   <span>Please write a short message (at least 10 characters) describing how we can help.</span>
                 </p>
@@ -613,7 +613,7 @@ export function renderContactPage() {
               <div class="pt-3 border-t border-slate-200/80 dark:border-white/10 space-y-3.5">
                 <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                   <p class="text-[13px] text-slate-500 dark:text-zinc-400 leading-relaxed">
-                    Prefer direct email? Write to <a href="mailto:${escapeHtml(CONTACT_DETAILS.email)}" class="font-bold text-slate-800 dark:text-zinc-200 hover:text-indigo-600 dark:hover:text-indigo-400 underline underline-offset-2">${escapeHtml(CONTACT_DETAILS.email)}</a>
+                    Prefer direct email? Write to <a href="mailto:${escapeHtml(CONTACT_DETAILS.email)}" class="font-bold text-slate-800 dark:text-zinc-200 hover:text-brand underline underline-offset-2">${escapeHtml(CONTACT_DETAILS.email)}</a>
                   </p>
                   <button
                     type="submit"
@@ -627,7 +627,7 @@ export function renderContactPage() {
 
                 <!-- Calm privacy & no-call-center reassurance -->
                 <p class="flex items-start sm:items-center gap-2 text-[13px] text-slate-500 dark:text-zinc-400 leading-relaxed">
-                  <svg aria-hidden="true" class="lucide w-4 h-4 text-emerald-600 dark:text-emerald-400 shrink-0 mt-0.5 sm:mt-0" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>
+                  <svg aria-hidden="true" class="lucide w-4 h-4 text-success shrink-0 mt-0.5 sm:mt-0" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>
                   <span>Read directly by our academic coordinators, never a call center. Your family’s contact information is never shared.</span>
                 </p>
               </div>
@@ -666,7 +666,7 @@ export function renderContactPage() {
                   href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=${encodeURIComponent(CONTACT_DETAILS.email)}"
                   target="_blank"
                   rel="noopener noreferrer"
-                  class="min-h-[46px] px-5 py-2.5 rounded-full border border-indigo-500/35 bg-white/90 dark:bg-[#0b1222] hover:bg-indigo-50 dark:hover:bg-indigo-950/50 text-indigo-700 dark:text-indigo-300 text-xs sm:text-sm font-bold inline-flex items-center justify-center gap-1.5 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500"
+                  class="min-h-[46px] px-5 py-2.5 rounded-full border border-indigo-500/35 bg-white/90 dark:bg-navy-900 hover:bg-indigo-50 dark:hover:bg-indigo-950/50 text-indigo-700 dark:text-indigo-300 text-xs sm:text-sm font-bold inline-flex items-center justify-center gap-1.5 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500"
                 >
                   <span>Compose in Gmail</span>
                   <svg aria-hidden="true" class="lucide w-3.5 h-3.5" viewBox="0 0 24 24"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>
@@ -674,7 +674,7 @@ export function renderContactPage() {
                 <button
                   type="button"
                   id="contact-copy-composed"
-                  class="min-h-[46px] px-4 py-2.5 rounded-full border border-slate-300 dark:border-white/15 bg-white/85 dark:bg-[#0b1222] hover:bg-white dark:hover:bg-[#121b30] text-xs sm:text-sm font-bold text-slate-800 dark:text-zinc-200 inline-flex items-center justify-center gap-1.5 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500"
+                  class="min-h-[46px] px-4 py-2.5 rounded-full border border-slate-300 dark:border-white/15 bg-white/85 dark:bg-navy-900 hover:bg-white dark:hover:bg-navy-800 text-xs sm:text-sm font-bold text-slate-800 dark:text-zinc-200 inline-flex items-center justify-center gap-1.5 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500"
                 >
                   <svg aria-hidden="true" class="lucide w-3.5 h-3.5" viewBox="0 0 24 24"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>
                   <span data-copy-composed-text>Copy Message</span>
@@ -685,7 +685,7 @@ export function renderContactPage() {
                 <button
                   type="button"
                   id="contact-reset-button"
-                  class="text-xs sm:text-sm font-bold text-slate-600 dark:text-zinc-300 hover:text-indigo-600 dark:hover:text-indigo-400 underline underline-offset-4 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 rounded"
+                  class="text-xs sm:text-sm font-bold text-slate-600 dark:text-zinc-300 hover:text-brand underline underline-offset-4 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 rounded"
                 >
                   &larr; Edit message or write another note
                 </button>
@@ -699,7 +699,7 @@ export function renderContactPage() {
           <!-- Right Column: Academic Consultation Shortcut + Live Calgary Hours + Human Proof -->
           <div class="contact-rail lg:col-span-5 space-y-6">
             <!-- Card A: Academic Consultation -->
-            <div class="rounded-[2rem] border border-indigo-500/25 bg-[#060b17] text-white p-7 sm:p-8 shadow-xl relative overflow-hidden">
+            <div class="rounded-[2rem] border border-indigo-500/25 bg-navy-950 text-white p-7 sm:p-8 shadow-xl relative overflow-hidden">
               <div class="absolute -top-24 -right-24 w-56 h-56 rounded-full bg-indigo-500/25 blur-3xl pointer-events-none"></div>
               <div class="relative z-10">
                 <span class="inline-flex items-center gap-1.5 text-xs font-extrabold uppercase tracking-widest text-indigo-300 font-display">
@@ -732,7 +732,7 @@ export function renderContactPage() {
             </div>
 
             <!-- Card B: Support Hours + Live Calgary Timezone Indicator -->
-            <div class="rounded-[2rem] border border-slate-200/90 dark:border-white/10 bg-white dark:bg-[#0b1222] p-6 sm:p-8 shadow-sm">
+            <div class="rounded-[2rem] border border-slate-200/90 dark:border-white/10 bg-white dark:bg-navy-900 p-6 sm:p-8 shadow-sm">
               <div class="flex flex-wrap items-center justify-between gap-2.5 mb-2">
                 <h2 class="text-lg sm:text-xl font-black font-display text-slate-950 dark:text-white">
                   Support Hours
@@ -761,19 +761,19 @@ export function renderContactPage() {
                 </div>
                 <div class="py-3.5 flex flex-col min-[420px]:flex-row min-[420px]:items-start justify-between gap-x-4 gap-y-0.5">
                   <dt class="font-bold text-slate-800 dark:text-zinc-200">Enrolled Family Support</dt>
-                  <dd class="min-[420px]:text-right font-semibold text-emerald-700 dark:text-emerald-400">Same-day priority</dd>
+                  <dd class="min-[420px]:text-right font-semibold text-success">Same-day priority</dd>
                 </div>
                 <div class="py-3.5 flex flex-col min-[420px]:flex-row min-[420px]:items-start justify-between gap-x-4 gap-y-0.5">
                   <dt class="font-bold text-slate-800 dark:text-zinc-200">Schools &amp; Educators</dt>
                   <dd class="min-[420px]:text-right">
-                    <a href="./schools.html" class="font-bold text-indigo-600 dark:text-indigo-400 hover:underline">School Partnerships &rarr;</a>
+                    <a href="./schools.html" class="font-bold text-brand hover:underline">School Partnerships &rarr;</a>
                   </dd>
                 </div>
               </dl>
             </div>
 
             <!-- Card C: Human Faculty & Verified Family Reviews -->
-            <div class="rounded-[2rem] border border-slate-200/90 dark:border-white/10 bg-white dark:bg-[#0b1222] p-6 sm:p-7 shadow-sm space-y-5">
+            <div class="rounded-[2rem] border border-slate-200/90 dark:border-white/10 bg-white dark:bg-navy-900 p-6 sm:p-7 shadow-sm space-y-5">
               <div class="flex items-center gap-3.5 lg:hidden">
                 <div class="flex -space-x-2.5 shrink-0">
                   <img
@@ -782,7 +782,7 @@ export function renderContactPage() {
                     width="40"
                     height="40"
                     loading="lazy"
-                    class="w-10 h-10 rounded-full object-cover object-top ring-2 ring-white dark:ring-[#0b1222] bg-slate-200 dark:bg-[#121b30]"
+                    class="w-10 h-10 rounded-full object-cover object-top ring-2 ring-white dark:ring-navy-900 bg-slate-200 dark:bg-navy-800"
                   />
                   <img
                     src="./mentors/Dr.piri.jpg"
@@ -790,7 +790,7 @@ export function renderContactPage() {
                     width="40"
                     height="40"
                     loading="lazy"
-                    class="w-10 h-10 rounded-full object-cover object-top ring-2 ring-white dark:ring-[#0b1222] bg-slate-200 dark:bg-[#121b30]"
+                    class="w-10 h-10 rounded-full object-cover object-top ring-2 ring-white dark:ring-navy-900 bg-slate-200 dark:bg-navy-800"
                   />
                   <img
                     src="./mentors/sherri.png"
@@ -798,7 +798,7 @@ export function renderContactPage() {
                     width="40"
                     height="40"
                     loading="lazy"
-                    class="w-10 h-10 rounded-full object-cover object-top ring-2 ring-white dark:ring-[#0b1222] bg-slate-200 dark:bg-[#121b30]"
+                    class="w-10 h-10 rounded-full object-cover object-top ring-2 ring-white dark:ring-navy-900 bg-slate-200 dark:bg-navy-800"
                   />
                 </div>
                 <div>
@@ -840,7 +840,7 @@ export function renderContactPage() {
               </div>
 
               <div class="pt-5 border-t border-slate-200/80 dark:border-white/10 flex flex-wrap items-center justify-between gap-x-4 gap-y-3">
-                <a href="./results.html" class="text-sm font-bold text-indigo-600 dark:text-indigo-400 hover:underline inline-flex items-center gap-1.5 whitespace-nowrap">
+                <a href="./results.html" class="text-sm font-bold text-brand hover:underline inline-flex items-center gap-1.5 whitespace-nowrap">
                   <span>See Student Results</span>
                   <span aria-hidden="true">&rarr;</span>
                 </a>
@@ -854,7 +854,7 @@ export function renderContactPage() {
             <!-- Card D (desktop): quick-answers shortcut that balances the rail against the form -->
             <a
               href="#contact-faq"
-              class="group hidden lg:flex items-center gap-4 rounded-[2rem] border border-dashed border-slate-300 dark:border-white/15 bg-white/50 dark:bg-white/[0.03] hover:bg-white dark:hover:bg-[#0b1222] hover:border-indigo-500/50 p-6 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500"
+              class="group hidden lg:flex items-center gap-4 rounded-[2rem] border border-dashed border-slate-300 dark:border-white/15 bg-white/50 dark:bg-white/[0.03] hover:bg-white dark:hover:bg-navy-900 hover:border-indigo-500/50 p-6 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500"
             >
               <span class="w-11 h-11 rounded-2xl bg-indigo-500/10 dark:bg-indigo-400/15 text-indigo-600 dark:text-indigo-300 inline-flex items-center justify-center shrink-0">
                 <svg aria-hidden="true" class="lucide w-5 h-5" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><path d="M12 17h.01"/></svg>
@@ -863,7 +863,7 @@ export function renderContactPage() {
                 <span class="block text-sm font-black font-display text-slate-950 dark:text-white">Have a quick question?</span>
                 <span class="block mt-0.5 text-[13px] text-slate-500 dark:text-zinc-400">See common answers before reaching out.</span>
               </span>
-              <span aria-hidden="true" class="text-indigo-600 dark:text-indigo-400 font-bold transition-transform group-hover:translate-y-0.5">&darr;</span>
+              <span aria-hidden="true" class="text-brand font-bold transition-transform group-hover:translate-y-0.5">&darr;</span>
             </a>
           </div>
         </div>
@@ -885,18 +885,18 @@ export function renderContactPage() {
           </p>
         </div>
 
-        <div class="rounded-[2rem] border border-slate-200/90 dark:border-white/10 bg-white dark:bg-[#0b1222] shadow-2xl overflow-hidden grid grid-cols-1 lg:grid-cols-12">
+        <div class="rounded-[2rem] border border-slate-200/90 dark:border-white/10 bg-white dark:bg-navy-900 shadow-2xl overflow-hidden grid grid-cols-1 lg:grid-cols-12">
           <!-- Office Details Column -->
           <div class="lg:col-span-5 p-6 sm:p-9 lg:p-10 flex flex-col justify-between border-b lg:border-b-0 lg:border-r border-slate-200/80 dark:border-white/10">
             <div class="space-y-6">
               <div>
-                <p class="text-xs font-extrabold uppercase tracking-widest text-indigo-600 dark:text-indigo-400 font-display">
+                <p class="text-xs font-extrabold uppercase tracking-widest text-brand font-display">
                   Mailing &amp; Office Address
                 </p>
                 <address class="not-italic mt-3 space-y-1 text-slate-800 dark:text-zinc-200">
                   <p class="text-lg sm:text-xl font-black font-display text-slate-950 dark:text-white">Master Your Courses Inc.</p>
                   <p class="text-base font-semibold pt-1">${escapeHtml(CONTACT_DETAILS.unitDetail)}</p>
-                  <p class="text-sm font-bold text-indigo-600 dark:text-indigo-400">${escapeHtml(CONTACT_DETAILS.buildingName)}</p>
+                  <p class="text-sm font-bold text-brand">${escapeHtml(CONTACT_DETAILS.buildingName)}</p>
                   <p class="text-base font-semibold">${escapeHtml(CONTACT_DETAILS.streetNumberAndName)}</p>
                   <p class="text-base font-semibold">${escapeHtml(CONTACT_DETAILS.city)}, ${escapeHtml(CONTACT_DETAILS.region)} ${escapeHtml(CONTACT_DETAILS.postalCode)}</p>
                   <p class="text-sm text-slate-500 dark:text-zinc-400">${escapeHtml(CONTACT_DETAILS.countryName)}</p>
@@ -905,21 +905,21 @@ export function renderContactPage() {
 
               <dl class="space-y-3 pt-5 border-t border-slate-200/80 dark:border-white/10 text-sm">
                 <div class="flex items-start gap-3">
-                  <svg aria-hidden="true" class="lucide w-4 h-4 text-indigo-600 dark:text-indigo-400 shrink-0 mt-1" viewBox="0 0 24 24"><rect width="16" height="20" x="4" y="2" rx="2" ry="2"/><path d="M9 22v-4h6v4"/><path d="M8 6h.01"/><path d="M16 6h.01"/><path d="M12 6h.01"/><path d="M12 10h.01"/><path d="M12 14h.01"/><path d="M16 10h.01"/><path d="M16 14h.01"/><path d="M8 10h.01"/><path d="M8 14h.01"/></svg>
+                  <svg aria-hidden="true" class="lucide w-4 h-4 text-brand shrink-0 mt-1" viewBox="0 0 24 24"><rect width="16" height="20" x="4" y="2" rx="2" ry="2"/><path d="M9 22v-4h6v4"/><path d="M8 6h.01"/><path d="M16 6h.01"/><path d="M12 6h.01"/><path d="M12 10h.01"/><path d="M12 14h.01"/><path d="M16 10h.01"/><path d="M16 14h.01"/><path d="M8 10h.01"/><path d="M8 14h.01"/></svg>
                   <div>
                     <dt class="font-bold text-slate-900 dark:text-white">Suite &amp; Building</dt>
                     <dd class="text-slate-600 dark:text-zinc-300 mt-0.5">Suite 3016, Canada Trust Centre, on 7th Avenue SW in the downtown core.</dd>
                   </div>
                 </div>
                 <div class="flex items-start gap-3">
-                  <svg aria-hidden="true" class="lucide w-4 h-4 text-indigo-600 dark:text-indigo-400 shrink-0 mt-1" viewBox="0 0 24 24"><path d="M8 6v6"/><path d="M15 6v6"/><path d="M2 12h19.6"/><path d="M18 18h3s.5-1.7.8-2.8c.1-.4.2-.8.2-1.2 0-.4-.1-.8-.2-1.2l-1.4-5C20.1 6.8 19.1 6 18 6H4a2 2 0 0 0-2 2v10h3"/><circle cx="7" cy="18" r="2"/><path d="M9 18h5"/><circle cx="16" cy="18" r="2"/></svg>
+                  <svg aria-hidden="true" class="lucide w-4 h-4 text-brand shrink-0 mt-1" viewBox="0 0 24 24"><path d="M8 6v6"/><path d="M15 6v6"/><path d="M2 12h19.6"/><path d="M18 18h3s.5-1.7.8-2.8c.1-.4.2-.8.2-1.2 0-.4-.1-.8-.2-1.2l-1.4-5C20.1 6.8 19.1 6 18 6H4a2 2 0 0 0-2 2v10h3"/><circle cx="7" cy="18" r="2"/><path d="M9 18h5"/><circle cx="16" cy="18" r="2"/></svg>
                   <div>
                     <dt class="font-bold text-slate-900 dark:text-white">Transit &amp; Skywalk Access</dt>
                     <dd class="text-slate-600 dark:text-zinc-300 mt-0.5">Steps from 3 Street SW &amp; 4 Street SW CTrain stations with direct +15 Skywalk access.</dd>
                   </div>
                 </div>
                 <div class="flex items-start gap-3">
-                  <svg aria-hidden="true" class="lucide w-4 h-4 text-emerald-600 dark:text-emerald-400 shrink-0 mt-1" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                  <svg aria-hidden="true" class="lucide w-4 h-4 text-success shrink-0 mt-1" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
                   <div>
                     <dt class="font-bold text-slate-900 dark:text-white">Visiting Policy</dt>
                     <dd class="text-slate-600 dark:text-zinc-300 mt-0.5">All student sessions take place live online; in-person Calgary office visits are welcomed by appointment.</dd>
@@ -960,8 +960,8 @@ export function renderContactPage() {
           </div>
 
           <!-- Embedded Map Column -->
-          <div id="office-map-stage" class="office-map-stage lg:col-span-7 flex flex-col bg-slate-100 dark:bg-[#060b17]">
-            <div class="px-5 py-3 bg-slate-50 dark:bg-[#0b1222] border-b border-slate-200/80 dark:border-white/10 flex flex-wrap items-center justify-between gap-2 text-xs">
+          <div id="office-map-stage" class="office-map-stage lg:col-span-7 flex flex-col bg-slate-100 dark:bg-navy-950">
+            <div class="px-5 py-3 bg-slate-50 dark:bg-navy-900 border-b border-slate-200/80 dark:border-white/10 flex flex-wrap items-center justify-between gap-2 text-xs">
               <span class="font-bold text-slate-800 dark:text-zinc-200 inline-flex items-center gap-2">
                 <span class="w-2 h-2 rounded-full bg-indigo-500" aria-hidden="true"></span>
                 Suite 3016, 3000-421 7th Avenue SW &bull; Calgary, AB T2P 4K9
@@ -1006,7 +1006,7 @@ export function renderContactPage() {
 
       <div class="space-y-3.5">
         ${CONTACT_FAQS.map((faq, index) => `
-        <details${index === 0 ? " open" : ""} class="contact-faq-item rounded-2xl border border-slate-200/90 dark:border-white/10 bg-white dark:bg-[#0b1222] px-6 py-5 shadow-sm">
+        <details${index === 0 ? " open" : ""} class="contact-faq-item rounded-2xl border border-slate-200/90 dark:border-white/10 bg-white dark:bg-navy-900 px-6 py-5 shadow-sm">
           <summary class="cursor-pointer font-bold font-display text-base sm:text-lg text-slate-950 dark:text-white flex items-center justify-between gap-4 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 rounded-lg">
             <span>${escapeHtml(faq.question)}</span>
             <svg aria-hidden="true" class="lucide contact-faq-chevron w-5 h-5 text-slate-400 shrink-0 transition-transform duration-200" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg>

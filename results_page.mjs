@@ -1090,7 +1090,7 @@ export function renderResultsPage() {
   /* Case Studies with Visual 3-Step Progress Spine (#5, #11, #12) */
   const caseStudyCardsHtml = CASE_STUDIES.slice(0, 3).map(cs => `
     <article
-      class="case-study-card rounded-3xl border border-slate-200/90 dark:border-white/10 bg-white dark:bg-[#0b1222] p-6 sm:p-7 shadow-sm flex flex-col justify-between gap-6"
+      class="case-study-card rounded-3xl border border-slate-200/90 dark:border-white/10 bg-white dark:bg-navy-900 p-6 sm:p-7 shadow-sm flex flex-col justify-between gap-6"
       ${cs.phase > 1 ? `data-phase="${cs.phase}"` : ""}
     >
       <header class="space-y-3.5">
@@ -1135,7 +1135,7 @@ export function renderResultsPage() {
           <button
             type="button"
             data-play-story="${cs.videoIndex}"
-            class="inline-flex items-center gap-1.5 text-sm font-extrabold text-indigo-600 dark:text-indigo-400 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 rounded"
+            class="inline-flex items-center gap-1.5 text-sm font-extrabold text-brand hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 rounded"
           >
             <svg aria-hidden="true" class="w-3.5 h-3.5 fill-current" viewBox="0 0 24 24"><polygon points="5 3 19 12 5 21 5 3"/></svg>
             <span>Watch ${cs.student.split(" ")[0]}’s Video</span>
@@ -1373,7 +1373,7 @@ export function renderResultsPage() {
   /* Compact outcome ledger rows: visually distinct from the case-study card grid */
   const screenshotCardsHtml = SCREENSHOT_PROOFS.map((proof, idx) => `
     <article
-      class="proof-snapshot-card rounded-3xl border border-slate-200/90 dark:border-white/10 bg-white dark:bg-[#0b1222] overflow-hidden shadow-sm md:grid md:grid-cols-12 md:items-stretch"
+      class="proof-snapshot-card rounded-3xl border border-slate-200/90 dark:border-white/10 bg-white dark:bg-navy-900 overflow-hidden shadow-sm md:grid md:grid-cols-12 md:items-stretch"
       ${proof.phase > 1 ? `data-phase="${proof.phase}"` : ""}
     >
       <div class="scorecard-ledger-top px-5 sm:px-6 py-5 md:col-span-3 md:border-r md:border-border/70 flex flex-col justify-center">
@@ -1394,21 +1394,21 @@ export function renderResultsPage() {
         </header>
 
         <ul class="space-y-1.5 text-[13px] sm:text-sm text-muted-foreground">
-          ${proof.detailLines.map(line => `<li class="flex items-start gap-2"><span class="text-emerald-600 dark:text-emerald-400 font-bold" aria-hidden="true">&bull;</span><span>${escapeHtml(line)}</span></li>`).join("")}
+          ${proof.detailLines.map(line => `<li class="flex items-start gap-2"><span class="text-success font-bold" aria-hidden="true">&bull;</span><span>${escapeHtml(line)}</span></li>`).join("")}
         </ul>
 
         <p class="text-sm text-foreground/85 italic leading-relaxed border-l-2 border-border pl-3.5">${escapeHtml(proof.caption)}</p>
       </div>
 
       <footer class="px-5 sm:px-6 py-4 border-t border-border/70 bg-muted/20 flex items-center justify-between gap-3 md:col-span-2 md:border-t-0 md:border-l md:flex-col md:items-start md:justify-center">
-        <span class="inline-flex items-center gap-1 text-xs font-extrabold text-emerald-700 dark:text-emerald-400">
+        <span class="inline-flex items-center gap-1 text-xs font-extrabold text-success">
           <svg aria-hidden="true" class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
           Student Result
         </span>
         <button
           type="button"
           data-open-proof="${idx}"
-          class="text-left text-sm font-extrabold text-indigo-600 dark:text-indigo-400 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 rounded"
+          class="text-left text-sm font-extrabold text-brand hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 rounded"
         >
           <span>Read Summary<span class="sr-only">: ${escapeHtml(proof.title)}</span></span>
         </button>
@@ -1422,7 +1422,7 @@ export function renderResultsPage() {
     const searchBlob = `${rev.name} ${rev.platformLabel} ${rev.alsoOn?.platformLabel || ""} ${rev.role} ${rev.context} ${rev.reviewTitle} ${rev.tags.join(" ")} ${rev.excerpt}`.toLowerCase();
     return `
       <article
-        class="platform-review-card rounded-3xl border border-slate-200/90 dark:border-white/10 bg-white dark:bg-[#0b1222] p-6 shadow-sm flex flex-col gap-4"
+        class="platform-review-card rounded-3xl border border-slate-200/90 dark:border-white/10 bg-white dark:bg-navy-900 p-6 shadow-sm flex flex-col gap-4"
         data-review-platform="${escapeHtml(rev.platform)}"
         data-review-platforms="${escapeHtml(allPlatforms.join(" "))}"
         data-review-role="${escapeHtml(rev.role.toLowerCase())}"
@@ -1484,12 +1484,12 @@ export function renderResultsPage() {
         <footer class="mt-auto pt-3 border-t border-border/60 flex items-center justify-between gap-2 text-xs font-semibold text-muted-foreground">
           <span>${rev.role === "Parent" ? "Parent Feedback" : "Student Feedback"}</span>
           <div class="flex items-center gap-2">
-            <a href="${escapeHtml(rev.sourceUrl)}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 font-bold text-indigo-600 dark:text-indigo-400 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 rounded">
+            <a href="${escapeHtml(rev.sourceUrl)}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 font-bold text-brand hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 rounded">
               View on ${escapeHtml(rev.platformLabel)}
             </a>
             ${rev.alsoOn ? `
             <span aria-hidden="true" class="text-border">&bull;</span>
-            <a href="${escapeHtml(rev.alsoOn.sourceUrl)}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 font-bold text-indigo-600 dark:text-indigo-400 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 rounded">
+            <a href="${escapeHtml(rev.alsoOn.sourceUrl)}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 font-bold text-brand hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 rounded">
               ${escapeHtml(rev.alsoOn.platformLabel)}
             </a>` : ""}
           </div>
@@ -1504,7 +1504,7 @@ export function renderResultsPage() {
     <section class="results-hero-surface py-10 sm:py-14 px-6 border-b border-border/70">
       <div class="max-w-7xl mx-auto">
         <nav aria-label="Breadcrumb" class="text-[13px] sm:text-sm font-medium text-muted-foreground mb-6 flex flex-wrap items-center justify-center gap-2">
-          <a href="./index.html" class="hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors">Home</a>
+          <a href="./index.html" class="hover:text-brand transition-colors">Home</a>
           <span aria-hidden="true" class="text-slate-400">/</span>
           <span class="text-foreground font-bold" aria-current="page">Student Results</span>
         </nav>
@@ -1534,8 +1534,8 @@ export function renderResultsPage() {
         </div>
 
         <div class="mt-10 grid grid-cols-2 sm:grid-cols-3 gap-3 sm:gap-4 lg:gap-5 items-stretch">
-          <div class="col-span-2 sm:col-span-1 rounded-2xl border border-slate-200/90 dark:border-white/10 bg-white/95 dark:bg-[#0b1222] p-4 sm:p-6 text-center shadow-sm flex flex-col items-center justify-center">
-            <p class="results-numeral font-black font-display text-foreground">1,200<span class="text-emerald-600 dark:text-emerald-400">+</span></p>
+          <div class="col-span-2 sm:col-span-1 rounded-2xl border border-slate-200/90 dark:border-white/10 bg-white/95 dark:bg-navy-900 p-4 sm:p-6 text-center shadow-sm flex flex-col items-center justify-center">
+            <p class="results-numeral font-black font-display text-foreground">1,200<span class="text-success">+</span></p>
             <p class="mt-2 text-sm font-extrabold text-foreground font-display">Students Taught</p>
             <p class="mt-1 text-xs text-muted-foreground">Across U.S. &amp; Canadian high schools and universities</p>
           </div>
@@ -1546,8 +1546,8 @@ export function renderResultsPage() {
             <p class="mt-1.5 text-xs font-semibold text-emerald-300">Official May scores reported by our students</p>
           </div>
 
-          <div class="rounded-2xl border border-slate-200/90 dark:border-white/10 bg-white/95 dark:bg-[#0b1222] p-4 sm:p-6 text-center shadow-sm flex flex-col items-center justify-center">
-            <p class="results-numeral font-black font-display text-foreground">98<span class="text-emerald-600 dark:text-emerald-400">%</span></p>
+          <div class="rounded-2xl border border-slate-200/90 dark:border-white/10 bg-white/95 dark:bg-navy-900 p-4 sm:p-6 text-center shadow-sm flex flex-col items-center justify-center">
+            <p class="results-numeral font-black font-display text-foreground">98<span class="text-success">%</span></p>
             <p class="mt-2 text-sm font-extrabold text-foreground font-display">Scored a 4 or 5 on APs</p>
             <p class="mt-1 text-xs text-muted-foreground">Qualifying for college credit at most universities</p>
           </div>
@@ -1849,7 +1849,7 @@ export function renderResultsPage() {
         <div>
           <span id="message-proof-dialog-platform" class="inline-block text-xs font-bold text-muted-foreground font-display">Personal message</span>
           <h1 id="message-proof-dialog-title" class="text-lg sm:text-xl font-black font-display text-foreground mt-0.5">Result message</h1>
-          <p id="message-proof-dialog-result" class="text-xs font-extrabold text-emerald-700 dark:text-emerald-400 mt-1"></p>
+          <p id="message-proof-dialog-result" class="text-xs font-extrabold text-success mt-1"></p>
         </div>
         <form method="dialog">
           <button type="submit" value="close" autofocus aria-label="Close personal message" class="w-10 h-10 rounded-full border border-border flex items-center justify-center text-muted-foreground hover:bg-muted hover:text-foreground transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500">
@@ -1857,7 +1857,7 @@ export function renderResultsPage() {
           </button>
         </form>
       </div>
-      <div class="overflow-y-auto bg-slate-100 dark:bg-[#060b17] p-4 sm:p-6">
+      <div class="overflow-y-auto bg-slate-100 dark:bg-navy-950 p-4 sm:p-6">
         <img id="message-proof-dialog-image" src="" alt="" width="1320" height="2868" class="w-full max-w-md h-auto mx-auto rounded-2xl border border-border bg-white object-contain shadow-sm" />
       </div>
     </dialog>
@@ -1882,7 +1882,7 @@ export function renderResultsPage() {
         <img id="proof-lightbox-image" src="" alt="" hidden class="w-full rounded-2xl border border-border object-contain max-h-[52dvh]" />
         <div id="proof-lightbox-summary-card" class="rounded-2xl border border-emerald-500/30 bg-emerald-500/[0.07] p-5 space-y-3">
           <div class="flex flex-wrap items-baseline justify-between gap-2 pb-3 border-b border-emerald-500/20">
-            <span id="proof-lightbox-metric-primary" class="text-3xl sm:text-4xl font-black font-display text-emerald-700 dark:text-emerald-400 tabular-nums"></span>
+            <span id="proof-lightbox-metric-primary" class="text-3xl sm:text-4xl font-black font-display text-success tabular-nums"></span>
             <span id="proof-lightbox-metric-secondary" class="text-[13px] sm:text-sm font-bold text-foreground"></span>
           </div>
           <ul id="proof-lightbox-lines" class="space-y-2 text-sm text-foreground/90 font-medium"></ul>
