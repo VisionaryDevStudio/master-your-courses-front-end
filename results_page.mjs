@@ -810,14 +810,10 @@ export function renderResultsPage() {
   const extraHeadCss = `
     .results-hero-surface {
       background:
-        radial-gradient(circle at 18% 0%, rgb(99 102 241 / 0.09), transparent 38rem),
-        radial-gradient(circle at 84% 12%, rgb(16 185 129 / 0.06), transparent 34rem),
         hsl(var(--surface-paper));
     }
     .dark .results-hero-surface {
       background:
-        radial-gradient(circle at 20% 0%, rgb(99 102 241 / 0.18), transparent 40rem),
-        radial-gradient(circle at 82% 10%, rgb(16 185 129 / 0.09), transparent 34rem),
         #050811;
     }
     .results-mist-band {
@@ -861,7 +857,6 @@ export function renderResultsPage() {
     }
     .message-break-shell--light {
       background:
-        radial-gradient(circle at 85% 0%, rgb(16 185 129 / 0.08), transparent 28rem),
         linear-gradient(165deg, #ffffff 0%, #f8fafc 100%);
       border-color: rgb(203 213 225 / 0.9);
       box-shadow: 0 26px 64px -22px rgb(15 23 42 / 0.28);
@@ -1524,7 +1519,7 @@ export function renderResultsPage() {
           </p>
 
           <div class="mt-7 flex flex-col sm:flex-row items-center justify-center gap-3">
-            <button type="button" onclick="openConsultationModal()" class="w-full sm:w-auto px-7 py-3.5 rounded-full bg-indigo-600 hover:bg-indigo-500 text-white text-base font-bold transition-colors shadow-lg shadow-indigo-600/20">
+            <button type="button" onclick="openConsultationModal()" class="w-full sm:w-auto px-7 py-3.5 rounded-full bg-indigo-600 hover:bg-indigo-500 text-white text-base font-bold transition-colors shadow-lg shadow-slate-900/15">
               Book a Consultation
             </button>
             <a href="#video-stories" class="w-full sm:w-auto px-7 py-3.5 rounded-full border border-border bg-background/90 hover:border-indigo-500/50 text-foreground text-base font-bold transition-colors">
@@ -1795,7 +1790,6 @@ export function renderResultsPage() {
 
     <!-- Closing Consultation CTA -->
     <section class="py-16 sm:py-24 results-ink-band text-white px-6 relative overflow-hidden border-t border-white/10">
-      <div class="absolute top-0 left-1/2 -translate-x-1/2 w-[44rem] h-[22rem] bg-indigo-500/20 rounded-full blur-[110px] pointer-events-none"></div>
       <div class="max-w-3xl mx-auto text-center relative z-10">
         <h2 class="text-3xl sm:text-5xl font-black font-display tracking-tight leading-[1.1]">
           Let’s talk through a clear plan for your child’s courses.

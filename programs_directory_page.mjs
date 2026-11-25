@@ -554,7 +554,6 @@ export function renderProgramsDirectoryPage() {
 
     <!-- Closing CTA -->
     <section class="section-space-major bg-zinc-950 text-white px-6 relative overflow-hidden border-t border-white/10">
-      <div class="absolute top-0 left-1/2 -translate-x-1/2 w-[44rem] h-[22rem] bg-indigo-500/20 rounded-full blur-[110px] pointer-events-none"></div>
       <div class="max-w-3xl mx-auto text-center relative z-10">
         <h2 class="text-3xl sm:text-5xl font-black font-display tracking-tight leading-[1.1]">
           Not sure which track or format fits best?

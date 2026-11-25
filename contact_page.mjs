@@ -255,7 +255,7 @@ export function renderContactPage() {
 
         <!-- Desktop: human availability panel balancing the hero -->
         <aside aria-label="Who replies and when" class="hidden lg:block lg:col-span-6 xl:col-span-5">
-          <div class="rounded-[1.75rem] border border-slate-200/90 dark:border-white/10 bg-white/90 dark:bg-navy-900 p-7 shadow-xl shadow-indigo-500/5 dark:shadow-black/30 backdrop-blur">
+          <div class="rounded-[1.75rem] border border-slate-200/90 dark:border-white/10 bg-white/90 dark:bg-navy-900 p-7 shadow-xl shadow-slate-900/5 dark:shadow-black/30 backdrop-blur">
             <div class="flex flex-wrap items-center justify-between gap-3">
               <div class="flex -space-x-2.5 shrink-0">
                 <img src="./mentors/zoey.png" alt="Zoey, AP Biology specialist" width="44" height="44" class="w-11 h-11 rounded-full object-cover object-top ring-2 ring-white dark:ring-navy-900 bg-slate-200 dark:bg-navy-800" />
@@ -283,7 +283,7 @@ export function renderContactPage() {
                 <dd class="mt-1 text-sm font-black font-display text-slate-950 dark:text-white">Mon&ndash;Sat</dd>
               </div>
             </dl>
-            <a href="#contact-form-section" class="mt-5 min-h-[46px] w-full px-6 py-3 rounded-full bg-indigo-600 hover:bg-indigo-500 text-white text-sm font-black font-display inline-flex items-center justify-center gap-2 transition-colors shadow-lg shadow-indigo-600/20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 focus-visible:ring-offset-2">
+            <a href="#contact-form-section" class="mt-5 min-h-[46px] w-full px-6 py-3 rounded-full bg-indigo-600 hover:bg-indigo-500 text-white text-sm font-black font-display inline-flex items-center justify-center gap-2 transition-colors shadow-lg shadow-slate-900/15 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 focus-visible:ring-offset-2">
               <span>Send Us a Message</span>
               <span aria-hidden="true">&darr;</span>
             </a>
@@ -700,7 +700,6 @@ export function renderContactPage() {
           <div class="contact-rail lg:col-span-5 space-y-6">
             <!-- Card A: Academic Consultation -->
             <div class="rounded-[2rem] border border-indigo-500/25 bg-navy-950 text-white p-7 sm:p-8 shadow-xl relative overflow-hidden">
-              <div class="absolute -top-24 -right-24 w-56 h-56 rounded-full bg-indigo-500/25 blur-3xl pointer-events-none"></div>
               <div class="relative z-10">
                 <span class="inline-flex items-center gap-1.5 text-xs font-extrabold uppercase tracking-widest text-indigo-300 font-display">
                   Mapping Out Upcoming Courses?

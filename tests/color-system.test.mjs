@@ -47,3 +47,14 @@ test("uses one purple (violet) and three navies across page sources", () => {
   assert.doesNotMatch(sources, /\bpurple-\d/);
   assert.doesNotMatch(sources, /#(070d1b|121d38|9333ea)\b/i);
 });
+
+test("keeps the editorial look: no gradient text, blurred glow blobs, or tinted glow shadows", () => {
+  const files = ["index.html", "site_shell.mjs", "about_page.mjs", "careers_page.mjs", "contact_page.mjs", "results_page.mjs", "auth_pages.mjs", "programs_directory_page.mjs", "build_sitemap_pages.mjs"];
+  for (const file of files) {
+    const src = read(file);
+    assert.doesNotMatch(src, /bg-clip-text/, `${file}: gradient text`);
+    // A big blurred color shape (blur-3xl or blur-[NNpx]) is a glow blob; backdrop-blur glass panels are fine
+    assert.doesNotMatch(src, /(?<!backdrop-)blur-(3xl|\[\d+px\])/, `${file}: blurred glow blob`);
+    assert.doesNotMatch(src, /shadow-(indigo|violet|emerald|purple)-\d+\/\d+/, `${file}: tinted glow shadow`);
+  }
+});

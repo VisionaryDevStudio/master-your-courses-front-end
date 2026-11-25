@@ -1198,7 +1198,6 @@ function renderNotFoundPage() {
   ];
   const bodyHtml = `
     <section class="relative overflow-hidden py-16 sm:py-24 px-6">
-      <div class="absolute top-0 left-1/2 -translate-x-1/2 w-[42rem] h-[24rem] bg-indigo-500/15 dark:bg-indigo-500/20 rounded-full blur-[110px] pointer-events-none"></div>
       <div class="max-w-3xl mx-auto relative z-10 text-center">
         <p class="text-7xl sm:text-8xl font-black font-display tracking-tight text-brand" aria-hidden="true">404</p>
         <h1 id="main-heading" tabindex="-1" class="mt-4 text-3xl sm:text-5xl font-black font-display tracking-tight leading-[1.08]">Page Not Found</h1>
@@ -1456,7 +1455,6 @@ function renderComingSoonPage(page) {
 
   const bodyHtml = `
     <section class="relative overflow-hidden py-16 sm:py-24 px-6">
-      <div class="absolute top-0 left-1/2 -translate-x-1/2 w-[42rem] h-[24rem] bg-indigo-500/15 dark:bg-indigo-500/20 rounded-full blur-[110px] pointer-events-none"></div>
       <div class="max-w-3xl mx-auto relative z-10 text-center">
         <nav aria-label="Breadcrumb" class="text-xs sm:text-sm font-medium text-slate-500 dark:text-zinc-400 mb-6 flex flex-wrap items-center justify-center gap-2">
           ${crumbs}

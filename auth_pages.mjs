@@ -137,24 +137,19 @@ function renderMinimalAuthShell({
       fill: none;
     }
 
-    /* Soft atmospheric right-side canvas so light mode has depth and warmth */
+    /* Calm right-side canvas: a quiet vertical wash, no glow tints */
     html:not(.dark) .auth-right-canvas {
       background:
-        radial-gradient(circle at 82% 14%, rgb(99 102 241 / 0.09), transparent 30rem),
-        radial-gradient(circle at 18% 88%, rgb(16 185 129 / 0.05), transparent 26rem),
         linear-gradient(180deg, #f5f7fd 0%, #edf1fa 100%);
     }
     .dark .auth-right-canvas {
       background:
-        radial-gradient(circle at 76% 18%, rgb(99 102 241 / 0.11), transparent 30rem),
         #09090b;
     }
 
     /* Deep obsidian/indigo left showcase panel */
     .auth-showcase-panel {
       background:
-        radial-gradient(circle at 14% 18%, rgb(99 102 241 / 0.28), transparent 30rem),
-        radial-gradient(circle at 88% 84%, rgb(16 185 129 / 0.13), transparent 28rem),
         linear-gradient(160deg, #070914 0%, #0d1126 52%, #080a14 100%);
     }
 

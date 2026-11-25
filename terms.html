@@ -161,21 +161,15 @@
       .section-space-major { padding-block: 7rem; }
       .section-space-dense { padding-block: 5.5rem; }
     }
+    /* Flat, editorial section surfaces: no glow tints */
     html:not(.dark) .surface-hero {
-      background:
-        radial-gradient(circle at 82% 24%, rgb(99 102 241 / 0.11), transparent 32rem),
-        radial-gradient(circle at 18% 76%, rgb(16 185 129 / 0.06), transparent 28rem),
-        hsl(var(--surface-paper));
+      background: hsl(var(--surface-paper));
     }
     html:not(.dark) .surface-mist {
-      background:
-        linear-gradient(180deg, rgb(255 255 255 / 0.35), transparent 18rem),
-        hsl(var(--surface-mist));
+      background: hsl(var(--surface-mist));
     }
     html:not(.dark) .surface-indigo {
-      background:
-        radial-gradient(circle at 50% 0%, rgb(99 102 241 / 0.09), transparent 34rem),
-        hsl(var(--surface-indigo));
+      background: hsl(var(--surface-indigo));
     }
 
     /* Shared Mega-Menu & Mobile Popover */
@@ -1906,7 +1900,6 @@
   <main class="flex-1 pt-16 md:pt-20">
 
     <section class="relative overflow-hidden py-16 sm:py-24 px-6">
-      <div class="absolute top-0 left-1/2 -translate-x-1/2 w-[42rem] h-[24rem] bg-indigo-500/15 dark:bg-indigo-500/20 rounded-full blur-[110px] pointer-events-none"></div>
       <div class="max-w-3xl mx-auto relative z-10 text-center">
         <nav aria-label="Breadcrumb" class="text-xs sm:text-sm font-medium text-slate-500 dark:text-zinc-400 mb-6 flex flex-wrap items-center justify-center gap-2">
           <a href="./index.html" class="hover:text-indigo-500 transition-colors">Home</a> <span aria-hidden="true" class="text-slate-400">/</span> <span class="text-slate-900 dark:text-white font-bold">Legal</span> <span aria-hidden="true" class="text-slate-400">/</span> <span class="text-slate-900 dark:text-white font-bold" aria-current="page">Terms of Service</span>

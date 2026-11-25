@@ -252,21 +252,15 @@ export function renderSharedShell({
       .section-space-major { padding-block: 7rem; }
       .section-space-dense { padding-block: 5.5rem; }
     }
+    /* Flat, editorial section surfaces: no glow tints */
     html:not(.dark) .surface-hero {
-      background:
-        radial-gradient(circle at 82% 24%, rgb(99 102 241 / 0.11), transparent 32rem),
-        radial-gradient(circle at 18% 76%, rgb(16 185 129 / 0.06), transparent 28rem),
-        hsl(var(--surface-paper));
+      background: hsl(var(--surface-paper));
     }
     html:not(.dark) .surface-mist {
-      background:
-        linear-gradient(180deg, rgb(255 255 255 / 0.35), transparent 18rem),
-        hsl(var(--surface-mist));
+      background: hsl(var(--surface-mist));
     }
     html:not(.dark) .surface-indigo {
-      background:
-        radial-gradient(circle at 50% 0%, rgb(99 102 241 / 0.09), transparent 34rem),
-        hsl(var(--surface-indigo));
+      background: hsl(var(--surface-indigo));
     }
 
     /* Shared Mega-Menu & Mobile Popover */

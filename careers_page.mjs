@@ -502,7 +502,6 @@ export function renderCareersPage() {
           <!-- Faculty Bench Highlight Card -->
           <div class="lg:col-span-5">
             <div class="rounded-[2rem] border border-slate-200/90 dark:border-white/10 bg-navy-950 text-white p-6 sm:p-8 shadow-2xl relative overflow-hidden">
-              <div class="absolute -top-24 -right-20 w-56 h-56 rounded-full bg-indigo-500/25 blur-3xl pointer-events-none"></div>
               <div class="relative z-10 space-y-5">
                 <div class="flex items-center gap-3">
                   <div class="flex -space-x-2.5 shrink-0">
