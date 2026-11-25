@@ -1,4 +1,4 @@
-import { escapeHtml } from "./site_shell.mjs";
+import { escapeHtml, rawPhaseDock, rawPhaseHead } from "./site_shell.mjs";
 import {
   DEFAULT_SOCIAL_IMAGE,
   DEFAULT_SOCIAL_IMAGE_ALT,
@@ -264,6 +264,7 @@ function renderMinimalAuthShell({
       color: #34d399;
     }
   </style>
+  ${rawPhaseHead}
 </head>
 <body class="antialiased min-h-dvh flex flex-col font-sans text-foreground">
   <a href="#main-heading" class="skip-link visually-hidden">Skip to main content</a>
@@ -302,11 +303,11 @@ function renderMinimalAuthShell({
           <div class="w-13 h-13 w-[52px] h-[52px] rounded-full bg-gradient-to-br from-indigo-400 via-purple-500 to-emerald-400 p-[2px] shrink-0 shadow-lg">
             <div class="w-full h-full rounded-full bg-zinc-950 flex items-center justify-center overflow-hidden relative">
               <img
-                src="./testimonies/masumeh.png"
+                src="./testimonies/Masumeh_Rajaie.jpeg"
                 alt="Portrait of Masumeh Rajaie"
                 width="52"
                 height="52"
-                class="w-full h-full object-cover object-center"
+                class="w-full h-full object-cover object-top"
                 onerror="this.hidden=true; this.nextElementSibling.hidden=false;"
               />
               <span hidden aria-hidden="true" class="w-full h-full flex items-center justify-center bg-gradient-to-br from-indigo-500 to-purple-600 text-white text-xs font-black font-display tracking-wider">MR</span>
@@ -377,7 +378,7 @@ function renderMinimalAuthShell({
         <figcaption class="mt-4 pt-4 border-t border-white/10 flex items-center gap-3">
           <div class="w-11 h-11 rounded-full bg-gradient-to-br from-indigo-400 to-purple-500 p-[2px] shrink-0">
             <div class="w-full h-full rounded-full bg-zinc-950 flex items-center justify-center overflow-hidden">
-              <img src="./testimonies/masumeh.png" alt="Portrait of Masumeh Rajaie" width="44" height="44" class="w-full h-full object-cover object-center" onerror="this.hidden=true; this.nextElementSibling.hidden=false;" />
+              <img src="./testimonies/Masumeh_Rajaie.jpeg" alt="Portrait of Masumeh Rajaie" width="44" height="44" class="w-full h-full object-cover object-top" onerror="this.hidden=true; this.nextElementSibling.hidden=false;" />
               <span hidden aria-hidden="true" class="w-full h-full flex items-center justify-center bg-gradient-to-br from-indigo-500 to-purple-600 text-white text-xs font-black font-display">MR</span>
             </div>
           </div>
@@ -605,6 +606,7 @@ function renderMinimalAuthShell({
       });
     })();
   </script>
+  ${rawPhaseDock}
 </body>
 </html>
 `;

@@ -21,57 +21,59 @@ export const DIRECTORY_SECTIONS = [
       { title: "AP Biology", href: "./ap-biology.html", family: "Sciences", formats: FORMATS_ALL, summary: "Cellular energetics, genetics, gene expression, ecology, and data-driven FRQs without rote memorization.", keywords: "bio campbell genetics cells lab frq" },
       { title: "AP Chemistry", href: "./ap-chemistry.html", family: "Sciences", formats: FORMATS_ALL, summary: "Thermodynamics, kinetics, equilibrium, acids and bases, buffers, and electrochemistry from first principles.", keywords: "chem stoichiometry titration lab frq" },
       { title: "AP Physics 1", href: "./ap-physics-1.html", family: "Sciences", formats: FORMATS_ALL, summary: "Algebra-based kinematics, forces, energy, momentum, rotation, oscillations, and fluids.", keywords: "mechanics newton qqt torque" },
-      { title: "AP Physics 2", href: "./ap-physics-2.html", family: "Sciences", formats: FORMATS_ALL, summary: "Thermodynamics, electric circuits, electromagnetism, geometric optics, waves, and modern physics.", keywords: "circuits magnetism optics quantum" },
+      { title: "AP Physics 2", phase: 2, href: "./ap-physics-2.html", family: "Sciences", formats: FORMATS_ALL, summary: "Thermodynamics, electric circuits, electromagnetism, geometric optics, waves, and modern physics.", keywords: "circuits magnetism optics quantum" },
       { title: "AP Physics C: Mechanics", href: "./ap-physics-c-mechanics.html", family: "Sciences", formats: FORMATS_ALL, summary: "Calculus-based motion, differential equations, rotational dynamics, oscillations, and gravitation.", keywords: "calc physics engineering derivatives integrals" },
       { title: "AP Physics C: E&M", href: "./ap-physics-c-em.html", family: "Sciences", formats: FORMATS_ALL, summary: "Gauss’s law, electric potential, RC and RL circuits, magnetic induction, and Maxwell’s equations.", keywords: "electricity magnetism flux maxwell" },
-      { title: "AP Environmental Science", href: "./ap-environmental-science.html", family: "Sciences", formats: FORMATS_ALL, summary: "Ecosystems, earth systems, energy calculations, pollution models, and solution-design FRQs.", keywords: "apes ecology climate math" },
-      { title: "AP Precalculus", href: "./ap-precalculus.html", family: "Math & CS", formats: FORMATS_ALL, summary: "Polynomial, rational, exponential, logarithmic, trigonometric, and polar function modeling.", keywords: "precalc trig functions graphing" },
+      { title: "AP Environmental Science", phase: 2, href: "./ap-environmental-science.html", family: "Sciences", formats: FORMATS_ALL, summary: "Ecosystems, earth systems, energy calculations, pollution models, and solution-design FRQs.", keywords: "apes ecology climate math" },
+      { title: "AP Precalculus", phase: 2, href: "./ap-precalculus.html", family: "Math & CS", formats: FORMATS_ALL, summary: "Polynomial, rational, exponential, logarithmic, trigonometric, and polar function modeling.", keywords: "precalc trig functions graphing" },
       { title: "AP Calculus AB", href: "./ap-calculus-ab.html", family: "Math & CS", formats: FORMATS_ALL, summary: "Limits, derivatives, optimization, accumulation integrals, and differential equations.", keywords: "calc ab derivatives integrals motion" },
       { title: "AP Calculus BC", href: "./ap-calculus-bc.html", family: "Math & CS", formats: FORMATS_ALL, summary: "Integration techniques, parametric, polar, and vector calculus, Euler’s method, and Taylor series.", keywords: "calc bc series maclaurin polar" },
       { title: "AP Statistics", href: "./ap-statistics.html", family: "Math & CS", formats: FORMATS_ALL, summary: "Probability distributions, experimental design, confidence intervals, hypothesis tests, and FRQ 6.", keywords: "stats inference probability p-value" },
       { title: "AP Computer Science A", href: "./ap-computer-science-a.html", family: "Math & CS", formats: FORMATS_ALL, summary: "Object-oriented Java programming across classes, arrays, ArrayLists, 2D arrays, inheritance, and recursion.", keywords: "csa java coding programming oop" },
-      { title: "AP CS Principles", href: "./ap-computer-science-principles.html", family: "Math & CS", formats: FORMATS_ALL, summary: "Algorithmic logic, pseudocode tracing, data systems, networks, and the Create Performance Task.", keywords: "csp coding create task algorithms" },
+      { title: "AP CS Principles", phase: 2, href: "./ap-computer-science-principles.html", family: "Math & CS", formats: FORMATS_ALL, summary: "Algorithmic logic, pseudocode tracing, data systems, networks, and the Create Performance Task.", keywords: "csp coding create task algorithms" },
       { title: "AP Microeconomics", href: "./ap-microeconomics.html", family: "Econ, English & History", formats: FORMATS_ALL, summary: "Supply and demand elasticity, cost curves, market structures, game theory, and factor markets.", keywords: "micro econ graphs monopoly" },
       { title: "AP Macroeconomics", href: "./ap-macroeconomics.html", family: "Econ, English & History", formats: FORMATS_ALL, summary: "AD-AS models, fiscal and monetary policy, reserve banking, Phillips curves, and foreign exchange.", keywords: "macro econ gdp inflation fx" },
       { title: "AP Psychology", href: "./ap-psychology.html", family: "Econ, English & History", formats: FORMATS_ALL, summary: "Biological bases of behavior, cognition, development, clinical psychology, and research-design FRQs.", keywords: "psych brain memory research aaq ebq" },
-      { title: "AP English Language", href: "./ap-english-language.html", family: "Econ, English & History", formats: FORMATS_ALL, summary: "Synthesis, Rhetorical Analysis, and Argument essays paired with close-reading multiple choice.", keywords: "ap lang writing rhetoric essays" },
-      { title: "AP English Literature", href: "./ap-english-literature.html", family: "Econ, English & History", formats: FORMATS_ALL, summary: "Analytical essays on poetry, prose fiction, and literary argument under timed exam conditions.", keywords: "ap lit poetry prose literature essays" },
+      { title: "AP English Language", phase: 2, href: "./ap-english-language.html", family: "Econ, English & History", formats: FORMATS_ALL, summary: "Synthesis, Rhetorical Analysis, and Argument essays paired with close-reading multiple choice.", keywords: "ap lang writing rhetoric essays" },
+      { title: "AP English Literature", phase: 2, href: "./ap-english-literature.html", family: "Econ, English & History", formats: FORMATS_ALL, summary: "Analytical essays on poetry, prose fiction, and literary argument under timed exam conditions.", keywords: "ap lit poetry prose literature essays" },
       { title: "AP U.S. History", href: "./ap-us-history.html", family: "Econ, English & History", formats: FORMATS_ALL, summary: "Causal historical reasoning across Periods 1–9 with structured practice on SAQs, DBQs, and LEQs.", keywords: "apush american history dbq leq" },
       { title: "AP World History", href: "./ap-world-history.html", family: "Econ, English & History", formats: FORMATS_ALL, summary: "Global networks, empires, revolutions, and modern shifts from 1200 CE to the present.", keywords: "whap modern world history dbq" },
       { title: "AP U.S. Government", href: "./ap-us-government.html", family: "Econ, English & History", formats: FORMATS_ALL, summary: "Foundational documents, required Supreme Court cases, quantitative data analysis, and argument essays.", keywords: "ap gov politics scotus constitution" },
-      { title: "AP Human Geography", href: "./ap-human-geography.html", family: "Econ, English & History", formats: FORMATS_ALL, summary: "Population, culture, political organization, agriculture, and urban spatial models.", keywords: "aphug geography maps 9th grade" }
+      { title: "AP Human Geography", phase: 2, href: "./ap-human-geography.html", family: "Econ, English & History", formats: FORMATS_ALL, summary: "Population, culture, political organization, agriculture, and urban spatial models.", keywords: "aphug geography maps 9th grade" }
     ]
   },
   {
     id: "sat-act",
+    phase: 2,
     heading: "Digital SAT, PSAT & ACT Prep",
-    eyebrow: "College Admissions & Merit Scholarships",
-    overviewHref: "./sat-prep.html",
-    overviewLabel: "SAT Prep Overview",
+    eyebrow: "3 College Entrance & Merit Exams",
+    overviewHref: "./sat-act-prep.html",
+    overviewLabel: "SAT vs. ACT Overview",
     description: "Diagnostic-driven preparation across Reading, Writing, Math, and Science to reach top-percentile and National Merit scores.",
     items: [
-      { title: "Digital SAT Prep Overview", href: "./sat-prep.html", family: "Digital SAT", formats: FORMATS_ALL, summary: "Full adaptive Module 1 and Module 2 preparation across Reading & Writing and Math—built to push past 1500+.", keywords: "dsat college board 1500 1550 desmos verbal math" },
-      { title: "1-on-1 SAT Mentorship", href: "./sat-1-on-1.html", family: "Digital SAT", formats: ["1-on-1"], summary: "Private coaching customized to your baseline diagnostic, error patterns, and target test date.", keywords: "private sat tutor coaching" },
-      { title: "Live SAT Group Cohort", href: "./sat-cohort.html", family: "Digital SAT", formats: ["Live Cohort"], summary: "Small-group weekly live classes covering high-yield grammar, reading comprehension, and Desmos math.", keywords: "sat class group bootcamp" },
-      { title: "On-Demand SAT Practice Course", href: "./sat-practice-course.html", family: "Digital SAT", formats: ["Practice Course"], summary: "Self-paced question banks, skill drills, and realistic adaptive practice tests available 24/7.", keywords: "self study sat questions" },
-      { title: "PSAT / NMSQT & National Merit Prep", href: "./psat-national-merit.html", family: "National Merit", formats: FORMATS_ALL, summary: "Selection Index optimization across Reading & Writing and Math to clear state Semifinalist cutoffs and unlock merit scholarships.", keywords: "psat nmsqt national merit semifinalist finalist scholarship 10th 11th" },
-      { title: "ACT Prep — All Formats", href: "./act-prep.html", family: "ACT", formats: FORMATS_ALL, summary: "Targeted preparation across ACT English, Math, Reading, and Science reasoning with timing discipline.", keywords: "act 34 35 36 composite science" }
+      { title: "Digital SAT Prep", href: "./sat-prep.html", family: "Digital SAT", formats: FORMATS_ALL, summary: "Adaptive Module 1 and Module 2 preparation across Reading & Writing and Desmos Math—engineered for 1500–1580+.", keywords: "dsat college board 1500 1550 desmos verbal math" },
+      { title: "ACT Prep", href: "./act-prep.html", family: "ACT", formats: FORMATS_ALL, summary: "Targeted preparation across ACT English, Math, Reading, and Science reasoning with sharp pacing discipline for 34–36 composite targets.", keywords: "act 34 35 36 composite science" },
+      { title: "PSAT / NMSQT & National Merit Prep", href: "./psat-national-merit.html", family: "National Merit", formats: FORMATS_ALL, summary: "Selection Index optimization across Reading & Writing and Math to clear state Semifinalist cutoffs and unlock merit scholarships.", keywords: "psat nmsqt national merit semifinalist finalist scholarship 10th 11th" }
     ]
   },
   {
     id: "competition",
+    phase: 2,
     heading: "Math, Science & Computing Olympiads",
-    eyebrow: "9 Competition Tracks",
+    eyebrow: "12 Competition Tracks",
     overviewHref: "./competition-prep.html",
     overviewLabel: "Competition Overview",
     description: "First-principles problem-solving and proof training for students aiming for national distinction.",
     items: [
-      { title: "AMC 8 & MATHCOUNTS", href: "./amc-8-mathcounts.html", family: "Math Contests", formats: FORMATS_ALL, summary: "Counting, number theory, geometry, and algebraic intuition for middle school competitors.", keywords: "middle school math honor roll" },
+      { title: "AMC 8 Prep", href: "./amc-8.html", family: "Math Contests", formats: FORMATS_ALL, summary: "Counting, number theory, plane geometry, and algebraic speed for the 40-minute MAA AMC 8.", keywords: "middle school maa honor roll distinguished" },
+      { title: "MATHCOUNTS Prep", href: "./mathcounts.html", family: "Math Contests", formats: FORMATS_ALL, summary: "Round-specific middle-school coaching across Sprint, Target (with calculator), Team, and Countdown.", keywords: "middle school sprint target team countdown chapter state national" },
       { title: "AMC 10 Prep", href: "./amc-10.html", family: "Math Contests", formats: FORMATS_ALL, summary: "Non-routine algebra, Euclidean geometry, combinatorics, and number theory to qualify for the AIME.", keywords: "9th 10th grade maa aime cutoff" },
       { title: "AMC 12 Prep", href: "./amc-12.html", family: "Math Contests", formats: FORMATS_ALL, summary: "Complex numbers, trigonometry, logarithms, 3D geometry, and advanced combinatorics for AIME & Honor Roll.", keywords: "11th 12th grade maa aime distinction" },
-      { title: "AIME & USA(J)MO / USAMO", href: "./aime-usamo.html", family: "Math Contests", formats: FORMATS_ALL, summary: "Multi-step AIME integer problem-solving and rigorous Olympiad proof writing.", keywords: "invitational proofs olympiad math" },
+      { title: "AIME Prep", href: "./aime.html", family: "Math Contests", formats: FORMATS_ALL, summary: "Multi-step 3-hour AIME I & II integer problem-solving (000–999) to build a qualifying Olympiad index.", keywords: "invitational integer aime i ii index" },
+      { title: "USA(J)MO & USAMO Prep", href: "./usamo.html", family: "Math Contests", formats: FORMATS_ALL, summary: "Rigorous two-day, 9-hour Olympiad theorem discovery and 7-point essay proof writing.", keywords: "usajmo usamo proofs olympiad math mop" },
       { title: "Waterloo / CEMC Contests", href: "./waterloo-cemc-contests.html", family: "Math Contests", formats: FORMATS_ALL, summary: "Targeted preparation for Gauss, Pascal, Cayley, Fermat, Fryer, Galois, Hypatia, and Euclid contests.", keywords: "canada waterloo euclid written proofs" },
-      { title: "F=ma & USAPhO", href: "./fma-usapho.html", family: "Science & CS Olympiads", formats: FORMATS_ALL, summary: "Advance from tricky F=ma mechanics problems to calculus-based USAPhO derivations.", keywords: "physics olympiad mechanics" },
+      { title: "F=ma Physics Exam Prep", href: "./fma-physics.html", family: "Science & CS Olympiads", formats: FORMATS_ALL, summary: "75-minute Round 1 classical mechanics speed, conserved quantities, and dimensional shortcuts to qualify for USAPhO.", keywords: "physics olympiad mechanics round 1 aapt" },
+      { title: "USAPhO Physics Olympiad", href: "./usapho-physics-olympiad.html", family: "Science & CS Olympiads", formats: FORMATS_ALL, summary: "3-hour calculus-based Semifinal derivations across mechanics, E&M, thermodynamics, waves, and relativity.", keywords: "physics olympiad semifinal calculus em thermo relativity" },
       { title: "USNCO Chemistry Olympiad", href: "./usnco-chemistry-olympiad.html", family: "Science & CS Olympiads", formats: FORMATS_ALL, summary: "Local and National exam training across physical, organic, inorganic, analytical, and lab chemistry.", keywords: "chemistry olympiad acs" },
       { title: "USABO Biology Olympiad", href: "./usabo-biology-olympiad.html", family: "Science & CS Olympiads", formats: FORMATS_ALL, summary: "University-level physiology, biochemistry, genetics, plant biology, and experimental data analysis.", keywords: "biology olympiad campbell open semifinal" },
       { title: "USACO Computing Olympiad", href: "./usaco-computing-olympiad.html", family: "Science & CS Olympiads", formats: FORMATS_ALL, summary: "Algorithmic problem-solving in C++, Java, or Python from Bronze through Silver, Gold, and Platinum.", keywords: "coding algorithms dp graphs bronze silver gold platinum" }
@@ -79,21 +81,20 @@ export const DIRECTORY_SECTIONS = [
   },
   {
     id: "mcat-dat",
+    phase: 2,
     heading: "MCAT & DAT Pre-Health Prep",
     eyebrow: "Medical & Dental Admissions",
     overviewHref: "./mcat-dat-prep.html",
     overviewLabel: "Pre-Health Overview",
     description: "Concept-first science review, experimental passage dissection, CARS, and Perceptual Ability coaching.",
     items: [
-      { title: "MCAT Prep Overview", href: "./mcat-prep.html", family: "Pre-Med", formats: FORMATS_ALL, summary: "Comprehensive 4-section mastery across Chem/Phys, CARS, Bio/Biochem, and Psych/Soc.", keywords: "medical school aamc 515 520 premed" },
-      { title: "1-on-1 MCAT Mentorship", href: "./mcat-1-on-1.html", family: "Pre-Med", formats: ["1-on-1"], summary: "Custom study schedule, passage reasoning coaching, and full-length practice exam reviews.", keywords: "private mcat tutor md phd" },
-      { title: "Live MCAT Group Cohort", href: "./mcat-cohort.html", family: "Pre-Med", formats: ["Live Cohort"], summary: "Weekly live small-group instruction across all four MCAT sections with structured checkpoints.", keywords: "mcat class course summer" },
-      { title: "On-Demand MCAT Practice Course", href: "./mcat-practice-course.html", family: "Pre-Med", formats: ["Practice Course"], summary: "Self-paced experimental science passages, discrete drills, and CARS practice sets.", keywords: "mcat qbank passages" },
-      { title: "DAT Prep — Dental Admission Test", href: "./dat-prep.html", family: "Pre-Dental", formats: FORMATS_ALL, summary: "Natural Sciences, Perceptual Ability (PAT), Reading Comprehension, and Quantitative Reasoning.", keywords: "dental school pat biology organic chem dmd" }
+      { title: "MCAT Prep — Medical College Admission Test", href: "./mcat-prep.html", family: "Pre-Med", formats: FORMATS_ALL, summary: "Concept-first science review, experimental passage dissection, and CARS reasoning across Chem/Phys, CARS, Bio/Biochem, and Psych/Soc.", keywords: "medical school aamc 515 520 premed chem phys cars bio biochem psych soc" },
+      { title: "DAT Prep — Dental Admission Test", href: "./dat-prep.html", family: "Pre-Dental", formats: FORMATS_ALL, summary: "Survey of Natural Sciences, Perceptual Ability (PAT), Reading Comprehension, and Quantitative Reasoning guided by dental faculty.", keywords: "dental school pat biology organic chem dmd ada" }
     ]
   },
   {
     id: "tutoring",
+    phase: 2,
     heading: "Course & IB Diploma Tutoring",
     eyebrow: "High School, IB & University",
     overviewHref: "./course-tutoring.html",
@@ -101,20 +102,24 @@ export const DIRECTORY_SECTIONS = [
     description: "Private 1-on-1 mentorship matched directly to your school teacher’s, IB coordinator’s, or university professor’s syllabus.",
     items: [
       { title: "High School & Honors Tutoring", href: "./high-school-tutoring.html", family: "Grades 8–12", formats: FORMATS_TUTOR, summary: "Syllabus-matched support across Algebra, Geometry, Precalculus, Biology, Chemistry, Physics, and Humanities.", keywords: "honors high school homework tests gpa" },
-      { title: "IB Diploma (HL & SL) Tutoring & Exam Prep", href: "./ib-diploma-prep.html", family: "IB Diploma", formats: FORMATS_ALL, summary: "IB Math AA/AI, Physics, Chemistry, Biology, and Economics—covering Papers 1–3, Internal Assessments (IAs), and 7-score mastery.", keywords: "international baccalaureate ib hl sl math aa ai ia internal assessment" },
+      { title: "IB Diploma (HL & SL) 1-on-1 Tutoring", href: "./ib-diploma-prep.html", family: "IB Diploma", formats: FORMATS_TUTOR, summary: "1-on-1 mentorship for IB Math AA/AI, Physics, Chemistry, Biology, and Economics—covering Papers 1–3, Internal Assessments (IAs), and Level-7 mastery.", keywords: "international baccalaureate ib hl sl math aa ai ia internal assessment" },
       { title: "University & Pre-Med STEM Tutoring", href: "./university-tutoring.html", family: "Undergraduate", formats: FORMATS_TUTOR, summary: "1-on-1 coaching for Calculus I–III, Linear Algebra, Differential Equations, General & Organic Chemistry, Physics, and Statistics.", keywords: "college calculus orgo organic chemistry linear algebra physics" }
     ]
   },
   {
     id: "research-admissions",
-    heading: "STEM Research & College Admissions Mentorship",
-    eyebrow: "Research, Science Fairs & Selective Admissions",
-    overviewHref: "./stem-research-mentorship.html",
-    overviewLabel: "Research Mentorship",
-    description: "Work 1-on-1 with PhD researchers, doctors, and senior advisors on original research papers and selective university positioning.",
+    phase: 2,
+    heading: "STEM Research & Selective Admissions Mentorship",
+    eyebrow: "5 Dedicated 1-on-1 Tracks",
+    overviewHref: "./research-admissions.html",
+    overviewLabel: "Research & Admissions Overview",
+    description: "Work 1-on-1 with PhD researchers, MD/DMD faculty, and senior advisors across original research, ISEF/STS competitions, and U.S., Canadian, and medical/dental admissions.",
     items: [
-      { title: "1-on-1 STEM Research & Science Fair Mentorship", href: "./stem-research-mentorship.html", family: "Research & ISEF", formats: FORMATS_TUTOR, summary: "Guided quantitative, AI/CS, physics, or life-science research papers for Regeneron STS, ISEF, AP Research, and student journals.", keywords: "research paper isef regeneron sts science fair publication phd mentor" },
-      { title: "Selective College & Pre-Med Admissions Advising", href: "./college-admissions-counseling.html", family: "College Advising", formats: FORMATS_TUTOR, summary: "9th–12th grade course and testing strategy, RSI/Simons/SSP summer applications, university lists, and STEM / BS-MD essay mentorship.", keywords: "college counseling admissions mit ivy league u of t waterloo bs md essays summer programs" }
+      { title: "Independent Research & Paper Publication", href: "./stem-research-mentorship.html", family: "1-on-1 Research", formats: FORMATS_TUTOR, summary: "Scope, model, and write an original research paper or preprint with PhD faculty across AI/CS, Math, Physics, Chemistry, Bio, or Economics.", keywords: "research paper publication preprint journal arxiv ap research phd mentor" },
+      { title: "Science Fair, ISEF & Regeneron STS Mentorship", href: "./science-fair-isef-mentorship.html", family: "1-on-1 Research", formats: FORMATS_TUTOR, summary: "Experimental rigor, statistical validation, competition quad-charts/reports, and live judge Q&A defense for Regeneron STS, ISEF, JSHS, and CWSF.", keywords: "isef regeneron sts science fair jshs cwsf poster judge defense" },
+      { title: "Grades 8–11 Roadmap & Summer Programs", href: "./early-admissions-summer-programs.html", family: "1-on-1 Admissions", formats: FORMATS_TUTOR, summary: "Multi-year course, AP, and Olympiad positioning plus selective summer program applications (MIT RSI, MITES, SSP, Simons, PROMYS).", keywords: "grades 8 9 10 11 roadmap summer programs rsi ssp simons promys mites" },
+      { title: "Undergraduate Admissions (U.S. & Canada)", href: "./college-admissions-counseling.html", family: "1-on-1 Admissions", formats: FORMATS_TUTOR, summary: "School lists, Common App / UC essays, Waterloo AIF, U of T & UBC supplements, and interview prep for top North American universities.", keywords: "college counseling admissions mit ivy league stanford uc u of t waterloo ubc essays" },
+      { title: "BS/MD, Medical & Dental School Admissions", href: "./medical-dental-admissions.html", family: "1-on-1 Admissions", formats: FORMATS_TUTOR, summary: "Direct BS/MD pathways plus AMCAS, OMSAS & AADSAS medical/dental applications, personal statements, secondaries, CASPer, and MMI prep.", keywords: "bs md medical school dental school amcas omsas aadsas mmi casper premed predental" }
     ]
   }
 ];
@@ -190,6 +195,7 @@ export function renderProgramsDirectoryPage() {
       outline-offset: 3px;
     }
     .program-directory-card {
+      position: relative;
       border: 1px solid hsl(var(--border));
       border-radius: 1.5rem;
       background: rgb(255 255 255 / 0.92);
@@ -199,19 +205,44 @@ export function renderProgramsDirectoryPage() {
       background: rgb(24 24 27 / 0.88);
       box-shadow: 0 12px 32px rgb(0 0 0 / 0.25);
     }
-    .program-directory-card:hover {
+    .program-directory-card:hover,
+    .program-directory-card:focus-within {
       border-color: rgb(99 102 241 / 0.45);
+    }
+    .program-card-primary-link::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      z-index: 1;
+    }
+    .program-format-sublink {
+      position: relative;
+      z-index: 2;
+      transition: background-color 140ms ease, color 140ms ease, border-color 140ms ease;
+    }
+    .program-format-sublink:hover,
+    .program-format-sublink:focus-visible {
+      background: rgb(99 102 241 / 0.14);
+      color: #4f46e5;
+      border-color: rgb(99 102 241 / 0.35);
+    }
+    .dark .program-format-sublink:hover,
+    .dark .program-format-sublink:focus-visible {
+      background: rgb(129 140 248 / 0.2);
+      color: #a5b4fc;
+      border-color: rgb(129 140 248 / 0.4);
     }
   `;
 
   const trackRadios = [
-    { value: "all", label: `All Programs (${totalCount})` },
-    { value: "ap", label: "AP Courses (22)" },
-    { value: "sat-act", label: "SAT, PSAT & ACT (6)" },
-    { value: "competition", label: "Olympiads (9)" },
-    { value: "mcat-dat", label: "MCAT & DAT (5)" },
-    { value: "tutoring", label: "Course & IB Tutoring (3)" },
-    { value: "research-admissions", label: "Research & Admissions (2)" }
+    { value: "all", label: `All Programs (${totalCount})`, phase1Label: "All AP Programs (15)" },
+    { value: "ap", label: "AP Courses (22)", phase1Label: "AP Courses (15)" },
+    { value: "sat-act", label: "SAT, PSAT & ACT (3)", phase: 2 },
+    { value: "competition", label: "Olympiads (12)", phase: 2 },
+    { value: "mcat-dat", label: "MCAT & DAT (2)", phase: 2 },
+    { value: "tutoring", label: "Course & IB Tutoring (3)", phase: 2 },
+    { value: "research-admissions", label: "Research & Admissions (5)", phase: 2 }
   ];
 
   const formatRadios = [
@@ -222,10 +253,10 @@ export function renderProgramsDirectoryPage() {
   ];
 
   const sectionsHtml = DIRECTORY_SECTIONS.map(section => `
-    <section id="section-${escapeHtml(section.id)}" data-directory-section="${escapeHtml(section.id)}" class="scroll-mt-28">
+    <section id="section-${escapeHtml(section.id)}" data-directory-section="${escapeHtml(section.id)}"${section.phase ? ` data-phase="${section.phase}"` : ""} class="scroll-mt-28">
       <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-5 mb-6 border-b border-border">
         <div>
-          <span class="inline-block text-xs font-extrabold uppercase tracking-widest text-indigo-600 dark:text-indigo-400 font-display mb-1.5">${escapeHtml(section.eyebrow)}</span>
+          <span class="inline-block text-xs font-extrabold uppercase tracking-widest text-indigo-600 dark:text-indigo-400 font-display mb-1.5"${section.id === "ap" ? ` data-ap-eyebrow` : ""}>${escapeHtml(section.eyebrow)}</span>
           <h2 class="text-2xl sm:text-3xl font-black font-display tracking-tight text-foreground">${escapeHtml(section.heading)}</h2>
           <p class="text-sm sm:text-base text-muted-foreground mt-1 max-w-2xl">${escapeHtml(section.description)}</p>
         </div>
@@ -235,26 +266,56 @@ export function renderProgramsDirectoryPage() {
       <ul role="list" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5">
         ${section.items.map(item => {
           const searchBlob = `${item.title} ${item.family} ${item.summary} ${item.keywords} ${item.formats.join(" ")}`.toLowerCase();
+          const slug = item.href.replace(/^\.\//, "").replace(/\.html$/, "");
+          const formatRoutePrefix = (section.id === "ap" || section.id === "competition")
+            ? `./${slug}`
+            : slug === "sat-prep"
+              ? "./sat"
+              : slug === "act-prep"
+                ? "./act"
+                : slug === "psat-national-merit"
+                  ? "./psat"
+                  : slug === "mcat-prep"
+                    ? "./mcat"
+                    : slug === "dat-prep"
+                      ? "./dat"
+                      : "";
+          const formatSuffixes = {
+            "1-on-1": "-1-on-1.html",
+            "Live Cohort": "-cohort.html",
+            "Practice Course": "-practice-course.html"
+          };
+          const phase1Formats = slug === "ap-biology"
+            ? item.formats
+            : item.formats.filter(f => f !== "Practice Course");
           return `
         <li
-          class="program-card-item"
+          class="program-card-item"${(item.phase || section.phase) ? ` data-phase="${item.phase || section.phase}"` : ""}
           data-track="${escapeHtml(section.id)}"
           data-formats="${escapeHtml(item.formats.join("|"))}"
+          data-phase1-formats="${escapeHtml(phase1Formats.join("|"))}"
           data-search="${escapeHtml(searchBlob)}"
         >
-          <a href="${escapeHtml(item.href)}" class="program-directory-card group flex flex-col justify-between h-full p-5 sm:p-6 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500">
+          <div class="program-directory-card group flex flex-col justify-between h-full p-5 sm:p-6">
             <div>
               <div class="flex items-center justify-between gap-2 mb-2.5">
                 <span class="text-xs font-bold text-muted-foreground">${escapeHtml(item.family)}</span>
                 <svg aria-hidden="true" class="lucide w-4 h-4 text-muted-foreground/60 group-hover:text-indigo-500 group-hover:translate-x-0.5 transition-all" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
               </div>
-              <h3 class="text-lg font-black font-display tracking-tight text-foreground group-hover:text-indigo-600 dark:group-hover:text-indigo-400 transition-colors">${escapeHtml(item.title)}</h3>
+              <h3 class="text-lg font-black font-display tracking-tight text-foreground group-hover:text-indigo-600 dark:group-hover:text-indigo-400 transition-colors">
+                <a href="${escapeHtml(item.href)}" class="program-card-primary-link focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 rounded-md">${escapeHtml(item.title)}</a>
+              </h3>
               <p class="text-sm text-muted-foreground mt-2 leading-relaxed">${escapeHtml(item.summary)}</p>
             </div>
             <div class="mt-5 pt-3.5 border-t border-border/70 flex flex-wrap items-center gap-1.5">
-              ${item.formats.map(fmt => `<span class="text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-muted text-foreground/80">${escapeHtml(fmt)}</span>`).join("")}
+              ${item.formats.map(fmt => {
+                const deferFormat = fmt === "Practice Course" && slug !== "ap-biology";
+                return formatRoutePrefix && formatSuffixes[fmt]
+                  ? `<a href="${escapeHtml(formatRoutePrefix + formatSuffixes[fmt])}"${deferFormat ? ` data-phase="2"` : ""} class="program-format-sublink text-[11px] font-semibold px-2.5 py-0.5 rounded-full border border-transparent bg-muted text-foreground/85 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500" aria-label="${escapeHtml(`${item.title} — ${fmt}`)}">${escapeHtml(fmt)} &rarr;</a>`
+                  : `<span${deferFormat ? ` data-phase="2"` : ""} class="text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-muted text-foreground/80">${escapeHtml(fmt)}</span>`;
+              }).join("")}
             </div>
-          </a>
+          </div>
         </li>`;
         }).join("")}
       </ul>
@@ -280,7 +341,8 @@ export function renderProgramsDirectoryPage() {
               Find the Right Program for Your Target&nbsp;Score
             </h1>
             <p class="mt-5 text-base sm:text-xl text-muted-foreground max-w-3xl leading-relaxed">
-              Explore all 22 AP courses, Digital SAT &amp; ACT prep, 9 Math, Science &amp; Computing Olympiads, MCAT &amp; DAT prep, and 1-on-1 course tutoring—then choose the way you learn best.
+              <span class="phase-only-1">Explore our 15 high-demand AP courses across Sciences, Calculus, Statistics, Computer Science, Economics, Psychology, and History—available via 1-on-1 Mentorship and Live Group Cohorts (plus our On-Demand Practice Course for AP Biology).</span>
+              <span data-phase="2">Explore all 22 AP courses, Digital SAT &amp; ACT prep, 12 Math, Science &amp; Computing Olympiads, MCAT &amp; DAT prep, and 1-on-1 course tutoring—then choose the way you learn best.</span>
             </p>
           </div>
           <div class="lg:col-span-4 flex flex-col sm:flex-row lg:flex-col gap-3 lg:items-end">
@@ -335,9 +397,9 @@ export function renderProgramsDirectoryPage() {
                 <legend class="text-[11px] font-extrabold uppercase tracking-wider text-muted-foreground font-display mb-2">Goal Track</legend>
                 <div class="filter-pill-scroller pb-1">
                   ${trackRadios.map((r, i) => `
-                  <div>
+                  <div${r.phase ? ` data-phase="${r.phase}"` : ""}>
                     <input type="radio" id="filter-track-${escapeHtml(r.value)}" name="track" value="${escapeHtml(r.value)}" class="filter-radio visually-hidden" ${i === 0 ? "checked" : ""} />
-                    <label for="filter-track-${escapeHtml(r.value)}" class="filter-pill-label">${escapeHtml(r.label)}</label>
+                    <label for="filter-track-${escapeHtml(r.value)}" class="filter-pill-label"${r.phase1Label ? ` data-default-label="${escapeHtml(r.label)}" data-phase1-label="${escapeHtml(r.phase1Label)}"` : ""}>${escapeHtml(r.label)}</label>
                   </div>`).join("")}
                 </div>
               </fieldset>
@@ -528,14 +590,47 @@ export function renderProgramsDirectoryPage() {
       let announceTimer = 0;
 
       function applyFilters({ announce = false, debounceAnnounce = false } = {}) {
+        const currentPhase = Number(document.documentElement.dataset.releasePhase || "1");
+        const isXray = document.documentElement.dataset.phaseXray === "true";
+        const isPhase1Scoped = currentPhase === 1 && !isXray;
+
+        document.querySelectorAll("[data-phase1-label]").forEach(lbl => {
+          lbl.textContent = isPhase1Scoped
+            ? (lbl.getAttribute("data-phase1-label") || lbl.textContent)
+            : (lbl.getAttribute("data-default-label") || lbl.textContent);
+        });
+        const apEyebrow = document.querySelector("[data-ap-eyebrow]");
+        if (apEyebrow) {
+          apEyebrow.textContent = isPhase1Scoped ? "15 High-Demand AP Subjects" : "22 AP Subjects";
+        }
+        if (searchInput) {
+          searchInput.placeholder = isPhase1Scoped
+            ? "Try AP Biology, AP Chemistry, Calculus BC, Physics C, AP Statistics, APUSH..."
+            : "Try AP Physics C, Calculus BC, Digital SAT, AMC 10, MCAT, Organic Chemistry...";
+        }
+
         const query = (searchInput?.value || "").trim().toLowerCase();
-        const selectedTrack = form?.elements.namedItem("track")?.value || "all";
+        let selectedTrack = form?.elements.namedItem("track")?.value || "all";
+        if (isPhase1Scoped && selectedTrack !== "all" && selectedTrack !== "ap") {
+          const allRadio = document.getElementById("filter-track-all");
+          if (allRadio) allRadio.checked = true;
+          selectedTrack = "all";
+        }
         const selectedFormat = form?.elements.namedItem("format")?.value || "all";
 
+        let activePhaseTotal = 0;
         let matchedCount = 0;
         cards.forEach(card => {
+          const cardPhase = Number(card.dataset.phase || "1");
+          const allowedByPhase = isXray || cardPhase <= currentPhase;
+          if (!allowedByPhase) {
+            card.hidden = true;
+            return;
+          }
+          activePhaseTotal += 1;
           const trackMatch = selectedTrack === "all" || card.dataset.track === selectedTrack;
-          const formats = (card.dataset.formats || "").split("|");
+          const rawFormats = isPhase1Scoped ? (card.dataset.phase1Formats || "") : (card.dataset.formats || "");
+          const formats = rawFormats.split("|").filter(Boolean);
           const formatMatch = selectedFormat === "all" || formats.includes(selectedFormat);
           const queryMatch = !query || (card.dataset.search || "").includes(query);
           const visible = trackMatch && formatMatch && queryMatch;
@@ -544,6 +639,11 @@ export function renderProgramsDirectoryPage() {
         });
 
         sections.forEach(sec => {
+          const secPhase = Number(sec.dataset.phase || "1");
+          if (!isXray && secPhase > currentPhase) {
+            sec.hidden = true;
+            return;
+          }
           const hasVisibleCard = [...sec.querySelectorAll(".program-card-item")].some(item => !item.hidden);
           sec.hidden = !hasVisibleCard;
         });
@@ -553,8 +653,8 @@ export function renderProgramsDirectoryPage() {
         if (resetBtn) resetBtn.hidden = !isFiltered;
 
         const summaryText = isFiltered
-          ? \`Showing \${matchedCount} of \${totalPrograms} programs\`
-          : \`Showing all \${totalPrograms} programs\`;
+          ? \`Showing \${matchedCount} of \${activePhaseTotal} programs\`
+          : \`Showing all \${activePhaseTotal} programs\`;
         if (visibleCountEl) visibleCountEl.textContent = summaryText;
 
         if (announce && liveAnnouncerEl) {
@@ -607,6 +707,9 @@ export function renderProgramsDirectoryPage() {
         const fmtRadio = form?.querySelector(\`input[name="format"][value="\${CSS.escape(initialFormat)}"]\`);
         if (fmtRadio) fmtRadio.checked = true;
       }
+      window.addEventListener("myc:phasechange", () => {
+        applyFilters({ announce: false });
+      });
       applyFilters({ announce: false });
     })();
   </script>`;
@@ -627,7 +730,7 @@ export function renderProgramsDirectoryPage() {
         isPartOf: { "@id": WEBSITE_ID },
         about: { "@id": ORG_ID },
         breadcrumb: { "@id": breadcrumbGraphNode["@id"] },
-        description: "Explore all 22 AP courses, Digital SAT & ACT prep, 9 Math, Science & Computing Olympiads, MCAT & DAT prep, and 1-on-1 course tutoring.",
+        description: "Explore all 22 AP courses, Digital SAT & ACT prep, 12 Math, Science & Computing Olympiads, MCAT & DAT prep, and 1-on-1 course tutoring.",
         mainEntity: {
           "@type": "ItemList",
           numberOfItems: allItems.length,
@@ -645,7 +748,7 @@ export function renderProgramsDirectoryPage() {
   return renderSharedShell({
     prefix: "../",
     title: "All Programs — AP, Digital SAT, ACT, Olympiads, MCAT, DAT & Tutoring",
-    description: "Explore all 22 AP courses, Digital SAT & ACT prep, 9 Math, Science & Computing Olympiads, MCAT & DAT prep, and 1-on-1 course tutoring at Master Your Courses.",
+    description: "Explore all 22 AP courses, Digital SAT & ACT prep, 12 Math, Science & Computing Olympiads, MCAT & DAT prep, and 1-on-1 course tutoring at Master Your Courses.",
     canonicalPath: "programs/index.html",
     jsonLd: directorySchema,
     extraHeadCss,

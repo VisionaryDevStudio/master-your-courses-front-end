@@ -1,3 +1,8 @@
+import { AP_BREADCRUMB_HUB_URLS } from "./ap_courses_catalog.mjs";
+import { SAT_ACT_BREADCRUMB_HUB_URLS } from "./sat_act_catalog.mjs";
+import { COMPETITION_BREADCRUMB_HUB_URLS } from "./competition_catalog.mjs";
+import { MCAT_DAT_BREADCRUMB_HUB_URLS } from "./mcat_dat_catalog.mjs";
+
 export const SITE_ORIGIN = "https://masteryourcourses.com";
 export const ORG_ID = `${SITE_ORIGIN}/#organization`;
 export const WEBSITE_ID = `${SITE_ORIGIN}/#website`;
@@ -18,12 +23,47 @@ export function toCanonicalUrl(routePath = "") {
   return `${SITE_ORIGIN}/${clean}`;
 }
 
+export const CONTACT_DETAILS = Object.freeze({
+  email: "info@masteryourcourses.com",
+  phoneDisplay: "1 (888) 555-0199",
+  phoneSchema: "+1-888-555-0199",
+  phoneHref: "tel:+18885550199",
+  buildingName: "Canada Trust Centre",
+  streetNumberAndName: "3000-421 7th Avenue SW",
+  unitDetail: "Suite 3016",
+  streetLine: "Suite 3016, 3000-421 7th Avenue SW",
+  city: "Calgary",
+  region: "AB",
+  postalCode: "T2P 4K9",
+  countryCode: "CA",
+  countryName: "Canada",
+  fullAddress: "Suite 3016, Canada Trust Centre, 3000-421 7th Avenue SW, Calgary, AB T2P 4K9",
+  latitude: 51.04653,
+  longitude: -114.07092,
+  googleMapsEmbedUrl:
+    "https://maps.google.com/maps?q=421+7+Ave+SW,+Calgary,+AB+T2P+4K9&z=16&ie=UTF8&iwloc=&output=embed",
+  googleMapsDirectionsUrl:
+    "https://www.google.com/maps/search/?api=1&query=Canada+Trust+Centre+421+7+Ave+SW+Calgary+AB+T2P+4K9",
+  appleMapsUrl:
+    "https://maps.apple.com/?q=421+7th+Ave+SW,+Calgary,+AB+T2P+4K9"
+});
+
 export const ORGANIZATION_ENTITY = Object.freeze({
   "@type": "EducationalOrganization",
   "@id": ORG_ID,
   name: "Master Your Courses",
   legalName: "Master Your Courses Inc.",
   url: `${SITE_ORIGIN}/`,
+  email: CONTACT_DETAILS.email,
+  telephone: CONTACT_DETAILS.phoneSchema,
+  address: {
+    "@type": "PostalAddress",
+    streetAddress: CONTACT_DETAILS.streetLine,
+    addressLocality: CONTACT_DETAILS.city,
+    addressRegion: CONTACT_DETAILS.region,
+    postalCode: CONTACT_DETAILS.postalCode,
+    addressCountry: CONTACT_DETAILS.countryCode
+  },
   logo: {
     "@type": "ImageObject",
     "@id": `${SITE_ORIGIN}/#logo`,
@@ -31,6 +71,11 @@ export const ORGANIZATION_ENTITY = Object.freeze({
     caption: "Master Your Courses"
   },
   image: DEFAULT_SOCIAL_IMAGE,
+  sameAs: [
+    "https://share.google/cBL2KtR6B1Tf5YcvD",
+    "https://www.facebook.com/Masteryourcourseswithmas/",
+    "https://ca.trustpilot.com/review/masteryourcourses.com"
+  ],
   description:
     "First-principles AP, Digital SAT, ACT, Math & Science Olympiad, MCAT, DAT, and 1-on-1 STEM course preparation led by award-winning educators, university researchers, and doctors.",
   areaServed: [
@@ -55,8 +100,11 @@ export const ORGANIZATION_ENTITY = Object.freeze({
   contactPoint: [
     {
       "@type": "ContactPoint",
-      contactType: "Academic Advising & Admissions",
+      contactType: "Academic Advising & Family Support",
+      email: CONTACT_DETAILS.email,
+      telephone: CONTACT_DETAILS.phoneSchema,
       url: `${SITE_ORIGIN}/contact.html`,
+      areaServed: ["US", "CA"],
       availableLanguage: ["English"]
     }
   ]
@@ -135,12 +183,14 @@ export const FACULTY_ENTITIES = Object.freeze([
 export const BREADCRUMB_HUB_URLS = Object.freeze({
   Programs: "programs/index.html",
   "AP Prep": "programs/ap-prep.html",
-  "Digital SAT Prep": "programs/sat-prep.html",
-  "SAT & ACT Prep": "programs/sat-prep.html",
+  ...AP_BREADCRUMB_HUB_URLS,
+  ...SAT_ACT_BREADCRUMB_HUB_URLS,
   "Competition Prep": "programs/competition-prep.html",
-  "MCAT & DAT Prep": "programs/mcat-dat-prep.html",
-  "Course Tutoring": "programs/course-tutoring.html",
-  "Research & Admissions": "programs/stem-research-mentorship.html",
+  ...COMPETITION_BREADCRUMB_HUB_URLS,
+  ...MCAT_DAT_BREADCRUMB_HUB_URLS,
+  "Course & IB Tutoring": "programs/course-tutoring.html",
+  "Research & Admissions": "programs/research-admissions.html",
+  "College & Scholarships": "guides/college-and-scholarships.html",
   "Textbooks & Workbooks": "books/index.html",
   "Free Resources": "resources/index.html",
   "Tools & Calculators": "tools/index.html",
@@ -448,6 +498,51 @@ export function buildEducationEventGraph({
           url: pageUrl
         }
       }
+    ]
+  };
+}
+
+/**
+ * ContactPage + Organization + Place (with GeoCoordinates) + BreadcrumbList + FAQPage schema graph for /contact.html.
+ */
+export function buildContactPageGraph({
+  routePath = "contact.html",
+  breadcrumb = ["Contact Us"],
+  title = "Contact & Family Support",
+  description = "",
+  faqs = []
+}) {
+  const pageUrl = toCanonicalUrl(routePath);
+  return {
+    "@context": "https://schema.org",
+    "@graph": [
+      ORGANIZATION_ENTITY,
+      WEBSITE_ENTITY,
+      buildBreadcrumbSchema(routePath, breadcrumb),
+      {
+        "@type": "ContactPage",
+        "@id": `${pageUrl}#webpage`,
+        url: pageUrl,
+        name: `${title} — Master Your Courses`,
+        description,
+        inLanguage: "en-US",
+        isPartOf: { "@id": WEBSITE_ID },
+        mainEntity: { "@id": ORG_ID },
+        breadcrumb: { "@id": `${pageUrl}#breadcrumb` }
+      },
+      {
+        "@type": "Place",
+        "@id": `${pageUrl}#calgary-office`,
+        name: "Master Your Courses — Calgary Office (Canada Trust Centre)",
+        address: ORGANIZATION_ENTITY.address,
+        geo: {
+          "@type": "GeoCoordinates",
+          latitude: CONTACT_DETAILS.latitude,
+          longitude: CONTACT_DETAILS.longitude
+        },
+        hasMap: CONTACT_DETAILS.googleMapsDirectionsUrl
+      },
+      ...(faqs.length ? [buildFaqSchema(routePath, faqs)] : [])
     ]
   };
 }

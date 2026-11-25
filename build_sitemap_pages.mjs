@@ -3,8 +3,32 @@ import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { escapeHtml, renderSharedShell } from "./site_shell.mjs";
 import { renderProgramsDirectoryPage } from "./programs_directory_page.mjs";
+import { renderResultsPage } from "./results_page.mjs";
+import { renderContactPage } from "./contact_page.mjs";
 import { renderLoginPage, renderSignupPage } from "./auth_pages.mjs";
+import { AP_HUB_BY_SLUG, buildApHubAndDeliveryPages, getApPracticeCoursePhase } from "./ap_courses_catalog.mjs";
+import { buildSatActHubAndDeliveryPages } from "./sat_act_catalog.mjs";
+import { buildCompetitionHubAndDeliveryPages } from "./competition_catalog.mjs";
+import { buildMcatDatHubAndDeliveryPages } from "./mcat_dat_catalog.mjs";
 import { BREADCRUMB_HUB_URLS, buildBreadcrumbSchema, toCanonicalUrl } from "./seo_schemas.mjs";
+
+const {
+  trackOverview: satActTrackOverview,
+  examHubs: satActExamHubs,
+  deliveryPages: satActDeliveryPages
+} = buildSatActHubAndDeliveryPages();
+
+const {
+  trackOverview: competitionTrackOverview,
+  examHubs: competitionExamHubs,
+  deliveryPages: competitionDeliveryPages
+} = buildCompetitionHubAndDeliveryPages();
+
+const {
+  trackOverview: mcatDatTrackOverview,
+  examHubs: mcatDatExamHubs,
+  deliveryPages: mcatDatDeliveryPages
+} = buildMcatDatHubAndDeliveryPages();
 
 const rootDir = dirname(fileURLToPath(import.meta.url));
 
@@ -19,12 +43,12 @@ export const SITEMAP_PAGES = [
     group: "Programs Hub",
     breadcrumb: ["Programs"],
     title: "All Programs Directory",
-    subtitle: "Explore all 22 AP courses, Digital SAT & ACT prep, 9 Math/Science/CS Olympiads, MCAT & DAT prep, and 1-on-1 course tutoring.",
+    subtitle: "Explore all 22 AP courses, Digital SAT & ACT prep, 12 Math/Science/CS Olympiads, MCAT & DAT prep, and 1-on-1 course tutoring.",
     formats: FORMATS_EXAM,
     planned: [
       "Interactive filter by goal track, course/exam keyword, and learning format",
       "Side-by-side comparison of 1-on-1 Mentorship, Live Group Cohorts, and On-Demand Practice Courses",
-      "Direct links to all 22 AP courses, Digital SAT & ACT, 9 Olympiad tracks, MCAT & DAT, and Course Tutoring"
+      "Direct links to all 22 AP courses, Digital SAT & ACT, 12 Olympiad tracks, MCAT & DAT, and Course Tutoring"
     ]
   },
   {
@@ -40,43 +64,35 @@ export const SITEMAP_PAGES = [
       "Fall/Winter full-year mastery vs. Spring AP Exam review intensives"
     ]
   },
-  {
-    path: "programs/sat-prep.html",
-    group: "Goal Track Hubs",
-    breadcrumb: ["Programs", "Digital SAT Prep"],
-    title: "Digital SAT Prep Overview",
-    subtitle: "Diagnostic-driven preparation for both Reading & Writing and Math—built to push ambitious students past 1500+.",
-    formats: FORMATS_EXAM,
-    planned: [
-      "Adaptive Module 1 & Module 2 Digital SAT strategy breakdown",
-      "Comparison of 1-on-1 Mentorship, Live Group Cohort, and On-Demand Practice Course",
-      "Verified 1500+ student score progressions and diagnostic roadmap"
-    ]
-  },
-  {
-    path: "programs/competition-prep.html",
-    group: "Goal Track Hubs",
-    breadcrumb: ["Programs", "Competition Prep"],
-    title: "Competition & Olympiad Prep Overview",
-    subtitle: "Deep proof-based and multi-step problem-solving for AMC, AIME, USAMO, Waterloo/CEMC, F=ma, USAPhO, USNCO, USABO, and USACO.",
-    formats: FORMATS_EXAM,
-    planned: [
-      "Complete competition calendar & qualification cutoffs (AMC -> AIME -> USAMO, F=ma -> USAPhO, USACO divisions)",
-      "1-on-1 Olympiad mentorship, live competition cohorts, and curated problem-set courses",
-      "Diagnostic placement by prior contest scores"
-    ]
-  },
+  satActTrackOverview,
+  competitionTrackOverview,
+  mcatDatTrackOverview,
   {
     path: "programs/course-tutoring.html",
+    phase: 2,
     group: "Goal Track Hubs",
-    breadcrumb: ["Programs", "Course Tutoring"],
-    title: "1-on-1 Course Tutoring Overview",
-    subtitle: "Private mentorship matched directly to your student’s exact high school, Honors, AP, or university syllabus.",
+    breadcrumb: ["Programs", "Course & IB Tutoring"],
+    title: "Course & IB Diploma Tutoring Overview",
+    subtitle: "Private 1-on-1 mentorship matched directly to your student’s exact High School Honors, IB Diploma (HL & SL), or University STEM syllabus.",
     formats: FORMATS_TUTORING,
     planned: [
       "How syllabus-matched 1-on-1 mentorship turns Cs and Bs into confident As",
-      "High school Honors/AP vs. university & pre-med STEM coursework tracks",
+      "High School & Honors, IB Diploma (HL & SL), and University / Pre-Med STEM tracks",
       "Between-session Q&A support and weekly parent progress visibility"
+    ]
+  },
+  {
+    path: "programs/research-admissions.html",
+    phase: 2,
+    group: "Goal Track Hubs",
+    breadcrumb: ["Programs", "Research & Admissions"],
+    title: "STEM Research & Selective Admissions Overview",
+    subtitle: "1-on-1 mentorship with PhD researchers, MD/DMD faculty, and senior advisors—across independent research papers, Regeneron STS / ISEF science fairs, summer programs, selective undergraduate admissions, and medical/dental school advising.",
+    formats: FORMATS_TUTORING,
+    planned: [
+      "Side-by-side guide to our 2 Research tracks (Paper Publication vs. ISEF/STS) and 3 Admissions tracks (Grades 8–11, Undergrad, and BS/MD & Med/Dental)",
+      "1-on-1 mentor matching across AI/CS, Math, Physics, Chemistry, Biology, Medicine, Dentistry & Economics",
+      "Multi-year timelines connecting coursework, Olympiads, summer research, and university or medical/dental applications"
     ]
   },
 
@@ -121,427 +137,20 @@ export const SITEMAP_PAGES = [
     ]
   },
 
-  // AP Sciences (7)
-  {
-    path: "programs/ap-biology.html",
-    group: "AP Prep — Sciences",
-    breadcrumb: ["Programs", "AP Prep", "AP Biology"],
-    title: "AP Biology Prep",
-    subtitle: "Master cellular energetics, genetics, gene expression, ecology, and data-heavy AP Bio FRQs without rote memorization.",
-    formats: FORMATS_EXAM,
-    planned: ["Unit 1–8 AP Biology concept roadmap", "Experimental design & FRQ rubric training", "1-on-1, Live Cohort & On-Demand Practice options"]
-  },
-  {
-    path: "programs/ap-chemistry.html",
-    group: "AP Prep — Sciences",
-    breadcrumb: ["Programs", "AP Prep", "AP Chemistry"],
-    title: "AP Chemistry Prep",
-    subtitle: "Build deep chemical intuition across thermodynamics, kinetics, equilibrium, acids/bases, and electrochemistry.",
-    formats: FORMATS_EXAM,
-    planned: ["Unit 1–9 AP Chemistry mastery breakdown", "Multi-part FRQ & lab-analysis drills", "1-on-1, Live Cohort & On-Demand Practice options"]
-  },
-  {
-    path: "programs/ap-physics-1.html",
-    group: "AP Prep — Sciences",
-    breadcrumb: ["Programs", "AP Prep", "AP Physics 1"],
-    title: "AP Physics 1 Prep",
-    subtitle: "Conquer algebra-based mechanics, rotational dynamics, energy, momentum, oscillations, and fluids from first principles.",
-    formats: FORMATS_EXAM,
-    planned: ["Conceptual & qualitative-quantitative translation (QQT) FRQ training", "Unit-by-unit problem sets calibrated to College Board rigor", "1-on-1, Live Cohort & On-Demand Practice options"]
-  },
-  {
-    path: "programs/ap-physics-2.html",
-    group: "AP Prep — Sciences",
-    breadcrumb: ["Programs", "AP Prep", "AP Physics 2"],
-    title: "AP Physics 2 Prep",
-    subtitle: "Master thermodynamics, electric circuits, electromagnetism, optics, waves, and modern physics with total clarity.",
-    formats: FORMATS_EXAM,
-    planned: ["Complete AP Physics 2 curriculum & exam checkpoints", "Field/circuit modeling & FRQ reasoning practice", "1-on-1, Live Cohort & On-Demand Practice options"]
-  },
-  {
-    path: "programs/ap-physics-c-mechanics.html",
-    group: "AP Prep — Sciences",
-    breadcrumb: ["Programs", "AP Prep", "AP Physics C: Mechanics"],
-    title: "AP Physics C: Mechanics Prep",
-    subtitle: "Calculus-based kinematics, Newton’s laws, differential equations of motion, rotation, and gravitation engineered for a 5.",
-    formats: FORMATS_EXAM,
-    planned: ["Calculus-integrated physics problem-solving framework", "Timed AP Physics C derivation & experimental FRQs", "1-on-1, Live Cohort & On-Demand Practice options"]
-  },
-  {
-    path: "programs/ap-physics-c-em.html",
-    group: "AP Prep — Sciences",
-    breadcrumb: ["Programs", "AP Prep", "AP Physics C: E&M"],
-    title: "AP Physics C: Electricity & Magnetism Prep",
-    subtitle: "Turn Gauss’s Law, electric potential, RC/RL circuits, magnetic induction, and Maxwell’s equations into strengths.",
-    formats: FORMATS_EXAM,
-    planned: ["3D symmetry, flux integrals & differential circuit derivations", "Exam-level E&M FRQ & MCQ simulations", "1-on-1, Live Cohort & On-Demand Practice options"]
-  },
-  {
-    path: "programs/ap-environmental-science.html",
-    group: "AP Prep — Sciences",
-    breadcrumb: ["Programs", "AP Prep", "AP Environmental Science"],
-    title: "AP Environmental Science (APES) Prep",
-    subtitle: "Connect ecosystems, earth systems, energy math, pollution models, and solution-design FRQs for a confident 5.",
-    formats: FORMATS_EXAM,
-    planned: ["Unit 1–9 APES synthesis & quantitative dimensional-analysis drills", "Environmental solution & data FRQ practice", "1-on-1, Live Cohort & On-Demand Practice options"]
-  },
+  // AP Courses: 22 Subject Comparison Hubs + 66 Dedicated Delivery Pages (1-on-1, Cohort, Practice Course)
+  ...buildApHubAndDeliveryPages(),
 
-  // AP Math & Computer Science (6)
-  {
-    path: "programs/ap-precalculus.html",
-    group: "AP Prep — Math & Computer Science",
-    breadcrumb: ["Programs", "AP Prep", "AP Precalculus"],
-    title: "AP Precalculus Prep",
-    subtitle: "Build rock-solid function modeling across polynomial, rational, exponential, logarithmic, trigonometric, and polar functions.",
-    formats: FORMATS_EXAM,
-    planned: ["Graphing calculator & non-calculator exam fluency", "Foundation for AP Calculus BC & 790+ SAT Math", "1-on-1, Live Cohort & On-Demand Practice options"]
-  },
-  {
-    path: "programs/ap-calculus-ab.html",
-    group: "AP Prep — Math & Computer Science",
-    breadcrumb: ["Programs", "AP Prep", "AP Calculus AB"],
-    title: "AP Calculus AB Prep",
-    subtitle: "Understand limits, derivatives, optimization, accumulation integrals, and differential equations visually and analytically.",
-    formats: FORMATS_EXAM,
-    planned: ["Calculator & non-calculator AP Calculus AB FRQ mastery", "Rate-in/rate-out, particle motion & area/volume drills", "1-on-1, Live Cohort & On-Demand Practice options"]
-  },
-  {
-    path: "programs/ap-calculus-bc.html",
-    group: "AP Prep — Math & Computer Science",
-    breadcrumb: ["Programs", "AP Prep", "AP Calculus BC"],
-    title: "AP Calculus BC Prep",
-    subtitle: "Excel in integration techniques, parametric/polar/vector calculus, Euler’s method, and Taylor/Maclaurin series.",
-    formats: FORMATS_EXAM,
-    planned: ["Complete AB + BC topic mastery with series convergence fluency", "Timed College Board FRQ & MCQ mock checkpoints", "1-on-1, Live Cohort & On-Demand Practice options"]
-  },
-  {
-    path: "programs/ap-statistics.html",
-    group: "AP Prep — Math & Computer Science",
-    breadcrumb: ["Programs", "AP Prep", "AP Statistics"],
-    title: "AP Statistics Prep",
-    subtitle: "Master probability distributions, experimental design, confidence intervals, hypothesis tests, and Investigative Task FRQ6.",
-    formats: FORMATS_EXAM,
-    planned: ["Exact AP Statistics inference templates & rubric communication", "Investigative Task (Question 6) strategy & scoring", "1-on-1, Live Cohort & On-Demand Practice options"]
-  },
-  {
-    path: "programs/ap-computer-science-a.html",
-    group: "AP Prep — Math & Computer Science",
-    breadcrumb: ["Programs", "AP Prep", "AP Computer Science A"],
-    title: "AP Computer Science A (Java) Prep",
-    subtitle: "Write clean, bug-free Java across object-oriented design, arrays, ArrayLists, 2D arrays, inheritance, and recursion.",
-    formats: FORMATS_EXAM,
-    planned: ["Hands-on Java FRQ coding & code-tracing drills", "Class design, 2D array & ArrayList exam patterns", "1-on-1, Live Cohort & On-Demand Practice options"]
-  },
-  {
-    path: "programs/ap-computer-science-principles.html",
-    group: "AP Prep — Math & Computer Science",
-    breadcrumb: ["Programs", "AP Prep", "AP Computer Science Principles"],
-    title: "AP Computer Science Principles (CSP) Prep",
-    subtitle: "Ace algorithmic logic, pseudocode tracing, networks, data systems, and your Create Performance Task written responses.",
-    formats: FORMATS_EXAM,
-    planned: ["Create Performance Task architecture & written-response prep", "Pseudocode, binary/logic & network MCQ drills", "1-on-1, Live Cohort & On-Demand Practice options"]
-  },
+  // Digital SAT, PSAT & ACT: 3 Exam Comparison Hubs + 9 Dedicated Delivery Pages
+  ...satActExamHubs,
+  ...satActDeliveryPages,
 
-  // AP Economics, English & History/Social Sciences (9)
-  {
-    path: "programs/ap-microeconomics.html",
-    group: "AP Prep — Economics, English & Humanities",
-    breadcrumb: ["Programs", "AP Prep", "AP Microeconomics"],
-    title: "AP Microeconomics Prep",
-    subtitle: "Master supply & demand elasticity, cost curves, perfect competition, monopoly, game theory, and factor markets.",
-    formats: FORMATS_EXAM,
-    planned: ["Precision graph-drawing drills for every market structure", "Timed short & long FRQ practice", "1-on-1, Live Cohort & On-Demand Practice options"]
-  },
-  {
-    path: "programs/ap-macroeconomics.html",
-    group: "AP Prep — Economics, English & Humanities",
-    breadcrumb: ["Programs", "AP Prep", "AP Macroeconomics"],
-    title: "AP Macroeconomics Prep",
-    subtitle: "Connect AD-AS, fiscal & monetary policy, reserve banking, Phillips curves, and foreign exchange markets with precision.",
-    formats: FORMATS_EXAM,
-    planned: ["Multi-graph macroeconomic shock & policy tracing", "Monetary banking & FX FRQ drills", "1-on-1, Live Cohort & On-Demand Practice options"]
-  },
-  {
-    path: "programs/ap-psychology.html",
-    group: "AP Prep — Economics, English & Humanities",
-    breadcrumb: ["Programs", "AP Prep", "AP Psychology"],
-    title: "AP Psychology Prep",
-    subtitle: "Master biological bases of behavior, cognition, development, clinical psychology, and the updated research-design FRQs.",
-    formats: FORMATS_EXAM,
-    planned: ["Article Analysis Question (AAQ) & Evidence-Based Question (EBQ) drills", "Active-recall concept application vs. passive flashcards", "1-on-1, Live Cohort & On-Demand Practice options"]
-  },
-  {
-    path: "programs/ap-english-language.html",
-    group: "AP Prep — Economics, English & Humanities",
-    breadcrumb: ["Programs", "AP Prep", "AP English Language"],
-    title: "AP English Language & Composition Prep",
-    subtitle: "Write sophisticated Synthesis, Rhetorical Analysis, and Argument essays while sharpening timed reading comprehension.",
-    formats: FORMATS_EXAM,
-    planned: ["6-point rubric mastery across Synthesis, Rhetorical Analysis & Argument", "Rhetorical MCQ & composition revision drills", "1-on-1, Live Cohort & On-Demand Practice options"]
-  },
-  {
-    path: "programs/ap-english-literature.html",
-    group: "AP Prep — Economics, English & Humanities",
-    breadcrumb: ["Programs", "AP Prep", "AP English Literature"],
-    title: "AP English Literature & Composition Prep",
-    subtitle: "Analyze complex poetry, prose fiction, and literary argument under timed exam pressure with clear analytical structure.",
-    formats: FORMATS_EXAM,
-    planned: ["Poetry, Prose Fiction & Literary Argument FRQ workshops", "Close-reading MCQ precision drills", "1-on-1, Live Cohort & On-Demand Practice options"]
-  },
-  {
-    path: "programs/ap-us-history.html",
-    group: "AP Prep — Economics, English & Humanities",
-    breadcrumb: ["Programs", "AP Prep", "AP U.S. History"],
-    title: "AP U.S. History (APUSH) Prep",
-    subtitle: "Connect Periods 1–9 through causal historical reasoning and master Stimulus MCQs, SAQs, DBQs, and LEQs.",
-    formats: FORMATS_EXAM,
-    planned: ["7-point DBQ & 6-point LEQ thesis, sourcing & evidence frameworks", "Stimulus-based MCQ & SAQ timed drills", "1-on-1, Live Cohort & On-Demand Practice options"]
-  },
-  {
-    path: "programs/ap-world-history.html",
-    group: "AP Prep — Economics, English & Humanities",
-    breadcrumb: ["Programs", "AP Prep", "AP World History"],
-    title: "AP World History: Modern Prep",
-    subtitle: "Synthesize global networks, empires, revolutions, and 20th-century shifts from 1200 CE to the present.",
-    formats: FORMATS_EXAM,
-    planned: ["Cross-regional comparison, causation & CCOT essay frameworks", "DBQ, LEQ & SAQ rubric-scored practice", "1-on-1, Live Cohort & On-Demand Practice options"]
-  },
-  {
-    path: "programs/ap-us-government.html",
-    group: "AP Prep — Economics, English & Humanities",
-    breadcrumb: ["Programs", "AP Prep", "AP U.S. Government"],
-    title: "AP U.S. Government & Politics Prep",
-    subtitle: "Command foundational documents, landmark Supreme Court cases, quantitative data analysis, and Argument Essays.",
-    formats: FORMATS_EXAM,
-    planned: ["15 required SCOTUS cases & 9 foundational documents mastery", "SCOTUS comparison & Argument Essay FRQ drills", "1-on-1, Live Cohort & On-Demand Practice options"]
-  },
-  {
-    path: "programs/ap-human-geography.html",
-    group: "AP Prep — Economics, English & Humanities",
-    breadcrumb: ["Programs", "AP Prep", "AP Human Geography"],
-    title: "AP Human Geography Prep",
-    subtitle: "Build top-tier AP exam habits across population, culture, political geography, agriculture, and urban spatial models.",
-    formats: FORMATS_EXAM,
-    planned: ["Spatial models, map/data stimulus analysis & 7-point FRQ training", "Ideal 9th/10th-grade AP exam readiness system", "1-on-1, Live Cohort & On-Demand Practice options"]
-  },
+  // Competition & Olympiad Prep: 12 Contest Comparison Hubs + 36 Dedicated Delivery Pages
+  ...competitionExamHubs,
+  ...competitionDeliveryPages,
 
-  // Digital SAT Formats (3)
-  {
-    path: "programs/sat-1-on-1.html",
-    group: "SAT & ACT Prep",
-    breadcrumb: ["Programs", "Digital SAT Prep", "1-on-1 Mentorship"],
-    title: "1-on-1 Digital SAT Mentorship",
-    subtitle: "Custom diagnostic roadmap, private Reading & Writing + Math coaching, and error-log accountability built for 1500–1580+.",
-    formats: ["1-on-1 Mentorship"],
-    planned: ["Full baseline diagnostic & custom test-date countdown plan", "Desmos fluency, hard Module 2 math & craft/structure verbal mastery", "Weekly proctored mock analytics"]
-  },
-  {
-    path: "programs/sat-cohort.html",
-    group: "SAT & ACT Prep",
-    breadcrumb: ["Programs", "Digital SAT Prep", "Live Group Cohort"],
-    title: "Live Digital SAT Group Cohort",
-    subtitle: "Structured weekly small-group instruction covering high-yield Digital SAT Reading & Writing and Math strategies.",
-    formats: ["Live Group Cohort"],
-    planned: ["Cohort syllabus & upcoming test-date schedules", "Live interactive problem-solving + recorded replays", "Full-length adaptive practice tests & review clinics"]
-  },
-  {
-    path: "programs/sat-practice-course.html",
-    group: "SAT & ACT Prep",
-    breadcrumb: ["Programs", "Digital SAT Prep", "On-Demand Practice Course"],
-    title: "On-Demand Digital SAT Practice Course",
-    subtitle: "24/7 access to concept breakdowns, skill-tagged verbal & math drills, and realistic adaptive mock exams.",
-    formats: ["On-Demand Practice Course"],
-    planned: ["Topic-by-topic Reading & Writing and Math drill banks", "Step-by-step explanations for every question", "Real-time score projection dashboard"]
-  },
-  {
-    path: "programs/psat-national-merit.html",
-    group: "SAT & ACT Prep",
-    breadcrumb: ["Programs", "Digital SAT Prep", "PSAT & National Merit"],
-    title: "PSAT / NMSQT & National Merit Prep",
-    subtitle: "Selection Index strategy across Digital PSAT Reading & Writing and Math to clear state National Merit Semifinalist cutoffs and unlock major merit scholarships.",
-    formats: FORMATS_EXAM,
-    planned: [
-      "How the National Merit Selection Index weights Reading & Writing twice as heavily as Math",
-      "State-by-state Semifinalist cutoff targets and dual PSAT + Digital SAT preparation timeline",
-      "1-on-1 Mentorship, Fall PSAT Bootcamps & Adaptive Practice Sets"
-    ]
-  },
-  {
-    path: "programs/act-prep.html",
-    group: "SAT & ACT Prep",
-    breadcrumb: ["Programs", "ACT Prep"],
-    title: "ACT Prep — English, Math, Reading & Science",
-    subtitle: "Structured preparation for the updated ACT through 1-on-1 mentorship, live group cohorts, and self-paced practice sets.",
-    formats: FORMATS_EXAM,
-    planned: [
-      "Section-by-section mastery across ACT English, Math, Reading, and Science reasoning",
-      "Pacing and timing strategy tailored to the updated ACT format",
-      "1-on-1 Mentorship, Live Group Cohort & On-Demand Practice options"
-    ]
-  },
-
-  // Competition & Olympiad Prep (9)
-  {
-    path: "programs/amc-8-mathcounts.html",
-    group: "Competition Prep — Math",
-    breadcrumb: ["Programs", "Competition Prep", "AMC 8 & MATHCOUNTS"],
-    title: "AMC 8 & MATHCOUNTS Prep",
-    subtitle: "Build creative counting, number theory, geometry, and algebraic intuition for middle school competition standouts.",
-    formats: FORMATS_EXAM,
-    planned: ["Honor Roll & Distinguished Honor Roll (Top 1%) training", "MATHCOUNTS Sprint, Target & Team round speed/accuracy", "1-on-1, Live Cohort & On-Demand Practice options"]
-  },
-  {
-    path: "programs/amc-10.html",
-    group: "Competition Prep — Math",
-    breadcrumb: ["Programs", "Competition Prep", "AMC 10"],
-    title: "AMC 10 Prep",
-    subtitle: "Master non-routine algebra, Euclidean geometry, combinatorics, and number theory to qualify for the AIME in 9th or 10th grade.",
-    formats: FORMATS_EXAM,
-    planned: ["Problems 1–15 accuracy lock + Problems 16–25 AIME-cutoff breakthroughs", "AMC 10A & 10B timed mock simulation cycles", "1-on-1, Live Cohort & On-Demand Practice options"]
-  },
-  {
-    path: "programs/amc-12.html",
-    group: "Competition Prep — Math",
-    breadcrumb: ["Programs", "Competition Prep", "AMC 12"],
-    title: "AMC 12 Prep",
-    subtitle: "Command complex numbers, trigonometry, logarithms, 3D geometry, and advanced combinatorics for AIME & Honor Roll Distinction.",
-    formats: FORMATS_EXAM,
-    planned: ["AMC 12-exclusive toolkit (complex plane, trig identities, polynomials)", "Pacing & expected-value decision strategy for 100+ / AIME cutoffs", "1-on-1, Live Cohort & On-Demand Practice options"]
-  },
-  {
-    path: "programs/aime-usamo.html",
-    group: "Competition Prep — Math",
-    breadcrumb: ["Programs", "Competition Prep", "AIME & USAMO"],
-    title: "AIME & USA(J)MO / USAMO Prep",
-    subtitle: "Bridge from multi-step AIME integer problems (000–999) to rigorous Olympiad proof writing for USAJMO and USAMO.",
-    formats: FORMATS_EXAM,
-    planned: ["3-hour AIME endurance & mid-to-late problem (Q6–Q15) strategy", "Olympiad proof structure, invariants, inequalities & projective geometry", "1-on-1 mentorship & advanced Olympiad seminars"]
-  },
-  {
-    path: "programs/waterloo-cemc-contests.html",
-    group: "Competition Prep — Math",
-    breadcrumb: ["Programs", "Competition Prep", "Waterloo / CEMC Contests"],
-    title: "Waterloo / CEMC Math Contests Prep",
-    subtitle: "Targeted preparation for University of Waterloo’s Gauss, Pascal, Cayley, Fermat, Fryer, Galois, Hypatia, and Euclid contests.",
-    formats: FORMATS_EXAM,
-    planned: ["Euclid full-solution written proof grading & Honour Roll prep", "Pascal, Cayley & Fermat Part C multi-step problem mastery", "1-on-1, Live Cohort & On-Demand Practice options"]
-  },
-  {
-    path: "programs/fma-usapho.html",
-    group: "Competition Prep — Science & CS Olympiads",
-    breadcrumb: ["Programs", "Competition Prep", "F=ma & USAPhO"],
-    title: "F=ma & USAPhO Physics Olympiad Prep",
-    subtitle: "Advance from tricky F=ma mechanics problems to calculus-based USAPhO Olympiad derivations across all physics domains.",
-    formats: FORMATS_EXAM,
-    planned: ["75-minute F=ma speed, dimensional intuition & conserved-quantity tricks", "USAPhO long-form mechanics, E&M, thermodynamics & relativity derivations", "1-on-1, Live Cohort & On-Demand Practice options"]
-  },
-  {
-    path: "programs/usnco-chemistry-olympiad.html",
-    group: "Competition Prep — Science & CS Olympiads",
-    breadcrumb: ["Programs", "Competition Prep", "USNCO"],
-    title: "USNCO Chemistry Olympiad Prep",
-    subtitle: "Excel on USNCO Local and National exams across physical, inorganic, organic, analytical, and laboratory chemistry.",
-    formats: FORMATS_EXAM,
-    planned: ["Local Exam MCQ mastery & National Part I / Part II FRQ problem sets", "Organic synthesis, coordination chemistry & thermodynamics deep dives", "1-on-1, Live Cohort & On-Demand Practice options"]
-  },
-  {
-    path: "programs/usabo-biology-olympiad.html",
-    group: "Competition Prep — Science & CS Olympiads",
-    breadcrumb: ["Programs", "Competition Prep", "USABO"],
-    title: "USABO Biology Olympiad Prep",
-    subtitle: "Go beyond Campbell Biology into university-level physiology, biochemistry, genetics, plant biology, and biosystematics.",
-    formats: FORMATS_EXAM,
-    planned: ["USABO Open Exam -> Semifinalist structured reading & problem roadmap", "Experimental figure interpretation & multi-select question drills", "1-on-1, Live Cohort & On-Demand Practice options"]
-  },
-  {
-    path: "programs/usaco-computing-olympiad.html",
-    group: "Competition Prep — Science & CS Olympiads",
-    breadcrumb: ["Programs", "Competition Prep", "USACO"],
-    title: "USACO Computing Olympiad Prep",
-    subtitle: "Promote cleanly from Bronze to Silver, Gold, and Platinum with algorithmic problem-solving in C++, Java, or Python.",
-    formats: FORMATS_EXAM,
-    planned: ["Division-specific roadmaps: Greedy/Simulation, Prefix Sums/DFS, DP, Graphs & Trees", "4-hour contest debugging & time-complexity intuition", "1-on-1, Live Cohort & On-Demand Practice options"]
-  },
-
-  // MCAT & DAT Pre-Health Prep (6)
-  {
-    path: "programs/mcat-dat-prep.html",
-    group: "MCAT & DAT Prep",
-    breadcrumb: ["Programs", "MCAT & DAT Prep"],
-    title: "MCAT & DAT Prep Overview",
-    subtitle: "First-principles pre-med and pre-dental exam preparation led by doctors, researchers, and top science instructors.",
-    formats: FORMATS_EXAM,
-    planned: [
-      "Complete roadmap for MCAT (472–528) and DAT (Academic Average & Perceptual Ability)",
-      "Comparison of 1-on-1 Mentorship, Live Group Cohorts, and On-Demand Practice Courses",
-      "Study timelines for 3-month summer intensives vs. 6-month semester plans"
-    ]
-  },
-  {
-    path: "programs/mcat-prep.html",
-    group: "MCAT & DAT Prep",
-    breadcrumb: ["Programs", "MCAT & DAT Prep", "MCAT Prep"],
-    title: "MCAT Prep — Full 4-Section Mastery",
-    subtitle: "Deep conceptual review and passage reasoning across Chem/Phys, CARS, Bio/Biochem, and Psych/Soc.",
-    formats: FORMATS_EXAM,
-    planned: [
-      "Experimental passage dissection & AAMC-style reasoning across all four sections",
-      "High-yield biochemistry, organic chemistry, physics, and behavioral science mastery",
-      "1-on-1 Mentorship, Live Group Cohort & On-Demand Practice options"
-    ]
-  },
-  {
-    path: "programs/mcat-1-on-1.html",
-    group: "MCAT & DAT Prep",
-    breadcrumb: ["Programs", "MCAT & DAT Prep", "1-on-1 MCAT Mentorship"],
-    title: "1-on-1 MCAT Mentorship",
-    subtitle: "Private coaching customized to your diagnostic baseline, target medical school score, and full-length practice exam reviews.",
-    formats: ["1-on-1 Mentorship"],
-    planned: [
-      "Custom week-by-week MCAT study schedule built around classes, research, or clinical hours",
-      "Deep review of every full-length practice test to fix passage timing and reasoning gaps",
-      "Matched directly with an experienced medical/science mentor"
-    ]
-  },
-  {
-    path: "programs/mcat-cohort.html",
-    group: "MCAT & DAT Prep",
-    breadcrumb: ["Programs", "MCAT & DAT Prep", "Live MCAT Cohort"],
-    title: "Live MCAT Group Cohort",
-    subtitle: "Structured weekly small-group classes covering all four MCAT sections, CARS workshops, and timed full-length checkpoints.",
-    formats: ["Live Group Cohort"],
-    planned: [
-      "Upcoming spring, summer, and fall MCAT cohort schedules",
-      "Live interactive passage walkthroughs plus recorded replays",
-      "Structured weekly content review and practice milestones"
-    ]
-  },
-  {
-    path: "programs/mcat-practice-course.html",
-    group: "MCAT & DAT Prep",
-    breadcrumb: ["Programs", "MCAT & DAT Prep", "MCAT Practice Course"],
-    title: "On-Demand MCAT Practice Course",
-    subtitle: "Self-paced passage banks, discrete science drills, CARS practice, and detailed explanations available 24/7.",
-    formats: ["On-Demand Practice Course"],
-    planned: [
-      "Section-by-section passage and discrete question banks",
-      "Clear explanations connecting every answer back to core science principles",
-      "Progress tracking by AAMC foundational concept"
-    ]
-  },
-  {
-    path: "programs/dat-prep.html",
-    group: "MCAT & DAT Prep",
-    breadcrumb: ["Programs", "MCAT & DAT Prep", "DAT Prep"],
-    title: "DAT Prep — Dental Admission Test",
-    subtitle: "Comprehensive preparation for Survey of Natural Sciences, Perceptual Ability (PAT), Reading Comprehension, and Quantitative Reasoning.",
-    formats: FORMATS_EXAM,
-    planned: [
-      "Biology, General Chemistry, and Organic Chemistry review guided by dental & science faculty",
-      "Dedicated Perceptual Ability (PAT) spatial visualization training and Quantitative Reasoning speed drills",
-      "1-on-1 Mentorship, Live Group Cohort & On-Demand Practice options"
-    ]
-  },
+  // MCAT & DAT Pre-Health Prep: 2 Exam Comparison Hubs + 6 Dedicated Delivery Pages
+  ...mcatDatExamHubs,
+  ...mcatDatDeliveryPages,
 
   // Textbooks & Workbooks Store (5)
   {
@@ -610,11 +219,12 @@ export const SITEMAP_PAGES = [
     ]
   },
 
-  // Course Tutoring Levels (2)
+  // Course & IB Tutoring Levels (3)
   {
     path: "programs/high-school-tutoring.html",
-    group: "1-on-1 Course Tutoring",
-    breadcrumb: ["Programs", "Course Tutoring", "High School & Honors"],
+    phase: 2,
+    group: "Course & IB Tutoring",
+    breadcrumb: ["Programs", "Course & IB Tutoring", "High School & Honors"],
     title: "High School & Honors 1-on-1 Tutoring",
     subtitle: "Private mentorship aligned to your school’s exact pacing across Algebra, Geometry, Precalculus, Biology, Chemistry, Physics, and English.",
     formats: FORMATS_TUTORING,
@@ -622,50 +232,97 @@ export const SITEMAP_PAGES = [
   },
   {
     path: "programs/ib-diploma-prep.html",
-    group: "1-on-1 Course Tutoring",
-    breadcrumb: ["Programs", "Course Tutoring", "IB Diploma (HL & SL)"],
-    title: "IB Diploma (HL & SL) Tutoring & Exam Prep",
-    subtitle: "First-principles mentorship for IB Math AA/AI (HL & SL), IB Physics, IB Chemistry, IB Biology, and IB Economics—covering Papers 1–3 and Internal Assessments (IAs).",
-    formats: FORMATS_EXAM,
+    phase: 2,
+    group: "Course & IB Tutoring",
+    breadcrumb: ["Programs", "Course & IB Tutoring", "IB Diploma (HL & SL)"],
+    title: "IB Diploma (HL & SL) 1-on-1 Tutoring",
+    subtitle: "First-principles 1-on-1 mentorship for IB Math AA/AI (HL & SL), IB Physics, IB Chemistry, IB Biology, and IB Economics—covering Papers 1–3 and Internal Assessments (IAs).",
+    formats: FORMATS_TUTORING,
     planned: [
       "Level-7 exam mastery across IB HL and SL Mathematics (Analysis & Approaches / Applications), Sciences & Economics",
-      "Ethical, structured guidance on IB Internal Assessments (IAs) and Extended Essay (EE) quantitative framing",
-      "1-on-1 Mentorship, May Exam Review Cohorts & Past-Paper Practice"
+      "Ethical, structured 1-on-1 guidance on IB Internal Assessments (IAs) and Extended Essay (EE) quantitative framing",
+      "Targeted Paper 1, Paper 2 & Paper 3 past-exam coaching matched to your school’s IB pacing"
     ]
   },
   {
     path: "programs/university-tutoring.html",
-    group: "1-on-1 Course Tutoring",
-    breadcrumb: ["Programs", "Course Tutoring", "University & Pre-Med STEM"],
+    phase: 2,
+    group: "Course & IB Tutoring",
+    breadcrumb: ["Programs", "Course & IB Tutoring", "University & Pre-Med STEM"],
     title: "University & Pre-Med 1-on-1 STEM Tutoring",
     subtitle: "Rigorous 1-on-1 support from graduate-level researchers and doctors across Calculus I–III, Linear Algebra, Gen Chem, Organic Chem, Physics, and Stats.",
     formats: FORMATS_TUTORING,
     planned: ["Matched directly to your university professor’s syllabus & problem sets", "Pre-med weed-out course protection (Gen Chem, Organic Chem, Physics, Biochem)", "Midterm & final exam simulation"]
   },
+  // Research & Admissions 1-on-1 Programs (5)
   {
     path: "programs/stem-research-mentorship.html",
-    group: "Research & College Admissions",
-    breadcrumb: ["Programs", "Research & Admissions", "STEM Research Mentorship"],
-    title: "1-on-1 STEM Research & Science Fair Mentorship",
-    subtitle: "Work directly with PhD researchers and university faculty to design, execute, and write original quantitative, AI/CS, physics, or life-science research projects.",
+    phase: 2,
+    group: "Research & Admissions — Research",
+    breadcrumb: ["Programs", "Research & Admissions", "Independent Research & Publication"],
+    title: "1-on-1 Independent Research & Paper Publication",
+    subtitle: "Work directly with PhD researchers and university faculty to scope, model, and write an original research paper across AI/CS, Mathematics, Physics, Chemistry, Biology, or Economics.",
     formats: FORMATS_TUTORING,
     planned: [
-      "Original research topic scoping, literature review, methodology, and data/computational modeling",
-      "Preparation for Regeneron STS, ISEF, regional science fairs, AP Research, and student journal submissions",
-      "1-on-1 mentorship matched with active academic researchers in your field"
+      "1-on-1 research topic scoping, literature review, computational/quantitative modeling, and formal manuscript drafting",
+      "Target journal, conference preprint, AP Research, and university research-supplement portfolio guidance",
+      "Matched directly with active PhD and academic researchers in your exact field of interest"
+    ]
+  },
+  {
+    path: "programs/science-fair-isef-mentorship.html",
+    phase: 2,
+    group: "Research & Admissions — Research",
+    breadcrumb: ["Programs", "Research & Admissions", "Science Fair, ISEF & Regeneron STS"],
+    title: "Science Fair, ISEF & Regeneron STS 1-on-1 Mentorship",
+    subtitle: "Competition-focused research mentorship for Regeneron STS, Regeneron ISEF, JSHS, and CWSF—covering experimental rigor, statistical validation, competition boards, and live judge defense.",
+    formats: FORMATS_TUTORING,
+    planned: [
+      "Hypothesis framing, experimental/computational validation, and statistical significance testing built for competition rubrics",
+      "Regeneron STS 20-page research report, ISEF quad-chart / poster architecture, and SRC/IRB compliance checklists",
+      "Mock oral presentations and rapid-fire PhD judge Q&A defense rehearsals"
+    ]
+  },
+  {
+    path: "programs/early-admissions-summer-programs.html",
+    phase: 2,
+    group: "Research & Admissions — Admissions",
+    breadcrumb: ["Programs", "Research & Admissions", "Grades 8–11 & Summer Programs"],
+    title: "Grades 8–11 Academic Roadmap & Selective Summer Programs",
+    subtitle: "Multi-year 1-on-1 positioning across course rigor, APs, Olympiads, and selective STEM summer program applications (MIT RSI, MITES, SSP, Simons, Garcia, PROMYS, Ross, and Shad).",
+    formats: FORMATS_TUTORING,
+    planned: [
+      "Year-by-year Grades 8–11 course selection, standardized testing, competition, and leadership architecture",
+      "End-to-end application & essay mentorship for ultra-selective research and math/science summer programs",
+      "Building an authentic intellectual spike long before senior-year college applications open"
     ]
   },
   {
     path: "programs/college-admissions-counseling.html",
-    group: "Research & College Admissions",
-    breadcrumb: ["Programs", "Research & Admissions", "College Admissions Advising"],
-    title: "Selective College & Pre-Med Admissions Advising",
-    subtitle: "Strategic 9th–12th grade academic planning, prestigious summer program applications (RSI, Simons, SSP), university list building, and STEM / BS-MD essay mentorship.",
+    phase: 2,
+    group: "Research & Admissions — Admissions",
+    breadcrumb: ["Programs", "Research & Admissions", "Undergraduate Admissions (U.S. & Canada)"],
+    title: "Selective U.S. & Canadian Undergraduate Admissions Advising",
+    subtitle: "1-on-1 senior application strategy, school list architecture, essays, and interview coaching for Ivy League, MIT, Stanford, UC, and top Canadian programs (Waterloo AIF, U of T, UBC, McGill).",
     formats: FORMATS_TUTORING,
     planned: [
-      "Multi-year course rigor, testing, competition, and extracurricular roadmap (Grades 8–12)",
-      "Summer research & prestigious program application advising (MIT RSI, MITES, Simons, SSP, PROMYS)",
-      "Selective U.S. & Canadian university positioning (MIT, Ivies, Stanford, U of T, Waterloo, UBC & BS-MD programs)"
+      "Balanced Reach/Target/Safety list strategy across ED/REA/EA/RD in the U.S. and competitive Canadian engineering/CS faculties",
+      "Common App personal statement, UC PIQs, MIT/Ivy technical supplements, and Waterloo AIF / U of T supplemental coaching",
+      "Research abstract supplements, recommendation strategy, and mock alumni/video interview preparation"
+    ]
+  },
+  {
+    path: "programs/medical-dental-admissions.html",
+    phase: 2,
+    group: "Research & Admissions — Admissions",
+    breadcrumb: ["Programs", "Research & Admissions", "BS/MD, Medical & Dental Admissions"],
+    title: "BS/MD, Medical & Dental School Admissions Advising",
+    subtitle: "1-on-1 advising with MD, DMD, and academic faculty for high school Direct BS/MD pathways and undergraduate Medical & Dental School applications (AMCAS, AACOMAS, TMDSAS, OMSAS, and AADSAS).",
+    formats: FORMATS_TUTORING,
+    planned: [
+      "Pre-med & pre-dental clinical, shadowing, research, and MCAT/DAT timeline planning",
+      "Primary personal statements, Work & Activities framing, school-specific secondary essays, and Direct BS/MD supplements",
+      "CASPer / PREview situational judgment strategy plus realistic MMI and traditional panel mock interviews"
     ]
   },
 
@@ -703,10 +360,11 @@ export const SITEMAP_PAGES = [
   },
   {
     path: "results.html",
+    status: "live",
     group: "Company & Proof",
     breadcrumb: ["Student Results"],
-    title: "Student Results & Case Studies",
-    subtitle: "Verified AP 5s, 200+ point Digital SAT jumps, C-to-A grade turnarounds, Olympiad qualifiers, and top university admissions.",
+    title: "Student Results, Parent Reviews & Score Reports",
+    subtitle: "Verified AP 5s, C-to-A grade turnarounds, 9 parent & student video interviews, score snapshots, and Google, Trustpilot & Facebook reviews.",
     formats: [],
     planned: ["Filterable video & written stories from parents and students", "Score-jump case studies across AP STEM, Digital SAT & Course Tutoring", "University matriculation highlights"]
   },
@@ -752,6 +410,7 @@ export const SITEMAP_PAGES = [
   },
   {
     path: "tools/digital-sat-score-calculator.html",
+    phase: 2,
     group: "Free Resources — Calculators & Study Tools",
     breadcrumb: ["Free Resources", "Tools & Calculators", "Digital SAT Score Calculator"],
     title: "Digital SAT Score Calculator",
@@ -765,6 +424,7 @@ export const SITEMAP_PAGES = [
   },
   {
     path: "tools/amc-aime-cutoff-calculator.html",
+    phase: 2,
     group: "Free Resources — Calculators & Study Tools",
     breadcrumb: ["Free Resources", "Tools & Calculators", "AMC & AIME Cutoff Calculator"],
     title: "AMC 10 / 12 & AIME Qualification Calculator",
@@ -791,6 +451,7 @@ export const SITEMAP_PAGES = [
   },
   {
     path: "tools/act-score-calculator.html",
+    phase: 2,
     group: "Free Resources — Calculators & Study Tools",
     breadcrumb: ["Free Resources", "Tools & Calculators", "ACT Score Calculator"],
     title: "ACT Composite Score Calculator (1–36)",
@@ -804,6 +465,7 @@ export const SITEMAP_PAGES = [
   },
   {
     path: "tools/mcat-score-calculator.html",
+    phase: 2,
     group: "Free Resources — Calculators & Study Tools",
     breadcrumb: ["Free Resources", "Tools & Calculators", "MCAT Score Calculator"],
     title: "MCAT Score Calculator (472–528)",
@@ -856,6 +518,7 @@ export const SITEMAP_PAGES = [
   },
   {
     path: "practice/sat-practice-questions.html",
+    phase: 2,
     group: "Free Resources — Practice, Quizzes & Flashcards",
     breadcrumb: ["Free Resources", "Practice & Quizzes", "Digital SAT Practice"],
     title: "Free Digital SAT Practice Questions & Skill Quizzes",
@@ -869,6 +532,7 @@ export const SITEMAP_PAGES = [
   },
   {
     path: "practice/competition-problems.html",
+    phase: 2,
     group: "Free Resources — Practice, Quizzes & Flashcards",
     breadcrumb: ["Free Resources", "Practice & Quizzes", "Competition Problems"],
     title: "Free AMC, AIME, F=ma & Olympiad Worked Problems",
@@ -882,6 +546,7 @@ export const SITEMAP_PAGES = [
   },
   {
     path: "practice/ap-flashcards.html",
+    phase: 2,
     group: "Free Resources — Practice, Quizzes & Flashcards",
     breadcrumb: ["Free Resources", "Practice & Quizzes", "AP Flashcards"],
     title: "Free Active-Recall AP Flashcards & Key-Term Decks",
@@ -895,6 +560,7 @@ export const SITEMAP_PAGES = [
   },
   {
     path: "practice/act-practice-questions.html",
+    phase: 2,
     group: "Free Resources — Practice, Quizzes & Flashcards",
     breadcrumb: ["Free Resources", "Practice & Quizzes", "ACT Practice Questions"],
     title: "Free ACT Practice Questions & Section Quizzes",
@@ -908,6 +574,7 @@ export const SITEMAP_PAGES = [
   },
   {
     path: "practice/mcat-dat-practice-questions.html",
+    phase: 2,
     group: "Free Resources — Practice, Quizzes & Flashcards",
     breadcrumb: ["Free Resources", "Practice & Quizzes", "MCAT & DAT Practice"],
     title: "Free MCAT & DAT Practice Passages & Questions",
@@ -921,6 +588,7 @@ export const SITEMAP_PAGES = [
   },
   {
     path: "practice/university-stem-problems.html",
+    phase: 2,
     group: "Free Resources — Practice, Quizzes & Flashcards",
     breadcrumb: ["Free Resources", "Practice & Quizzes", "University STEM Problems"],
     title: "Free University & Pre-Med STEM Worked Problems",
@@ -960,6 +628,7 @@ export const SITEMAP_PAGES = [
   },
   {
     path: "solutions/amc-aime-solutions.html",
+    phase: 2,
     group: "Free Resources — Past Exam & FRQ Solutions",
     breadcrumb: ["Free Resources", "Past Exam Solutions", "AMC & AIME Solutions"],
     title: "Past AMC 8, AMC 10, AMC 12 & AIME Worked Solutions",
@@ -973,6 +642,7 @@ export const SITEMAP_PAGES = [
   },
   {
     path: "solutions/waterloo-euclid-solutions.html",
+    phase: 2,
     group: "Free Resources — Past Exam & FRQ Solutions",
     breadcrumb: ["Free Resources", "Past Exam Solutions", "Waterloo CEMC Solutions"],
     title: "Past Waterloo Euclid, Fermat, Cayley & Pascal Solutions",
@@ -986,6 +656,7 @@ export const SITEMAP_PAGES = [
   },
   {
     path: "solutions/olympiad-solutions.html",
+    phase: 2,
     group: "Free Resources — Past Exam & FRQ Solutions",
     breadcrumb: ["Free Resources", "Past Exam Solutions", "Science & CS Olympiad Solutions"],
     title: "Past F=ma, USAPhO, USNCO, USABO & USACO Solutions",
@@ -1012,6 +683,7 @@ export const SITEMAP_PAGES = [
   },
   {
     path: "mock-exams/digital-sat-diagnostic.html",
+    phase: 2,
     group: "Free Resources — Diagnostic & Mock Exams",
     breadcrumb: ["Free Resources", "Diagnostic Mock Exams", "Digital SAT Diagnostic"],
     title: "Free Adaptive Digital SAT Diagnostic Exam",
@@ -1038,6 +710,7 @@ export const SITEMAP_PAGES = [
   },
   {
     path: "mock-exams/amc-placement-test.html",
+    phase: 2,
     group: "Free Resources — Diagnostic & Mock Exams",
     breadcrumb: ["Free Resources", "Diagnostic Mock Exams", "AMC Placement Test"],
     title: "Free AMC 8 / 10 / 12 Placement Diagnostic",
@@ -1051,6 +724,7 @@ export const SITEMAP_PAGES = [
   },
   {
     path: "mock-exams/act-diagnostic.html",
+    phase: 2,
     group: "Free Resources — Diagnostic & Mock Exams",
     breadcrumb: ["Free Resources", "Diagnostic Mock Exams", "ACT Diagnostic"],
     title: "Free ACT Diagnostic Practice Test",
@@ -1064,6 +738,7 @@ export const SITEMAP_PAGES = [
   },
   {
     path: "mock-exams/mcat-dat-diagnostics.html",
+    phase: 2,
     group: "Free Resources — Diagnostic & Mock Exams",
     breadcrumb: ["Free Resources", "Diagnostic Mock Exams", "MCAT & DAT Diagnostics"],
     title: "Free MCAT & DAT Baseline Diagnostic Tests",
@@ -1103,6 +778,7 @@ export const SITEMAP_PAGES = [
   },
   {
     path: "guides/sat-prep-guides.html",
+    phase: 2,
     group: "Free Resources — Guides, Videos & Workshops",
     breadcrumb: ["Free Resources", "Study Guides", "Digital SAT Guides"],
     title: "Digital SAT 1500+ Strategy & Desmos Guides",
@@ -1116,6 +792,7 @@ export const SITEMAP_PAGES = [
   },
   {
     path: "guides/olympiad-roadmaps.html",
+    phase: 2,
     group: "Free Resources — Guides, Videos & Workshops",
     breadcrumb: ["Free Resources", "Study Guides", "Olympiad Roadmaps"],
     title: "AMC, AIME, F=ma & Olympiad Preparation Roadmaps",
@@ -1128,9 +805,24 @@ export const SITEMAP_PAGES = [
     ]
   },
   {
-    path: "guides/stem-summer-programs.html",
+    path: "guides/college-and-scholarships.html",
+    phase: 2,
     group: "Free Resources — College, Scholarships & Summer",
-    breadcrumb: ["Free Resources", "Study Guides", "STEM Summer Programs"],
+    breadcrumb: ["Free Resources", "College & Scholarships"],
+    title: "College, Scholarships & Summer Program Guides",
+    subtitle: "Free roadmaps for selective college admissions, National Merit and merit scholarships, competitive STEM summer programs, and parent planning.",
+    formats: [],
+    planned: [
+      "Grade-by-grade admissions roadmap from 9th grade through application season",
+      "Merit-aid, National Merit, and scholarship deadline calendar",
+      "STEM summer program and research internship directory with application timelines"
+    ]
+  },
+  {
+    path: "guides/stem-summer-programs.html",
+    phase: 2,
+    group: "Free Resources — College, Scholarships & Summer",
+    breadcrumb: ["Free Resources", "College & Scholarships", "STEM Summer Programs"],
     title: "Prestigious STEM Summer Programs & High School Research Internships",
     subtitle: "Searchable parent and student guide to MIT RSI, MITES, Simons Summer Research, SSP, PROMYS, Ross, SUMaC, Clark Scholars, Waterloo Catalyst, and university lab internships.",
     formats: [],
@@ -1142,8 +834,9 @@ export const SITEMAP_PAGES = [
   },
   {
     path: "guides/scholarships-and-merit-aid.html",
+    phase: 2,
     group: "Free Resources — College, Scholarships & Summer",
-    breadcrumb: ["Free Resources", "Study Guides", "Scholarships & Merit Aid"],
+    breadcrumb: ["Free Resources", "College & Scholarships", "Scholarships & Merit Aid"],
     title: "Scholarships, National Merit & How SAT, ACT & AP Scores Unlock Aid",
     subtitle: "A clear family guide to PSAT/National Merit cutoffs, SAT/ACT university merit scholarship tiers, Canadian Schulich Leader awards, STEM competitions, and AP college-credit tuition savings.",
     formats: [],
@@ -1155,8 +848,9 @@ export const SITEMAP_PAGES = [
   },
   {
     path: "guides/college-admissions-roadmaps.html",
+    phase: 2,
     group: "Free Resources — College, Scholarships & Summer",
-    breadcrumb: ["Free Resources", "Study Guides", "College Admissions Roadmaps"],
+    breadcrumb: ["Free Resources", "College & Scholarships", "College Admissions Roadmaps"],
     title: "College Admissions & Selective University STEM Roadmaps",
     subtitle: "Grade-by-grade (9th–12th) academic planning and school-by-school breakdowns of what MIT, Stanford, the Ivies, Duke, NYU, U of T, Waterloo, and UBC look for in STEM and Pre-Med applicants.",
     formats: [],
@@ -1168,8 +862,9 @@ export const SITEMAP_PAGES = [
   },
   {
     path: "guides/parent-academic-guides.html",
+    phase: 2,
     group: "Free Resources — College, Scholarships & Summer",
-    breadcrumb: ["Free Resources", "Study Guides", "Parent Guides"],
+    breadcrumb: ["Free Resources", "College & Scholarships", "Parent Guides"],
     title: "Parent Guides — AP Course Loads & STEM Admissions Strategy",
     subtitle: "Practical, candid advice for parents navigating Honors vs. AP placement, SAT timing, STEM competitions, and balanced student schedules.",
     formats: [],
@@ -1181,6 +876,7 @@ export const SITEMAP_PAGES = [
   },
   {
     path: "guides/university-stem-guides.html",
+    phase: 2,
     group: "Free Resources — Guides, Videos & Workshops",
     breadcrumb: ["Free Resources", "Study Guides", "University STEM Guides"],
     title: "University & Pre-Med STEM Formula & Summary Sheets",
@@ -1194,6 +890,7 @@ export const SITEMAP_PAGES = [
   },
   {
     path: "guides/mcat-dat-study-guides.html",
+    phase: 2,
     group: "Free Resources — Guides, Videos & Workshops",
     breadcrumb: ["Free Resources", "Study Guides", "MCAT & DAT Guides"],
     title: "MCAT & DAT Study Guides, Equations & Schedules",
@@ -1233,6 +930,7 @@ export const SITEMAP_PAGES = [
   },
   {
     path: "blog/index.html",
+    phase: 2,
     group: "Free Resources — Guides, Videos & Workshops",
     breadcrumb: ["Free Resources", "Exam Updates & Articles"],
     title: "Exam Updates, Score Analysis & Admissions Articles",
@@ -1283,15 +981,16 @@ export const SITEMAP_PAGES = [
   },
   {
     path: "contact.html",
+    status: "live",
     group: "Conversion & Portal",
     breadcrumb: ["Contact Us"],
     title: "Contact & Family Support",
-    subtitle: "Reach our academic support team for enrolled family assistance, school counseling partnerships, or general inquiries.",
+    subtitle: "Email info@masteryourcourses.com, call toll-free at 1 (888) 555-0199, send our academic team a message, or view our Calgary office at Suite 3016, 3000-421 7th Avenue SW.",
     formats: [],
     planned: [
-      "Direct support contact form & email channels for current families",
+      "Direct email, toll-free phone & interactive contact form for families and educators",
       "Academic Consultation shortcut for prospective families",
-      "School, club & educational partnership inquiries"
+      "Interactive Calgary office map & directions (Suite 3016, 3000-421 7th Avenue SW, T2P 4K9)"
     ]
   },
   {
@@ -1417,6 +1116,234 @@ export const SITEMAP_PAGES = [
   }
 ];
 
+const HUB_PATHS = new Set(Object.values(BREADCRUMB_HUB_URLS));
+
+/** Format hubs list every program page sold in that format (the subject × format directory). */
+const FORMAT_HUB_FORMATS = {
+  "programs/1-on-1-mentorship.html": "1-on-1 Mentorship",
+  "programs/live-cohorts.html": "Live Group Cohort",
+  "programs/practice-courses.html": "On-Demand Practice Course"
+};
+
+/**
+ * Child pages a hub must link to, so every route is reachable by crawlers while hubs are
+ * still Coming Soon. Section hubs: pages whose parent breadcrumb maps to this hub.
+ * Format hubs: every non-hub program page that offers the format.
+ */
+function getSectionChildren(page) {
+  const format = FORMAT_HUB_FORMATS[page.path];
+  if (format) {
+    return SITEMAP_PAGES.filter(p =>
+      p.path.startsWith("programs/") && !HUB_PATHS.has(p.path) && !FORMAT_HUB_FORMATS[p.path] && p.formats.includes(format)
+    );
+  }
+  return SITEMAP_PAGES.filter(p =>
+    p !== page && p.breadcrumb.length >= 2 && BREADCRUMB_HUB_URLS[p.breadcrumb[p.breadcrumb.length - 2]] === page.path
+  );
+}
+
+function renderSectionChildren(page, prefix) {
+  const children = getSectionChildren(page);
+  if (!children.length) return "";
+  const groups = new Map();
+  for (const child of children) {
+    if (!groups.has(child.group)) groups.set(child.group, []);
+    groups.get(child.group).push(child);
+  }
+  const showGroupLabels = groups.size > 1;
+  const heading = FORMAT_HUB_FORMATS[page.path]
+    ? `Programs Available as ${FORMAT_HUB_FORMATS[page.path]}`
+    : "Explore This Section";
+  return `
+        <div class="mt-6 text-left rounded-3xl border border-slate-200/90 dark:border-white/10 bg-white/90 dark:bg-zinc-900/90 shadow-xl p-6 sm:p-8">
+          <div class="flex items-center justify-between gap-4 border-b border-slate-200/80 dark:border-white/10 pb-4 mb-5">
+            <h2 class="text-sm sm:text-base font-extrabold uppercase tracking-wider font-display text-indigo-600 dark:text-indigo-400">${escapeHtml(heading)}</h2>
+            <span class="shrink-0 text-xs font-bold px-3 py-1 rounded-full bg-indigo-500/10 text-indigo-600 dark:text-indigo-300">${children.length} ${children.length === 1 ? "page" : "pages"}</span>
+          </div>
+          <div class="space-y-5">
+            ${[...groups.entries()].map(([groupName, pages]) => {
+              const minGroupPhase = Math.min(...pages.map(c => c.phase || 1));
+              return `
+            <div${minGroupPhase > 1 ? ` data-phase="${minGroupPhase}"` : ""}>
+              ${showGroupLabels ? `<h3 class="text-[11px] font-extrabold uppercase tracking-widest text-slate-500 dark:text-zinc-400 font-display mb-2">${escapeHtml(groupName)}</h3>` : ""}
+              <ul role="list" class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                ${pages.map(child => `
+                <li${(child.phase || 1) > 1 ? ` data-phase="${child.phase}"` : ""}>
+                  <a href="${prefix}${child.path}" class="group flex items-center justify-between gap-3 h-full rounded-xl border border-slate-200/80 dark:border-white/10 bg-slate-50/70 dark:bg-zinc-950/60 px-4 py-3 text-sm font-bold text-slate-800 dark:text-zinc-100 hover:border-indigo-500/50 hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors">
+                    <span>${escapeHtml(child.title)}</span>
+                    <span aria-hidden="true" class="text-indigo-500/60 group-hover:translate-x-0.5 transition-transform">&rarr;</span>
+                  </a>
+                </li>`).join("")}
+              </ul>
+            </div>`;
+            }).join("")}
+          </div>
+        </div>`;
+}
+
+function renderNotFoundPage() {
+  // Served for any missing URL at any depth, so links are root-absolute ("/").
+  const prefix = "/";
+  const links = [
+    ["programs/index.html", "All Programs", "22 AP courses, SAT & ACT, Olympiads, MCAT & DAT, tutoring"],
+    ["resources/index.html", "Free Resources", "Practice questions, mock exams, FRQ solutions & guides"],
+    ["tools/index.html", "Score Calculators", "AP, Digital SAT, ACT, MCAT & AMC cutoff calculators"],
+    ["mentors.html", "Meet Our Mentors", "Mentor backgrounds, subjects & credentials"],
+    ["faq.html", "FAQ", "Formats, pricing, scheduling & mentor matching"],
+    ["contact.html", "Contact Us", "Questions about programs, scheduling, or plans"]
+  ];
+  const bodyHtml = `
+    <section class="relative overflow-hidden py-16 sm:py-24 px-6">
+      <div class="absolute top-0 left-1/2 -translate-x-1/2 w-[42rem] h-[24rem] bg-indigo-500/15 dark:bg-indigo-500/20 rounded-full blur-[110px] pointer-events-none"></div>
+      <div class="max-w-3xl mx-auto relative z-10 text-center">
+        <p class="text-7xl sm:text-8xl font-black font-display tracking-tight text-indigo-600 dark:text-indigo-400" aria-hidden="true">404</p>
+        <h1 id="main-heading" tabindex="-1" class="mt-4 text-3xl sm:text-5xl font-black font-display tracking-tight leading-[1.08]">Page Not Found</h1>
+        <p class="mt-5 text-base sm:text-xl text-slate-600 dark:text-zinc-300 max-w-2xl mx-auto leading-relaxed">The page you’re looking for may have moved or no longer exists. Here are the most popular places to continue.</p>
+        <ul role="list" class="mt-10 grid grid-cols-1 sm:grid-cols-2 gap-3 text-left">
+          ${links.map(([href, label, desc]) => `
+          <li>
+            <a href="${prefix}${href}" class="group flex flex-col h-full rounded-2xl border border-slate-200/90 dark:border-white/10 bg-white/90 dark:bg-zinc-900/90 p-4 hover:border-indigo-500/50 transition-colors">
+              <span class="font-bold text-sm text-slate-900 dark:text-white group-hover:text-indigo-600 dark:group-hover:text-indigo-400 transition-colors">${escapeHtml(label)} &rarr;</span>
+              <span class="mt-1 text-xs text-slate-500 dark:text-zinc-400">${escapeHtml(desc)}</span>
+            </a>
+          </li>`).join("")}
+        </ul>
+        <div class="mt-10 flex flex-col sm:flex-row items-center justify-center gap-4">
+          <a href="${prefix}index.html" class="w-full sm:w-auto px-8 py-4 rounded-full bg-slate-950 text-white dark:bg-white dark:text-slate-950 font-bold text-sm sm:text-base hover:scale-[1.02] transition-transform shadow-lg text-center">&larr; Back to Homepage</a>
+          <a href="${prefix}sitemap.html" class="w-full sm:w-auto px-8 py-4 rounded-full border border-slate-300 dark:border-white/15 bg-white/70 dark:bg-white/5 font-bold text-sm sm:text-base hover:bg-slate-100 dark:hover:bg-white/10 transition-colors text-center">View Site Map &rarr;</a>
+        </div>
+      </div>
+    </section>`;
+  return renderSharedShell({
+    prefix,
+    title: "Page Not Found",
+    description: "The page you requested could not be found. Explore Master Your Courses programs, free resources, and score calculators.",
+    canonicalPath: "",
+    noindex: true,
+    bodyHtml
+  });
+}
+
+function resolveExamPathConfig(page) {
+  if (page.apSlug) {
+    const course = AP_HUB_BY_SLUG[page.apSlug];
+    if (!course) return null;
+    return {
+      slug: course.slug,
+      hubFile: `${course.slug}.html`,
+      subject: course.subject,
+      isHub: Boolean(page.isApComparisonHub),
+      mode: page.apMode || "",
+      practicePhase: getApPracticeCoursePhase(course.slug)
+    };
+  }
+  if (page.examSlug) {
+    return {
+      slug: page.examSlug,
+      hubFile: page.examHubFile || `${page.examSlug}.html`,
+      subject: page.examSubject,
+      isHub: Boolean(page.isExamComparisonHub),
+      mode: page.examMode || "",
+      practicePhase: 2
+    };
+  }
+  return null;
+}
+
+function renderApPathChooser(page, prefix) {
+  const cfg = resolveExamPathConfig(page);
+  if (!cfg) return "";
+
+  const modes = [
+    {
+      key: "1-on-1",
+      phase: 1,
+      eyebrow: "Private Coaching",
+      label: "1-on-1 Mentorship",
+      href: `${prefix}programs/${cfg.slug}-1-on-1.html`,
+      desc: "Customized diagnostic roadmap, 1-on-1 coaching, and weekly accountability tailored to your timeline.",
+      cta: "Explore 1-on-1 Path"
+    },
+    {
+      key: "cohort",
+      phase: 1,
+      eyebrow: "Small-Group Class",
+      label: "Live Group Cohort",
+      href: `${prefix}programs/${cfg.slug}-cohort.html`,
+      desc: "Interactive weekly live classes, session replays, structured homework, and proctored mocks.",
+      cta: "Explore Cohort Path"
+    },
+    {
+      key: "practice-course",
+      phase: cfg.practicePhase,
+      eyebrow: "Self-Paced 24/7",
+      label: "On-Demand Practice Course",
+      href: `${prefix}programs/${cfg.slug}-practice-course.html`,
+      desc: "Skill-tagged question banks, step-by-step explanations, and full-length mock exams.",
+      cta: "Explore Practice Path"
+    }
+  ];
+
+  const twoInPhase1 = cfg.practicePhase > 1;
+
+  if (cfg.isHub) {
+    const waysHeading = twoInPhase1
+      ? `<span class="phase-only-1">2</span><span data-phase="2">3</span> Ways to Master ${escapeHtml(cfg.subject)}`
+      : `3 Ways to Master ${escapeHtml(cfg.subject)}`;
+    return `
+        <div id="ap-delivery-paths" class="mt-10 text-left rounded-3xl border border-indigo-500/25 bg-white/95 dark:bg-zinc-900/95 shadow-xl p-6 sm:p-8">
+          <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2 border-b border-slate-200/80 dark:border-white/10 pb-4 mb-5">
+            <div>
+              <p class="text-[11px] font-extrabold uppercase tracking-widest text-indigo-600 dark:text-indigo-400 font-display">Step 1: Compare &amp; Choose Your Format</p>
+              <h2 class="text-lg sm:text-xl font-black font-display text-slate-900 dark:text-white mt-0.5">${waysHeading}</h2>
+            </div>
+            <span class="text-xs font-semibold text-slate-500 dark:text-zinc-400">Dedicated page for each format</span>
+          </div>
+          <div class="grid grid-cols-1 md:grid-cols-3${twoInPhase1 ? " exam-paths-grid-p1-two" : ""} gap-3.5">
+            ${modes.map(m => `
+            <a href="${m.href}"${m.phase > 1 ? ` data-phase="${m.phase}"` : ""} class="group rounded-2xl border border-slate-200/90 dark:border-white/10 bg-slate-50/80 dark:bg-zinc-950/70 p-4 flex flex-col justify-between hover:border-indigo-500/50 hover:bg-indigo-500/[0.04] transition-all">
+              <div>
+                <span class="text-[10px] font-extrabold uppercase tracking-widest text-indigo-600 dark:text-indigo-400 font-display">${escapeHtml(m.eyebrow)}</span>
+                <h3 class="text-base font-black font-display text-slate-900 dark:text-white mt-1 group-hover:text-indigo-600 dark:group-hover:text-indigo-400 transition-colors">${escapeHtml(m.label)}</h3>
+                <p class="text-xs text-slate-600 dark:text-zinc-400 mt-1.5 leading-relaxed">${escapeHtml(m.desc)}</p>
+              </div>
+              <span class="mt-4 pt-3 border-t border-slate-200/70 dark:border-white/10 inline-flex items-center justify-between text-xs font-bold text-indigo-600 dark:text-indigo-400">
+                <span>${escapeHtml(m.cta)}</span>
+                <span aria-hidden="true" class="group-hover:translate-x-0.5 transition-transform">&rarr;</span>
+              </span>
+            </a>`).join("")}
+          </div>
+        </div>`;
+  }
+
+  const siblingTwoInPhase1 = twoInPhase1 && cfg.mode !== "practice-course";
+  return `
+        <div id="ap-sibling-paths" class="mt-6 text-left rounded-3xl border border-slate-200/90 dark:border-white/10 bg-white/90 dark:bg-zinc-900/90 shadow-xl p-6 sm:p-8">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-slate-200/80 dark:border-white/10 pb-4 mb-4">
+            <div>
+              <p class="text-[11px] font-extrabold uppercase tracking-widest text-indigo-600 dark:text-indigo-400 font-display">${escapeHtml(cfg.subject)} Formats</p>
+              <h2 class="text-base sm:text-lg font-black font-display text-slate-900 dark:text-white mt-0.5">Compare or Switch ${escapeHtml(cfg.subject)} Learning Path</h2>
+            </div>
+            <a href="${prefix}programs/${cfg.hubFile}" class="text-xs font-bold text-indigo-600 dark:text-indigo-400 hover:underline shrink-0">&larr; All ${escapeHtml(cfg.subject)} Options</a>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-3${siblingTwoInPhase1 ? " exam-paths-grid-p1-two" : ""} gap-2.5">
+            ${modes.map(m => m.key === cfg.mode
+              ? `<div aria-current="page" class="rounded-xl border-2 border-indigo-500/45 bg-indigo-500/[0.08] px-3.5 py-3">
+                  <span class="block text-[10px] font-extrabold uppercase tracking-widest text-indigo-600 dark:text-indigo-300 font-display">Viewing Now</span>
+                  <span class="block text-sm font-black font-display text-slate-900 dark:text-white mt-0.5">${escapeHtml(m.label)}</span>
+                </div>`
+              : `<a href="${m.href}"${(siblingTwoInPhase1 && m.phase > 1) ? ` data-phase="${m.phase}"` : ""} class="group rounded-xl border border-slate-200/85 dark:border-white/10 bg-slate-50/70 dark:bg-zinc-950/60 px-3.5 py-3 hover:border-indigo-500/50 transition-colors flex flex-col justify-between">
+                  <span class="block text-[10px] font-extrabold uppercase tracking-widest text-slate-500 dark:text-zinc-400 font-display">${escapeHtml(m.eyebrow)}</span>
+                  <span class="mt-0.5 flex items-center justify-between gap-2 text-sm font-bold font-display text-slate-900 dark:text-white group-hover:text-indigo-600 dark:group-hover:text-indigo-400 transition-colors">
+                    <span>${escapeHtml(m.label)}</span>
+                    <span aria-hidden="true">&rarr;</span>
+                  </span>
+                </a>`
+            ).join("")}
+          </div>
+        </div>`;
+}
+
 function renderComingSoonPage(page) {
   const isNested = page.path.includes("/");
   const prefix = isNested ? "../" : "./";
@@ -1433,9 +1360,13 @@ function renderComingSoonPage(page) {
     })
   ].join(` <span aria-hidden="true" class="text-slate-400">/</span> `);
 
+  const examCfg = resolveExamPathConfig(page);
   const formatBadges = page.formats.length
     ? `<div class="mt-6 flex flex-wrap items-center justify-center gap-2" aria-label="Available learning formats">
-        ${page.formats.map(f => `<span class="inline-flex items-center rounded-full border border-indigo-500/25 bg-indigo-500/10 px-3.5 py-1 text-xs font-bold text-indigo-700 dark:text-indigo-300">${escapeHtml(f)}</span>`).join("")}
+        ${page.formats.map(f => {
+          const deferBadge = examCfg && examCfg.isHub && examCfg.practicePhase > 1 && f === "On-Demand Practice Course";
+          return `<span${deferBadge ? ` data-phase="${examCfg.practicePhase}"` : ""} class="inline-flex items-center rounded-full border border-indigo-500/25 bg-indigo-500/10 px-3.5 py-1 text-xs font-bold text-indigo-700 dark:text-indigo-300">${escapeHtml(f)}</span>`;
+        }).join("")}
       </div>`
     : "";
 
@@ -1542,8 +1473,9 @@ function renderComingSoonPage(page) {
 
         ${formatBadges}
         ${dynamicBannerScript}
+        ${(page.isApComparisonHub || page.isExamComparisonHub) ? renderApPathChooser(page, prefix) : ""}
 
-        <div class="mt-10 text-left rounded-3xl border border-slate-200/90 dark:border-white/10 bg-white/90 dark:bg-zinc-900/90 shadow-xl p-6 sm:p-8">
+        <div class="${(page.isApComparisonHub || page.isExamComparisonHub) ? "mt-6" : "mt-10"} text-left rounded-3xl border border-slate-200/90 dark:border-white/10 bg-white/90 dark:bg-zinc-900/90 shadow-xl p-6 sm:p-8">
           <div class="border-b border-slate-200/80 dark:border-white/10 pb-4 mb-5">
             <h2 class="text-sm sm:text-base font-extrabold uppercase tracking-wider font-display text-indigo-600 dark:text-indigo-400">
               What You’ll Find on This Page
@@ -1557,6 +1489,8 @@ function renderComingSoonPage(page) {
               </li>`).join("")}
           </ul>
         </div>
+        ${(page.apMode || page.examMode) ? renderApPathChooser(page, prefix) : ""}
+        ${(page.apSlug || page.examSlug) ? "" : renderSectionChildren(page, prefix)}
 
         <div class="mt-10 flex flex-col sm:flex-row items-center justify-center gap-4">
           <a href="${prefix}index.html" class="w-full sm:w-auto px-8 py-4 rounded-full bg-slate-950 text-white dark:bg-white dark:text-slate-950 font-bold text-sm sm:text-base hover:scale-[1.02] transition-transform shadow-lg text-center">
@@ -1594,24 +1528,30 @@ function renderSitemapOverviewPage() {
   const totalLiveCount = 1 + liveInnerCount;
   const comingSoonCount = SITEMAP_PAGES.length - liveInnerCount;
 
-  const groupCards = [...groups.entries()].map(([groupName, pages]) => `
-    <section class="rounded-3xl border border-slate-200/90 dark:border-white/10 bg-white dark:bg-zinc-900/90 p-6 sm:p-8 shadow-sm">
+  const groupCards = [...groups.entries()].map(([groupName, pages]) => {
+    const minGroupPhase = Math.min(...pages.map(p => p.phase || 1));
+    return `
+    <section${minGroupPhase > 1 ? ` data-phase="${minGroupPhase}"` : ""} class="rounded-3xl border border-slate-200/90 dark:border-white/10 bg-white dark:bg-zinc-900/90 p-6 sm:p-8 shadow-sm">
       <div class="flex items-center justify-between gap-4 border-b border-slate-200/80 dark:border-white/10 pb-4 mb-5">
         <h2 class="text-xl sm:text-2xl font-black font-display tracking-tight">${escapeHtml(groupName)}</h2>
         <span class="text-xs font-bold px-3 py-1 rounded-full bg-indigo-500/10 text-indigo-600 dark:text-indigo-300">${pages.length} ${pages.length === 1 ? "page" : "pages"}</span>
       </div>
       <ul role="list" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3">
         ${pages.map(p => {
+          const itemPhase = p.phase || 1;
+          const phaseBadge = itemPhase === 1
+            ? `<span class="shrink-0 text-[10px] font-extrabold uppercase tracking-wider px-2 py-0.5 rounded-full bg-indigo-500/15 text-indigo-700 dark:text-indigo-300">P1</span>`
+            : `<span class="shrink-0 text-[10px] font-extrabold uppercase tracking-wider px-2 py-0.5 rounded-full bg-slate-500/15 text-slate-700 dark:text-zinc-300">P${itemPhase}</span>`;
           const badge = p.status === "live"
             ? `<span class="shrink-0 text-[10px] font-extrabold uppercase tracking-wider px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-700 dark:text-emerald-300">Live</span>`
             : `<span class="shrink-0 text-[10px] font-extrabold uppercase tracking-wider px-2 py-0.5 rounded-full bg-amber-500/15 text-amber-700 dark:text-amber-300">Soon</span>`;
           return `
-          <li>
+          <li${itemPhase > 1 ? ` data-phase="${itemPhase}"` : ""}>
             <a href="./${escapeHtml(p.path)}" class="group flex flex-col justify-between h-full rounded-2xl border border-slate-200/80 dark:border-white/10 bg-slate-50/70 dark:bg-zinc-950/60 p-4 hover:border-indigo-500/50 hover:bg-indigo-500/[0.04] transition-all">
               <div>
                 <div class="flex items-center justify-between gap-2 mb-1.5">
                   <span class="font-bold text-sm text-slate-900 dark:text-white group-hover:text-indigo-600 dark:group-hover:text-indigo-400 transition-colors">${escapeHtml(p.title)}</span>
-                  ${badge}
+                  <span class="flex items-center gap-1 shrink-0">${phaseBadge}${badge}</span>
                 </div>
                 <p class="text-xs text-slate-500 dark:text-zinc-400 line-clamp-2 leading-relaxed">${escapeHtml(p.subtitle)}</p>
               </div>
@@ -1621,7 +1561,8 @@ function renderSitemapOverviewPage() {
         }).join("")}
       </ul>
     </section>
-  `).join("\n");
+  `;
+  }).join("\n");
 
   const bodyHtml = `
     <section class="py-14 sm:py-20 px-6 max-w-7xl mx-auto">
@@ -1693,22 +1634,37 @@ ${urls.map(u => `  <url>
 `;
 }
 
-rmSync(join(rootDir, "resources.html"), { force: true });
+for (const retiredRel of [
+  "resources.html",
+  ...["amc-8-mathcounts", "aime-usamo", "fma-usapho"].flatMap(s => [
+    `programs/${s}.html`,
+    `programs/${s}-1-on-1.html`,
+    `programs/${s}-cohort.html`,
+    `programs/${s}-practice-course.html`
+  ])
+]) {
+  rmSync(join(rootDir, retiredRel), { force: true });
+}
 
 for (const page of SITEMAP_PAGES) {
   const fullPath = join(rootDir, page.path);
   mkdirSync(dirname(fullPath), { recursive: true });
   const htmlOutput = page.path === "programs/index.html"
     ? renderProgramsDirectoryPage()
-    : page.path === "login.html"
-      ? renderLoginPage()
-      : page.path === "signup.html"
-        ? renderSignupPage()
-        : renderComingSoonPage(page);
+    : page.path === "results.html"
+      ? renderResultsPage()
+      : page.path === "contact.html"
+        ? renderContactPage()
+        : page.path === "login.html"
+          ? renderLoginPage()
+          : page.path === "signup.html"
+            ? renderSignupPage()
+            : renderComingSoonPage(page);
   writeFileSync(fullPath, htmlOutput, "utf8");
 }
 
 const liveCount = SITEMAP_PAGES.filter(p => p.status === "live").length + 1;
 writeFileSync(join(rootDir, "sitemap.html"), renderSitemapOverviewPage(), "utf8");
 writeFileSync(join(rootDir, "sitemap.xml"), renderSitemapXml(), "utf8");
-console.log(`Generated ${SITEMAP_PAGES.length} routes (${liveCount} live pages total) + sitemap.html + sitemap.xml.`);
+writeFileSync(join(rootDir, "404.html"), renderNotFoundPage(), "utf8");
+console.log(`Generated ${SITEMAP_PAGES.length} routes (${liveCount} live pages total) + sitemap.html + sitemap.xml + 404.html.`);

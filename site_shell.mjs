@@ -21,6 +21,8 @@ function extractBetween(source, startToken, endToken) {
 const rawHeader = extractBetween(indexHtml, "<header ", "</header>");
 const rawFooter = extractBetween(indexHtml, "<footer ", "</footer>");
 const rawDialog = extractBetween(indexHtml, '<dialog id="consultation-modal"', "</dialog>");
+export const rawPhaseHead = extractBetween(indexHtml, "<!-- Release Phase Head -->", "<!-- /Release Phase Head -->");
+export const rawPhaseDock = extractBetween(indexHtml, "<!-- Release Phase Switcher -->", "<!-- /Release Phase Switcher -->");
 
 export function escapeHtml(value) {
   return String(value).replace(/[&<>"']/g, ch => ({
@@ -81,7 +83,13 @@ export function renderSharedShell({
     ? `\n  <script type="application/ld+json">${JSON.stringify(jsonLd)}</script>`
     : "";
 
-  const headerHtml = rewriteRelativePaths(rawHeader, prefix);
+  const targetCurrentHref = canonicalPath ? `${prefix}${canonicalPath}` : "";
+  const headerHtml = targetCurrentHref
+    ? rewriteRelativePaths(rawHeader, prefix).replace(
+        new RegExp(`(<a\\s+href="${targetCurrentHref.replace(/[.*+?^${}()|[\\]\\\\]/g, "\\\\$&")}")(?![^>]*aria-current=)`, "g"),
+        '$1 aria-current="page"'
+      )
+    : rewriteRelativePaths(rawHeader, prefix);
   const footerHtml = rewriteRelativePaths(rawFooter, prefix);
   const dialogHtml = rewriteRelativePaths(rawDialog, prefix);
 
@@ -297,6 +305,14 @@ export function renderSharedShell({
       background: #121d38;
       box-shadow: 0 8px 20px -6px rgb(0 0 0 / 0.5);
     }
+    .mega-callout-banner {
+      border: 1px solid rgb(99 102 241 / 0.22);
+      background: linear-gradient(90deg, rgb(238 242 255 / 0.85) 0%, rgb(248 250 252 / 0.9) 100%);
+    }
+    .dark .mega-callout-banner {
+      border-color: rgb(129 140 248 / 0.28);
+      background: linear-gradient(90deg, rgb(49 46 129 / 0.28) 0%, rgb(15 23 42 / 0.72) 100%);
+    }
     .mega-list-link {
       display: flex;
       align-items: center;
@@ -474,6 +490,17 @@ export function renderSharedShell({
       }
     }
 
+    header a[aria-current="page"] {
+      color: hsl(var(--foreground));
+      text-decoration: underline;
+      text-decoration-color: #6366f1;
+      text-decoration-thickness: 2px;
+      text-underline-offset: 6px;
+    }
+    .dark header a[aria-current="page"] {
+      text-decoration-color: #818cf8;
+    }
+
     /* Native Qualifying Consultation Dialog */
     dialog:modal {
       overscroll-behavior: contain;
@@ -521,6 +548,7 @@ export function renderSharedShell({
     }
 ${extraHeadCss}
   </style>
+  ${rawPhaseHead}
 </head>
 <body class="antialiased min-h-screen flex flex-col font-sans text-foreground overflow-x-clip">
   <a href="#main-heading" class="skip-link visually-hidden">Skip to main content</a>
@@ -796,6 +824,7 @@ ${bodyHtml}
     });
   </script>
 ${extraBodyScripts}
+  ${rawPhaseDock}
 </body>
 </html>
 `;
