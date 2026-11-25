@@ -5,6 +5,7 @@ import { escapeHtml, renderSharedShell } from "./site_shell.mjs";
 import { renderProgramsDirectoryPage } from "./programs_directory_page.mjs";
 import { renderResultsPage } from "./results_page.mjs";
 import { renderContactPage } from "./contact_page.mjs";
+import { renderCareersPage } from "./careers_page.mjs";
 import { renderLoginPage, renderSignupPage } from "./auth_pages.mjs";
 import { AP_HUB_BY_SLUG, buildApHubAndDeliveryPages, getApPracticeCoursePhase } from "./ap_courses_catalog.mjs";
 import { buildSatActHubAndDeliveryPages } from "./sat_act_catalog.mjs";
@@ -995,15 +996,16 @@ export const SITEMAP_PAGES = [
   },
   {
     path: "careers.html",
+    status: "live",
     group: "Company & Proof",
     breadcrumb: ["Become a Mentor"],
     title: "Become a Mentor at Master Your Courses",
-    subtitle: "We partner with award-winning educators, PhD/MSc researchers, Olympiad medalists, and doctors who love making hard concepts click.",
+    subtitle: "Apply to teach 1-on-1 or lead group cohorts—share your subject specialty, teaching certification or academic credentials, location, availability, and a 5–8 minute YouTube teaching demo.",
     formats: [],
     planned: [
       "What we look for: subject mastery, first-principles clarity & student empathy",
-      "Open subject roles across AP, Digital SAT, Olympiads & University STEM",
-      "Mentor application & teaching-audition process"
+      "Step-by-step Unlisted YouTube teaching demo guide & live URL playback check",
+      "5-part mentor application covering specialty, certification, location, setup & availability"
     ]
   },
   {
@@ -1655,11 +1657,13 @@ for (const page of SITEMAP_PAGES) {
       ? renderResultsPage()
       : page.path === "contact.html"
         ? renderContactPage()
-        : page.path === "login.html"
-          ? renderLoginPage()
-          : page.path === "signup.html"
-            ? renderSignupPage()
-            : renderComingSoonPage(page);
+        : page.path === "careers.html"
+          ? renderCareersPage()
+          : page.path === "login.html"
+            ? renderLoginPage()
+            : page.path === "signup.html"
+              ? renderSignupPage()
+              : renderComingSoonPage(page);
   writeFileSync(fullPath, htmlOutput, "utf8");
 }
 

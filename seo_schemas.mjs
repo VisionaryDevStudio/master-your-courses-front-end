@@ -546,3 +546,36 @@ export function buildContactPageGraph({
     ]
   };
 }
+
+/**
+ * WebPage + Organization + BreadcrumbList + FAQPage schema graph for /careers.html (Become a Mentor).
+ */
+export function buildCareersPageGraph({
+  routePath = "careers.html",
+  breadcrumb = ["Become a Mentor"],
+  title = "Become a Mentor at Master Your Courses",
+  description = "",
+  faqs = []
+}) {
+  const pageUrl = toCanonicalUrl(routePath);
+  return {
+    "@context": "https://schema.org",
+    "@graph": [
+      ORGANIZATION_ENTITY,
+      WEBSITE_ENTITY,
+      buildBreadcrumbSchema(routePath, breadcrumb),
+      {
+        "@type": "WebPage",
+        "@id": `${pageUrl}#webpage`,
+        url: pageUrl,
+        name: `${title} — Master Your Courses`,
+        description,
+        inLanguage: "en-US",
+        isPartOf: { "@id": WEBSITE_ID },
+        about: { "@id": ORG_ID },
+        breadcrumb: { "@id": `${pageUrl}#breadcrumb` }
+      },
+      ...(faqs.length ? [buildFaqSchema(routePath, faqs)] : [])
+    ]
+  };
+}

@@ -3585,3 +3585,99 @@ test("renders live Contact Us page at contact.html with email, 888 toll-free pla
   const sitemapXml = readFileSync(new URL("../sitemap.xml", import.meta.url), "utf8");
   assert.match(sitemapXml, /<loc>https:\/\/masteryourcourses\.com\/contact\.html<\/loc>/);
 });
+
+test("renders live Become a Mentor page at careers.html with specialty, certification, location, YouTube demo instructions, and live YouTube link verifier", () => {
+  const careersUrl = new URL("../careers.html", import.meta.url);
+  assert.equal(existsSync(careersUrl), true, "careers.html must exist on disk");
+  const careersHtml = readFileSync(careersUrl, "utf8");
+
+  assert.doesNotMatch(careersHtml, /Coming Soon/, "careers.html must be a live page, not Coming Soon");
+  assert.match(careersHtml, /<meta name="robots" content="index, follow/);
+  assert.match(careersHtml, /<link rel="canonical" href="https:\/\/masteryourcourses\.com\/careers\.html"\s*\/?>/);
+  assert.match(careersHtml, /<h1 id="main-heading" tabindex="-1"/);
+
+  const careersMain = careersHtml.slice(careersHtml.indexOf("<main"), careersHtml.indexOf("</main>"));
+  assert.doesNotMatch(careersMain, /\bonclick=/i, "Become a Mentor main markup must bind interactions via addEventListener rather than inline onclick");
+
+  // Current Open Mentor Roles section (APs, AMC/AIME, F=ma/USAPhO, USNCO/USABO/USACO, SAT/IB/Pre-Health) with department filter & disambiguated Apply buttons
+  assert.match(careersMain, /id="open-roles"/);
+  assert.match(careersMain, /Current Open Mentor Roles/);
+  assert.match(careersMain, /<search aria-label="Filter open mentor positions by subject area">/);
+  // Hiring is open for every track in every release phase, so nothing on this page is phase-gated
+  assert.doesNotMatch(careersMain, /data-phase=|phase-only-1/, "Become a Mentor must show all roles in every phase");
+  // Mentors are specialists: one primary subject area, no "several subjects" prompts
+  assert.doesNotMatch(careersMain, /Teach Several AP Subjects|Multiple Tracks|Select all that apply\) <span aria-hidden="true" class="text-rose/);
+  assert.equal((careersMain.match(/type="radio"\s+id="spec-/g) ?? []).length, 8, "Primary subject area must be a single-choice radio group");
+  // Pay is explained without stating a rate, and without promising paid onboarding/training or prep time
+  assert.match(careersMain, /How Mentor Pay Works/);
+  assert.match(careersMain, /Paid every two weeks/);
+  assert.match(careersMain, /employee or a contractor, depending on where you are located/);
+  assert.doesNotMatch(careersHtml, /paid (platform )?onboarding|paid training/i);
+  assert.equal((careersMain.match(/class="open-role-card\b/g) ?? []).length, 9, "Expected 9 open mentor role cards");
+  assert.match(careersMain, /AP Physics 1, 2 &amp; Physics C Mentor/);
+  assert.match(careersMain, /AMC 8\/10\/12, AIME &amp; USAMO Math Coach/);
+  assert.match(careersMain, /F=ma &amp; USAPhO Physics Olympiad Coach/);
+  assert.match(careersMain, /USNCO, USABO &amp; USACO Olympiad Mentor/);
+  assert.equal((careersMain.match(/Apply for This Role<span class="visually-hidden">:/g) ?? []).length, 9,
+    "All 9 Apply buttons must disambiguate their accessible name with the role title");
+  assert.match(careersHtml, /\.open-role-card\[hidden\][\s\S]*?display:\s*none\s*!important;/);
+  assert.match(careersMain, /id="selected-role-banner"/);
+
+  // Step-by-step YouTube Teaching Demo recording & Unlisted upload instructions
+  assert.match(careersMain, /id="youtube-demo-guide"/);
+  assert.match(careersMain, /How to Record Your YouTube Teaching Video/);
+  assert.match(careersMain, /5–8 Minutes/);
+  assert.match(careersMain, /Upload to YouTube as “Unlisted” \(Not Private\)/);
+
+  // 5-part comprehensive mentor application form: location, specialty, certification, YouTube demo URL + live verifier, availability & setup
+  assert.match(careersMain, /<form\s+id="mentor-application-form"\s+aria-labelledby="mentor-form-heading"/);
+  assert.match(careersMain, /name="company_website" tabindex="-1" autocomplete="off"/);
+  assert.match(careersMain, /id="mentor-name"[\s\S]*autocomplete="name"/);
+  assert.match(careersMain, /id="mentor-email"[\s\S]*inputmode="email"[\s\S]*autocomplete="email"/);
+  assert.match(careersMain, /id="mentor-phone"[\s\S]*inputmode="tel"[\s\S]*autocomplete="tel"/);
+  assert.match(careersMain, /id="mentor-country"[\s\S]*autocomplete="country-name"/);
+  assert.match(careersMain, /id="mentor-location"[\s\S]*name="city_region"/);
+  assert.match(careersMain, /id="mentor-timezone"[\s\S]*name="timezone"/);
+  assert.match(careersMain, /id="mentor-work-auth"[\s\S]*name="work_authorization"/);
+
+  // Specialty multi-select (Phase 1 AP tracks + Phase 2 deferred tracks) & exact courses
+  assert.match(careersMain, /id="mentor-specialty-group"/);
+  assert.equal((careersMain.match(/name="specialty_tracks"/g) ?? []).length, 8, "Expected 8 subject specialty tracks");
+  assert.match(careersMain, /id="mentor-exact-subjects"[\s\S]*name="exact_courses"/);
+
+  // Certification status radios + academic degree + track record
+  assert.equal((careersMain.match(/name="certification_status"/g) ?? []).length, 4, "Expected 4 certification status options");
+  assert.match(careersMain, /Yes, Certified Classroom Teacher/);
+  assert.match(careersMain, /Subject Specialist \(Not Classroom Certified\)/);
+  assert.match(careersMain, /id="mentor-degree"[\s\S]*name="highest_degree"/);
+  assert.match(careersMain, /id="mentor-university"[\s\S]*name="university_and_major"/);
+  assert.match(careersMain, /id="mentor-experience-years"[\s\S]*name="years_experience"/);
+  assert.match(careersMain, /id="mentor-track-record"[\s\S]*name="teaching_track_record"/);
+
+  // Required YouTube demo URL + live YouTube ID parser & playback preview + topic field
+  const ytInputTag = careersMain.match(/<input[\s\S]*?id="mentor-youtube-url"[\s\S]*?\/>/)?.[0] ?? "";
+  assert.match(ytInputTag, /type="url"/);
+  assert.match(ytInputTag, /required/);
+  assert.match(ytInputTag, /aria-describedby="mentor-youtube-hint"/);
+  assert.doesNotMatch(ytInputTag, /aria-describedby="[^"]*mentor-youtube-error/, "Error ID must stay out of initial aria-describedby markup");
+  assert.match(ytInputTag, /data-error="mentor-youtube-error"/);
+  assert.match(careersMain, /id="mentor-youtube-preview"/);
+  assert.match(careersMain, /id="mentor-video-topic"[\s\S]*name="video_topic"/);
+  assert.match(careersHtml, /extractYouTubeId/);
+
+  // Availability, digital whiteboard/stylus setup & background-check consent
+  assert.match(careersMain, /id="mentor-weekly-hours"[\s\S]*name="weekly_hours"/);
+  assert.match(careersMain, /id="mentor-stylus-setup"[\s\S]*name="stylus_setup"/);
+  assert.match(careersMain, /id="mentor-bg-consent"[\s\S]*name="background_check_consent"[\s\S]*required/);
+  assert.match(careersHtml, /#mentor-confirmation-panel\[hidden\],\s*#mentor-application-form\[hidden\][\s\S]*?display:\s*none\s*!important;/);
+
+  // Connected JSON-LD graph & sitemap.xml indexing
+  const ldMatch = careersHtml.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/);
+  assert.ok(ldMatch, "careers.html must include JSON-LD structured data");
+  const ld = JSON.parse(ldMatch[1]);
+  assert.ok(ld["@graph"].some(n => n["@type"] === "WebPage"), "careers.html JSON-LD must include WebPage");
+  assert.ok(ld["@graph"].some(n => n["@type"] === "FAQPage" && n.mainEntity.length === 5), "careers.html JSON-LD must include 5-item FAQPage");
+
+  const sitemapXml = readFileSync(new URL("../sitemap.xml", import.meta.url), "utf8");
+  assert.match(sitemapXml, /<loc>https:\/\/masteryourcourses\.com\/careers\.html<\/loc>/);
+});
