@@ -419,7 +419,7 @@ function extractCssBlock(source, marker) {
   assert.fail(`Missing closing brace for: ${marker}`);
 }
 
-const heroMotionStart = html.indexOf("// Spotlight Effect (Hero Section)");
+const heroMotionStart = html.indexOf("// Bounded scroll growth (Hero Section)");
 const heroMotionEnd = html.indexOf("// Results Count-Up", heroMotionStart);
 const heroMotionSource = html.slice(heroMotionStart, heroMotionEnd);
 
@@ -1920,29 +1920,22 @@ test("reapplies the current hero state when reduced-motion preference changes", 
   assert.equal(harness.takeMutations().length, 4);
 });
 
-test("does not update the hero spotlight for a wide coarse-pointer viewport", () => {
-  const harness = createHeroMotionHarness({ finePointer: false, innerWidth: 1440 });
+test("keeps the hero free of a cursor-following spotlight glow", () => {
+  assert.doesNotMatch(html, /id="hero-spotlight"/);
+  assert.doesNotMatch(heroMotionSource, /mousemove/);
 
+  // Moving the pointer over the hero changes nothing, even on a fine-pointer desktop
+  const harness = createHeroMotionHarness({ finePointer: true, innerWidth: 1440 });
   harness.flushAnimationFrames();
   harness.takeMutations();
   harness.dispatchHeroMousemove({ clientX: 400, clientY: 300 });
   harness.flushAnimationFrames();
-
-  assert.equal(harness.elements["hero-spotlight"].style.background, undefined);
   assert.deepEqual(harness.takeMutations(), []);
 });
 
-test("drops a queued spotlight update when pointer eligibility changes", () => {
-  const harness = createHeroMotionHarness({ finePointer: true, innerWidth: 1440 });
-
-  harness.flushAnimationFrames();
-  harness.takeMutations();
-  harness.dispatchHeroMousemove({ clientX: 400, clientY: 300 });
-  harness.setFinePointer(false);
-  harness.flushAnimationFrames();
-
-  assert.equal(harness.elements["hero-spotlight"].style.background, undefined);
-  assert.deepEqual(harness.takeMutations(), []);
+test("keeps program previews free of color-changing glow orbs", () => {
+  assert.doesNotMatch(html, /id="stage-orb-[12]"|id="mobile-program-glow"|id="stage-mockup-bg"/);
+  assert.doesNotMatch(html, /glowColor\.replace\(/);
 });
 
 test("uses the approved optical typography only on the hero headlines", () => {

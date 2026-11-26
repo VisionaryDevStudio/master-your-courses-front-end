@@ -140,6 +140,8 @@ export function renderProgramsDirectoryPage() {
       }
     }
     .filter-pill-scroller {
+      /* contains the absolutely positioned visually-hidden radios so they cannot widen the page */
+      position: relative;
       display: flex;
       gap: 0.5rem;
       overflow-x: auto;

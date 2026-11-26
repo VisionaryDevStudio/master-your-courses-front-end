@@ -100,6 +100,7 @@ export const VIDEO_STORIES = Object.freeze([
     subject: "AP Biology",
     outcomeBadge: "B- to A+ • Both Scored 5",
     youtubeId: "Q9d0cr_SZig",
+    thumbQuality: "hqdefault", // no maxresdefault exists for this video
     avatar: "",
     initials: "SS",
     programHref: "./programs/ap-biology.html",
@@ -182,6 +183,7 @@ export const VIDEO_STORIES = Object.freeze([
     subject: "AP STEM Mentorship",
     outcomeBadge: "Higher Class Grades",
     youtubeId: "BKex7kU8LZo",
+    thumbQuality: "hqdefault", // no maxresdefault exists for this video
     avatar: "",
     initials: "BB",
     programHref: "./programs/ap-chemistry.html",
@@ -1147,7 +1149,7 @@ export function renderResultsPage() {
     const safeId = escapeHtml(video.youtubeId);
     const fallbackUrl = `https://i.ytimg.com/vi/${safeId}/hqdefault.jpg`;
     const img = (cls, style = "") => `<img
-      src="https://i.ytimg.com/vi/${safeId}/maxresdefault.jpg"
+      src="https://i.ytimg.com/vi/${safeId}/${escapeHtml(video.thumbQuality || "maxresdefault")}.jpg"
       alt=""
       aria-hidden="true"
       loading="lazy"

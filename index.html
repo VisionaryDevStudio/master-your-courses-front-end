@@ -1550,6 +1550,53 @@
       }
     }
 
+    /* Program identity: each program tints the stage with its own flat color (no glow) */
+    .program-stage {
+      --prog-rgb: 16 185 129;
+      background-color: rgb(var(--prog-rgb) / 0.07);
+      transition: background-color 500ms ease;
+    }
+    .dark .program-stage {
+      background-color: rgb(var(--prog-rgb) / 0.09);
+    }
+    .program-stage::before {
+      content: "";
+      position: absolute;
+      inset: 0 0 auto 0;
+      height: 4px;
+      background: rgb(var(--prog-rgb));
+      transition: background-color 500ms ease;
+      z-index: 20;
+    }
+    .program-stage-chip-dot {
+      background: rgb(var(--prog-rgb));
+    }
+    #programs-list {
+      --prog-rgb: 16 185 129;
+    }
+    .program-list-item.is-active {
+      background: hsl(var(--background));
+      box-shadow: 0 12px 28px -18px rgb(15 23 42 / 0.35);
+    }
+    .program-list-item.is-active::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 1.25rem;
+      bottom: 1.25rem;
+      width: 3px;
+      border-radius: 0 9999px 9999px 0;
+      background: rgb(var(--prog-rgb));
+      z-index: 20;
+    }
+    #programs-list .program-progress {
+      background: rgb(var(--prog-rgb) / 0.7);
+    }
+    .program-list-icon.is-active {
+      background: rgb(var(--prog-rgb) / 0.12);
+      border-color: rgb(var(--prog-rgb) / 0.3);
+    }
+
     .bg-grid-pattern {
       background-image: radial-gradient(circle, currentColor 1px, transparent 1px);
       background-size: 32px 32px;
@@ -3764,7 +3811,6 @@
       <!-- Isolated Background Layer for Performance -->
       <div class="absolute inset-0 overflow-hidden pointer-events-none z-0">
         <!-- Flashlight Spotlight -->
-        <div id="hero-spotlight" class="absolute -inset-px opacity-0 group-hover:opacity-100 transition-opacity duration-500 hidden md:block" style="background: radial-gradient(800px circle at 0px 0px, rgba(99, 102, 241, 0.08), transparent 80%)"></div>
 
         <!-- Ambient Background & Grid Pattern -->
       </div>
@@ -4056,8 +4102,7 @@
             <button id="program-mobile-tab-2" class="program-mobile-tab snap-start shrink-0 rounded-full border px-4 py-3 text-sm font-bold transition-all" type="button" role="tab" aria-selected="false" aria-controls="program-mobile-panel" tabindex="-1" onclick="setActiveProgram(2, this)" onkeydown="handleProgramTabKeydown(event, 2)">Competition</button>
             <button id="program-mobile-tab-3" class="program-mobile-tab snap-start shrink-0 rounded-full border px-4 py-3 text-sm font-bold transition-all" type="button" role="tab" aria-selected="false" aria-controls="program-mobile-panel" tabindex="-1" onclick="setActiveProgram(3, this)" onkeydown="handleProgramTabKeydown(event, 3)">Course Tutoring</button>
           </div>
-          <div id="program-mobile-panel" class="relative mt-4 overflow-hidden rounded-[1.75rem] border border-border/70 bg-card p-5 shadow-xl shadow-black/5 dark:shadow-black/30" role="tabpanel" aria-live="polite" aria-labelledby="program-mobile-tab-0" tabindex="0">
-            <div id="mobile-program-glow" class="absolute inset-x-0 top-0 h-48 pointer-events-none transition-colors duration-500"></div>
+          <div id="program-mobile-panel" class="program-stage relative mt-4 overflow-hidden rounded-[1.75rem] border border-border/70 bg-card p-5 shadow-xl shadow-black/5 dark:shadow-black/30" role="tabpanel" aria-live="polite" aria-labelledby="program-mobile-tab-0" tabindex="0">
             <div class="relative z-10"><div id="mobile-program-proof" class="inline-flex rounded-full border border-border/60 bg-background/80 px-3 py-1.5 text-[11px] font-black uppercase tracking-wider backdrop-blur"></div><div id="mobile-program-mockup" class="relative mt-5 h-[230px] sm:h-[260px] w-full overflow-hidden rounded-2xl"></div><h3 id="mobile-program-title" class="mt-5 text-2xl font-black font-display tracking-tight"></h3><p id="mobile-program-coverage" class="mt-2 text-sm font-bold text-foreground/85"></p><div id="mobile-program-formats" class="mt-3 flex flex-wrap gap-1.5" aria-label="Available learning formats"></div><p id="mobile-program-desc" class="mt-3 text-sm leading-relaxed text-muted-foreground"></p><a id="mobile-program-cta" href="programs/ap-prep.html" class="mt-5 flex min-h-12 w-full items-center justify-center gap-2 rounded-xl bg-foreground px-5 py-3.5 text-sm font-bold text-background shadow-lg transition-transform active:scale-[0.98]"></a></div>
           </div>
         </div>
@@ -4068,7 +4113,7 @@
             <button class="program-list-item w-full appearance-none p-6 text-left rounded-2xl cursor-pointer transition-all duration-300 border relative overflow-hidden focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 focus-visible:ring-offset-4 focus-visible:ring-offset-background border-transparent hover:bg-muted/20 opacity-60 hover:opacity-100" type="button" data-index="2" aria-label="Select Competition Prep" aria-pressed="false" tabindex="-1" onmouseenter="setActiveProgram(2)" onclick="setActiveProgram(2, this)" onkeydown="handleProgramListKeydown(event, 2, this)"><div class="flex items-start gap-4 relative z-10"><div class="program-list-icon w-10 h-10 rounded-lg flex items-center justify-center transition-colors shrink-0 text-muted-foreground bg-muted"><svg class="lucide w-5 h-5" viewBox="0 0 24 24"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/></svg></div><div><h3 class="program-list-title font-bold text-lg transition-colors text-muted-foreground font-display tracking-tight">Competition Prep</h3><p class="program-list-coverage text-xs font-bold text-muted-foreground mt-1">AMC 8/10/12, AIME, USAMO, F=ma &amp; Olympiads</p><div class="program-list-detail overflow-hidden transition-all duration-300" style="max-height: 0px; opacity: 0;"><div class="program-list-formats flex flex-wrap gap-1.5 mt-2.5"></div><p class="program-list-desc text-sm text-muted-foreground mt-2 leading-relaxed">Proof-level problem sets, live Olympiad cohorts, and 1-on-1 coaching that teach students to crack unfamiliar competition questions.</p></div></div></div><div class="program-progress absolute bottom-0 left-0 h-[2px] bg-indigo-500/50 z-0 transition-none" style="width: 0%"></div></button>
             <button class="program-list-item w-full appearance-none p-6 text-left rounded-2xl cursor-pointer transition-all duration-300 border relative overflow-hidden focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 focus-visible:ring-offset-4 focus-visible:ring-offset-background border-transparent hover:bg-muted/20 opacity-60 hover:opacity-100" type="button" data-index="3" aria-label="Select Course Tutoring" aria-pressed="false" tabindex="-1" onmouseenter="setActiveProgram(3)" onclick="setActiveProgram(3, this)" onkeydown="handleProgramListKeydown(event, 3, this)"><div class="flex items-start gap-4 relative z-10"><div class="program-list-icon w-10 h-10 rounded-lg flex items-center justify-center transition-colors shrink-0 text-muted-foreground bg-muted"><svg class="lucide w-5 h-5" viewBox="0 0 24 24"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg></div><div><h3 class="program-list-title font-bold text-lg transition-colors text-muted-foreground font-display tracking-tight">Course Tutoring</h3><p class="program-list-coverage text-xs font-bold text-muted-foreground mt-1">High-school Honors/AP &amp; university STEM courses</p><div class="program-list-detail overflow-hidden transition-all duration-300" style="max-height: 0px; opacity: 0;"><div class="program-list-formats flex flex-wrap gap-1.5 mt-2.5"></div><p class="program-list-desc text-sm text-muted-foreground mt-2 leading-relaxed">Private 1-on-1 mentorship matched to your exact school or university syllabus—turning Cs and Bs into confident As.</p></div></div></div><div class="program-progress absolute bottom-0 left-0 h-[2px] bg-indigo-500/50 z-0 transition-none" style="width: 0%"></div></button>
           </div>
-          <div class="lg:col-span-7 min-h-[560px] lg:h-[640px] bg-card border border-border/50 rounded-[2rem] overflow-hidden flex items-center justify-center shadow-2xl relative sticky top-32"><div id="stage-orb-1" class="absolute -inset-1/2 opacity-40 pointer-events-none mix-blend-normal dark:mix-blend-screen z-0 transition-colors duration-1000"></div><div id="stage-orb-2" class="absolute -inset-1/2 opacity-30 pointer-events-none mix-blend-normal dark:mix-blend-screen z-0 transition-colors duration-1000"></div><div id="stage-content" class="absolute inset-0 flex flex-col items-center justify-center p-8 lg:p-10 text-center z-10 transition-all duration-300 opacity-100 translate-y-0 scale-100"><div class="relative z-10 flex flex-col items-center w-full justify-center"><div class="relative w-full max-w-sm mb-7"><div class="absolute -top-5 -right-6 z-30 bg-background/95 backdrop-blur-md border border-border px-4 py-2 rounded-full shadow-xl flex items-center gap-2"><span id="stage-proof" class="text-xs font-bold text-foreground whitespace-nowrap">Complete AP Pathway</span></div><div class="relative w-full aspect-[16/10] bg-background/60 backdrop-blur-xl border border-border/50 rounded-2xl shadow-2xl overflow-hidden flex flex-col p-4"><div class="flex-1 flex items-center justify-center relative"><div id="stage-mockup-bg" class="absolute inset-0 opacity-30 z-0 transition-colors duration-500"></div><div id="stage-mockup-container" class="w-full h-full relative z-10"></div></div></div></div><h3 id="stage-title" class="text-3xl font-black text-foreground mb-2 font-display tracking-tight">AP Prep</h3><p id="stage-coverage" class="text-sm font-bold text-foreground/80 mb-3">22 AP courses — Sciences, Math, CS, Econ, English &amp; History</p><div id="stage-formats" class="flex flex-wrap items-center justify-center gap-1.5 mb-4" aria-label="Available learning formats"></div><p id="stage-desc" class="text-muted-foreground text-base mb-6 max-w-md mx-auto leading-relaxed">Unit-by-unit practice courses, live exam cohorts, and private 1-on-1 mentorship engineered to turn tough AP classes into 5s.</p><a id="stage-cta" href="programs/ap-prep.html" class="bg-foreground text-background px-8 py-3.5 rounded-full font-bold hover:scale-105 transition-transform flex items-center gap-2 mx-auto shadow-xl">Explore AP Prep <svg class="lucide w-4 h-4" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a></div></div></div>
+          <div class="lg:col-span-7 program-stage min-h-[560px] lg:h-[640px] bg-card border border-border/50 rounded-[2rem] overflow-hidden flex items-center justify-center shadow-[0_30px_60px_-30px_rgb(15_23_42/0.35)] relative sticky top-32" id="program-stage"><div id="stage-content" class="absolute inset-0 flex flex-col items-center justify-center p-8 lg:p-10 text-center z-10 transition-all duration-300 opacity-100 translate-y-0 scale-100"><div class="relative z-10 flex flex-col items-center w-full justify-center"><div class="relative w-full max-w-sm mb-7"><div class="absolute -top-5 -right-6 z-30 bg-background border border-border px-4 py-2 rounded-full shadow-lg flex items-center gap-2"><span aria-hidden="true" class="program-stage-chip-dot w-2 h-2 rounded-full"></span><span id="stage-proof" class="text-xs font-bold text-foreground whitespace-nowrap">Complete AP Pathway</span></div><div class="relative w-full aspect-[16/10] bg-background border border-border rounded-2xl shadow-[0_24px_48px_-24px_rgb(15_23_42/0.4)] overflow-hidden flex flex-col p-4"><div class="flex-1 flex items-center justify-center relative"><div id="stage-mockup-container" class="w-full h-full relative z-10"></div></div></div></div><h3 id="stage-title" class="text-3xl font-black text-foreground mb-2 font-display tracking-tight">AP Prep</h3><p id="stage-coverage" class="text-sm font-bold text-foreground/80 mb-3">22 AP courses — Sciences, Math, CS, Econ, English &amp; History</p><div id="stage-formats" class="flex flex-wrap items-center justify-center gap-1.5 mb-4" aria-label="Available learning formats"></div><p id="stage-desc" class="text-muted-foreground text-base mb-6 max-w-md mx-auto leading-relaxed">Unit-by-unit practice courses, live exam cohorts, and private 1-on-1 mentorship engineered to turn tough AP classes into 5s.</p><a id="stage-cta" href="programs/ap-prep.html" class="bg-foreground text-background px-8 py-3.5 rounded-full font-bold hover:scale-105 transition-transform flex items-center gap-2 mx-auto shadow-xl">Explore AP Prep <svg class="lucide w-4 h-4" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a></div></div></div>
         </div>
       </div>
   
@@ -4132,6 +4177,10 @@
       function updateUI() {
         const activeData = PROGRAMS_DATA[activeProgram];
         const mobilePanel = document.getElementById('program-mobile-panel');
+        const programRgb = (String(activeData.glowColor).match(/\d+/g) || ['79', '70', '229']).slice(0, 3).join(' ');
+        [mobilePanel, document.getElementById('program-stage'), document.getElementById('programs-list')].forEach(el => {
+          if (el) el.style.setProperty('--prog-rgb', programRgb);
+        });
         document.querySelectorAll('.program-mobile-tab').forEach((tab, idx) => {
           const isActive = idx === activeProgram;
           tab.setAttribute('aria-selected', String(isActive));
@@ -4140,7 +4189,6 @@
         });
         if (mobilePanel) {
           mobilePanel.setAttribute('aria-labelledby', 'program-mobile-tab-' + activeProgram);
-          document.getElementById('mobile-program-glow').style.background = 'radial-gradient(circle at 25% 0%, ' + activeData.glowColor.replace('0.12', '0.38') + ', transparent 72%)';
           document.getElementById('mobile-program-proof').innerText = activeData.proof;
           document.getElementById('mobile-program-proof').className = 'inline-flex rounded-full border border-border/60 bg-background/80 px-3 py-1.5 text-[11px] font-black uppercase tracking-wider backdrop-blur ' + activeData.iconColor;
           document.getElementById('mobile-program-mockup').innerHTML = PROGRAMS_MOCKUPS[activeProgram];
@@ -4159,14 +4207,14 @@
           const isActive = idx === activeProgram;
           const prog = PROGRAMS_DATA[idx];
           
-          item.className = 'program-list-item w-full appearance-none p-6 text-left rounded-2xl cursor-pointer transition-all duration-300 border relative overflow-hidden focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 focus-visible:ring-offset-4 focus-visible:ring-offset-background ' + (isActive ? 'bg-muted/50 border-border shadow-sm' : 'border-transparent hover:bg-muted/20 opacity-60 hover:opacity-100');
+          item.className = 'program-list-item w-full appearance-none p-6 text-left rounded-2xl cursor-pointer transition-all duration-300 border relative overflow-hidden focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 focus-visible:ring-offset-4 focus-visible:ring-offset-background ' + (isActive ? 'is-active border-border' : 'border-transparent hover:bg-background/70 hover:border-border/60');
           item.setAttribute('aria-pressed', String(isActive));
           item.tabIndex = isActive ? 0 : -1;
           
           const icon = item.querySelector('.program-list-icon');
-          icon.className = 'program-list-icon w-10 h-10 rounded-lg flex items-center justify-center transition-colors shrink-0 ' + (isActive ? prog.iconColor + ' bg-background shadow-sm border border-border' : 'text-muted-foreground bg-muted');
+          icon.className = 'program-list-icon w-10 h-10 rounded-lg flex items-center justify-center transition-colors shrink-0 ' + (isActive ? 'is-active ' + prog.iconColor + ' border' : 'text-foreground/60 bg-muted border border-transparent');
           
-          item.querySelector('.program-list-title').className = 'program-list-title font-bold text-lg transition-colors ' + (isActive ? 'text-foreground' : 'text-muted-foreground');
+          item.querySelector('.program-list-title').className = 'program-list-title font-bold text-lg transition-colors ' + (isActive ? 'text-foreground' : 'text-foreground/80');
           const coverage = item.querySelector('.program-list-coverage');
           coverage.className = 'program-list-coverage text-xs font-bold mt-1 ' + (!prog.coverage ? 'hidden ' : '') + (isActive ? 'text-foreground/75' : 'text-muted-foreground');
           
@@ -4191,10 +4239,7 @@
            
            setTimeout(() => {
              const prog = PROGRAMS_DATA[activeProgram];
-             document.getElementById('stage-orb-1').style.background = 'radial-gradient(circle at 40% 40%, ' + prog.glowColor.replace('0.12', '0.5') + ', transparent 60%)';
-             document.getElementById('stage-orb-2').style.background = 'radial-gradient(circle at 60% 60%, ' + prog.glowColor.replace('0.12', '0.3') + ', transparent 50%)';
              document.getElementById('stage-proof').innerText = prog.proof;
-             document.getElementById('stage-mockup-bg').style.background = 'radial-gradient(circle at center, ' + prog.glowColor.replace('0.12', '1') + ', transparent 60%)';
              document.getElementById('stage-mockup-container').innerHTML = PROGRAMS_MOCKUPS[activeProgram];
              document.getElementById('stage-title').innerText = prog.title;
              document.getElementById('stage-coverage').innerText = prog.coverage;
@@ -6312,33 +6357,15 @@
   </div>
   
   <script>
-    // Spotlight Card Effects (Methodology Section)
-    document.querySelectorAll('.spotlight-card').forEach(card => {
-      card.addEventListener('mousemove', (e) => {
-        const rect = card.getBoundingClientRect();
-        const x = e.clientX - rect.left;
-        const y = e.clientY - rect.top;
-        const glowColor = card.getAttribute('data-glow-color');
-        const overlay = card.querySelector('.spotlight-overlay');
-        if (overlay) {
-          overlay.style.background = `radial-gradient(400px circle at ${x}px ${y}px, ${glowColor}, transparent 80%)`;
-        }
-      });
-    });
-
-    // Spotlight Effect (Hero Section)
-    // Spotlight Effect and bounded scroll growth (Hero Section)
+    // Bounded scroll growth (Hero Section)
     const heroSection = document.getElementById('hero-section');
-    const heroSpotlight = document.getElementById('hero-spotlight');
     const heroCopy = document.getElementById('hero-copy');
     const heroCopyMobile = document.getElementById('hero-copy-mobile');
     const heroCard = document.getElementById('hero-card-container');
     const heroCardMobile = document.getElementById('hero-card-container-mobile');
     const heroReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
-    const heroFinePointer = window.matchMedia('(hover: hover) and (pointer: fine)');
     const HERO_MOTION_RANGE = 320;
     let heroMotionFrame = null;
-    let spotlightFrame = null;
     let lastHeroProgress = null;
     let reducedHeroStateApplied = false;
 
@@ -6382,24 +6409,6 @@
     function scheduleHeroMotion() {
       if (heroMotionFrame !== null) return;
       heroMotionFrame = requestAnimationFrame(updateHeroMotion);
-    }
-
-    function canUpdateHeroSpotlight() {
-      return !heroReducedMotion.matches && heroFinePointer.matches && window.innerWidth >= 1024;
-    }
-
-    if (heroSection && heroSpotlight) {
-      heroSection.addEventListener('mousemove', event => {
-        if (!canUpdateHeroSpotlight() || spotlightFrame !== null) return;
-        spotlightFrame = requestAnimationFrame(() => {
-          spotlightFrame = null;
-          if (!canUpdateHeroSpotlight()) return;
-          const rect = heroSection.getBoundingClientRect();
-          const x = event.clientX - rect.left;
-          const y = event.clientY - rect.top;
-          heroSpotlight.style.background = `radial-gradient(800px circle at ${x}px ${y}px, rgba(99, 102, 241, 0.08), transparent 80%)`;
-        });
-      });
     }
 
     window.addEventListener('scroll', scheduleHeroMotion, { passive: true });
