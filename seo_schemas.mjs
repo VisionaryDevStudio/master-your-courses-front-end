@@ -6,8 +6,11 @@ import { MCAT_DAT_BREADCRUMB_HUB_URLS } from "./mcat_dat_catalog.mjs";
 export const SITE_ORIGIN = "https://masteryourcourses.com";
 export const ORG_ID = `${SITE_ORIGIN}/#organization`;
 export const WEBSITE_ID = `${SITE_ORIGIN}/#website`;
-export const DEFAULT_SOCIAL_IMAGE = `${SITE_ORIGIN}/mentors/zoey.png`;
-export const DEFAULT_SOCIAL_IMAGE_ALT = "Master Your Courses — 1-on-1 Mentorship, Live Group Cohorts & Practice Courses";
+// 1200x630 social sharing card (Open Graph / X), see assets/og/social-card.jpg
+export const DEFAULT_SOCIAL_IMAGE = `${SITE_ORIGIN}/assets/og/social-card.jpg`;
+export const DEFAULT_SOCIAL_IMAGE_WIDTH = 1200;
+export const DEFAULT_SOCIAL_IMAGE_HEIGHT = 630;
+export const DEFAULT_SOCIAL_IMAGE_ALT = "Master Your Courses: personalized mentorship for AP, SAT, Olympiad and MCAT success";
 
 export function toCanonicalUrl(routePath = "") {
   const clean = String(routePath)
@@ -70,7 +73,10 @@ export const ORGANIZATION_ENTITY = Object.freeze({
   logo: {
     "@type": "ImageObject",
     "@id": `${SITE_ORIGIN}/#logo`,
-    url: `${SITE_ORIGIN}/logo/logo.svg`,
+    url: `${SITE_ORIGIN}/logo/logo-512.png`,
+    contentUrl: `${SITE_ORIGIN}/logo/logo-512.png`,
+    width: 512,
+    height: 512,
     caption: "Master Your Courses"
   },
   image: DEFAULT_SOCIAL_IMAGE,
@@ -326,7 +332,7 @@ export function buildCoursePageGraph({
         "@type": "WebPage",
         "@id": `${pageUrl}#webpage`,
         url: pageUrl,
-        name: `${title} — Master Your Courses`,
+        name: /master your courses/i.test(title) ? title : `${title} — Master Your Courses`,
         description,
         isPartOf: { "@id": WEBSITE_ID },
         about: { "@id": `${pageUrl}#course` },
@@ -536,7 +542,7 @@ export function buildContactPageGraph({
         "@type": "ContactPage",
         "@id": `${pageUrl}#webpage`,
         url: pageUrl,
-        name: `${title} — Master Your Courses`,
+        name: /master your courses/i.test(title) ? title : `${title} — Master Your Courses`,
         description,
         inLanguage: "en-US",
         isPartOf: { "@id": WEBSITE_ID },
@@ -581,7 +587,7 @@ export function buildCareersPageGraph({
         "@type": "WebPage",
         "@id": `${pageUrl}#webpage`,
         url: pageUrl,
-        name: `${title} — Master Your Courses`,
+        name: /master your courses/i.test(title) ? title : `${title} — Master Your Courses`,
         description,
         inLanguage: "en-US",
         isPartOf: { "@id": WEBSITE_ID },
@@ -616,7 +622,7 @@ export function buildAboutPageGraph({
         "@type": "AboutPage",
         "@id": `${pageUrl}#webpage`,
         url: pageUrl,
-        name: `${title} — Master Your Courses`,
+        name: /master your courses/i.test(title) ? title : `${title} — Master Your Courses`,
         description,
         inLanguage: "en-US",
         isPartOf: { "@id": WEBSITE_ID },

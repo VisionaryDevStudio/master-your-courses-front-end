@@ -1,6 +1,8 @@
 import { escapeHtml, renderSharedShell } from "./site_shell.mjs";
 import {
   ORG_ID,
+  ORGANIZATION_ENTITY,
+  WEBSITE_ENTITY,
   WEBSITE_ID,
   buildBreadcrumbSchema,
   buildFaqSchema,
@@ -779,14 +781,16 @@ function orderResultsNarrative(markup) {
 }
 
 export function renderResultsPage() {
-  const title = "Student Results, Parent Reviews & Success Stories";
+  const title = "Student Results & Parent Reviews";
   const description =
-    "Watch parent and student interviews, read real messages from families, and see how students raised their class grades and earned 5s on AP exams with Master Your Courses.";
+    "Watch parent and student interviews, read real messages from families, and see how our students raised their grades and earned 5s on AP exams.";
   const canonicalUrl = toCanonicalUrl("results.html");
 
   const jsonLd = {
     "@context": "https://schema.org",
     "@graph": [
+      ORGANIZATION_ENTITY,
+      WEBSITE_ENTITY,
       {
         "@type": "CollectionPage",
         "@id": `${canonicalUrl}#webpage`,

@@ -1611,7 +1611,7 @@ function renderSitemapOverviewPage() {
 }
 
 function renderSitemapXml() {
-  const lastmod = "2026-11-22";
+  const lastmod = "2026-11-25";
   const excluded = new Set(["social.html", "login.html", "signup.html", "sitemap.html"]);
   const urls = [
     { loc: toCanonicalUrl("index.html"), lastmod, priority: "1.0", changefreq: "weekly" },

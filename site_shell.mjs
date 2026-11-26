@@ -4,6 +4,8 @@ import { fileURLToPath } from "node:url";
 import {
   DEFAULT_SOCIAL_IMAGE,
   DEFAULT_SOCIAL_IMAGE_ALT,
+  DEFAULT_SOCIAL_IMAGE_WIDTH,
+  DEFAULT_SOCIAL_IMAGE_HEIGHT,
   toCanonicalUrl
 } from "./seo_schemas.mjs";
 
@@ -109,10 +111,18 @@ export function renderSharedShell({
     ...(canonicalUrl ? [`<meta property="og:url" content="${escapeHtml(canonicalUrl)}" />`] : []),
     `<meta property="og:image" content="${escapeHtml(ogImage)}" />`,
     `<meta property="og:image:alt" content="${escapeHtml(ogImageAlt)}" />`,
+    ...(ogImage === DEFAULT_SOCIAL_IMAGE
+      ? [
+          `<meta property="og:image:width" content="${DEFAULT_SOCIAL_IMAGE_WIDTH}" />`,
+          `<meta property="og:image:height" content="${DEFAULT_SOCIAL_IMAGE_HEIGHT}" />`,
+          `<meta property="og:image:type" content="image/jpeg" />`
+        ]
+      : []),
     `<meta name="twitter:card" content="summary_large_image" />`,
     `<meta name="twitter:title" content="${escapeHtml(fullTitle)}" />`,
     ...(description ? [`<meta name="twitter:description" content="${escapeHtml(description)}" />`] : []),
-    `<meta name="twitter:image" content="${escapeHtml(ogImage)}" />`
+    `<meta name="twitter:image" content="${escapeHtml(ogImage)}" />`,
+    `<meta name="twitter:image:alt" content="${escapeHtml(ogImageAlt)}" />`
   ].map(tag => `\n  ${tag}`).join("");
   const schemaTag = jsonLd
     ? `\n  <script type="application/ld+json">${JSON.stringify(jsonLd)}</script>`
@@ -137,7 +147,10 @@ export function renderSharedShell({
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>${escapeHtml(fullTitle)}</title>
   <meta name="robots" content="${robotsDirective}" />${metaDesc}${canonicalTag}${socialTags}
-  <link rel="icon" href="${prefix}logo/logo.svg" type="image/svg+xml" />${schemaTag}
+  <link rel="icon" href="${prefix}logo/logo.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="${prefix}apple-touch-icon.png" />
+  <meta name="theme-color" content="#f8fafc" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#020817" media="(prefers-color-scheme: dark)" />${schemaTag}
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
     function getInitialTheme() {

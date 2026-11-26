@@ -1,26 +1,23 @@
 import { escapeHtml, renderSharedShell } from "./site_shell.mjs";
-import { buildAboutPageGraph, CONTACT_DETAILS } from "./seo_schemas.mjs";
+import { buildAboutPageGraph } from "./seo_schemas.mjs";
 
 /*
- * About Us: one story, told in order.
- * 1. Who we are  2. Why we started (founder)  3. What we believe (3 pillars)
- * 4. How families learn with us  5. The people  6. Proof  7. Where we're headed + Calgary + FAQ + CTA
- *
- * Photos live in ./assets/about/. Web copies are cropped/compressed; the live-session
- * screenshot has the student chat blurred so no student names appear publicly.
+ * About Us: one big-picture story, told in order.
+ * 1. Hero (About Master Your Courses)  2. Our Vision (Simpler, Personalized, Collaborative)
+ * 3. Old Way vs. New Way  4. Founder Story  5. Three Pillars  6. One Platform, Four Ways to Learn
+ * 7. Our Mentors  8. Reviews  9. Where We're Headed + FAQ + CTA
  */
 
 export const ABOUT_PHOTOS = Object.freeze({
   founder: { src: "./assets/about/founder-portrait.jpg?v=2", width: 765, height: 936 },
-  session: { src: "./assets/about/live-session.jpg?v=2", width: 2000, height: 888 },
-  office: { src: "./assets/about/calgary-office.jpg?v=2", width: 1280, height: 960 }
+  session: { src: "./assets/about/live-session.jpg?v=2", width: 2000, height: 888 }
 });
 
 export const ABOUT_STATS = [
-  { value: "2021", label: "Founded in Calgary" },
-  { value: "1,200+", label: "Students taught across the U.S. & Canada" },
   { value: "98%", label: "Scored a 4 or 5 on AP exams" },
-  { value: "77%", label: "Scored a 5 on AP exams" }
+  { value: "77%", label: "Scored a 5 on AP exams" },
+  { value: "50+", label: "Specialist mentors, researchers & doctors" },
+  { value: "< 3%", label: "Mentor applicant acceptance rate" }
 ];
 
 export const FOUNDER = {
@@ -38,9 +35,9 @@ export const FOUNDER = {
 
 export const FOUNDER_TIMELINE = [
   { mark: "Olympiads", text: "Physics & Chemistry medals" },
-  { mark: "U of Calgary", text: "Quantum computing research" },
-  { mark: "2021", text: "Founded Master Your Courses" },
-  { mark: "Today", text: "1,200+ students taught" }
+  { mark: "Quantum M.Sc.", text: "Graduate physics & CS research" },
+  { mark: "First Principles", text: "Built our learning platform" },
+  { mark: "Today", text: "1,200+ students helped" }
 ];
 
 export const MYC_THREE_PILLARS = [
@@ -248,9 +245,9 @@ export const ABOUT_FAQS = [
       "Fewer than 3% of applicants join our faculty. Our team includes certified teachers, university researchers, doctors, and Olympiad medalists, among them a 2025–26 National Virtual Teacher of the Year and a UBC Killam Teaching Award recipient. Every mentor teaches strictly within their primary subject specialty."
   },
   {
-    question: "Where are you based, and where do your students live?",
+    question: "Where do your students live, and how do online sessions work?",
     answer:
-      "Master Your Courses Inc. is headquartered in downtown Calgary, Alberta (Suite 3016, Canada Trust Centre, 3000-421 7th Avenue SW). All classes and course materials are online, and most of our 1,200+ students live across the United States and Canada."
+      "Students join us from across the United States, Canada, and internationally. Live 1-on-1 and group cohort classes run in an interactive online classroom with shared digital whiteboards, supported by on-demand unit videos, exam-level practice banks, and between-class mentor chat."
   }
 ];
 
@@ -293,7 +290,7 @@ const railDots = (name, count, hideClass, tone = "light") =>
 export function renderAboutPage() {
   const title = "About Us";
   const description =
-    "Founded in Calgary in 2021, Master Your Courses combines an online learning platform with specialist mentors to help 1,200+ students master AP, SAT/ACT, Olympiad, IB, and MCAT/DAT courses.";
+    "Master Your Courses pairs specialist mentors with a structured online platform to help 1,200+ students master AP, SAT/ACT, Olympiad, IB and MCAT/DAT.";
 
   const jsonLd = buildAboutPageGraph({
     routePath: "about.html",
@@ -592,21 +589,22 @@ export function renderAboutPage() {
 
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
           <div class="lg:col-span-6">
-            <h1 id="main-heading" tabindex="-1" data-hero-in class="text-[2.5rem] sm:text-5xl lg:text-[3.1rem] xl:text-[3.5rem] font-black font-display leading-[1.06] text-slate-950 dark:text-white">
-              Making Learning <span class="text-brand">Simpler</span>, More <span class="text-accent">Personalized</span>, and Highly <span class="text-emerald-600 dark:text-emerald-400">Collaborative</span>
+            <span data-hero-in class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border bg-indigo-500/10 border-indigo-500/20 text-indigo-700 dark:text-indigo-300 text-xs sm:text-sm font-semibold font-display mb-5">
+              <svg aria-hidden="true" class="w-4 h-4 text-brand shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10 12 5 2 10l10 5 10-5z"/><path d="M6 12v5c3 2 9 2 12 0v-5"/></svg>
+              <span>Empowering the Next Generation</span>
+            </span>
+            <h1 id="main-heading" tabindex="-1" data-hero-in style="--in-delay: 80ms;" class="text-[2.6rem] sm:text-5xl lg:text-[3.35rem] xl:text-[3.7rem] font-black font-display leading-[1.06] text-slate-950 dark:text-white">
+              About <span class="text-brand">Master Your Courses</span>
             </h1>
-            <p data-hero-in style="--in-delay: 120ms;" class="mt-7 text-base sm:text-lg text-slate-700 dark:text-zinc-200 leading-[1.7] max-w-xl">
-              Classroom education has changed remarkably little over the past century. Founded in Calgary in 2021, Master Your Courses was built to change that and help every student reach their full potential.
+            <p data-hero-in style="--in-delay: 160ms;" class="mt-6 text-base sm:text-xl text-slate-700 dark:text-zinc-200 leading-[1.7] max-w-xl">
+              We provide <strong class="font-bold text-brand">personalized instruction</strong> and structured online learning tools to help students reach their full academic potential. Our one-on-one mentorship, live group cohorts, acclaimed review sessions, and practice platform have helped 1,200+ students improve their grades and exam scores.
             </p>
-            <p data-hero-in style="--in-delay: 220ms;" class="mt-4 text-base sm:text-lg text-slate-600 dark:text-zinc-300 leading-[1.7] max-w-xl">
-              We combine a structured online learning platform with live instruction from specialist educators. Students get diagnostic checks, unit-by-unit video lessons, exam-level practice banks, and between-class mentor chat across AP, IB, Digital SAT/ACT, Math and Science Olympiads, university STEM, and MCAT/DAT.
-            </p>
-            <div data-hero-in style="--in-delay: 320ms;" class="mt-8 flex flex-col sm:flex-row flex-wrap items-stretch sm:items-center gap-3.5">
+            <div data-hero-in style="--in-delay: 260ms;" class="mt-8 flex flex-col sm:flex-row flex-wrap items-stretch sm:items-center gap-3.5">
               <button type="button" data-open-consultation class="min-h-[48px] px-7 py-3.5 rounded-full bg-indigo-600 hover:bg-indigo-500 text-white font-black font-display text-base shadow-lg inline-flex items-center justify-center gap-2 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 focus-visible:ring-offset-2">
                 <span>Book a Consultation</span>${ICON_ARROW}
               </button>
-              <a href="#our-story" class="min-h-[48px] px-6 py-3.5 rounded-full border border-slate-300 dark:border-white/15 bg-white/85 dark:bg-white/5 hover:bg-slate-100 dark:hover:bg-white/10 text-slate-900 dark:text-white font-bold text-base inline-flex items-center justify-center gap-2 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500">
-                <span>Read Our Story</span>
+              <a href="#our-vision" class="min-h-[48px] px-6 py-3.5 rounded-full border border-slate-300 dark:border-white/15 bg-white/85 dark:bg-white/5 hover:bg-slate-100 dark:hover:bg-white/10 text-slate-900 dark:text-white font-bold text-base inline-flex items-center justify-center gap-2 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500">
+                <span>Explore Our Vision</span>
               </a>
             </div>
           </div>
@@ -647,16 +645,16 @@ export function renderAboutPage() {
         <dl data-hero-in style="--in-delay: 420ms;" class="mt-14 sm:mt-20 grid grid-cols-2 lg:grid-cols-4 gap-y-10 [&>div]:border-slate-200/90 dark:[&>div]:border-white/10 [&>div:nth-child(odd)]:border-r [&>div:nth-child(odd)]:pr-5 [&>div:nth-child(even)]:pl-5 lg:[&>div]:px-8 lg:[&>div:first-child]:pl-0 lg:[&>div:nth-child(2)]:border-r">
           ${ABOUT_STATS.map((stat, idx) => {
             const accent = [
-              "bg-indigo-500/10 text-indigo-600 dark:bg-indigo-400/15 dark:text-indigo-300",
-              "bg-violet-500/10 text-violet-600 dark:bg-violet-400/15 dark:text-violet-300",
               "bg-emerald-500/10 text-emerald-600 dark:bg-emerald-400/15 dark:text-emerald-300",
-              "bg-amber-500/10 text-amber-600 dark:bg-amber-400/15 dark:text-amber-300"
+              "bg-amber-500/10 text-amber-600 dark:bg-amber-400/15 dark:text-amber-300",
+              "bg-indigo-500/10 text-indigo-600 dark:bg-indigo-400/15 dark:text-indigo-300",
+              "bg-violet-500/10 text-violet-600 dark:bg-violet-400/15 dark:text-violet-300"
             ][idx] || "bg-indigo-500/10 text-indigo-600";
             const icon = [
-              '<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18"/><path d="M8 14h3v3H8z"/>',
-              '<circle cx="9" cy="8" r="3.5"/><circle cx="17" cy="9" r="2.5"/><path d="M3 20a6 6 0 0 1 12 0"/><path d="M15 15.5a4.5 4.5 0 0 1 6 4.5"/>',
               '<circle cx="12" cy="9" r="6"/><path d="m8.5 14 -1.5 7 5-3 5 3-1.5-7"/>',
-              '<path d="M12 2.5l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4l-5.9 3.1 1.2-6.5L2.5 9.4l6.6-.9z"/>'
+              '<path d="M12 2.5l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4l-5.9 3.1 1.2-6.5L2.5 9.4l6.6-.9z"/>',
+              '<circle cx="9" cy="8" r="3.5"/><circle cx="17" cy="9" r="2.5"/><path d="M3 20a6 6 0 0 1 12 0"/><path d="M15 15.5a4.5 4.5 0 0 1 6 4.5"/>',
+              '<path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/>'
             ][idx] || "";
             const m = /^\d{4}$/.test(stat.value) ? null : /^([\d,]+)(.*)$/.exec(stat.value);
             const countAttr = m ? ` data-count="${m[1].replace(/,/g, "")}" data-count-suffix="${escapeHtml(m[2])}"` : "";
@@ -674,82 +672,31 @@ export function renderAboutPage() {
       </div>
     </section>
 
-    <!-- 2. Our story: the founder (sticky portrait + scroll-linked timeline + guided reading) -->
-    <section id="our-story" data-about-reveal-group aria-labelledby="our-story-heading" class="surface-mist surface-full-bleed section-space-major border-b border-slate-200/80 dark:border-white/10 scroll-mt-24">
-      <div class="max-w-7xl mx-auto px-6 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start">
-        <div class="lg:col-span-5 lg:sticky lg:top-28 max-w-md mx-auto lg:max-w-none w-full">
-          <figure data-about-reveal>
-            <div class="overflow-hidden rounded-[2rem] border border-slate-200/90 dark:border-white/10 shadow-xl bg-slate-200 dark:bg-navy-900">
-              <img src="${ABOUT_PHOTOS.founder.src}" alt="Portrait of ${escapeHtml(FOUNDER.name)}, founder and CEO of Master Your Courses" width="${ABOUT_PHOTOS.founder.width}" height="${ABOUT_PHOTOS.founder.height}" loading="lazy" class="founder-photo w-full aspect-[4/5] lg:aspect-auto lg:h-[min(32rem,calc(100vh-19rem))] object-cover object-top block" />
-            </div>
-            <figcaption class="mt-4 flex flex-wrap items-baseline justify-center lg:justify-between gap-x-3 gap-y-0.5 text-center lg:text-left">
-              <span class="text-lg font-black font-display text-slate-950 dark:text-white">${escapeHtml(FOUNDER.name)}</span>
-              <span class="text-sm font-semibold text-brand">${escapeHtml(FOUNDER.title)}</span>
-            </figcaption>
-          </figure>
-
-          <div data-story-timeline class="story-timeline mt-6 pt-5 border-t border-slate-300/60 dark:border-white/10">
-            <p class="sr-only">Milestones in ${escapeHtml(FOUNDER.name)}’s path to founding Master Your Courses</p>
-            <div class="relative">
-              <span aria-hidden="true" class="absolute left-[12.5%] right-[12.5%] top-[7px] h-0.5 rounded-full bg-slate-200 dark:bg-white/10"></span>
-              <span aria-hidden="true" class="story-timeline-fill absolute left-[12.5%] top-[7px] h-0.5 rounded-full bg-indigo-500 dark:bg-indigo-400"></span>
-              <ol class="relative grid grid-cols-4 gap-1.5">
-                ${FOUNDER_TIMELINE.map(
-                  step => `
-                <li data-tl-step class="tl-step text-center">
-                  <span aria-hidden="true" class="tl-dot block mx-auto w-4 h-4 rounded-full"></span>
-                  <span class="tl-label block mt-2 text-xs font-black font-display text-slate-950 dark:text-white">${escapeHtml(step.mark)}</span>
-                  <span class="tl-label block mt-0.5 text-xs leading-snug text-slate-500 dark:text-zinc-400">${escapeHtml(step.text)}</span>
-                </li>`
-                ).join("")}
-              </ol>
-            </div>
-          </div>
+    <!-- 2. Our Vision: Making learning simpler, more personalized, and more collaborative -->
+    <section id="our-vision" data-about-reveal-group aria-labelledby="our-vision-heading" class="surface-mist surface-full-bleed section-space-major border-b border-slate-200/80 dark:border-white/10 scroll-mt-24">
+      <div class="max-w-7xl mx-auto px-6 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-16 items-start">
+        <div data-about-reveal class="lg:col-span-5">
+          ${eyebrow("Our Vision")}
+          <h2 id="our-vision-heading" class="mt-5 text-[2rem] sm:text-4xl lg:text-[2.85rem] font-black font-display leading-[1.12] text-slate-950 dark:text-white">
+            Making Learning <span class="text-brand">Simpler</span>, More <span class="text-accent">Personalized</span>, and Highly <span class="text-emerald-600 dark:text-emerald-400">Collaborative</span>
+          </h2>
         </div>
 
-        <div data-story-col class="lg:col-span-7">
-          ${eyebrow("Our Story")}
-          <h2 id="our-story-heading" class="mt-5 text-[2rem] sm:text-4xl lg:text-[2.85rem] font-black font-display leading-[1.14] text-slate-950 dark:text-white">
-            Started by a Quantum Researcher Who Saw Why Bright Students Get Stuck
-          </h2>
-          <div data-story-flow class="story-flow mt-6 space-y-5 text-base sm:text-lg text-slate-700 dark:text-zinc-300 leading-relaxed">
-            <p>Master Your Courses was founded in 2021 by ${escapeHtml(FOUNDER.name)}, a quantum computing researcher and Olympiad medalist with 15 years of experience teaching math, physics, and computer science.</p>
-            <p>Through Physics and Chemistry Olympiads, a double major in chemical engineering and physics, and doctoral research in quantum computing at the University of Calgary, Masoud saw how manageable difficult subjects become once you understand them from first principles. Teaching university courses from classical mechanics to quantum physics, he also saw the opposite: capable students falling behind because they had been trained to memorize steps instead of understanding why they work.</p>
-            <p>Rather than starting a traditional tutoring agency, he set out to build a structured learning platform paired with specialist mentors, bringing unit video lessons, worked examples, application-level practice sets, and mid-week mentor chat together in one place. Today, Master Your Courses has taught more than 1,200 students across the United States, Canada, and abroad.</p>
-          </div>
-
-          <ul role="list" data-about-reveal class="mt-10 grid grid-cols-1 sm:grid-cols-2 sm:gap-x-8 border-t border-slate-300/60 dark:border-white/10">
-            ${FOUNDER.credentials
-              .map(
-                (cred, idx) =>
-                  `<li class="flex items-center gap-3.5 py-3.5 border-b border-slate-300/60 dark:border-white/10 text-sm sm:text-[15px] font-semibold text-slate-800 dark:text-zinc-200 leading-snug">
-              <span aria-hidden="true" class="w-9 h-9 rounded-xl bg-indigo-500/10 text-indigo-600 dark:text-indigo-300 inline-flex items-center justify-center shrink-0"><svg class="w-[18px] h-[18px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${CREDENTIAL_ICONS[idx % CREDENTIAL_ICONS.length]}</svg></span>
-              <span>${escapeHtml(cred)}</span>
-            </li>`
-              )
-              .join("")}
-          </ul>
-
-          <figure data-about-reveal class="relative mt-12 pl-7 sm:pl-10">
-            <span aria-hidden="true" class="absolute left-0 top-1 bottom-1 w-1 rounded-full bg-gradient-to-b from-indigo-500 via-violet-500 to-emerald-500"></span>
-            <blockquote class="text-xl sm:text-2xl font-semibold font-display text-slate-900 dark:text-white leading-snug">
-              <p>&ldquo;${escapeHtml(FOUNDER_PULL_QUOTE.quote)}&rdquo;</p>
-            </blockquote>
-            <figcaption class="mt-4 flex items-center gap-3">
-              <span class="w-10 h-10 rounded-full overflow-hidden bg-slate-200 dark:bg-zinc-800 shrink-0">
-                <img src="${escapeHtml(FOUNDER_PULL_QUOTE.avatar)}" alt="" width="40" height="40" loading="lazy" class="w-full h-full ${escapeHtml(FOUNDER_PULL_QUOTE.avatarClass)}" />
-              </span>
-              <span>
-                <span class="block text-sm font-bold text-slate-950 dark:text-white">${escapeHtml(FOUNDER_PULL_QUOTE.name)}</span>
-                <span class="block text-xs text-slate-600 dark:text-zinc-400">${escapeHtml(FOUNDER_PULL_QUOTE.role)}</span>
-              </span>
-            </figcaption>
-          </figure>
+        <div data-about-reveal style="--reveal-delay: 100ms;" class="lg:col-span-7 lg:pt-14 space-y-5 text-lg sm:text-xl text-slate-700 dark:text-zinc-300 leading-[1.7]">
+          <p>
+            We recognize that education has seen limited advancements over the past century. At our core, we are committed to transforming this landscape.
+          </p>
+          <p>
+            Our vision is to empower every learner to unleash their full potential.
+          </p>
+          <p>
+            With the integration of modern learning technology and the expertise of our team, we are dedicated to changing the way rigorous education is experienced.
+          </p>
         </div>
       </div>
     </section>
 
-    <!-- 2B. Why Education Needed a Rethink: Old Way vs. The Master Your Courses Way -->
+    <!-- 3. Old Way vs. The Master Your Courses Way -->
     <section id="why-we-built-myc" data-about-reveal-group aria-labelledby="why-myc-heading" class="surface-hero surface-full-bleed section-space-major border-b border-slate-200/80 dark:border-white/10">
       <div class="max-w-7xl mx-auto px-6">
         <div data-about-reveal class="max-w-3xl mb-10 sm:mb-14">
@@ -807,19 +754,19 @@ export function renderAboutPage() {
             <ul role="list" class="relative z-10 space-y-4 text-[15px] sm:text-base text-zinc-200 leading-relaxed">
               <li class="flex items-start gap-3.5">
                 <span aria-hidden="true" class="w-6 h-6 rounded-full bg-white/[0.07] text-emerald-200 text-xs font-bold inline-flex items-center justify-center shrink-0 mt-0.5">&#10003;</span>
-                <span><strong class="font-bold text-white">Simpler from first principles:</strong> Short unit videos, clear notes, and step-by-step derivations make difficult topics click before practice begins.</span>
+                <span><strong class="font-bold text-white">Understanding, not memorizing:</strong> Short unit videos, clear notes, and step-by-step derivations make difficult topics click before practice begins.</span>
               </li>
               <li class="flex items-start gap-3.5">
                 <span aria-hidden="true" class="w-6 h-6 rounded-full bg-white/[0.07] text-emerald-200 text-xs font-bold inline-flex items-center justify-center shrink-0 mt-0.5">&#10003;</span>
-                <span><strong class="font-bold text-white">Personalized to real gaps:</strong> Diagnostic checks and exam-level MCQ and FRQ banks focus each week’s work on what your student actually needs.</span>
+                <span><strong class="font-bold text-white">Paced to your student’s gaps:</strong> Diagnostic checks and exam-level MCQ and FRQ banks focus each week’s work on what your student actually needs.</span>
               </li>
               <li class="flex items-start gap-3.5">
                 <span aria-hidden="true" class="w-6 h-6 rounded-full bg-white/[0.07] text-emerald-200 text-xs font-bold inline-flex items-center justify-center shrink-0 mt-0.5">&#10003;</span>
-                <span><strong class="font-bold text-white">Collaborative all week:</strong> Interactive shared whiteboards in live classes plus mentor Q&amp;A chat in our portal when questions come up mid-week.</span>
+                <span><strong class="font-bold text-white">Help between lessons:</strong> Interactive shared whiteboards in live classes plus mentor Q&amp;A chat in our portal when questions come up mid-week.</span>
               </li>
               <li class="flex items-start gap-3.5">
                 <span aria-hidden="true" class="w-6 h-6 rounded-full bg-white/[0.07] text-emerald-200 text-xs font-bold inline-flex items-center justify-center shrink-0 mt-0.5">&#10003;</span>
-                <span><strong class="font-bold text-white">Clear visibility for parents:</strong> Regular progress updates, mock exam checkpoints, and advisor check-ins keep families in the loop all semester.</span>
+                <span><strong class="font-bold text-white">Parents always informed:</strong> Regular progress updates, mock exam checkpoints, and advisor check-ins keep families in the loop all semester.</span>
               </li>
             </ul>
           </article>
@@ -827,8 +774,83 @@ export function renderAboutPage() {
       </div>
     </section>
 
-    <!-- 3. What we believe: the three pillars (stacking deck on desktop, swipe rail on mobile) -->
-    <section id="pedagogical-foundations" data-about-reveal-group aria-labelledby="three-pillars-heading" class="surface-mist surface-full-bleed section-space-major border-b border-slate-200/80 dark:border-white/10">
+    <!-- 4. Our story: the founder (sticky portrait + scroll-linked timeline) -->
+    <section id="our-story" data-about-reveal-group aria-labelledby="our-story-heading" class="surface-mist surface-full-bleed section-space-major border-b border-slate-200/80 dark:border-white/10 scroll-mt-24">
+      <div class="max-w-7xl mx-auto px-6 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start">
+        <div class="lg:col-span-5 lg:sticky lg:top-28 max-w-md mx-auto lg:max-w-none w-full">
+          <figure data-about-reveal>
+            <div class="overflow-hidden rounded-[2rem] border border-slate-200/90 dark:border-white/10 shadow-xl bg-slate-200 dark:bg-navy-900">
+              <img src="${ABOUT_PHOTOS.founder.src}" alt="Portrait of ${escapeHtml(FOUNDER.name)}, founder and CEO of Master Your Courses" width="${ABOUT_PHOTOS.founder.width}" height="${ABOUT_PHOTOS.founder.height}" loading="lazy" class="founder-photo w-full aspect-[4/5] lg:aspect-auto lg:h-[min(32rem,calc(100vh-19rem))] object-cover object-top block" />
+            </div>
+            <figcaption class="mt-4 flex flex-wrap items-baseline justify-center lg:justify-between gap-x-3 gap-y-0.5 text-center lg:text-left">
+              <span class="text-lg font-black font-display text-slate-950 dark:text-white">${escapeHtml(FOUNDER.name)}</span>
+              <span class="text-sm font-semibold text-brand">${escapeHtml(FOUNDER.title)}</span>
+            </figcaption>
+          </figure>
+
+          <div data-story-timeline class="story-timeline mt-6 pt-5 border-t border-slate-300/60 dark:border-white/10">
+            <p class="sr-only">Milestones in ${escapeHtml(FOUNDER.name)}’s path to founding Master Your Courses</p>
+            <div class="relative">
+              <span aria-hidden="true" class="absolute left-[12.5%] right-[12.5%] top-[7px] h-0.5 rounded-full bg-slate-200 dark:bg-white/10"></span>
+              <span aria-hidden="true" class="story-timeline-fill absolute left-[12.5%] top-[7px] h-0.5 rounded-full bg-indigo-500 dark:bg-indigo-400"></span>
+              <ol class="relative grid grid-cols-4 gap-1.5">
+                ${FOUNDER_TIMELINE.map(
+                  step => `
+                <li data-tl-step class="tl-step text-center">
+                  <span aria-hidden="true" class="tl-dot block mx-auto w-4 h-4 rounded-full"></span>
+                  <span class="tl-label block mt-2 text-xs font-black font-display text-slate-950 dark:text-white">${escapeHtml(step.mark)}</span>
+                  <span class="tl-label block mt-0.5 text-xs leading-snug text-slate-500 dark:text-zinc-400">${escapeHtml(step.text)}</span>
+                </li>`
+                ).join("")}
+              </ol>
+            </div>
+          </div>
+        </div>
+
+        <div data-story-col class="lg:col-span-7">
+          ${eyebrow("Our Story")}
+          <h2 id="our-story-heading" class="mt-5 text-[2rem] sm:text-4xl lg:text-[2.85rem] font-black font-display leading-[1.14] text-slate-950 dark:text-white">
+            Started by a Quantum Researcher Who Saw Why Bright Students Get Stuck
+          </h2>
+          <div data-story-flow class="story-flow mt-6 space-y-5 text-base sm:text-lg text-slate-700 dark:text-zinc-300 leading-relaxed">
+            <p>Master Your Courses was founded by ${escapeHtml(FOUNDER.name)}, a quantum computing researcher and Olympiad medalist with 15 years of experience teaching math, physics, and computer science.</p>
+            <p>Through Physics and Chemistry Olympiads, a double major in chemical engineering and physics, and doctoral research in quantum computing, Masoud saw how manageable difficult subjects become once you understand them from first principles. Teaching university courses from classical mechanics to quantum physics, he also saw the opposite: capable students falling behind because they had been trained to memorize steps instead of understanding why they work.</p>
+            <p>Rather than starting a traditional tutoring agency, he set out to build a structured learning platform paired with specialist mentors, bringing unit video lessons, worked examples, application-level practice sets, and mid-week mentor chat together in one place. Today, Master Your Courses has helped more than 1,200 students raise their grades and earn top exam scores across the United States, Canada, and worldwide.</p>
+          </div>
+
+          <ul role="list" data-about-reveal class="mt-10 grid grid-cols-1 sm:grid-cols-2 sm:gap-x-8 border-t border-slate-300/60 dark:border-white/10">
+            ${FOUNDER.credentials
+              .map(
+                (cred, idx) =>
+                  `<li class="flex items-center gap-3.5 py-3.5 border-b border-slate-300/60 dark:border-white/10 text-sm sm:text-[15px] font-semibold text-slate-800 dark:text-zinc-200 leading-snug">
+              <span aria-hidden="true" class="w-9 h-9 rounded-xl bg-indigo-500/10 text-indigo-600 dark:text-indigo-300 inline-flex items-center justify-center shrink-0"><svg class="w-[18px] h-[18px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${CREDENTIAL_ICONS[idx % CREDENTIAL_ICONS.length]}</svg></span>
+              <span>${escapeHtml(cred)}</span>
+            </li>`
+              )
+              .join("")}
+          </ul>
+
+          <figure data-about-reveal class="relative mt-12 pl-7 sm:pl-10">
+            <span aria-hidden="true" class="absolute left-0 top-1 bottom-1 w-1 rounded-full bg-gradient-to-b from-indigo-500 via-violet-500 to-emerald-500"></span>
+            <blockquote class="text-xl sm:text-2xl font-semibold font-display text-slate-900 dark:text-white leading-snug">
+              <p>&ldquo;${escapeHtml(FOUNDER_PULL_QUOTE.quote)}&rdquo;</p>
+            </blockquote>
+            <figcaption class="mt-4 flex items-center gap-3">
+              <span class="w-10 h-10 rounded-full overflow-hidden bg-slate-200 dark:bg-zinc-800 shrink-0">
+                <img src="${escapeHtml(FOUNDER_PULL_QUOTE.avatar)}" alt="" width="40" height="40" loading="lazy" class="w-full h-full ${escapeHtml(FOUNDER_PULL_QUOTE.avatarClass)}" />
+              </span>
+              <span>
+                <span class="block text-sm font-bold text-slate-950 dark:text-white">${escapeHtml(FOUNDER_PULL_QUOTE.name)}</span>
+                <span class="block text-xs text-slate-600 dark:text-zinc-400">${escapeHtml(FOUNDER_PULL_QUOTE.role)}</span>
+              </span>
+            </figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. What we believe: the three pillars (stacking deck on desktop, swipe rail on mobile) -->
+    <section id="pedagogical-foundations" data-about-reveal-group aria-labelledby="three-pillars-heading" class="surface-hero surface-full-bleed section-space-major border-b border-slate-200/80 dark:border-white/10">
       <div class="max-w-7xl mx-auto px-6">
         <div data-about-reveal class="max-w-3xl mb-10 sm:mb-14">
           ${eyebrow("Our Three Pillars")}
@@ -1081,19 +1103,21 @@ export function renderAboutPage() {
       </div>
     </section>
 
-    <!-- 7. Where we're headed + Calgary + FAQ + CTA -->
+    <!-- 9. Where we're headed + FAQ + CTA -->
     <section id="our-goals" data-about-reveal-group aria-labelledby="goals-heading" class="surface-hero surface-full-bleed section-space-major">
       <div class="max-w-7xl mx-auto px-6">
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
-          <div class="lg:col-span-7">
+          <div data-about-reveal class="lg:col-span-4">
             ${eyebrow("Looking Ahead", "emerald")}
-            <h2 id="goals-heading" class="mt-5 text-[2rem] sm:text-4xl lg:text-[2.85rem] font-black font-display leading-[1.14] text-slate-950 dark:text-white">
+            <h2 id="goals-heading" class="mt-5 text-[2rem] sm:text-4xl lg:text-[2.6rem] font-black font-display leading-[1.14] text-slate-950 dark:text-white">
               Where We’re Headed
             </h2>
             <p class="mt-4 text-base sm:text-lg text-slate-600 dark:text-zinc-300 leading-relaxed">
-              Three priorities guide our product and academic team as we grow.
+              Three priorities guide our product and academic team as we continue expanding personalized education.
             </p>
-            <div data-goal-track class="relative mt-8">
+          </div>
+
+          <div data-goal-track class="relative lg:col-span-8 lg:pt-2">
             <span aria-hidden="true" data-goal-line class="hidden absolute left-[17px] w-0.5 rounded-full bg-slate-200 dark:bg-white/10"></span>
             <span aria-hidden="true" data-goal-fill class="hidden absolute left-[17px] w-0.5 rounded-full bg-gradient-to-b from-indigo-500 via-emerald-500 to-violet-500"></span>
             <ol class="relative space-y-8">
@@ -1120,23 +1144,6 @@ export function renderAboutPage() {
               </li>
             </ol>
           </div>
-          </div>
-
-          <!-- Calgary home base -->
-          <article data-about-reveal style="--reveal-delay: 120ms;" class="about-zoom lg:col-span-5 lg:mt-2 rounded-[2rem] border border-slate-200/90 dark:border-white/10 bg-white dark:bg-navy-900 overflow-hidden shadow-[0_24px_48px_-28px_rgb(15_23_42/0.22)]">
-            <div class="overflow-hidden"><img src="${ABOUT_PHOTOS.office.src}" alt="View over downtown Calgary from the Master Your Courses office at Canada Trust Centre" width="${ABOUT_PHOTOS.office.width}" height="${ABOUT_PHOTOS.office.height}" loading="lazy" class="w-full aspect-[16/10] object-cover bg-slate-200 dark:bg-zinc-800 block" /></div>
-            <div class="p-6 sm:p-7">
-              <p class="text-[11px] font-extrabold uppercase tracking-wider text-brand font-display">Our Headquarters</p>
-              <h3 class="mt-1 text-xl font-black font-display text-slate-950 dark:text-white">Calgary, Alberta</h3>
-              <address class="mt-2 not-italic text-sm text-slate-600 dark:text-zinc-300 leading-relaxed">
-                ${escapeHtml(CONTACT_DETAILS.unitDetail)}, ${escapeHtml(CONTACT_DETAILS.buildingName)}<br />
-                ${escapeHtml(CONTACT_DETAILS.streetNumberAndName)}<br />
-                ${escapeHtml(CONTACT_DETAILS.city)}, ${escapeHtml(CONTACT_DETAILS.region)} ${escapeHtml(CONTACT_DETAILS.postalCode)}
-              </address>
-              <p class="mt-3 text-sm text-slate-600 dark:text-zinc-300 leading-relaxed">Based in downtown Calgary, our academic and product team supports students online across the United States, Canada, and internationally.</p>
-              <a href="./contact.html" class="mt-4 text-sm font-bold text-brand hover:underline inline-flex items-center gap-1.5">Contact Our Team <span aria-hidden="true">&rarr;</span></a>
-            </div>
-          </article>
         </div>
 
         <div id="about-faq" data-about-reveal class="mt-20 sm:mt-28 grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-12">

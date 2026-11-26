@@ -1,6 +1,8 @@
 import { escapeHtml, renderSharedShell } from "./site_shell.mjs";
 import {
   ORG_ID,
+  ORGANIZATION_ENTITY,
+  WEBSITE_ENTITY,
   WEBSITE_ID,
   buildBreadcrumbSchema,
   toCanonicalUrl
@@ -721,6 +723,8 @@ export function renderProgramsDirectoryPage() {
   const directorySchema = {
     "@context": "https://schema.org",
     "@graph": [
+      ORGANIZATION_ENTITY,
+      WEBSITE_ENTITY,
       breadcrumbGraphNode,
       {
         "@type": "CollectionPage",
@@ -748,7 +752,7 @@ export function renderProgramsDirectoryPage() {
 
   return renderSharedShell({
     prefix: "../",
-    title: "All Programs — AP, Digital SAT, ACT, Olympiads, MCAT, DAT & Tutoring",
+    title: "All Programs: AP, SAT, ACT, Olympiads & MCAT",
     description: "Explore all 22 AP courses, Digital SAT & ACT prep, 12 Math, Science & Computing Olympiads, MCAT & DAT prep, and 1-on-1 course tutoring at Master Your Courses.",
     canonicalPath: "programs/index.html",
     jsonLd: directorySchema,

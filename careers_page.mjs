@@ -70,9 +70,9 @@ export const OPEN_MENTOR_ROLES = [
     specialtyId: "spec-ap-sciences",
     starterCourses: "AP Physics 1, AP Physics 2 & AP Physics C (Mechanics / E&M)",
     whatYouTeach:
-      "Guide students through kinematics, Newtonian dynamics, rotation, circuits, and calculus-based E&M derivations for both school tests and May AP 5s.",
+      "Help high school students build real intuition for mechanics, rotation, circuits, and calculus-based E&M across school exams and May AP prep.",
     idealBackground:
-      "Certified AP Physics teacher, Physics or Engineering MSc/PhD, or experienced AP Physics instructor fluent on a digital stylus."
+      "Certified AP Physics teacher, Physics or Engineering MSc/PhD, or experienced physics tutor comfortable teaching live with a stylus."
   },
   {
     id: "role-ap-chem-bio",
@@ -84,9 +84,9 @@ export const OPEN_MENTOR_ROLES = [
     specialtyId: "spec-ap-sciences",
     starterCourses: "AP Chemistry & AP Biology",
     whatYouTeach:
-      "Teach thermodynamics, equilibrium, acid-base buffers, cellular energetics, genetics, and data-driven College Board FRQ reasoning from first principles.",
+      "Walk students through equilibrium, thermodynamics, acid-base buffers, cellular energetics, genetics, and data-heavy AP free-response questions.",
     idealBackground:
-      "Certified AP Science teacher, APSI / AP Reader, Chemistry or Biology graduate researcher, or MD/DMD clinician."
+      "Certified AP Science teacher, AP Reader, Chemistry or Biology graduate researcher, or MD/DMD graduate."
   },
   {
     id: "role-ap-math",
@@ -98,9 +98,9 @@ export const OPEN_MENTOR_ROLES = [
     specialtyId: "spec-ap-math-cs",
     starterCourses: "AP Calculus AB, AP Calculus BC, AP Precalculus & AP Statistics",
     whatYouTeach:
-      "Build deep fluency across limits, integration techniques, parametric/polar calculus, Taylor series error bounds, and AP Statistics inference FRQs.",
+      "Teach limits, derivatives, integration, series, polar/parametric calculus, and AP Statistics inference problems step by step without shortcuts.",
     idealBackground:
-      "Certified AP Math teacher, Mathematics or Statistics MSc/PhD instructor, or veteran calculus mentor."
+      "Certified AP Math teacher, Math or Statistics graduate instructor, or experienced calculus and statistics tutor."
   },
   {
     id: "role-ap-cs",
@@ -112,9 +112,9 @@ export const OPEN_MENTOR_ROLES = [
     specialtyId: "spec-ap-math-cs",
     starterCourses: "AP Computer Science A (Java) & AP CS Principles",
     whatYouTeach:
-      "Coach object-oriented Java design, arrays/ArrayLists, 2D arrays, inheritance, recursion, code tracing, and hand-written AP FRQ solutions.",
+      "Teach object-oriented Java, arrays and ArrayLists, 2D arrays, recursion, code tracing, and writing clean AP free-response code.",
     idealBackground:
-      "AP CS teacher, CS graduate TA/lecturer, or software engineer with strong high-school teaching experience."
+      "AP CS teacher, university CS teaching assistant or lecturer, or software engineer with experience teaching high schoolers."
   },
   {
     id: "role-amc-aime",
@@ -126,9 +126,9 @@ export const OPEN_MENTOR_ROLES = [
     specialtyId: "spec-math-olympiad",
     starterCourses: "AMC 8, AMC 10/12, AIME, USAMO & Waterloo Euclid",
     whatYouTeach:
-      "Train students in combinatorics, number theory, Euclidean and 3D geometry, non-routine algebra, 3-hour AIME problem solving, and Olympiad proof writing.",
+      "Work with contest students on combinatorics, number theory, geometry, non-routine algebra, AIME pacing, and Olympiad proof writing.",
     idealBackground:
-      "Prior AIME / USAMO / CMO qualifier, Putnam scorer, Waterloo Euclid high honor roll, or experienced Olympiad math coach."
+      "Past AIME / USAMO / CMO qualifier, Putnam scorer, Waterloo Euclid honor roll, or experienced contest math coach."
   },
   {
     id: "role-fma-usapho",
@@ -140,9 +140,9 @@ export const OPEN_MENTOR_ROLES = [
     specialtyId: "spec-sci-cs-olympiad",
     starterCourses: "F=ma Exam & USAPhO Physics Olympiad",
     whatYouTeach:
-      "Develop 75-minute F=ma Round 1 mechanics speed, conserved-quantity shortcuts, dimensional intuition, and calculus-based USAPhO Semifinal derivations.",
+      "Train students on fast, accurate F=ma mechanics problem-solving, conservation arguments, and calculus-based USAPhO derivations.",
     idealBackground:
-      "USAPhO Semifinalist or Medalist, IPhO / CAP camp alumnus, or Physics PhD/MSc with physics competition coaching experience."
+      "USAPhO Semifinalist or Medalist, IPhO / CAP camp alum, or Physics MSc/PhD with Olympiad coaching experience."
   },
   {
     id: "role-usnco-usabo-usaco",
@@ -154,9 +154,9 @@ export const OPEN_MENTOR_ROLES = [
     specialtyId: "spec-sci-cs-olympiad",
     starterCourses: "USNCO Chemistry, USABO Biology, or USACO Computing Olympiad",
     whatYouTeach:
-      "Coach national-level physical/organic chemistry (USNCO), university physiology & biochemistry (USABO), or C++/Python Silver–Platinum algorithms (USACO).",
+      "Coach national-level physical and organic chemistry (USNCO), advanced biology and physiology (USABO), or C++/Python algorithms (USACO).",
     idealBackground:
-      "National Olympiad finalist/semifinalist, USACO Gold/Platinum competitor, or specialized PhD/MD researcher."
+      "National Olympiad semifinalist or finalist, USACO Gold/Platinum competitor, or PhD/MD researcher in the field."
   },
   {
     id: "role-ap-humanities",
@@ -168,9 +168,9 @@ export const OPEN_MENTOR_ROLES = [
     specialtyId: "spec-ap-humanities",
     starterCourses: "AP Micro/Macroeconomics, AP Psychology, APUSH/World History & AP English",
     whatYouTeach:
-      "Guide AD-AS and market-structure graphs, research-design AAQ/EBQ responses, DBQ/LEQ historical causation, and AP Lang/Lit essay structure.",
+      "Help students master micro and macro graphs, AP Psychology research-design questions, DBQ and LEQ essays, and AP English writing.",
     idealBackground:
-      "Certified AP Economics, Social Studies, or English teacher, College Board AP Reader, or graduate humanities instructor."
+      "Certified AP Economics, History, or English teacher, AP Reader, or graduate instructor with strong writing feedback skills."
   },
   {
     id: "role-sat-ib-prehealth",
@@ -182,9 +182,9 @@ export const OPEN_MENTOR_ROLES = [
     specialtyId: "spec-sat-act",
     starterCourses: "Digital SAT / ACT, IB Diploma (HL/SL), or MCAT / DAT",
     whatYouTeach:
-      "Coach 1500+ Digital SAT Reading/Writing & Desmos Math, ACT 34–36 pacing, IB HL/SL Paper 1–3 & IA preparation, or MCAT/DAT science passages.",
+      "Coach Digital SAT Reading/Writing and Desmos Math, ACT timing, IB HL/SL exam papers and IAs, or MCAT and DAT science passages.",
     idealBackground:
-      "Verified 99th-percentile exam scorer, IB teacher/examiner, or MD/DMD/PhD pre-health instructor."
+      "99th-percentile test scorer, experienced IB teacher or examiner, or MD/DMD/PhD pre-health instructor."
   }
 ];
 
@@ -192,22 +192,22 @@ export const MENTOR_FAQS = [
   {
     question: "Do I need a state or provincial teaching certificate to become a mentor?",
     answer:
-      "We welcome both certified classroom teachers and uncertified subject specialists. Certified teachers, AP Readers, and IB Examiners bring deep curriculum insight, while PhD/MSc researchers, MD/DMD graduates, university lecturers, and Olympiad medalists bring remarkable depth. On the form below, simply indicate your certification status so we can match you to the right students and courses."
+      "No. We hire both certified classroom teachers and uncertified subject specialists. Certified teachers, AP Readers, and IB Examiners know school syllabi and grading rubrics inside out, while PhD/MSc researchers, doctors, university instructors, and Olympiad medalists bring deep subject mastery. Just mark your status on the form so we match you well."
   },
   {
     question: "Why do you ask for a 5 to 8 minute YouTube teaching video?",
     answer:
-      "Degrees and exam scores show what you know, while five minutes at a whiteboard shows how you help a student think. A short Unlisted YouTube teaching demo lets our academic team see your pacing, board organization, warmth, and ability to explain concepts from first principles rather than rote memorization."
+      "Resumes and degrees tell us what you know, while five minutes at a whiteboard shows how you actually explain things to a student. Watching a short Unlisted YouTube lesson lets us see your pacing, board work, and how clearly you break down a tough topic."
   },
   {
     question: "Where do mentors need to be located?",
     answer:
-      "Mentors must live in the United States or Canada. All sessions take place live online, so you can teach remotely from anywhere in either country. Availability during after-school, evening, or weekend hours is especially helpful."
+      "Mentors must live in the United States or Canada. All classes are live online, so you can teach from home anywhere in either country. Afternoon, evening, and weekend availability is especially helpful."
   },
   {
     question: "What happens after I submit my application and video?",
     answer:
-      "Our academic leadership team reviews every application and teaching demo personally within 3 to 5 business days. Selected candidates are invited to a 25-minute live conversation, where we also confirm the rate for your role. After that come background verification, platform setup, and matching with students in your specialty."
+      "Our academic team watches every video and reviews applications within 3 to 5 business days. If it looks like a strong fit, we’ll invite you to a 25-minute video interview where we also confirm the pay rate for your role. From there, we run a standard background check, get you set up on our platform, and match you with students."
   },
   {
     question: "How are mentors paid?",
@@ -219,7 +219,7 @@ export const MENTOR_FAQS = [
 export function renderCareersPage() {
   const title = "Become a Mentor";
   const description =
-    "Remote mentor jobs across the U.S. & Canada: teach AP, SAT/ACT, AMC, Olympiad, IB, or MCAT/DAT with Master Your Courses. Flexible hours, paid every two weeks.";
+    "Remote mentor jobs across the U.S. & Canada teaching AP, SAT/ACT, AMC, Olympiad, IB or MCAT/DAT. 3 to 20+ hours a week, paid every two weeks.";
 
   const jsonLd = buildCareersPageGraph({
     routePath: "careers.html",
@@ -482,15 +482,15 @@ export function renderCareersPage() {
           <div class="lg:col-span-7">
             <span class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-indigo-500/10 border border-indigo-500/20 text-indigo-700 dark:text-indigo-300 text-xs font-extrabold uppercase tracking-widest font-display mb-5">
               <span class="w-2 h-2 rounded-full bg-emerald-500" aria-hidden="true"></span>
-              Mentor &amp; Instructor Applications &bull; 100% Online
+              Remote Teaching Roles &bull; U.S. &amp; Canada
             </span>
 
             <h1 id="main-heading" tabindex="-1" class="text-3xl sm:text-5xl lg:text-[3.35rem] font-black font-display tracking-tight leading-[1.08] text-slate-950 dark:text-white">
-              Teach Ambitious Students From First Principles
+              Teach Motivated Students in Your Subject Specialty
             </h1>
 
             <p class="mt-5 text-base sm:text-xl text-slate-600 dark:text-zinc-300 leading-relaxed max-w-2xl">
-              We partner with certified classroom teachers, PhD and MSc researchers, doctors, and Olympiad medalists who love making challenging concepts click. Focus purely on teaching while our team handles diagnostics, curriculum, scheduling, and family coordination.
+              We’re looking for certified teachers, graduate researchers, doctors, and Olympiad medalists who explain hard material clearly and enjoy working with driven students. You focus on teaching your subject; our team handles student matching, course materials, scheduling, and parent communication.
             </p>
 
             <div class="mt-8 flex flex-col sm:flex-row flex-wrap items-stretch sm:items-center gap-3.5">
@@ -521,13 +521,13 @@ export function renderCareersPage() {
                     <img src="./mentors/sherri.png" alt="Dr. Sherri Sadr, UBC Doctor of Dental Medicine" width="44" height="44" loading="lazy" class="w-11 h-11 rounded-full object-cover object-top ring-2 ring-navy-950 bg-navy-800" />
                   </div>
                   <div>
-                    <p class="text-xs font-extrabold uppercase tracking-widest text-indigo-300 font-display">Your Peer Faculty</p>
-                    <p class="text-sm font-bold text-white mt-0.5">Award-Winning Educators &amp; Researchers</p>
+                    <p class="text-xs font-extrabold uppercase tracking-widest text-indigo-300 font-display">Who You’ll Teach Alongside</p>
+                    <p class="text-sm font-bold text-white mt-0.5">Teachers, Researchers &amp; Doctors</p>
                   </div>
                 </div>
 
                 <p class="text-sm text-zinc-300 leading-relaxed">
-                  Our mentors include a National Virtual Teacher of the Year, a UBC Killam Teaching Award winner, clinicians, and top-percentile STEM specialists coaching students toward AP 5s, 1550+ SATs, Olympiad honors, and selective university admissions.
+                  Our team includes certified AP and IB teachers, a 2025–26 National Virtual Teacher of the Year, a UBC Killam Teaching Award recipient, researchers, and clinicians teaching high school and university students across North America.
                 </p>
 
                 <dl class="grid grid-cols-2 gap-3 pt-3 border-t border-white/10 text-xs">
@@ -551,9 +551,9 @@ export function renderCareersPage() {
             <span class="w-10 h-10 rounded-xl bg-indigo-500/10 dark:bg-indigo-400/15 text-indigo-600 dark:text-indigo-300 inline-flex items-center justify-center mb-3.5">
               <svg aria-hidden="true" class="lucide w-5 h-5" viewBox="0 0 24 24"><path d="m12 3-1.912 5.813a2 2 0 0 1-1.275 1.275L3 12l5.813 1.912a2 2 0 0 1 1.275 1.275L12 21l1.912-5.813a2 2 0 0 1 1.275-1.275L21 12l-5.813-1.912a2 2 0 0 1-1.275-1.275L12 3Z"/></svg>
             </span>
-            <h2 class="text-base leading-snug font-black font-display text-slate-950 dark:text-white">Deliberate Subject Matching</h2>
+            <h2 class="text-base leading-snug font-black font-display text-slate-950 dark:text-white">One Subject Specialty</h2>
             <p class="mt-1.5 text-sm text-slate-600 dark:text-zinc-400 leading-relaxed">
-              Teach only the exact subjects and levels you know cold, matched carefully to prepared students.
+              You only teach the courses and exam levels in your specialty, matched with students whose goals fit your background.
             </p>
           </article>
 
@@ -561,9 +561,9 @@ export function renderCareersPage() {
             <span class="w-10 h-10 rounded-xl bg-emerald-500/10 dark:bg-emerald-400/15 text-emerald-600 dark:text-emerald-300 inline-flex items-center justify-center mb-3.5">
               <svg aria-hidden="true" class="lucide w-5 h-5" viewBox="0 0 24 24"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/></svg>
             </span>
-            <h2 class="text-base leading-snug font-black font-display text-slate-950 dark:text-white">Structured Materials Ready</h2>
+            <h2 class="text-base leading-snug font-black font-display text-slate-950 dark:text-white">Course Materials Ready to Use</h2>
             <p class="mt-1.5 text-sm text-slate-600 dark:text-zinc-400 leading-relaxed">
-              Access unit-by-unit problem sets, diagnostics, and mock exams so you don’t build worksheets from scratch.
+              Use our unit videos, worked examples, practice banks, and mock exams instead of writing worksheets from scratch.
             </p>
           </article>
 
@@ -571,9 +571,9 @@ export function renderCareersPage() {
             <span class="w-10 h-10 rounded-xl bg-violet-500/10 dark:bg-violet-400/15 text-violet-600 dark:text-violet-300 inline-flex items-center justify-center mb-3.5">
               <svg aria-hidden="true" class="lucide w-5 h-5" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
             </span>
-            <h2 class="text-base leading-snug font-black font-display text-slate-950 dark:text-white">Consistent Flexible Blocks</h2>
+            <h2 class="text-base leading-snug font-black font-display text-slate-950 dark:text-white">Set Weekly Hours</h2>
             <p class="mt-1.5 text-sm text-slate-600 dark:text-zinc-400 leading-relaxed">
-              Choose recurring afternoon, evening, or weekend hours around your teaching, research, or clinical calendar.
+              Pick recurring afternoon, evening, or weekend blocks that fit around your school, research, or clinical schedule.
             </p>
           </article>
 
@@ -581,9 +581,9 @@ export function renderCareersPage() {
             <span class="w-10 h-10 rounded-xl bg-amber-500/10 dark:bg-amber-400/15 text-amber-600 dark:text-amber-300 inline-flex items-center justify-center mb-3.5">
               <svg aria-hidden="true" class="lucide w-5 h-5" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
             </span>
-            <h2 class="text-base leading-snug font-black font-display text-slate-950 dark:text-white">1-on-1, Cohorts, On-Demand &amp; Webinars</h2>
+            <h2 class="text-base leading-snug font-black font-display text-slate-950 dark:text-white">1-on-1, Cohorts &amp; Courseware</h2>
             <p class="mt-1.5 text-sm text-slate-600 dark:text-zinc-400 leading-relaxed">
-              Coach private 1-on-1 students, lead live group cohorts, help build our on-demand courses, or host live webinars for students and parents.
+              Teach 1-on-1 students, lead live group cohorts, help write on-demand course materials, or host live webinars.
             </p>
           </article>
         </div>
@@ -658,7 +658,7 @@ export function renderCareersPage() {
               <p class="mt-1.5 text-slate-700 dark:text-zinc-300 leading-relaxed">${escapeHtml(role.whatYouTeach)}</p>
             </div>
             <div class="mt-4 text-sm">
-              <p class="text-xs font-extrabold uppercase tracking-wider text-slate-500 dark:text-zinc-400 font-display">Ideal Profile</p>
+              <p class="text-xs font-extrabold uppercase tracking-wider text-slate-500 dark:text-zinc-400 font-display">Strong Fit</p>
               <p class="mt-1.5 text-slate-600 dark:text-zinc-400 leading-relaxed">${escapeHtml(role.idealBackground)}</p>
             </div>
 
@@ -687,33 +687,33 @@ export function renderCareersPage() {
         <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 items-stretch">
         <div class="rounded-[2rem] border border-slate-200/90 dark:border-white/10 bg-white dark:bg-navy-900 p-6 sm:p-8 shadow-sm h-full">
           <span class="text-xs font-extrabold uppercase tracking-widest text-brand font-display">
-            Who Thrives Here
+            What We Look For
           </span>
           <h2 class="mt-1 text-xl sm:text-2xl font-black font-display text-slate-950 dark:text-white">
-            What We Look For in Mentors
+            Who Teaches Best With Us
           </h2>
           <ul role="list" class="mt-4 space-y-3 text-sm text-slate-700 dark:text-zinc-300">
             <li class="flex items-start gap-2.5">
               <svg aria-hidden="true" class="w-4 h-4 text-emerald-500 shrink-0 mt-1" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
-              <span><strong>Deep subject command:</strong> Certified AP/IB teachers, PhD/MSc researchers, MD/DMD graduates, or top-percentile exam and Olympiad scorers.</span>
+              <span><strong>Real mastery of your subject:</strong> Certified AP or IB teachers, graduate STEM researchers, medical or dental graduates, and strong exam or Olympiad scorers.</span>
             </li>
             <li class="flex items-start gap-2.5">
               <svg aria-hidden="true" class="w-4 h-4 text-emerald-500 shrink-0 mt-1" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
-              <span><strong>Calm, patient clarity:</strong> You diagnose <em>why</em> a student is stuck without making them feel rushed or judged.</span>
+              <span><strong>Clear, patient explanations:</strong> You can spot where a student’s understanding broke down and walk them through it step by step without rushing.</span>
             </li>
             <li class="flex items-start gap-2.5">
               <svg aria-hidden="true" class="w-4 h-4 text-emerald-500 shrink-0 mt-1" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
-              <span><strong>Clean online setup:</strong> Reliable high-speed internet, clear microphone, and a stylus/tablet for STEM board work.</span>
+              <span><strong>A reliable online setup:</strong> Stable internet, clear audio, and a tablet or stylus for writing math and science work live on screen.</span>
             </li>
             <li class="flex items-start gap-2.5">
               <svg aria-hidden="true" class="w-4 h-4 text-emerald-500 shrink-0 mt-1" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
-              <span><strong>Dependable follow-through:</strong> Punctual sessions and concise progress notes so parents stay informed.</span>
+              <span><strong>Reliability:</strong> Showing up on time, staying organized, and writing brief session notes so parents stay in the loop.</span>
             </li>
           </ul>
         </div>
         <div class="rounded-[2rem] border border-slate-200/90 dark:border-white/10 bg-white dark:bg-navy-900 p-6 sm:p-8 shadow-sm h-full">
           <span class="text-xs font-extrabold uppercase tracking-widest text-brand font-display">
-            Selection Process
+            Hiring Process
           </span>
           <h2 class="mt-1 text-xl sm:text-2xl font-black font-display text-slate-950 dark:text-white">
             3 Simple Steps to Join
@@ -723,21 +723,21 @@ export function renderCareersPage() {
               <span class="w-6 h-6 rounded-full bg-indigo-500/15 text-indigo-700 dark:text-indigo-300 text-xs font-black font-display inline-flex items-center justify-center shrink-0 mt-0.5">1</span>
               <div>
                 <p class="font-bold text-slate-900 dark:text-white">Application &amp; YouTube Demo</p>
-                <p class="text-[13px] text-slate-500 dark:text-zinc-400 mt-0.5 leading-relaxed">Reviewed personally by our academic team within 3–5 business days.</p>
+                <p class="text-[13px] text-slate-500 dark:text-zinc-400 mt-0.5 leading-relaxed">Reviewed by our academic team within 3 to 5 business days.</p>
               </div>
             </li>
             <li class="flex items-start gap-3">
               <span class="w-6 h-6 rounded-full bg-indigo-500/15 text-indigo-700 dark:text-indigo-300 text-xs font-black font-display inline-flex items-center justify-center shrink-0 mt-0.5">2</span>
               <div>
-                <p class="font-bold text-slate-900 dark:text-white">25-Minute Faculty Interview</p>
-                <p class="text-[13px] text-slate-500 dark:text-zinc-400 mt-0.5 leading-relaxed">A collegial conversation about your specialty, teaching approach, and schedule. We confirm the rate for your role here.</p>
+                <p class="font-bold text-slate-900 dark:text-white">25-Minute Video Interview</p>
+                <p class="text-[13px] text-slate-500 dark:text-zinc-400 mt-0.5 leading-relaxed">A straightforward conversation about your background, how you teach, your schedule, and the pay rate for your role.</p>
               </div>
             </li>
             <li class="flex items-start gap-3">
               <span class="w-6 h-6 rounded-full bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 text-xs font-black font-display inline-flex items-center justify-center shrink-0 mt-0.5">3</span>
               <div>
-                <p class="font-bold text-slate-900 dark:text-white">Onboarding &amp; First Student Match</p>
-                <p class="text-[13px] text-slate-500 dark:text-zinc-400 mt-0.5 leading-relaxed">Background verification, curriculum access, and matching to students in your specialty.</p>
+                <p class="font-bold text-slate-900 dark:text-white">Onboarding &amp; Student Matching</p>
+                <p class="text-[13px] text-slate-500 dark:text-zinc-400 mt-0.5 leading-relaxed">Standard background check, platform setup, and matching with students in your specialty.</p>
               </div>
             </li>
           </ol>
@@ -777,7 +777,7 @@ export function renderCareersPage() {
             <div class="flex flex-wrap items-center justify-between gap-2 pb-5 mb-6 border-b border-slate-200/80 dark:border-white/10">
               <div>
                 <span class="text-xs font-extrabold uppercase tracking-widest text-brand font-display">
-                  Required Teaching Audition
+                  Teaching Demo Guide
                 </span>
                 <h2 class="mt-1 text-2xl sm:text-3xl lg:text-[2.25rem] font-black font-display tracking-tight leading-tight text-slate-950 dark:text-white">
                   How to Record Your YouTube Teaching Video
@@ -789,16 +789,16 @@ export function renderCareersPage() {
             </div>
 
             <p class="text-sm sm:text-base text-slate-600 dark:text-zinc-300 leading-relaxed max-w-3xl">
-              Every applicant includes a short <strong>5 to 8 minute teaching video uploaded to YouTube</strong>. No studio editing is needed: simply record Zoom, Loom, OBS, or your tablet screen as if you are walking an actual student through a tough concept.
+              Every application includes a <strong>5 to 8 minute teaching video uploaded to YouTube</strong>. Don’t worry about editing or production value: just record your screen on Zoom, Loom, or a tablet as if you were explaining a tough problem to one student.
             </p>
 
             <ol class="mt-8 grid grid-cols-1 md:grid-cols-2 gap-4">
               <li class="flex items-start gap-3.5 rounded-2xl border border-slate-200/85 dark:border-white/10 bg-slate-50/80 dark:bg-navy-950 p-5">
                 <span class="w-7 h-7 rounded-full bg-indigo-600 text-white text-xs font-black font-display inline-flex items-center justify-center shrink-0 mt-0.5">1</span>
                 <div>
-                  <h3 class="text-sm sm:text-base font-black font-display text-slate-950 dark:text-white">Pick One Challenging Topic From Your Strongest Subject</h3>
+                  <h3 class="text-sm sm:text-base font-black font-display text-slate-950 dark:text-white">Pick One Challenging Topic From Your Subject</h3>
                   <p class="mt-1 text-xs sm:text-sm text-slate-600 dark:text-zinc-400 leading-relaxed">
-                    Choose a non-trivial concept or multi-step exam question (for example: rotational torque or RC circuits in AP Physics, buffer titrations in AP Chemistry, a data-based AP Biology FRQ, Taylor series error bounds in AP Calculus BC, an AMC 10/12 counting problem, or an MCAT/SAT passage).
+                    Choose one concept or multi-step problem with real substance, such as torque or circuits in AP Physics, buffer titrations in AP Chemistry, an AP Biology data FRQ, Taylor series in Calculus BC, an AMC 10/12 problem, or an SAT or MCAT passage.
                   </p>
                 </div>
               </li>
@@ -806,9 +806,9 @@ export function renderCareersPage() {
               <li class="flex items-start gap-3.5 rounded-2xl border border-slate-200/85 dark:border-white/10 bg-slate-50/80 dark:bg-navy-950 p-5">
                 <span class="w-7 h-7 rounded-full bg-indigo-600 text-white text-xs font-black font-display inline-flex items-center justify-center shrink-0 mt-0.5">2</span>
                 <div>
-                  <h3 class="text-sm sm:text-base font-black font-display text-slate-950 dark:text-white">Teach From First Principles Using Live Board Work</h3>
+                  <h3 class="text-sm sm:text-base font-black font-display text-slate-950 dark:text-white">Work It Out Live on a Whiteboard</h3>
                   <p class="mt-1 text-xs sm:text-sm text-slate-600 dark:text-zinc-400 leading-relaxed">
-                    Take 15 seconds to introduce your name and target course, then write and diagram step by step on a digital whiteboard or stylus tablet (or annotated text for humanities). Show <strong>why</strong> the idea works rather than reading pre-typed slides. Keeping your webcam on in the corner is encouraged.
+                    Briefly introduce yourself and the course, then write and diagram step by step on a digital whiteboard or tablet (or mark up a passage for humanities) instead of reading pre-made slides. Keeping your camera on in the corner is helpful if you’re comfortable with it.
                   </p>
                 </div>
               </li>
@@ -816,9 +816,9 @@ export function renderCareersPage() {
               <li class="flex items-start gap-3.5 rounded-2xl border border-slate-200/85 dark:border-white/10 bg-slate-50/80 dark:bg-navy-950 p-5">
                 <span class="w-7 h-7 rounded-full bg-indigo-600 text-white text-xs font-black font-display inline-flex items-center justify-center shrink-0 mt-0.5">3</span>
                 <div>
-                  <h3 class="text-sm sm:text-base font-black font-display text-slate-950 dark:text-white">Call Out the Classic Student Misconception</h3>
+                  <h3 class="text-sm sm:text-base font-black font-display text-slate-950 dark:text-white">Point Out Where Students Usually Slip Up</h3>
                   <p class="mt-1 text-xs sm:text-sm text-slate-600 dark:text-zinc-400 leading-relaxed">
-                    Briefly highlight the #1 trap students usually fall into on this problem (such as a sign error, unit trap, equilibrium assumption, or FRQ rubric miss) and how you train students to catch it.
+                    Mention a common mistake students make on that problem (like a sign error, unit mix-up, bad assumption, or missed rubric point) and how you teach them to avoid it.
                   </p>
                 </div>
               </li>
@@ -828,7 +828,7 @@ export function renderCareersPage() {
                 <div>
                   <h3 class="text-sm sm:text-base font-black font-display text-slate-950 dark:text-white">Upload to YouTube as “Unlisted” (Not Private)</h3>
                   <p class="mt-1 text-xs sm:text-sm text-slate-700 dark:text-zinc-300 leading-relaxed">
-                    In YouTube Studio, set Visibility to <strong>Unlisted</strong> (so only people with your link can watch, and it stays out of public search) or <strong>Public</strong>. Do <strong>not</strong> choose <strong>Private</strong>, or our review team will be blocked from viewing it. Paste the link into Part 4 below to verify playback right away.
+                    In YouTube Studio, set visibility to <strong>Unlisted</strong> (so only people with the link can watch and it won’t show up in search) or <strong>Public</strong>. Do <strong>not</strong> choose <strong>Private</strong>, or our team won’t be able to open it. Paste your link in Part 4 below to check playback.
                   </p>
                 </div>
               </li>
@@ -1218,14 +1218,14 @@ export function renderCareersPage() {
                   </div>
 
                   <div class="mentor-choice-wrap">
-                    <input type="radio" id="cert-specialist" name="certification_status" value="Subject Specialist (PhD, MSc, MD/DMD, or Medalist — Uncertified)" class="mentor-choice-input" required />
+                    <input type="radio" id="cert-specialist" name="certification_status" value="Subject Specialist (PhD, MSc, MD/DMD, or Medalist, Uncertified)" class="mentor-choice-input" required />
                     <label for="cert-specialist" class="mentor-choice-label rounded-2xl px-4 py-3 flex items-start gap-3 h-full">
                       <span class="mentor-choice-indicator mentor-choice-indicator--radio mt-0.5" aria-hidden="true">
                         <svg class="w-3 h-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
                       </span>
                       <span>
                         <span class="block text-sm font-bold text-slate-900 dark:text-white">Subject Specialist (Not Classroom Certified)</span>
-                        <span class="block text-xs text-slate-500 dark:text-zinc-400 mt-0.5">PhD/MSc researcher, MD/DMD clinician, or Olympiad medalist</span>
+                        <span class="block text-xs text-slate-500 dark:text-zinc-400 mt-0.5">PhD/MSc researcher, MD/DMD graduate, or Olympiad medalist</span>
                       </span>
                     </label>
                   </div>
@@ -1359,10 +1359,10 @@ export function renderCareersPage() {
 
               <div class="mentor-field flex flex-col gap-1.5">
                 <label for="mentor-track-record" class="text-sm font-extrabold text-slate-900 dark:text-white font-display">
-                  Teaching Track Record &amp; Student Outcomes <span aria-hidden="true" class="text-danger">*</span>
+                  Teaching Experience &amp; Background <span aria-hidden="true" class="text-danger">*</span>
                 </label>
                 <span id="mentor-track-record-hint" class="text-[13px] text-slate-500 dark:text-zinc-400">
-                  Share where you have taught or tutored, notable student score/grade improvements you have guided, and any teaching awards or academic honors.
+                  Tell us briefly where you’ve taught or tutored, the kinds of students you’ve worked with, and any student results or awards you’d like to share.
                 </span>
                 <textarea
                   id="mentor-track-record"
@@ -1377,7 +1377,7 @@ export function renderCareersPage() {
                 ></textarea>
                 <p id="mentor-track-record-error" class="error-msg items-center gap-1.5 text-xs font-semibold text-danger mt-0.5">
                   <span role="img" aria-label="Error">&#9888;</span>
-                  <span>Please write at least a couple of sentences (25+ characters) about your teaching background and student outcomes.</span>
+                  <span>Please write at least a couple of sentences (25+ characters) about your teaching experience.</span>
                 </p>
               </div>
             </div>
@@ -1464,10 +1464,10 @@ export function renderCareersPage() {
 
                 <div class="mentor-field flex flex-col gap-1.5 sm:col-span-2">
                   <label for="mentor-video-topic" class="text-sm font-extrabold text-slate-900 dark:text-white font-display">
-                    Course &amp; Concept Demonstrated in Your Video <span aria-hidden="true" class="text-danger">*</span>
+                    Course &amp; Topic Shown in Your Video <span aria-hidden="true" class="text-danger">*</span>
                   </label>
                   <span id="mentor-video-topic-hint" class="text-[13px] text-slate-500 dark:text-zinc-400">
-                    Example: AP Chemistry — Buffer Capacity &amp; Titration Curve FRQ, or AP Calculus BC — Lagrange Error Bound
+                    Example: AP Chemistry (Buffer Titration FRQ) or AP Calculus BC (Lagrange Error Bound)
                   </span>
                   <input
                     type="text"
@@ -1498,7 +1498,7 @@ export function renderCareersPage() {
               <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
                 <div class="mentor-field flex flex-col gap-1.5">
                   <label for="mentor-weekly-hours" class="text-sm font-extrabold text-slate-900 dark:text-white font-display">
-                    Target Weekly Hours <span aria-hidden="true" class="text-danger">*</span>
+                    Hours Per Week You’d Like to Teach <span aria-hidden="true" class="text-danger">*</span>
                   </label>
                   <select
                     id="mentor-weekly-hours"
@@ -1507,7 +1507,7 @@ export function renderCareersPage() {
                     data-error="mentor-weekly-hours-error"
                     class="mentor-app-control w-full rounded-xl border border-slate-300 dark:border-slate-400/25 bg-slate-50/70 dark:bg-navy-950 px-4 py-3 text-slate-900 dark:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500"
                   >
-                    <option value="">Select weekly capacity...</option>
+                    <option value="">Select weekly hours...</option>
                     <option value="3–5 hours / week">3–5 hours / week</option>
                     <option value="6–10 hours / week">6–10 hours / week</option>
                     <option value="11–20 hours / week">11–20 hours / week</option>
@@ -1531,8 +1531,8 @@ export function renderCareersPage() {
                     class="mentor-app-control w-full rounded-xl border border-slate-300 dark:border-slate-400/25 bg-slate-50/70 dark:bg-navy-950 px-4 py-3 text-slate-900 dark:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500"
                   >
                     <option value="">Select setup...</option>
-                    <option value="Yes — iPad / Apple Pencil, Wacom, or Surface stylus ready">Yes — iPad / Apple Pencil, Wacom, or Surface stylus ready</option>
-                    <option value="Willing to set up a pen tablet prior to onboarding">Not yet — happy to set up a pen tablet before onboarding</option>
+                    <option value="Yes, iPad / Apple Pencil, Wacom, or Surface stylus ready">Yes, I have an iPad, Wacom, or stylus tablet ready</option>
+                    <option value="Willing to set up a pen tablet prior to onboarding">Not yet, but I can set up a pen tablet before starting</option>
                     <option value="Humanities / Writing specialist (live document annotation)">Humanities / Writing specialist (live document annotation)</option>
                   </select>
                   <p id="mentor-stylus-setup-error" class="error-msg items-center gap-1.5 text-xs font-semibold text-danger mt-0.5">
@@ -1602,13 +1602,13 @@ export function renderCareersPage() {
                       <svg class="w-3 h-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
                     </span>
                     <span class="text-xs sm:text-sm text-slate-700 dark:text-zinc-200 leading-relaxed">
-                      <strong>Accuracy &amp; Student Safety Check <span aria-hidden="true" class="text-danger">*</span>:</strong> I confirm that the credentials and teaching video shared above are my own, and I am comfortable completing a standard background check prior to working with students.
+                      <strong>Background Check &amp; Accuracy <span aria-hidden="true" class="text-danger">*</span>:</strong> I confirm that the information and teaching video above are my own, and I’m willing to complete a standard background check before working with students.
                     </span>
                   </label>
                 </div>
                 <p id="mentor-bg-consent-error" class="error-msg items-center gap-1.5 text-xs font-semibold text-danger mt-0.5">
                   <span role="img" aria-label="Error">&#9888;</span>
-                  <span>Please confirm accuracy and standard background-check readiness to submit your application.</span>
+                  <span>Please confirm accuracy and background-check readiness to submit your application.</span>
                 </p>
               </div>
             </div>
@@ -1631,7 +1631,7 @@ export function renderCareersPage() {
               </div>
               <p class="flex items-start sm:items-center gap-2 text-[13px] text-slate-500 dark:text-zinc-400 leading-relaxed">
                 <svg aria-hidden="true" class="lucide w-4 h-4 text-success shrink-0 mt-0.5 sm:mt-0" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>
-                <span>Your Unlisted YouTube teaching demo is viewed strictly by our internal faculty hiring committee and is never shared publicly.</span>
+                <span>Your Unlisted YouTube video is only watched by our hiring team and is never shared anywhere else.</span>
               </p>
             </div>
           </form>
@@ -1643,12 +1643,12 @@ export function renderCareersPage() {
                 <svg aria-hidden="true" class="lucide w-5 h-5" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>
               </span>
               <div>
-                <span id="mentor-confirmation-badge" class="text-xs font-extrabold uppercase tracking-widest text-emerald-700 dark:text-emerald-300 font-display">Application Packet Ready</span>
+                <span id="mentor-confirmation-badge" class="text-xs font-extrabold uppercase tracking-widest text-emerald-700 dark:text-emerald-300 font-display">Application Ready to Send</span>
                 <h3 id="mentor-confirmation-heading" tabindex="-1" class="mt-0.5 text-xl sm:text-2xl font-black font-display text-slate-950 dark:text-white">
                   Thank you for applying to teach at Master Your Courses
                 </h3>
                 <p id="mentor-confirmation-copy" class="mt-2 text-sm text-slate-700 dark:text-zinc-200 leading-relaxed">
-                  Choose whichever option below is easiest on your device to send your formatted mentor application and YouTube demo link directly to <strong>${escapeHtml(CONTACT_DETAILS.email)}</strong>. Feel free to attach your PDF CV/resume to the email as well.
+                  Pick whichever email option below is easiest to send your completed application and YouTube link to <strong>${escapeHtml(CONTACT_DETAILS.email)}</strong>. You can attach your resume or CV to the email before sending.
                 </p>
               </div>
             </div>
@@ -2331,7 +2331,7 @@ export function renderCareersPage() {
             directDeliveryActions.classList.add("hidden");
           }
         } else {
-          if (confirmBadge) confirmBadge.textContent = "Application Packet Ready";
+          if (confirmBadge) confirmBadge.textContent = "Application Ready to Send";
           if (directDeliveryActions) {
             directDeliveryActions.hidden = false;
             directDeliveryActions.classList.remove("hidden");
@@ -2345,7 +2345,7 @@ export function renderCareersPage() {
           confirmPanel.hidden = false;
           confirmPanel.classList.remove("hidden");
         }
-        document.title = "Application Ready — " + defaultTitle;
+        document.title = "Application Ready | " + defaultTitle;
         if (announcer) {
           announcer.textContent = deliveredViaEndpoint
             ? "Thank you. Your mentor application has been submitted."

@@ -2,6 +2,8 @@ import { COLOR_ROLE_CSS, COLOR_TOKENS_TAILWIND, escapeHtml, rawPhaseDock, rawPha
 import {
   DEFAULT_SOCIAL_IMAGE,
   DEFAULT_SOCIAL_IMAGE_ALT,
+  DEFAULT_SOCIAL_IMAGE_WIDTH,
+  DEFAULT_SOCIAL_IMAGE_HEIGHT,
   buildBreadcrumbSchema,
   toCanonicalUrl
 } from "./seo_schemas.mjs";
@@ -33,11 +35,18 @@ function renderMinimalAuthShell({
   <meta property="og:url" content="${escapeHtml(canonicalUrl)}" />
   <meta property="og:image" content="${escapeHtml(DEFAULT_SOCIAL_IMAGE)}" />
   <meta property="og:image:alt" content="${escapeHtml(DEFAULT_SOCIAL_IMAGE_ALT)}" />
+  <meta property="og:image:width" content="${DEFAULT_SOCIAL_IMAGE_WIDTH}" />
+  <meta property="og:image:height" content="${DEFAULT_SOCIAL_IMAGE_HEIGHT}" />
+  <meta property="og:image:type" content="image/jpeg" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="${escapeHtml(fullTitle)}" />
   <meta name="twitter:description" content="${escapeHtml(description)}" />
   <meta name="twitter:image" content="${escapeHtml(DEFAULT_SOCIAL_IMAGE)}" />
+  <meta name="twitter:image:alt" content="${escapeHtml(DEFAULT_SOCIAL_IMAGE_ALT)}" />
   <link rel="icon" href="./logo/logo.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="./apple-touch-icon.png" />
+  <meta name="theme-color" content="#f8fafc" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#020817" media="(prefers-color-scheme: dark)" />
   <script type="application/ld+json">${JSON.stringify(jsonLd)}</script>
   <script src="https://cdn.tailwindcss.com"></script>
   <script>

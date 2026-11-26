@@ -34,7 +34,7 @@ export const CONTACT_FAQS = [
 export function renderContactPage() {
   const title = "Contact Us";
   const description =
-    "Contact Master Your Courses at info@masteryourcourses.com, call toll-free at 1 (888) 555-0199, send our academic team a message, or view our Calgary office at Suite 3016, 3000-421 7th Avenue SW, Calgary, AB T2P 4K9.";
+    "Email, call toll-free, or message the Master Your Courses academic team about courses, mentors and scheduling. Office in downtown Calgary, AB.";
 
   const jsonLd = buildContactPageGraph({
     routePath: "contact.html",

@@ -3595,6 +3595,7 @@ test("renders live Become a Mentor page at careers.html with specialty, certific
 
   const careersMain = careersHtml.slice(careersHtml.indexOf("<main"), careersHtml.indexOf("</main>"));
   assert.doesNotMatch(careersMain, /\bonclick=/i, "Become a Mentor main markup must bind interactions via addEventListener rather than inline onclick");
+  assert.doesNotMatch(careersMain, /—/, "Become a Mentor main prose must stay free of AI-style editorial em-dashes");
 
   // Current Open Mentor Roles section (APs, AMC/AIME, F=ma/USAPhO, USNCO/USABO/USACO, SAT/IB/Pre-Health) with department filter & disambiguated Apply buttons
   assert.match(careersMain, /id="open-roles"/);
@@ -3679,7 +3680,7 @@ test("renders live Become a Mentor page at careers.html with specialty, certific
   assert.match(sitemapXml, /<loc>https:\/\/masteryourcourses\.com\/careers\.html<\/loc>/);
 });
 
-test("renders live About Us page at about.html with founder story, three pillars, formats, mentors, verified reviews, and Calgary home base", () => {
+test("renders live About Us page at about.html with big-picture hero, vision section, founder story, three pillars, formats, mentors, and verified reviews", () => {
   const aboutUrl = new URL("../about.html", import.meta.url);
   assert.equal(existsSync(aboutUrl), true, "about.html must exist on disk");
   const aboutHtml = readFileSync(aboutUrl, "utf8");
@@ -3694,12 +3695,21 @@ test("renders live About Us page at about.html with founder story, three pillars
   const aboutMain = aboutHtml.slice(aboutHtml.indexOf("<main"), aboutHtml.indexOf("</main>"));
   assert.doesNotMatch(aboutMain, /\bonclick=/i);
 
-  // Mission + EdTech vision + who we are
-  assert.match(aboutMain, /Making Learning[\s\S]*Simpler[\s\S]*Personalized[\s\S]*Collaborative/);
-  assert.match(aboutMain, /over the past century/);
-  assert.match(aboutMain, /reach their full potential/);
-  assert.match(aboutMain, /Founded in Calgary in 2021/);
+  // Big-picture Hero + Our Vision section right after, without local "Calgary-based" framing
+  assert.match(aboutMain, /Empowering the Next Generation/);
+  assert.match(aboutMain, /About <span class="text-brand">Master Your Courses<\/span>/);
+  assert.match(aboutMain, /reach their full academic potential/);
+  assert.match(aboutMain, /helped 1,200\+ students/);
+  assert.doesNotMatch(aboutMain, /thousands of/i, "Use the same 1,200+ figure as the rest of the site");
+  assert.match(aboutMain, /id="our-vision"/);
+  assert.match(aboutMain, /Making Learning[\s\S]*Simpler[\s\S]*Personalized[\s\S]*Highly[\s\S]*Collaborative/);
+  assert.match(aboutMain, /limited advancements over the past century/);
+  assert.match(aboutMain, /transforming this landscape/);
+  assert.match(aboutMain, /unleash their full potential/);
+  // Vision is a text-only statement; the four feature cards repeated later sections and were removed
+  assert.doesNotMatch(aboutMain, />(?:Smart Learning|Expert Mentors|Proven Results|Connected Support)<\/h3>/);
   assert.match(aboutMain, /Inside Our Learning Platform/);
+  assert.doesNotMatch(aboutMain, /Calgary-based|Founded in Calgary|calgary-office\.jpg|Our Headquarters/i, "About Us must focus on the big picture without local headquarters framing");
   assert.doesNotMatch(aboutMain, /Small live classes/i, "Group cohorts copy must not restrict cohorts to 'small'");
   assert.doesNotMatch(aboutMain, /—/, "About Us main prose must stay free of AI-style editorial em-dashes");
   assert.match(aboutMain, /src="\.\/assets\/about\/live-session\.jpg(?:\?v=\d+)?"[^>]*width="2000" height="888"/);
@@ -3712,7 +3722,6 @@ test("renders live About Us page at about.html with founder story, three pillars
   assert.match(aboutMain, /M\.Sc\. in Quantum Computing, University of Calgary/);
   assert.match(aboutMain, /src="\.\/assets\/about\/founder-portrait\.jpg(?:\?v=\d+)?"/);
   assert.match(aboutMain, /src="\.\/assets\/about\/live-session\.jpg(?:\?v=\d+)?"/);
-  assert.match(aboutMain, /src="\.\/assets\/about\/calgary-office\.jpg(?:\?v=\d+)?"/);
 
   // Old Way vs. New Way comparison section
   assert.match(aboutMain, /id="why-we-built-myc"/);
@@ -3742,14 +3751,13 @@ test("renders live About Us page at about.html with founder story, three pillars
   assert.match(aboutMain, /Killam Teaching Award, UBC/);
   assert.match(aboutMain, /Fewer than 3% of applicants join our team/);
 
-  // Verified reviews + beyond-AP outcomes + Calgary home base
+  // Verified reviews + beyond-AP outcomes + roadmap
   assert.match(aboutMain, /Shivam Maji/);
   assert.match(aboutMain, /Bobby Kapoor/);
   assert.match(aboutMain, /Arushi Ajmera/);
   assert.match(aboutMain, /AIME and USAPhO/);
   assert.match(aboutMain, /MIT, Stanford, Johns Hopkins, NYU, U of T, UBC, and Waterloo/);
   assert.match(aboutMain, /id="our-goals"/);
-  assert.match(aboutMain, /Suite 3016, Canada Trust Centre/);
   assert.doesNotMatch(aboutMain, /Regus/);
 
   // Scroll storytelling: founder timeline + guided reading, pillar deck, goals line, mobile swipe rails
