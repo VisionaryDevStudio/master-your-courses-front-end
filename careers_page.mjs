@@ -363,6 +363,17 @@ export function renderCareersPage() {
       border-color: rgb(239 68 68 / 0.65);
     }
 
+    /* Open roles: swipe row on phones without a visible scrollbar */
+    .roles-rail {
+      /* contains the visually-hidden button text so it cannot widen the page */
+      position: relative;
+      scrollbar-width: none;
+      overscroll-behavior-x: contain;
+    }
+    .roles-rail::-webkit-scrollbar {
+      display: none;
+    }
+
     /* Guard [hidden] against Tailwind CDN display classes */
     .open-role-card[hidden],
     #selected-role-banner[hidden],
@@ -535,43 +546,43 @@ export function renderCareersPage() {
         </div>
 
         <!-- 4 Mentor Pillars -->
-        <div class="mt-12 grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
-          <article class="rounded-3xl border border-slate-200/90 dark:border-white/10 bg-white/95 dark:bg-navy-900 p-4 sm:p-6 shadow-sm">
+        <div class="mt-12 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          <article class="rounded-3xl border border-slate-200/90 dark:border-white/10 bg-white/95 dark:bg-navy-900 p-6 shadow-sm">
             <span class="w-10 h-10 rounded-xl bg-indigo-500/10 dark:bg-indigo-400/15 text-indigo-600 dark:text-indigo-300 inline-flex items-center justify-center mb-3.5">
               <svg aria-hidden="true" class="lucide w-5 h-5" viewBox="0 0 24 24"><path d="m12 3-1.912 5.813a2 2 0 0 1-1.275 1.275L3 12l5.813 1.912a2 2 0 0 1 1.275 1.275L12 21l1.912-5.813a2 2 0 0 1 1.275-1.275L21 12l-5.813-1.912a2 2 0 0 1-1.275-1.275L12 3Z"/></svg>
             </span>
-            <h2 class="text-[15px] sm:text-base leading-snug font-black font-display text-slate-950 dark:text-white">Deliberate Subject Matching</h2>
-            <p class="mt-1.5 text-[13px] sm:text-sm text-slate-600 dark:text-zinc-400 leading-relaxed">
+            <h2 class="text-base leading-snug font-black font-display text-slate-950 dark:text-white">Deliberate Subject Matching</h2>
+            <p class="mt-1.5 text-sm text-slate-600 dark:text-zinc-400 leading-relaxed">
               Teach only the exact subjects and levels you know cold, matched carefully to prepared students.
             </p>
           </article>
 
-          <article class="rounded-3xl border border-slate-200/90 dark:border-white/10 bg-white/95 dark:bg-navy-900 p-4 sm:p-6 shadow-sm">
+          <article class="rounded-3xl border border-slate-200/90 dark:border-white/10 bg-white/95 dark:bg-navy-900 p-6 shadow-sm">
             <span class="w-10 h-10 rounded-xl bg-emerald-500/10 dark:bg-emerald-400/15 text-emerald-600 dark:text-emerald-300 inline-flex items-center justify-center mb-3.5">
               <svg aria-hidden="true" class="lucide w-5 h-5" viewBox="0 0 24 24"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/></svg>
             </span>
-            <h2 class="text-[15px] sm:text-base leading-snug font-black font-display text-slate-950 dark:text-white">Structured Materials Ready</h2>
-            <p class="mt-1.5 text-[13px] sm:text-sm text-slate-600 dark:text-zinc-400 leading-relaxed">
+            <h2 class="text-base leading-snug font-black font-display text-slate-950 dark:text-white">Structured Materials Ready</h2>
+            <p class="mt-1.5 text-sm text-slate-600 dark:text-zinc-400 leading-relaxed">
               Access unit-by-unit problem sets, diagnostics, and mock exams so you don’t build worksheets from scratch.
             </p>
           </article>
 
-          <article class="rounded-3xl border border-slate-200/90 dark:border-white/10 bg-white/95 dark:bg-navy-900 p-4 sm:p-6 shadow-sm">
+          <article class="rounded-3xl border border-slate-200/90 dark:border-white/10 bg-white/95 dark:bg-navy-900 p-6 shadow-sm">
             <span class="w-10 h-10 rounded-xl bg-violet-500/10 dark:bg-violet-400/15 text-violet-600 dark:text-violet-300 inline-flex items-center justify-center mb-3.5">
               <svg aria-hidden="true" class="lucide w-5 h-5" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
             </span>
-            <h2 class="text-[15px] sm:text-base leading-snug font-black font-display text-slate-950 dark:text-white">Consistent Flexible Blocks</h2>
-            <p class="mt-1.5 text-[13px] sm:text-sm text-slate-600 dark:text-zinc-400 leading-relaxed">
+            <h2 class="text-base leading-snug font-black font-display text-slate-950 dark:text-white">Consistent Flexible Blocks</h2>
+            <p class="mt-1.5 text-sm text-slate-600 dark:text-zinc-400 leading-relaxed">
               Choose recurring afternoon, evening, or weekend hours around your teaching, research, or clinical calendar.
             </p>
           </article>
 
-          <article class="rounded-3xl border border-slate-200/90 dark:border-white/10 bg-white/95 dark:bg-navy-900 p-4 sm:p-6 shadow-sm">
+          <article class="rounded-3xl border border-slate-200/90 dark:border-white/10 bg-white/95 dark:bg-navy-900 p-6 shadow-sm">
             <span class="w-10 h-10 rounded-xl bg-amber-500/10 dark:bg-amber-400/15 text-amber-600 dark:text-amber-300 inline-flex items-center justify-center mb-3.5">
               <svg aria-hidden="true" class="lucide w-5 h-5" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
             </span>
-            <h2 class="text-[15px] sm:text-base leading-snug font-black font-display text-slate-950 dark:text-white">1-on-1, Cohorts, On-Demand &amp; Webinars</h2>
-            <p class="mt-1.5 text-[13px] sm:text-sm text-slate-600 dark:text-zinc-400 leading-relaxed">
+            <h2 class="text-base leading-snug font-black font-display text-slate-950 dark:text-white">1-on-1, Cohorts, On-Demand &amp; Webinars</h2>
+            <p class="mt-1.5 text-sm text-slate-600 dark:text-zinc-400 leading-relaxed">
               Coach private 1-on-1 students, lead live group cohorts, help build our on-demand courses, or host live webinars for students and parents.
             </p>
           </article>
@@ -582,13 +593,13 @@ export function renderCareersPage() {
     <!-- Current Open Mentor Roles -->
     <section id="open-roles" class="surface-mist surface-full-bleed section-space-major border-b border-slate-200/80 dark:border-white/10">
       <div class="max-w-7xl mx-auto px-6">
-        <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-8">
+        <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10">
           <div class="max-w-2xl">
             <span class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-emerald-500/10 border border-emerald-500/25 text-emerald-700 dark:text-emerald-300 text-xs font-extrabold uppercase tracking-widest font-display mb-4">
               <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" aria-hidden="true"></span>
               Actively Hiring &bull; Remote Across the U.S. &amp; Canada
             </span>
-            <h2 class="text-3xl sm:text-4xl font-black font-display tracking-tight text-slate-950 dark:text-white">
+            <h2 class="text-[2rem] sm:text-4xl lg:text-[2.85rem] font-black font-display tracking-tight leading-[1.1] text-slate-950 dark:text-white">
               Current Open Mentor Roles
             </h2>
             <p class="mt-3 text-base sm:text-lg text-slate-600 dark:text-zinc-300 leading-relaxed">
@@ -622,15 +633,15 @@ export function renderCareersPage() {
           </search>
         </div>
 
-        <div id="open-roles-grid" class="flex flex-wrap justify-center gap-5">
+        <div id="open-roles-grid" class="roles-rail flex gap-4 overflow-x-auto snap-x snap-mandatory -mx-6 px-6 scroll-px-6 pb-3 md:grid md:grid-cols-2 lg:grid-cols-3 md:gap-5 md:overflow-visible md:mx-0 md:px-0 md:pb-0">
           ${OPEN_MENTOR_ROLES.map(role => `
           <article
             id="${escapeHtml(role.id)}"
             data-role-card
             data-role-department="${escapeHtml(role.department)}"
-            class="open-role-card w-full md:w-[calc(50%-0.625rem)] lg:w-[calc((100%-2.5rem)/3)] rounded-3xl border border-slate-200/90 dark:border-white/10 bg-white dark:bg-navy-900 p-6 shadow-sm hover:border-indigo-500/45 transition-colors flex flex-col justify-between"
+            class="open-role-card shrink-0 w-[86%] sm:w-[60%] md:w-auto snap-start rounded-3xl border border-slate-200/90 dark:border-white/10 bg-white dark:bg-navy-900 p-6 shadow-sm hover:border-indigo-500/45 transition-colors flex flex-col md:grid md:grid-rows-subgrid md:row-span-4 md:gap-0"
           >
-            <header class="space-y-3">
+            <header class="space-y-2.5">
               <span class="inline-flex text-xs font-extrabold uppercase tracking-wider px-2.5 py-1 rounded-full bg-indigo-500/10 text-indigo-700 dark:text-indigo-300 font-display">
                 ${escapeHtml(role.departmentLabel)}
               </span>
@@ -642,18 +653,16 @@ export function renderCareersPage() {
               </p>
             </header>
 
-            <div class="mt-4 pt-4 border-t border-slate-200/80 dark:border-white/10 space-y-3 text-sm flex-1">
-              <div>
-                <p class="text-xs font-extrabold uppercase tracking-wider text-slate-500 dark:text-zinc-400 font-display">What You’ll Teach</p>
-                <p class="mt-1 text-slate-700 dark:text-zinc-300 leading-relaxed">${escapeHtml(role.whatYouTeach)}</p>
-              </div>
-              <div>
-                <p class="text-xs font-extrabold uppercase tracking-wider text-slate-500 dark:text-zinc-400 font-display">Ideal Profile</p>
-                <p class="mt-1 text-slate-600 dark:text-zinc-400 leading-relaxed">${escapeHtml(role.idealBackground)}</p>
-              </div>
+            <div class="mt-5 pt-5 border-t border-slate-200/80 dark:border-white/10 text-sm">
+              <p class="text-xs font-extrabold uppercase tracking-wider text-slate-500 dark:text-zinc-400 font-display">What You’ll Teach</p>
+              <p class="mt-1.5 text-slate-700 dark:text-zinc-300 leading-relaxed">${escapeHtml(role.whatYouTeach)}</p>
+            </div>
+            <div class="mt-4 text-sm">
+              <p class="text-xs font-extrabold uppercase tracking-wider text-slate-500 dark:text-zinc-400 font-display">Ideal Profile</p>
+              <p class="mt-1.5 text-slate-600 dark:text-zinc-400 leading-relaxed">${escapeHtml(role.idealBackground)}</p>
             </div>
 
-            <footer class="mt-5 pt-4 border-t border-slate-200/80 dark:border-white/10 flex items-center justify-between gap-3">
+            <footer class="mt-auto md:mt-0 pt-6 flex items-end">
               <button
                 type="button"
                 data-apply-role="${escapeHtml(role.id)}"
@@ -672,139 +681,71 @@ export function renderCareersPage() {
       </div>
     </section>
 
-    <!-- YouTube Teaching Demo Instructions & Hiring Process -->
-    <section id="youtube-demo-guide" class="surface-indigo surface-full-bleed section-space-major border-b border-slate-200/80 dark:border-white/10">
+    <!-- Who Thrives Here, Selection Process & Pay -->
+    <section id="hiring-process" class="surface-hero surface-full-bleed section-space-major border-b border-slate-200/80 dark:border-white/10">
       <div class="max-w-7xl mx-auto px-6">
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start">
-          <!-- Left: YouTube Teaching Demo Instructions (7 cols) -->
-          <div class="lg:col-span-7 rounded-[2rem] border border-indigo-500/25 bg-white dark:bg-navy-900 p-6 sm:p-9 shadow-xl">
-            <div class="flex flex-wrap items-center justify-between gap-2 pb-5 mb-6 border-b border-slate-200/80 dark:border-white/10">
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 items-stretch">
+        <div class="rounded-[2rem] border border-slate-200/90 dark:border-white/10 bg-white dark:bg-navy-900 p-6 sm:p-8 shadow-sm h-full">
+          <span class="text-xs font-extrabold uppercase tracking-widest text-brand font-display">
+            Who Thrives Here
+          </span>
+          <h2 class="mt-1 text-xl sm:text-2xl font-black font-display text-slate-950 dark:text-white">
+            What We Look For in Mentors
+          </h2>
+          <ul role="list" class="mt-4 space-y-3 text-sm text-slate-700 dark:text-zinc-300">
+            <li class="flex items-start gap-2.5">
+              <svg aria-hidden="true" class="w-4 h-4 text-emerald-500 shrink-0 mt-1" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
+              <span><strong>Deep subject command:</strong> Certified AP/IB teachers, PhD/MSc researchers, MD/DMD graduates, or top-percentile exam and Olympiad scorers.</span>
+            </li>
+            <li class="flex items-start gap-2.5">
+              <svg aria-hidden="true" class="w-4 h-4 text-emerald-500 shrink-0 mt-1" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
+              <span><strong>Calm, patient clarity:</strong> You diagnose <em>why</em> a student is stuck without making them feel rushed or judged.</span>
+            </li>
+            <li class="flex items-start gap-2.5">
+              <svg aria-hidden="true" class="w-4 h-4 text-emerald-500 shrink-0 mt-1" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
+              <span><strong>Clean online setup:</strong> Reliable high-speed internet, clear microphone, and a stylus/tablet for STEM board work.</span>
+            </li>
+            <li class="flex items-start gap-2.5">
+              <svg aria-hidden="true" class="w-4 h-4 text-emerald-500 shrink-0 mt-1" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
+              <span><strong>Dependable follow-through:</strong> Punctual sessions and concise progress notes so parents stay informed.</span>
+            </li>
+          </ul>
+        </div>
+        <div class="rounded-[2rem] border border-slate-200/90 dark:border-white/10 bg-white dark:bg-navy-900 p-6 sm:p-8 shadow-sm h-full">
+          <span class="text-xs font-extrabold uppercase tracking-widest text-brand font-display">
+            Selection Process
+          </span>
+          <h2 class="mt-1 text-xl sm:text-2xl font-black font-display text-slate-950 dark:text-white">
+            3 Simple Steps to Join
+          </h2>
+          <ol class="mt-4 space-y-4 text-sm">
+            <li class="flex items-start gap-3">
+              <span class="w-6 h-6 rounded-full bg-indigo-500/15 text-indigo-700 dark:text-indigo-300 text-xs font-black font-display inline-flex items-center justify-center shrink-0 mt-0.5">1</span>
               <div>
-                <span class="text-xs font-extrabold uppercase tracking-widest text-brand font-display">
-                  Required Teaching Audition
-                </span>
-                <h2 class="mt-1 text-2xl sm:text-3xl font-black font-display tracking-tight text-slate-950 dark:text-white">
-                  How to Record Your YouTube Teaching Video
-                </h2>
+                <p class="font-bold text-slate-900 dark:text-white">Application &amp; YouTube Demo</p>
+                <p class="text-[13px] text-slate-500 dark:text-zinc-400 mt-0.5 leading-relaxed">Reviewed personally by our academic team within 3–5 business days.</p>
               </div>
-              <span class="px-3 py-1 rounded-full bg-indigo-500/10 text-indigo-700 dark:text-indigo-300 text-xs font-extrabold font-display">
-                5–8 Minutes &bull; Unlisted Link
-              </span>
-            </div>
-
-            <p class="text-sm sm:text-base text-slate-600 dark:text-zinc-300 leading-relaxed">
-              Every applicant includes a short <strong>5 to 8 minute teaching video uploaded to YouTube</strong>. No studio editing is needed: simply record Zoom, Loom, OBS, or your tablet screen as if you are walking an actual student through a tough concept.
-            </p>
-
-            <ol class="mt-6 space-y-4">
-              <li class="flex items-start gap-3.5 rounded-2xl border border-slate-200/85 dark:border-white/10 bg-slate-50/80 dark:bg-navy-950 p-4">
-                <span class="w-7 h-7 rounded-full bg-indigo-600 text-white text-xs font-black font-display inline-flex items-center justify-center shrink-0 mt-0.5">1</span>
-                <div>
-                  <h3 class="text-sm sm:text-base font-black font-display text-slate-950 dark:text-white">Pick One Challenging Topic From Your Strongest Subject</h3>
-                  <p class="mt-1 text-xs sm:text-sm text-slate-600 dark:text-zinc-400 leading-relaxed">
-                    Choose a non-trivial concept or multi-step exam question (for example: rotational torque or RC circuits in AP Physics, buffer titrations in AP Chemistry, a data-based AP Biology FRQ, Taylor series error bounds in AP Calculus BC, an AMC 10/12 counting problem, or an MCAT/SAT passage).
-                  </p>
-                </div>
-              </li>
-
-              <li class="flex items-start gap-3.5 rounded-2xl border border-slate-200/85 dark:border-white/10 bg-slate-50/80 dark:bg-navy-950 p-4">
-                <span class="w-7 h-7 rounded-full bg-indigo-600 text-white text-xs font-black font-display inline-flex items-center justify-center shrink-0 mt-0.5">2</span>
-                <div>
-                  <h3 class="text-sm sm:text-base font-black font-display text-slate-950 dark:text-white">Teach From First Principles Using Live Board Work</h3>
-                  <p class="mt-1 text-xs sm:text-sm text-slate-600 dark:text-zinc-400 leading-relaxed">
-                    Take 15 seconds to introduce your name and target course, then write and diagram step by step on a digital whiteboard or stylus tablet (or annotated text for humanities). Show <strong>why</strong> the idea works rather than reading pre-typed slides. Keeping your webcam on in the corner is encouraged.
-                  </p>
-                </div>
-              </li>
-
-              <li class="flex items-start gap-3.5 rounded-2xl border border-slate-200/85 dark:border-white/10 bg-slate-50/80 dark:bg-navy-950 p-4">
-                <span class="w-7 h-7 rounded-full bg-indigo-600 text-white text-xs font-black font-display inline-flex items-center justify-center shrink-0 mt-0.5">3</span>
-                <div>
-                  <h3 class="text-sm sm:text-base font-black font-display text-slate-950 dark:text-white">Call Out the Classic Student Misconception</h3>
-                  <p class="mt-1 text-xs sm:text-sm text-slate-600 dark:text-zinc-400 leading-relaxed">
-                    Briefly highlight the #1 trap students usually fall into on this problem (such as a sign error, unit trap, equilibrium assumption, or FRQ rubric miss) and how you train students to catch it.
-                  </p>
-                </div>
-              </li>
-
-              <li class="flex items-start gap-3.5 rounded-2xl border border-emerald-500/30 bg-emerald-500/[0.06] dark:bg-emerald-500/[0.1] p-4">
-                <span class="w-7 h-7 rounded-full bg-emerald-600 text-white text-xs font-black font-display inline-flex items-center justify-center shrink-0 mt-0.5">4</span>
-                <div>
-                  <h3 class="text-sm sm:text-base font-black font-display text-slate-950 dark:text-white">Upload to YouTube as “Unlisted” (Not Private)</h3>
-                  <p class="mt-1 text-xs sm:text-sm text-slate-700 dark:text-zinc-300 leading-relaxed">
-                    In YouTube Studio, set Visibility to <strong>Unlisted</strong> (so only people with your link can watch, and it stays out of public search) or <strong>Public</strong>. Do <strong>not</strong> choose <strong>Private</strong>, or our review team will be blocked from viewing it. Paste the link into Part 4 below to verify playback right away.
-                  </p>
-                </div>
-              </li>
-            </ol>
-          </div>
-
-          <!-- Right: What We Look For & 3-Step Hiring Timeline (5 cols) -->
-          <div class="lg:col-span-5 space-y-6">
-            <div class="rounded-[2rem] border border-slate-200/90 dark:border-white/10 bg-white dark:bg-navy-900 p-6 sm:p-8 shadow-sm">
-              <span class="text-xs font-extrabold uppercase tracking-widest text-brand font-display">
-                Who Thrives Here
-              </span>
-              <h2 class="mt-1 text-xl sm:text-2xl font-black font-display text-slate-950 dark:text-white">
-                What We Look For in Mentors
-              </h2>
-              <ul role="list" class="mt-4 space-y-3 text-sm text-slate-700 dark:text-zinc-300">
-                <li class="flex items-start gap-2.5">
-                  <svg aria-hidden="true" class="w-4 h-4 text-emerald-500 shrink-0 mt-1" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
-                  <span><strong>Deep subject command:</strong> Certified AP/IB teachers, PhD/MSc researchers, MD/DMD graduates, or top-percentile exam and Olympiad scorers.</span>
-                </li>
-                <li class="flex items-start gap-2.5">
-                  <svg aria-hidden="true" class="w-4 h-4 text-emerald-500 shrink-0 mt-1" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
-                  <span><strong>Calm, patient clarity:</strong> You diagnose <em>why</em> a student is stuck without making them feel rushed or judged.</span>
-                </li>
-                <li class="flex items-start gap-2.5">
-                  <svg aria-hidden="true" class="w-4 h-4 text-emerald-500 shrink-0 mt-1" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
-                  <span><strong>Clean online setup:</strong> Reliable high-speed internet, clear microphone, and a stylus/tablet for STEM board work.</span>
-                </li>
-                <li class="flex items-start gap-2.5">
-                  <svg aria-hidden="true" class="w-4 h-4 text-emerald-500 shrink-0 mt-1" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
-                  <span><strong>Dependable follow-through:</strong> Punctual sessions and concise progress notes so parents stay informed.</span>
-                </li>
-              </ul>
-            </div>
-
-            <div class="rounded-[2rem] border border-slate-200/90 dark:border-white/10 bg-white dark:bg-navy-900 p-6 sm:p-8 shadow-sm">
-              <span class="text-xs font-extrabold uppercase tracking-widest text-brand font-display">
-                Selection Process
-              </span>
-              <h2 class="mt-1 text-xl font-black font-display text-slate-950 dark:text-white">
-                3 Simple Steps to Join
-              </h2>
-              <ol class="mt-4 space-y-3.5 text-sm">
-                <li class="flex items-start gap-3">
-                  <span class="w-6 h-6 rounded-full bg-indigo-500/15 text-indigo-700 dark:text-indigo-300 text-xs font-black font-display inline-flex items-center justify-center shrink-0 mt-0.5">1</span>
-                  <div>
-                    <p class="font-bold text-slate-900 dark:text-white">Application &amp; YouTube Demo</p>
-                    <p class="text-[13px] text-slate-500 dark:text-zinc-400 mt-0.5 leading-relaxed">Reviewed personally by our academic team within 3–5 business days.</p>
-                  </div>
-                </li>
-                <li class="flex items-start gap-3">
-                  <span class="w-6 h-6 rounded-full bg-indigo-500/15 text-indigo-700 dark:text-indigo-300 text-xs font-black font-display inline-flex items-center justify-center shrink-0 mt-0.5">2</span>
-                  <div>
-                    <p class="font-bold text-slate-900 dark:text-white">25-Minute Faculty Interview</p>
-                    <p class="text-[13px] text-slate-500 dark:text-zinc-400 mt-0.5 leading-relaxed">A collegial conversation about your specialty, teaching approach, and schedule. We confirm the rate for your role here.</p>
-                  </div>
-                </li>
-                <li class="flex items-start gap-3">
-                  <span class="w-6 h-6 rounded-full bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 text-xs font-black font-display inline-flex items-center justify-center shrink-0 mt-0.5">3</span>
-                  <div>
-                    <p class="font-bold text-slate-900 dark:text-white">Onboarding &amp; First Student Match</p>
-                    <p class="text-[13px] text-slate-500 dark:text-zinc-400 mt-0.5 leading-relaxed">Background verification, curriculum access, and matching to students in your specialty.</p>
-                  </div>
-                </li>
-              </ol>
-            </div>
-
-          </div>
+            </li>
+            <li class="flex items-start gap-3">
+              <span class="w-6 h-6 rounded-full bg-indigo-500/15 text-indigo-700 dark:text-indigo-300 text-xs font-black font-display inline-flex items-center justify-center shrink-0 mt-0.5">2</span>
+              <div>
+                <p class="font-bold text-slate-900 dark:text-white">25-Minute Faculty Interview</p>
+                <p class="text-[13px] text-slate-500 dark:text-zinc-400 mt-0.5 leading-relaxed">A collegial conversation about your specialty, teaching approach, and schedule. We confirm the rate for your role here.</p>
+              </div>
+            </li>
+            <li class="flex items-start gap-3">
+              <span class="w-6 h-6 rounded-full bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 text-xs font-black font-display inline-flex items-center justify-center shrink-0 mt-0.5">3</span>
+              <div>
+                <p class="font-bold text-slate-900 dark:text-white">Onboarding &amp; First Student Match</p>
+                <p class="text-[13px] text-slate-500 dark:text-zinc-400 mt-0.5 leading-relaxed">Background verification, curriculum access, and matching to students in your specialty.</p>
+              </div>
+            </li>
+          </ol>
+        </div>
         </div>
 
         <!-- Pay & Terms: how pay works, without quoting role-specific rates -->
-        <div class="mt-8 rounded-[2rem] border border-slate-200/90 dark:border-white/10 bg-white dark:bg-navy-900 p-6 sm:p-8 shadow-sm grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 lg:gap-8">
+        <div class="mt-6 rounded-[2rem] border border-slate-200/90 dark:border-white/10 bg-white dark:bg-navy-900 p-6 sm:p-8 shadow-sm grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 lg:gap-8">
           <div>
             <span class="text-xs font-extrabold uppercase tracking-widest text-brand font-display">Pay &amp; Terms</span>
             <h2 class="mt-1 text-xl sm:text-2xl font-black font-display text-slate-950 dark:text-white">How Mentor Pay Works</h2>
@@ -825,6 +766,77 @@ export function renderCareersPage() {
             </div>
           </dl>
         </div>
+      </div>
+    </section>
+
+    <!-- YouTube Teaching Demo Instructions -->
+    <section id="youtube-demo-guide" class="surface-indigo surface-full-bleed section-space-major border-b border-slate-200/80 dark:border-white/10">
+      <div class="max-w-7xl mx-auto px-6">
+        <div>
+          <div class="rounded-[2rem] border border-indigo-500/25 bg-white dark:bg-navy-900 p-6 sm:p-10 shadow-[0_30px_60px_-34px_rgb(15_23_42/0.35)]">
+            <div class="flex flex-wrap items-center justify-between gap-2 pb-5 mb-6 border-b border-slate-200/80 dark:border-white/10">
+              <div>
+                <span class="text-xs font-extrabold uppercase tracking-widest text-brand font-display">
+                  Required Teaching Audition
+                </span>
+                <h2 class="mt-1 text-2xl sm:text-3xl lg:text-[2.25rem] font-black font-display tracking-tight leading-tight text-slate-950 dark:text-white">
+                  How to Record Your YouTube Teaching Video
+                </h2>
+              </div>
+              <span class="px-3 py-1 rounded-full bg-indigo-500/10 text-indigo-700 dark:text-indigo-300 text-xs font-extrabold font-display">
+                5–8 Minutes &bull; Unlisted Link
+              </span>
+            </div>
+
+            <p class="text-sm sm:text-base text-slate-600 dark:text-zinc-300 leading-relaxed max-w-3xl">
+              Every applicant includes a short <strong>5 to 8 minute teaching video uploaded to YouTube</strong>. No studio editing is needed: simply record Zoom, Loom, OBS, or your tablet screen as if you are walking an actual student through a tough concept.
+            </p>
+
+            <ol class="mt-8 grid grid-cols-1 md:grid-cols-2 gap-4">
+              <li class="flex items-start gap-3.5 rounded-2xl border border-slate-200/85 dark:border-white/10 bg-slate-50/80 dark:bg-navy-950 p-5">
+                <span class="w-7 h-7 rounded-full bg-indigo-600 text-white text-xs font-black font-display inline-flex items-center justify-center shrink-0 mt-0.5">1</span>
+                <div>
+                  <h3 class="text-sm sm:text-base font-black font-display text-slate-950 dark:text-white">Pick One Challenging Topic From Your Strongest Subject</h3>
+                  <p class="mt-1 text-xs sm:text-sm text-slate-600 dark:text-zinc-400 leading-relaxed">
+                    Choose a non-trivial concept or multi-step exam question (for example: rotational torque or RC circuits in AP Physics, buffer titrations in AP Chemistry, a data-based AP Biology FRQ, Taylor series error bounds in AP Calculus BC, an AMC 10/12 counting problem, or an MCAT/SAT passage).
+                  </p>
+                </div>
+              </li>
+
+              <li class="flex items-start gap-3.5 rounded-2xl border border-slate-200/85 dark:border-white/10 bg-slate-50/80 dark:bg-navy-950 p-5">
+                <span class="w-7 h-7 rounded-full bg-indigo-600 text-white text-xs font-black font-display inline-flex items-center justify-center shrink-0 mt-0.5">2</span>
+                <div>
+                  <h3 class="text-sm sm:text-base font-black font-display text-slate-950 dark:text-white">Teach From First Principles Using Live Board Work</h3>
+                  <p class="mt-1 text-xs sm:text-sm text-slate-600 dark:text-zinc-400 leading-relaxed">
+                    Take 15 seconds to introduce your name and target course, then write and diagram step by step on a digital whiteboard or stylus tablet (or annotated text for humanities). Show <strong>why</strong> the idea works rather than reading pre-typed slides. Keeping your webcam on in the corner is encouraged.
+                  </p>
+                </div>
+              </li>
+
+              <li class="flex items-start gap-3.5 rounded-2xl border border-slate-200/85 dark:border-white/10 bg-slate-50/80 dark:bg-navy-950 p-5">
+                <span class="w-7 h-7 rounded-full bg-indigo-600 text-white text-xs font-black font-display inline-flex items-center justify-center shrink-0 mt-0.5">3</span>
+                <div>
+                  <h3 class="text-sm sm:text-base font-black font-display text-slate-950 dark:text-white">Call Out the Classic Student Misconception</h3>
+                  <p class="mt-1 text-xs sm:text-sm text-slate-600 dark:text-zinc-400 leading-relaxed">
+                    Briefly highlight the #1 trap students usually fall into on this problem (such as a sign error, unit trap, equilibrium assumption, or FRQ rubric miss) and how you train students to catch it.
+                  </p>
+                </div>
+              </li>
+
+              <li class="flex items-start gap-3.5 rounded-2xl border border-emerald-500/30 bg-emerald-500/[0.06] dark:bg-emerald-500/[0.1] p-5">
+                <span class="w-7 h-7 rounded-full bg-emerald-600 text-white text-xs font-black font-display inline-flex items-center justify-center shrink-0 mt-0.5">4</span>
+                <div>
+                  <h3 class="text-sm sm:text-base font-black font-display text-slate-950 dark:text-white">Upload to YouTube as “Unlisted” (Not Private)</h3>
+                  <p class="mt-1 text-xs sm:text-sm text-slate-700 dark:text-zinc-300 leading-relaxed">
+                    In YouTube Studio, set Visibility to <strong>Unlisted</strong> (so only people with your link can watch, and it stays out of public search) or <strong>Public</strong>. Do <strong>not</strong> choose <strong>Private</strong>, or our review team will be blocked from viewing it. Paste the link into Part 4 below to verify playback right away.
+                  </p>
+                </div>
+              </li>
+            </ol>
+          </div>
+
+        </div>
+
       </div>
     </section>
 
@@ -1689,24 +1701,24 @@ export function renderCareersPage() {
     </section>
 
     <!-- Mentor Applicant FAQs -->
-    <section id="mentor-faq" aria-labelledby="mentor-faq-heading" class="section-space-major max-w-4xl mx-auto px-6">
-      <div class="text-center mb-10">
+    <section id="mentor-faq" aria-labelledby="mentor-faq-heading" class="section-space-major max-w-7xl mx-auto px-6 grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-12">
+      <div class="lg:col-span-4">
         <span class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-indigo-500/10 text-indigo-700 dark:text-indigo-300 text-xs font-extrabold uppercase tracking-widest font-display mb-3">
           Applicant FAQ
         </span>
-        <h2 id="mentor-faq-heading" class="text-2xl sm:text-4xl font-black font-display tracking-tight text-slate-950 dark:text-white">
+        <h2 id="mentor-faq-heading" class="mt-1 text-[1.75rem] sm:text-[2.1rem] font-black font-display tracking-tight leading-tight text-slate-950 dark:text-white">
           Common Questions From Prospective Mentors
         </h2>
       </div>
 
-      <div class="space-y-3.5">
+      <div class="lg:col-span-8 border-t border-slate-300/70 dark:border-white/10">
         ${MENTOR_FAQS.map((faq, index) => `
-        <details${index === 0 ? " open" : ""} class="mentor-faq-item rounded-2xl border border-slate-200/90 dark:border-white/10 bg-white dark:bg-navy-900 px-6 py-5 shadow-sm">
-          <summary class="cursor-pointer font-bold font-display text-base sm:text-lg text-slate-950 dark:text-white flex items-center justify-between gap-4 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 rounded-lg">
+        <details${index === 0 ? " open" : ""} class="mentor-faq-item group border-b border-slate-300/70 dark:border-white/10 py-5 sm:py-6">
+          <summary class="cursor-pointer font-bold font-display text-base sm:text-lg text-slate-950 dark:text-white hover:text-brand group-open:text-brand transition-colors flex items-center justify-between gap-4 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 rounded-lg">
             <span>${escapeHtml(faq.question)}</span>
             <svg aria-hidden="true" class="lucide mentor-faq-chevron w-5 h-5 text-slate-400 shrink-0 transition-transform duration-200" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg>
           </summary>
-          <p class="mt-3.5 text-sm sm:text-base text-slate-600 dark:text-zinc-300 leading-relaxed">
+          <p class="mt-3 pr-10 text-sm sm:text-base text-slate-600 dark:text-zinc-300 leading-relaxed">
             ${escapeHtml(faq.answer)}
           </p>
         </details>`).join("")}
@@ -1769,6 +1781,9 @@ export function renderCareersPage() {
           card.classList.toggle("hidden", !matches);
           if (matches) visibleCount += 1;
         });
+        // Phone swipe row: start from the first matching role after a filter change
+        const rolesGrid = document.getElementById("open-roles-grid");
+        if (rolesGrid) rolesGrid.scrollLeft = 0;
         if (announcer) {
           announcer.textContent =
             "Showing " + visibleCount + (visibleCount === 1 ? " open mentor role." : " open mentor roles.");
