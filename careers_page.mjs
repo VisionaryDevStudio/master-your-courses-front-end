@@ -66,7 +66,7 @@ export const OPEN_MENTOR_ROLES = [
     department: "ap",
     departmentLabel: "AP Sciences",
     formats: "1-on-1 & Group Cohorts",
-    commitment: "Flexible Weekly Hours",
+    commitment: "3 to 20+ Hours a Week",
     specialtyId: "spec-ap-sciences",
     starterCourses: "AP Physics 1, AP Physics 2 & AP Physics C (Mechanics / E&M)",
     whatYouTeach:
@@ -80,7 +80,7 @@ export const OPEN_MENTOR_ROLES = [
     department: "ap",
     departmentLabel: "AP Sciences",
     formats: "1-on-1 & Group Cohorts",
-    commitment: "Flexible Weekly Hours",
+    commitment: "3 to 20+ Hours a Week",
     specialtyId: "spec-ap-sciences",
     starterCourses: "AP Chemistry & AP Biology",
     whatYouTeach:
@@ -94,7 +94,7 @@ export const OPEN_MENTOR_ROLES = [
     department: "ap",
     departmentLabel: "AP Mathematics",
     formats: "1-on-1 & Group Cohorts",
-    commitment: "Flexible Weekly Hours",
+    commitment: "3 to 20+ Hours a Week",
     specialtyId: "spec-ap-math-cs",
     starterCourses: "AP Calculus AB, AP Calculus BC, AP Precalculus & AP Statistics",
     whatYouTeach:
@@ -108,7 +108,7 @@ export const OPEN_MENTOR_ROLES = [
     department: "ap",
     departmentLabel: "AP Computer Science",
     formats: "1-on-1 & Group Cohorts",
-    commitment: "Flexible Weekly Hours",
+    commitment: "3 to 20+ Hours a Week",
     specialtyId: "spec-ap-math-cs",
     starterCourses: "AP Computer Science A (Java) & AP CS Principles",
     whatYouTeach:
@@ -150,7 +150,7 @@ export const OPEN_MENTOR_ROLES = [
     department: "fma-olympiad",
     departmentLabel: "Science & CS Olympiads",
     formats: "1-on-1 & Group Cohorts",
-    commitment: "Flexible Weekly Hours",
+    commitment: "3 to 20+ Hours a Week",
     specialtyId: "spec-sci-cs-olympiad",
     starterCourses: "USNCO Chemistry, USABO Biology, or USACO Computing Olympiad",
     whatYouTeach:
@@ -164,7 +164,7 @@ export const OPEN_MENTOR_ROLES = [
     department: "ap",
     departmentLabel: "AP Econ & Humanities",
     formats: "1-on-1 & Group Cohorts",
-    commitment: "Flexible Weekly Hours",
+    commitment: "3 to 20+ Hours a Week",
     specialtyId: "spec-ap-humanities",
     starterCourses: "AP Micro/Macroeconomics, AP Psychology, APUSH/World History & AP English",
     whatYouTeach:
@@ -178,7 +178,7 @@ export const OPEN_MENTOR_ROLES = [
     department: "sat-ib-prehealth",
     departmentLabel: "SAT, IB & Pre-Health",
     formats: "1-on-1 & Group Cohorts",
-    commitment: "Flexible Weekly Hours",
+    commitment: "3 to 20+ Hours a Week",
     specialtyId: "spec-sat-act",
     starterCourses: "Digital SAT / ACT, IB Diploma (HL/SL), or MCAT / DAT",
     whatYouTeach:
@@ -537,7 +537,7 @@ export function renderCareersPage() {
                   </div>
                   <div class="rounded-2xl bg-white/[0.05] border border-white/10 p-3.5">
                     <dt class="text-zinc-400 font-semibold">Schedule</dt>
-                    <dd class="text-emerald-400 font-black font-display text-sm mt-0.5">Flexible Weekly Hours</dd>
+                    <dd class="text-emerald-400 font-black font-display text-sm mt-0.5">3&nbsp;to&nbsp;20+ Hours&nbsp;a&nbsp;Week</dd>
                   </div>
                 </dl>
               </div>
@@ -649,7 +649,7 @@ export function renderCareersPage() {
                 ${escapeHtml(role.title)}
               </h3>
               <p class="text-[13px] font-semibold text-slate-500 dark:text-zinc-400">
-                ${escapeHtml(role.formats)}${role.commitment !== "Flexible Weekly Hours" ? ` &bull; ${escapeHtml(role.commitment)}` : ""}
+                ${escapeHtml(role.formats)}${role.commitment !== "3 to 20+ Hours a Week" ? ` &bull; ${escapeHtml(role.commitment)}` : ""}
               </p>
             </header>
 
