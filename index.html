@@ -250,13 +250,15 @@
 
   <script>
     // Mentor Modal Logic
-    // Preferred future exports: zoey-card.webp, zoey-profile.webp, piri-card.webp,
-    // piri-profile.webp, sherri-card.webp, sherri-profile.webp.
+    // Two image sizes per mentor:
+    //   cardImage / cardSrcset: 4:5 portrait WebP crops (nearly the full photo) sized for the homepage cards (max render ~387px wide, ~546px on large phones)
+    //   profileImage: the full-resolution portrait, used only in the profile pop-up
     const MENTORS_DATA = [
       {
         name: "Zoey",
         role: "AP Biology & Science Specialist",
-        cardImage: "mentors/zoey.png",
+        cardImage: "mentors/zoey-card.webp",
+        cardSrcset: "mentors/zoey-card-400.webp 400w, mentors/zoey-card.webp 800w",
         profileImage: "mentors/zoey.png",
         cardObjectPosition: "center center",
         profileObjectPosition: "center 10%",
@@ -271,7 +273,8 @@
       {
         name: "Dr. Hossein Piri",
         role: "Quantitative Sciences, Math & AI Mentor",
-        cardImage: "mentors/Dr.piri.jpg",
+        cardImage: "mentors/piri-card.webp",
+        cardSrcset: "mentors/piri-card.webp 256w",
         profileImage: "mentors/Dr.piri.jpg",
         cardObjectPosition: "center center",
         profileObjectPosition: "center 10%",
@@ -286,7 +289,8 @@
       {
           name: "Dr. Sherri Sadr",
           role: "Doctor of Dental Medicine, UBC",
-          cardImage: "mentors/sherri.png",
+          cardImage: "mentors/sherri-card.webp",
+        cardSrcset: "mentors/sherri-card-400.webp 400w, mentors/sherri-card.webp 800w",
           profileImage: "mentors/sherri.png",
           cardObjectPosition: "center center",
           profileObjectPosition: "center 10%",
@@ -423,6 +427,7 @@
         const image = card.querySelector('.mentor-portrait');
         if (!mentor || !image) return;
         image.src = mentor.cardImage;
+        if (mentor.cardSrcset) image.srcset = mentor.cardSrcset;
         image.alt = `Portrait of ${mentor.name}`;
         image.style.objectPosition = mentor.cardObjectPosition;
       });
@@ -800,7 +805,7 @@
     .mentor-portrait-wrap {
       position: relative;
       width: 100%;
-      aspect-ratio: 4 / 3;
+      aspect-ratio: 4 / 5;
       overflow: hidden;
       background: hsl(var(--muted));
     }
@@ -814,16 +819,34 @@
       object-position: center center;
       box-shadow: none;
     }
-    .mentor-card-header > div:last-child { padding: 1.25rem 1.25rem 0; }
-    .mentor-card-surface > p { padding: 0 1.25rem; }
-    .mentor-card-credentials { margin: 1.25rem 1.25rem 0; padding-top: 1rem; }
+    /* Card rhythm: 24px side padding; name + role read as one unit, then a clear gap to the bio */
+    .mentor-card-header > div:last-child { padding: 1.5rem 1.5rem 0; }
+    .mentor-card-surface > p { padding: 0 1.5rem; margin-top: .75rem; }
+    .mentor-card-credentials { margin: 1.25rem 1.5rem 0; padding-top: 1.25rem; }
     .mentor-card-credentials > div { display: grid; gap: .5rem; }
     .mentor-card-credentials > div > div { width: 100%; }
     .mentor-card-action {
-      margin: 1.25rem;
+      margin: 1.5rem;
       margin-top: auto;
-      padding-top: 1rem;
+      padding-top: 1.25rem;
       opacity: 1;
+    }
+    /* Side-by-side cards: align bio, credentials and profile link across the row */
+    @media (min-width: 768px) {
+      @supports (grid-template-rows: subgrid) {
+        .mentor-track { grid-template-rows: repeat(4, auto); row-gap: 0; }
+        .mentor-track > .mentor-card {
+          display: grid;
+          grid-row: span 4;
+          grid-template-rows: subgrid;
+        }
+        .mentor-track .mentor-card-surface {
+          display: grid;
+          grid-row: span 4;
+          grid-template-rows: subgrid;
+        }
+        .mentor-track .mentor-card-action { margin-top: 0; align-self: end; }
+      }
     }
     .mentor-modal-backdrop {
       background: rgb(15 23 42 / .58);
@@ -1760,7 +1783,7 @@
         scroll-snap-align: center;
       }
       .mentor-card-surface { border-radius: 1.25rem; }
-      .mentor-portrait-wrap { aspect-ratio: 4 / 3; }
+      .mentor-portrait-wrap { aspect-ratio: 4 / 5; }
     }
     @media (min-width: 768px) {
       .mentor-track {
@@ -4402,17 +4425,17 @@
 
                          <div class="mentor-card-header">
                            <div class="mentor-portrait-wrap relative shrink-0" data-mentor-portrait="zoey">
-                             <img src="mentors/zoey.png" alt="Portrait of Zoey" loading="lazy" decoding="async" class="mentor-portrait">
+                             <img src="mentors/zoey-card.webp" srcset="mentors/zoey-card-400.webp 400w, mentors/zoey-card.webp 800w" sizes="(min-width: 1280px) 387px, (min-width: 768px) 30vw, calc(100vw - 94px)" width="800" height="1000" alt="Portrait of Zoey" loading="lazy" decoding="async" class="mentor-portrait">
                            </div>
                            <div>
                              <h3 class="text-lg md:text-xl font-black font-display tracking-tight">Zoey</h3>
                              <p class="text-[10px] md:text-xs font-bold uppercase tracking-widest text-indigo-500 mt-1 font-display">AP Biology &amp; Science Specialist</p>
                            </div>
                          </div>
-                         <p class="text-muted-foreground text-sm leading-relaxed flex-grow">Zoey makes complex biology concepts manageable through step-by-step, adaptive instruction that builds lasting confidence and AP 5 mastery.</p>
+                         <p class="text-muted-foreground text-sm leading-relaxed">Zoey makes complex biology concepts manageable through step-by-step, adaptive instruction that builds lasting confidence and AP 5 mastery.</p>
                          
                          <!-- Floating Accolade Badges -->
-                         <div class="mentor-card-credentials mt-6 md:mt-8 pt-5 md:pt-6 border-t border-border/50">
+                         <div class="mentor-card-credentials border-t border-border/50">
                             <div class="flex flex-wrap gap-2">
                                <div class="text-[10px] font-bold text-muted-foreground bg-muted/50 border border-border/50 px-2.5 py-1.5 rounded-md flex items-center gap-1.5 group-hover:bg-indigo-500/10 group-hover:text-brand group-hover:border-indigo-500/20 transition-colors">
          <svg class="lucide w-3 h-3 text-amber-400 group-hover:rotate-12 transition-transform duration-500" viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
@@ -4436,17 +4459,17 @@
 
                          <div class="mentor-card-header">
                            <div class="mentor-portrait-wrap relative shrink-0" data-mentor-portrait="piri">
-                             <img src="mentors/Dr.piri.jpg" alt="Portrait of Dr. Hossein Piri" loading="lazy" decoding="async" class="mentor-portrait">
+                             <img src="mentors/piri-card.webp" srcset="mentors/piri-card.webp 256w" sizes="(min-width: 1280px) 387px, (min-width: 768px) 30vw, calc(100vw - 94px)" width="256" height="320" alt="Portrait of Dr. Hossein Piri" loading="lazy" decoding="async" class="mentor-portrait">
                            </div>
                            <div>
                              <h3 class="text-lg md:text-xl font-black font-display tracking-tight">Dr. Hossein Piri</h3>
                              <p class="text-[10px] md:text-xs font-bold uppercase tracking-widest text-indigo-500 mt-1 font-display">Quantitative Sciences, Math &amp; AI Mentor</p>
                            </div>
                          </div>
-                         <p class="text-muted-foreground text-sm leading-relaxed flex-grow">An award-winning UBC instructor and quantitative researcher, Dr. Piri trains students to break down challenging math, statistics, and analytical problems from first principles.</p>
+                         <p class="text-muted-foreground text-sm leading-relaxed">An award-winning UBC instructor and quantitative researcher, Dr. Piri trains students to break down challenging math, statistics, and analytical problems from first principles.</p>
                          
                          <!-- Floating Accolade Badges -->
-                         <div class="mentor-card-credentials mt-6 md:mt-8 pt-5 md:pt-6 border-t border-border/50">
+                         <div class="mentor-card-credentials border-t border-border/50">
                             <div class="flex flex-wrap gap-2">
                                <div class="text-[10px] font-bold text-muted-foreground bg-muted/50 border border-border/50 px-2.5 py-1.5 rounded-md flex items-center gap-1.5 group-hover:bg-indigo-500/10 group-hover:text-brand group-hover:border-indigo-500/20 transition-colors">
          <svg class="lucide w-3 h-3 text-amber-400 group-hover:rotate-12 transition-transform duration-500" viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
@@ -4470,17 +4493,17 @@
 
                          <div class="mentor-card-header">
                            <div class="mentor-portrait-wrap relative shrink-0" data-mentor-portrait="sherri">
-                             <img src="mentors/sherri.png" alt="Portrait of Dr. Sherri Sadr" loading="lazy" decoding="async" class="mentor-portrait">
+                             <img src="mentors/sherri-card.webp" srcset="mentors/sherri-card-400.webp 400w, mentors/sherri-card.webp 800w" sizes="(min-width: 1280px) 387px, (min-width: 768px) 30vw, calc(100vw - 94px)" width="800" height="1000" alt="Portrait of Dr. Sherri Sadr" loading="lazy" decoding="async" class="mentor-portrait">
                            </div>
                            <div>
                              <h3 class="text-lg md:text-xl font-black font-display tracking-tight">Dr. Sherri Sadr</h3>
                              <p class="text-[10px] md:text-xs font-bold uppercase tracking-widest text-indigo-500 mt-1 font-display">Doctor of Dental Medicine, UBC</p>
                            </div>
                          </div>
-                         <p class="text-muted-foreground text-sm leading-relaxed flex-grow">Combining rigorous clinical science training with years of UBC research mentorship, Dr. Sadr coaches students to master chemistry, biology, and high-stakes exam strategy.</p>
+                         <p class="text-muted-foreground text-sm leading-relaxed">Combining rigorous clinical science training with years of UBC research mentorship, Dr. Sadr coaches students to master chemistry, biology, and high-stakes exam strategy.</p>
                          
                          <!-- Floating Accolade Badges -->
-                         <div class="mentor-card-credentials mt-6 md:mt-8 pt-5 md:pt-6 border-t border-border/50">
+                         <div class="mentor-card-credentials border-t border-border/50">
                             <div class="flex flex-wrap gap-2">
                                <div class="text-[10px] font-bold text-muted-foreground bg-muted/50 border border-border/50 px-2.5 py-1.5 rounded-md flex items-center gap-1.5 group-hover:bg-indigo-500/10 group-hover:text-brand group-hover:border-indigo-500/20 transition-colors">
          <svg class="lucide w-3 h-3 text-amber-400 group-hover:rotate-12 transition-transform duration-500" viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>

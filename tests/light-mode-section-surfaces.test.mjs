@@ -547,7 +547,8 @@ const expectedMentors = [
   {
     name: "Zoey",
     role: "AP Biology & Science Specialist",
-    cardImage: "mentors/zoey.png",
+    cardImage: "mentors/zoey-card.webp",
+    cardSrcset: "mentors/zoey-card-400.webp 400w, mentors/zoey-card.webp 800w",
     profileImage: "mentors/zoey.png",
     cardObjectPosition: "center center",
     profileObjectPosition: "center 10%",
@@ -562,7 +563,8 @@ const expectedMentors = [
   {
     name: "Dr. Hossein Piri",
     role: "Quantitative Sciences, Math & AI Mentor",
-    cardImage: "mentors/Dr.piri.jpg",
+    cardImage: "mentors/piri-card.webp",
+    cardSrcset: "mentors/piri-card.webp 256w",
     profileImage: "mentors/Dr.piri.jpg",
     cardObjectPosition: "center center",
     profileObjectPosition: "center 10%",
@@ -577,7 +579,8 @@ const expectedMentors = [
   {
     name: "Dr. Sherri Sadr",
     role: "Doctor of Dental Medicine, UBC",
-    cardImage: "mentors/sherri.png",
+    cardImage: "mentors/sherri-card.webp",
+    cardSrcset: "mentors/sherri-card-400.webp 400w, mentors/sherri-card.webp 800w",
     profileImage: "mentors/sherri.png",
     cardObjectPosition: "center center",
     profileObjectPosition: "center 10%",
@@ -1299,7 +1302,8 @@ test("retains dark-mode backgrounds and accessible canonical mentor profiles", (
   assert.doesNotMatch(mentorsSection, /Elena|elena zhou/i);
   assert.doesNotMatch(JSON.stringify(extractMentorData()), /Elena|elena zhou/i);
   assert.equal(expectedMentors[0].name, "Zoey");
-  assert.equal(expectedMentors[0].cardImage, "mentors/zoey.png");
+  assert.equal(expectedMentors[0].cardImage, "mentors/zoey-card.webp");
+  assert.equal(expectedMentors[0].profileImage, "mentors/zoey.png");
   assert.equal(expectedMentors[0].credentials.length, 4);
   for (const [index, mentor] of expectedMentors.entries()) {
     const cardStart = mentorsSection.indexOf(`data-mentor-index="${index}"`);
@@ -1381,9 +1385,9 @@ test("uses clean native four-by-three mentor portraits without filler layers", (
   const mentorsEnd = html.indexOf("Results & Quotes Ticker", mentorsStart);
   const mentors = html.slice(mentorsStart, mentorsEnd);
   const expectedPortraits = {
-    zoey: { source: "mentors/zoey.png", alt: "Portrait of Zoey" },
-    piri: { source: "mentors/Dr.piri.jpg", alt: "Portrait of Dr. Hossein Piri" },
-    sherri: { source: "mentors/sherri.png", alt: "Portrait of Dr. Sherri Sadr" },
+    zoey: { source: "mentors/zoey-card.webp", alt: "Portrait of Zoey" },
+    piri: { source: "mentors/piri-card.webp", alt: "Portrait of Dr. Hossein Piri" },
+    sherri: { source: "mentors/sherri-card.webp", alt: "Portrait of Dr. Sherri Sadr" },
   };
 
   for (const [mentor, { source, alt }] of Object.entries(expectedPortraits)) {
@@ -1392,11 +1396,11 @@ test("uses clean native four-by-three mentor portraits without filler layers", (
     const frame = mentors.slice(frameStart, frameEnd);
 
     assert.notEqual(frameStart, -1, `${mentor} portrait frame is missing its identity hook`);
-    assert.match(frame, new RegExp(`<img src="${source}" alt="${alt}" loading="lazy" decoding="async" class="mentor-portrait">`));
+    assert.match(frame, new RegExp(`<img src="${source}" srcset="[^"]+" sizes="[^"]+" width="\\d+" height="\\d+" alt="${alt}" loading="lazy" decoding="async" class="mentor-portrait">`));
     assert.doesNotMatch(frame, /mentor-portrait-backdrop|mentor-portrait-foreground|aria-hidden="true"/);
   }
 
-  assert.match(html, /\.mentor-portrait-wrap\s*\{[^}]*aspect-ratio:\s*4\s*\/\s*3/s);
+  assert.match(html, /\.mentor-portrait-wrap\s*\{[^}]*aspect-ratio:\s*4\s*\/\s*5/s);
   assert.match(html, /\.mentor-portrait\s*\{[^}]*object-fit:\s*cover/s);
   assert.doesNotMatch(html, /\.mentor-portrait-backdrop\s*\{|\.mentor-portrait-foreground\s*\{/);
 });
@@ -1617,7 +1621,7 @@ test("uses independent mentor images for cards and profiles", () => {
   assert.doesNotMatch(mentorModalLogicSource, /modalImage\.style\.objectPosition\s*=/);
   assert.doesNotMatch(mentorModalLogicSource, /mentor\.avatar/);
 
-  assert.match(html, /\.mentor-portrait-wrap\s*\{[\s\S]*?aspect-ratio:\s*4\s*\/\s*3/);
+  assert.match(html, /\.mentor-portrait-wrap\s*\{[\s\S]*?aspect-ratio:\s*4\s*\/\s*5/);
   assert.match(html, /\.mentor-profile-portrait-frame\s*\{[\s\S]*?aspect-ratio:\s*4\s*\/\s*5/);
   assert.match(html, /@media \(max-width:\s*767px\)[\s\S]*?\.mentor-profile-portrait-frame\s*\{[\s\S]*?aspect-ratio:\s*3\s*\/\s*2/);
   assert.match(html, /\.mentor-profile-portrait-frame img\s*\{[\s\S]*?object-position:\s*var\(--mentor-profile-object-position,\s*center 10%\)/);
@@ -3729,9 +3733,12 @@ test("renders live About Us page at about.html with founder story, three pillars
   for (const format of ["1-on-1 Mentorship", "Live Group Cohorts", "On-Demand Courses", "Live Webinars"]) {
     assert.match(aboutMain, new RegExp(">" + format + "</h3>"));
   }
-  assert.match(aboutMain, /src="\.\/mentors\/zoey\.png"/);
-  assert.match(aboutMain, /src="\.\/mentors\/Dr\.piri\.jpg"/);
-  assert.match(aboutMain, /src="\.\/mentors\/sherri\.png"/);
+  // Mentor cards use the 4:5 card crops (shared with the homepage), never the multi-MB originals
+  assert.match(aboutMain, /src="\.\/mentors\/zoey-card\.webp"[^>]*srcset="[^"]*zoey-card-400\.webp 400w/);
+  assert.match(aboutMain, /aspect-\[4\/5\][^"]*object-center/);
+  assert.doesNotMatch(aboutMain, /src="\.\/mentors\/(?:zoey|sherri)\.png"/);
+  assert.match(aboutMain, /src="\.\/mentors\/piri-card\.webp"/);
+  assert.match(aboutMain, /src="\.\/mentors\/sherri-card\.webp"/);
   assert.match(aboutMain, /Killam Teaching Award, UBC/);
   assert.match(aboutMain, /Fewer than 3% of applicants join our team/);
 

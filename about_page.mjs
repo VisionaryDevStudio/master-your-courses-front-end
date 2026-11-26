@@ -152,7 +152,9 @@ export const ABOUT_FACULTY_LEADERS = [
   {
     name: "Zoey",
     role: "AP Biology & Science Specialist",
-    portrait: "./mentors/zoey.png",
+    portrait: "./mentors/zoey-card.webp",
+    portraitSrcset: "./mentors/zoey-card-400.webp 400w, ./mentors/zoey-card.webp 800w",
+    portraitSize: [800, 1000],
     alt: "Portrait of Zoey, AP Biology and science specialist",
     credentials: ["2025–26 National Virtual Teacher of the Year", "Master’s, Johns Hopkins University (4.0 GPA)"],
     bio: "Builds clear, step-by-step biology lessons and experimental FRQ strategies that help students replace memorization with lasting confidence."
@@ -160,7 +162,9 @@ export const ABOUT_FACULTY_LEADERS = [
   {
     name: "Dr. Hossein Piri",
     role: "Quantitative Sciences, Math & AI Mentor",
-    portrait: "./mentors/Dr.piri.jpg",
+    portrait: "./mentors/piri-card.webp",
+    portraitSrcset: "./mentors/piri-card.webp 256w",
+    portraitSize: [256, 320],
     alt: "Portrait of Dr. Hossein Piri, quantitative sciences, math and AI mentor",
     credentials: ["Killam Teaching Award, UBC", "Dean’s Research Scholar & 40 Under 40 (2026)"],
     bio: "An award-winning UBC instructor and quantitative researcher who designs problem sets and coaches students to work through tough math and statistics from first principles."
@@ -168,7 +172,9 @@ export const ABOUT_FACULTY_LEADERS = [
   {
     name: "Dr. Sherri Sadr",
     role: "Pre-Health Science Mentor",
-    portrait: "./mentors/sherri.png",
+    portrait: "./mentors/sherri-card.webp",
+    portraitSrcset: "./mentors/sherri-card-400.webp 400w, ./mentors/sherri-card.webp 800w",
+    portraitSize: [800, 1000],
     alt: "Portrait of Dr. Sherri Sadr, pre-health science mentor",
     credentials: ["Doctor of Dental Medicine (DMD), UBC", "Research Experience (REX) Mentor, UBC"],
     bio: "Draws on clinical training and years of UBC undergraduate research mentorship to guide students in chemistry, biology, and high-stakes exam prep."
@@ -626,7 +632,7 @@ export function renderAboutPage() {
                 <span class="flex -space-x-2.5 shrink-0" aria-hidden="true">
                   ${ABOUT_FACULTY_LEADERS.map(
                     leader =>
-                      `<img src="${escapeHtml(leader.portrait)}" alt="" width="36" height="36" class="w-9 h-9 rounded-full object-cover object-top ring-2 ring-white dark:ring-navy-900 bg-slate-200" />`
+                      `<img src="${escapeHtml(leader.portrait.replace("-card.webp", leader.portraitSrcset.includes("-card-400") ? "-card-400.webp" : "-card.webp"))}" alt="" width="36" height="36" class="w-9 h-9 rounded-full object-cover object-[50%_28%] ring-2 ring-white dark:ring-navy-900 bg-slate-200" />`
                   ).join("")}
                 </span>
                 <span class="min-w-0">
@@ -971,16 +977,17 @@ export function renderAboutPage() {
           </div>
         </div>
 
-        <div data-about-rail="mentors" role="region" aria-label="Our lead mentors" tabindex="0" class="about-rail flex gap-4 overflow-x-auto snap-x snap-mandatory -mx-6 px-6 scroll-px-6 pb-3 md:grid md:grid-cols-3 md:gap-5 md:overflow-visible md:mx-0 md:px-0 md:pb-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500">
+        <div data-about-rail="mentors" role="region" aria-label="Our lead mentors" tabindex="0" class="about-rail flex gap-4 overflow-x-auto snap-x snap-mandatory -mx-6 px-6 scroll-px-6 pb-3 md:grid md:grid-cols-3 md:gap-x-5 md:gap-y-0 md:overflow-visible md:mx-0 md:px-0 md:pb-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500">
           ${ABOUT_FACULTY_LEADERS.map(
             (leader, idx) => `
-          <article data-about-reveal style="--reveal-delay: ${idx * 70}ms;" class="about-lift about-zoom shrink-0 w-[82%] sm:w-[58%] md:w-auto snap-start rounded-[2rem] border border-slate-200/90 dark:border-white/10 bg-white dark:bg-navy-900 overflow-hidden shadow-sm flex flex-col">
-            <div class="overflow-hidden"><img src="${escapeHtml(leader.portrait)}" alt="${escapeHtml(leader.alt)}" width="640" height="480" loading="lazy" class="w-full aspect-[4/3] object-cover object-top bg-slate-100 dark:bg-zinc-800 block" /></div>
-            <div class="p-6 sm:p-7 flex-1 flex flex-col">
-              <p class="text-[11px] font-extrabold uppercase tracking-wider text-brand font-display">${escapeHtml(leader.role)}</p>
-              <h3 class="mt-1.5 text-xl sm:text-[1.35rem] font-black font-display text-slate-950 dark:text-white">${escapeHtml(leader.name)}</h3>
-              <p class="mt-2 mb-5 text-sm text-slate-600 dark:text-zinc-300 leading-relaxed">${escapeHtml(leader.bio)}</p>
-              <ul role="list" class="mt-auto pt-4 border-t border-slate-200/80 dark:border-white/10 space-y-1.5">
+          <article data-about-reveal style="--reveal-delay: ${idx * 70}ms;" class="about-lift about-zoom shrink-0 w-[82%] sm:w-[58%] md:w-auto snap-start rounded-[2rem] border border-slate-200/90 dark:border-white/10 bg-white dark:bg-navy-900 overflow-hidden shadow-sm flex flex-col md:grid md:grid-rows-subgrid md:row-span-4 md:gap-0">
+            <div class="overflow-hidden"><img src="${escapeHtml(leader.portrait)}" srcset="${escapeHtml(leader.portraitSrcset)}" sizes="(min-width: 1280px) 397px, (min-width: 768px) 31vw, (min-width: 640px) 58vw, 82vw" alt="${escapeHtml(leader.alt)}" width="${leader.portraitSize[0]}" height="${leader.portraitSize[1]}" loading="lazy" class="w-full aspect-[4/5] object-cover object-center bg-slate-100 dark:bg-zinc-800 block" /></div>
+            <div class="px-6 sm:px-7 pt-6">
+              <h3 class="text-xl sm:text-[1.35rem] font-black font-display text-slate-950 dark:text-white">${escapeHtml(leader.name)}</h3>
+              <p class="mt-1 text-[11px] font-extrabold uppercase tracking-wider text-brand font-display">${escapeHtml(leader.role)}</p>
+            </div>
+            <p class="px-6 sm:px-7 pt-3 text-sm text-slate-600 dark:text-zinc-300 leading-relaxed">${escapeHtml(leader.bio)}</p>
+            <ul role="list" class="mx-6 sm:mx-7 mt-5 mb-6 sm:mb-7 pt-4 border-t border-slate-200/80 dark:border-white/10 space-y-1.5 md:self-start">
                 ${leader.credentials
                   .map(
                     cred => `
@@ -991,7 +998,6 @@ export function renderAboutPage() {
                   )
                   .join("")}
               </ul>
-            </div>
           </article>`
           ).join("")}
         </div>
