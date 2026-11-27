@@ -549,7 +549,7 @@ export function renderCareersPage() {
         <div class="mt-12 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
           <article class="rounded-3xl border border-slate-200/90 dark:border-white/10 bg-white/95 dark:bg-navy-900 p-6 shadow-sm">
             <span class="w-10 h-10 rounded-xl bg-indigo-500/10 dark:bg-indigo-400/15 text-indigo-600 dark:text-indigo-300 inline-flex items-center justify-center mb-3.5">
-              <svg aria-hidden="true" class="lucide w-5 h-5" viewBox="0 0 24 24"><path d="m12 3-1.912 5.813a2 2 0 0 1-1.275 1.275L3 12l5.813 1.912a2 2 0 0 1 1.275 1.275L12 21l1.912-5.813a2 2 0 0 1 1.275-1.275L21 12l-5.813-1.912a2 2 0 0 1-1.275-1.275L12 3Z"/></svg>
+              <svg aria-hidden="true" class="lucide w-5 h-5" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5"/></svg>
             </span>
             <h2 class="text-base leading-snug font-black font-display text-slate-950 dark:text-white">One Subject Specialty</h2>
             <p class="mt-1.5 text-sm text-slate-600 dark:text-zinc-400 leading-relaxed">
@@ -558,7 +558,7 @@ export function renderCareersPage() {
           </article>
 
           <article class="rounded-3xl border border-slate-200/90 dark:border-white/10 bg-white/95 dark:bg-navy-900 p-6 shadow-sm">
-            <span class="w-10 h-10 rounded-xl bg-emerald-500/10 dark:bg-emerald-400/15 text-emerald-600 dark:text-emerald-300 inline-flex items-center justify-center mb-3.5">
+            <span class="w-10 h-10 rounded-xl bg-indigo-500/10 dark:bg-indigo-400/15 text-indigo-600 dark:text-indigo-300 inline-flex items-center justify-center mb-3.5">
               <svg aria-hidden="true" class="lucide w-5 h-5" viewBox="0 0 24 24"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/></svg>
             </span>
             <h2 class="text-base leading-snug font-black font-display text-slate-950 dark:text-white">Course Materials Ready to Use</h2>
@@ -568,7 +568,7 @@ export function renderCareersPage() {
           </article>
 
           <article class="rounded-3xl border border-slate-200/90 dark:border-white/10 bg-white/95 dark:bg-navy-900 p-6 shadow-sm">
-            <span class="w-10 h-10 rounded-xl bg-violet-500/10 dark:bg-violet-400/15 text-violet-600 dark:text-violet-300 inline-flex items-center justify-center mb-3.5">
+            <span class="w-10 h-10 rounded-xl bg-indigo-500/10 dark:bg-indigo-400/15 text-indigo-600 dark:text-indigo-300 inline-flex items-center justify-center mb-3.5">
               <svg aria-hidden="true" class="lucide w-5 h-5" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
             </span>
             <h2 class="text-base leading-snug font-black font-display text-slate-950 dark:text-white">Set Weekly Hours</h2>
@@ -578,7 +578,7 @@ export function renderCareersPage() {
           </article>
 
           <article class="rounded-3xl border border-slate-200/90 dark:border-white/10 bg-white/95 dark:bg-navy-900 p-6 shadow-sm">
-            <span class="w-10 h-10 rounded-xl bg-amber-500/10 dark:bg-amber-400/15 text-amber-600 dark:text-amber-300 inline-flex items-center justify-center mb-3.5">
+            <span class="w-10 h-10 rounded-xl bg-indigo-500/10 dark:bg-indigo-400/15 text-indigo-600 dark:text-indigo-300 inline-flex items-center justify-center mb-3.5">
               <svg aria-hidden="true" class="lucide w-5 h-5" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
             </span>
             <h2 class="text-base leading-snug font-black font-display text-slate-950 dark:text-white">1-on-1, Cohorts &amp; Courseware</h2>
@@ -919,8 +919,8 @@ export function renderCareersPage() {
                     data-error="mentor-name-error"
                     class="mentor-app-control w-full rounded-xl border border-slate-300 dark:border-slate-400/25 bg-slate-50/70 dark:bg-navy-950 px-4 py-3 text-slate-900 dark:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500"
                   />
-                  <p id="mentor-name-error" class="error-msg items-center gap-1.5 text-xs font-semibold text-danger mt-0.5">
-                    <span role="img" aria-label="Error">&#9888;</span>
+                  <p id="mentor-name-error" class="error-msg items-start gap-1.5 text-xs font-semibold text-danger mt-0.5">
+                    <svg aria-hidden="true" class="w-3.5 h-3.5 shrink-0 mt-px" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 8v4"/><path d="M12 16h.01"/></svg><span class="sr-only">Error:</span>
                     <span>Please enter your full name.</span>
                   </p>
                 </div>
@@ -945,8 +945,8 @@ export function renderCareersPage() {
                     data-error="mentor-email-error"
                     class="mentor-app-control w-full rounded-xl border border-slate-300 dark:border-slate-400/25 bg-slate-50/70 dark:bg-navy-950 px-4 py-3 text-slate-900 dark:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500"
                   />
-                  <p id="mentor-email-error" class="error-msg items-center gap-1.5 text-xs font-semibold text-danger mt-0.5">
-                    <span role="img" aria-label="Error">&#9888;</span>
+                  <p id="mentor-email-error" class="error-msg items-start gap-1.5 text-xs font-semibold text-danger mt-0.5">
+                    <svg aria-hidden="true" class="w-3.5 h-3.5 shrink-0 mt-px" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 8v4"/><path d="M12 16h.01"/></svg><span class="sr-only">Error:</span>
                     <span>Enter a valid email address in the format name@example.com.</span>
                   </p>
                 </div>
@@ -970,8 +970,8 @@ export function renderCareersPage() {
                     data-error="mentor-phone-error"
                     class="mentor-app-control w-full rounded-xl border border-slate-300 dark:border-slate-400/25 bg-slate-50/70 dark:bg-navy-950 px-4 py-3 text-slate-900 dark:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500"
                   />
-                  <p id="mentor-phone-error" class="error-msg items-center gap-1.5 text-xs font-semibold text-danger mt-0.5">
-                    <span role="img" aria-label="Error">&#9888;</span>
+                  <p id="mentor-phone-error" class="error-msg items-start gap-1.5 text-xs font-semibold text-danger mt-0.5">
+                    <svg aria-hidden="true" class="w-3.5 h-3.5 shrink-0 mt-px" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 8v4"/><path d="M12 16h.01"/></svg><span class="sr-only">Error:</span>
                     <span>Please enter a reachable phone or WhatsApp number.</span>
                   </p>
                 </div>
@@ -992,8 +992,8 @@ export function renderCareersPage() {
                     <option value="Canada">Canada</option>
                     <option value="United States">United States</option>
                   </select>
-                  <p id="mentor-country-error" class="error-msg items-center gap-1.5 text-xs font-semibold text-danger mt-0.5">
-                    <span role="img" aria-label="Error">&#9888;</span>
+                  <p id="mentor-country-error" class="error-msg items-start gap-1.5 text-xs font-semibold text-danger mt-0.5">
+                    <svg aria-hidden="true" class="w-3.5 h-3.5 shrink-0 mt-px" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 8v4"/><path d="M12 16h.01"/></svg><span class="sr-only">Error:</span>
                     <span>Please select the country where you currently live.</span>
                   </p>
                 </div>
@@ -1015,8 +1015,8 @@ export function renderCareersPage() {
                     data-error="mentor-location-error"
                     class="mentor-app-control w-full rounded-xl border border-slate-300 dark:border-slate-400/25 bg-slate-50/70 dark:bg-navy-950 px-4 py-3 text-slate-900 dark:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500"
                   />
-                  <p id="mentor-location-error" class="error-msg items-center gap-1.5 text-xs font-semibold text-danger mt-0.5">
-                    <span role="img" aria-label="Error">&#9888;</span>
+                  <p id="mentor-location-error" class="error-msg items-start gap-1.5 text-xs font-semibold text-danger mt-0.5">
+                    <svg aria-hidden="true" class="w-3.5 h-3.5 shrink-0 mt-px" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 8v4"/><path d="M12 16h.01"/></svg><span class="sr-only">Error:</span>
                     <span>Please enter your city and state or province.</span>
                   </p>
                 </div>
@@ -1042,8 +1042,8 @@ export function renderCareersPage() {
                     <option value="Alaska Time (AKT)">Alaska (AKT)</option>
                     <option value="Hawaii Time (HT)">Hawaii (HT)</option>
                   </select>
-                  <p id="mentor-timezone-error" class="error-msg items-center gap-1.5 text-xs font-semibold text-danger mt-0.5">
-                    <span role="img" aria-label="Error">&#9888;</span>
+                  <p id="mentor-timezone-error" class="error-msg items-start gap-1.5 text-xs font-semibold text-danger mt-0.5">
+                    <svg aria-hidden="true" class="w-3.5 h-3.5 shrink-0 mt-px" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 8v4"/><path d="M12 16h.01"/></svg><span class="sr-only">Error:</span>
                     <span>Please select your primary time zone.</span>
                   </p>
                 </div>
@@ -1064,8 +1064,8 @@ export function renderCareersPage() {
                     <option value="Authorized in the United States">Authorized to contract / work in the United States</option>
                     <option value="Authorized in Both Canada & U.S.">Authorized in both Canada &amp; the United States</option>
                   </select>
-                  <p id="mentor-work-auth-error" class="error-msg items-center gap-1.5 text-xs font-semibold text-danger mt-0.5">
-                    <span role="img" aria-label="Error">&#9888;</span>
+                  <p id="mentor-work-auth-error" class="error-msg items-start gap-1.5 text-xs font-semibold text-danger mt-0.5">
+                    <svg aria-hidden="true" class="w-3.5 h-3.5 shrink-0 mt-px" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 8v4"/><path d="M12 16h.01"/></svg><span class="sr-only">Error:</span>
                     <span>Please select your contractor or work eligibility.</span>
                   </p>
                 </div>
@@ -1104,8 +1104,8 @@ export function renderCareersPage() {
                     </label>
                   </div>`).join("")}
                 </div>
-                <p id="mentor-specialty-error" class="group-error-msg items-center gap-1.5 text-xs font-semibold text-danger pt-1">
-                  <span role="img" aria-label="Error">&#9888;</span>
+                <p id="mentor-specialty-error" class="group-error-msg items-start gap-1.5 text-xs font-semibold text-danger pt-1">
+                  <svg aria-hidden="true" class="w-3.5 h-3.5 shrink-0 mt-px" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 8v4"/><path d="M12 16h.01"/></svg><span class="sr-only">Error:</span>
                   <span>Please choose your primary subject area.</span>
                 </p>
               </fieldset>
@@ -1128,8 +1128,8 @@ export function renderCareersPage() {
                   data-error="mentor-exact-subjects-error"
                   class="mentor-app-control w-full rounded-xl border border-slate-300 dark:border-slate-400/25 bg-slate-50/70 dark:bg-navy-950 px-4 py-3 text-slate-900 dark:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500"
                 />
-                <p id="mentor-exact-subjects-error" class="error-msg items-center gap-1.5 text-xs font-semibold text-danger mt-0.5">
-                  <span role="img" aria-label="Error">&#9888;</span>
+                <p id="mentor-exact-subjects-error" class="error-msg items-start gap-1.5 text-xs font-semibold text-danger mt-0.5">
+                  <svg aria-hidden="true" class="w-3.5 h-3.5 shrink-0 mt-px" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 8v4"/><path d="M12 16h.01"/></svg><span class="sr-only">Error:</span>
                   <span>Please list the specific courses or exams you are applying to teach.</span>
                 </p>
               </div>
@@ -1282,8 +1282,8 @@ export function renderCareersPage() {
                     <option value="Bachelor’s Degree (BSc, BA, BEd, BEng)">Bachelor’s Degree (BSc, BA, BEd, BEng)</option>
                     <option value="Current Undergraduate (Honors / Olympiad Medalist)">Current Undergraduate (Top-Percentile / Medalist)</option>
                   </select>
-                  <p id="mentor-degree-error" class="error-msg items-center gap-1.5 text-xs font-semibold text-danger mt-0.5">
-                    <span role="img" aria-label="Error">&#9888;</span>
+                  <p id="mentor-degree-error" class="error-msg items-start gap-1.5 text-xs font-semibold text-danger mt-0.5">
+                    <svg aria-hidden="true" class="w-3.5 h-3.5 shrink-0 mt-px" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 8v4"/><path d="M12 16h.01"/></svg><span class="sr-only">Error:</span>
                     <span>Please select your highest academic degree.</span>
                   </p>
                 </div>
@@ -1303,8 +1303,8 @@ export function renderCareersPage() {
                     data-error="mentor-university-error"
                     class="mentor-app-control w-full rounded-xl border border-slate-300 dark:border-slate-400/25 bg-slate-50/70 dark:bg-navy-950 px-4 py-3 text-slate-900 dark:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500"
                   />
-                  <p id="mentor-university-error" class="error-msg items-center gap-1.5 text-xs font-semibold text-danger mt-0.5">
-                    <span role="img" aria-label="Error">&#9888;</span>
+                  <p id="mentor-university-error" class="error-msg items-start gap-1.5 text-xs font-semibold text-danger mt-0.5">
+                    <svg aria-hidden="true" class="w-3.5 h-3.5 shrink-0 mt-px" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 8v4"/><path d="M12 16h.01"/></svg><span class="sr-only">Error:</span>
                     <span>Please enter your university and field of study.</span>
                   </p>
                 </div>
@@ -1327,8 +1327,8 @@ export function renderCareersPage() {
                     <option value="6–10 years">6–10 years</option>
                     <option value="10+ years">10+ years</option>
                   </select>
-                  <p id="mentor-experience-years-error" class="error-msg items-center gap-1.5 text-xs font-semibold text-danger mt-0.5">
-                    <span role="img" aria-label="Error">&#9888;</span>
+                  <p id="mentor-experience-years-error" class="error-msg items-start gap-1.5 text-xs font-semibold text-danger mt-0.5">
+                    <svg aria-hidden="true" class="w-3.5 h-3.5 shrink-0 mt-px" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 8v4"/><path d="M12 16h.01"/></svg><span class="sr-only">Error:</span>
                     <span>Please select your years of teaching or tutoring experience.</span>
                   </p>
                 </div>
@@ -1350,8 +1350,8 @@ export function renderCareersPage() {
                     data-error="mentor-profile-url-error"
                     class="mentor-app-control w-full rounded-xl border border-slate-300 dark:border-slate-400/25 bg-slate-50/70 dark:bg-navy-950 px-4 py-3 text-slate-900 dark:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500"
                   />
-                  <p id="mentor-profile-url-error" class="error-msg items-center gap-1.5 text-xs font-semibold text-danger mt-0.5">
-                    <span role="img" aria-label="Error">&#9888;</span>
+                  <p id="mentor-profile-url-error" class="error-msg items-start gap-1.5 text-xs font-semibold text-danger mt-0.5">
+                    <svg aria-hidden="true" class="w-3.5 h-3.5 shrink-0 mt-px" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 8v4"/><path d="M12 16h.01"/></svg><span class="sr-only">Error:</span>
                     <span>Please include https:// at the start of your profile or CV link.</span>
                   </p>
                 </div>
@@ -1375,8 +1375,8 @@ export function renderCareersPage() {
                   data-error="mentor-track-record-error"
                   class="mentor-app-control resize-y w-full rounded-xl border border-slate-300 dark:border-slate-400/25 bg-slate-50/70 dark:bg-navy-950 px-4 py-3 text-slate-900 dark:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500"
                 ></textarea>
-                <p id="mentor-track-record-error" class="error-msg items-center gap-1.5 text-xs font-semibold text-danger mt-0.5">
-                  <span role="img" aria-label="Error">&#9888;</span>
+                <p id="mentor-track-record-error" class="error-msg items-start gap-1.5 text-xs font-semibold text-danger mt-0.5">
+                  <svg aria-hidden="true" class="w-3.5 h-3.5 shrink-0 mt-px" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 8v4"/><path d="M12 16h.01"/></svg><span class="sr-only">Error:</span>
                   <span>Please write at least a couple of sentences (25+ characters) about your teaching experience.</span>
                 </p>
               </div>
@@ -1423,8 +1423,8 @@ export function renderCareersPage() {
                     data-error="mentor-youtube-error"
                     class="mentor-app-control w-full rounded-xl border border-slate-300 dark:border-white/15 bg-white dark:bg-navy-950 px-4 py-3 text-slate-900 dark:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500"
                   />
-                  <p id="mentor-youtube-error" class="error-msg items-center gap-1.5 text-xs font-semibold text-danger mt-0.5">
-                    <span role="img" aria-label="Error">&#9888;</span>
+                  <p id="mentor-youtube-error" class="error-msg items-start gap-1.5 text-xs font-semibold text-danger mt-0.5">
+                    <svg aria-hidden="true" class="w-3.5 h-3.5 shrink-0 mt-px" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 8v4"/><path d="M12 16h.01"/></svg><span class="sr-only">Error:</span>
                     <span>Please enter a valid YouTube video URL (youtube.com/watch?v=... or youtu.be/...) set to Unlisted or Public.</span>
                   </p>
                 </div>
@@ -1480,8 +1480,8 @@ export function renderCareersPage() {
                     data-error="mentor-video-topic-error"
                     class="mentor-app-control w-full rounded-xl border border-slate-300 dark:border-white/15 bg-white dark:bg-navy-950 px-4 py-3 text-slate-900 dark:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500"
                   />
-                  <p id="mentor-video-topic-error" class="error-msg items-center gap-1.5 text-xs font-semibold text-danger mt-0.5">
-                    <span role="img" aria-label="Error">&#9888;</span>
+                  <p id="mentor-video-topic-error" class="error-msg items-start gap-1.5 text-xs font-semibold text-danger mt-0.5">
+                    <svg aria-hidden="true" class="w-3.5 h-3.5 shrink-0 mt-px" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 8v4"/><path d="M12 16h.01"/></svg><span class="sr-only">Error:</span>
                     <span>Please share the course and topic covered in your YouTube teaching video.</span>
                   </p>
                 </div>
@@ -1513,8 +1513,8 @@ export function renderCareersPage() {
                     <option value="11–20 hours / week">11–20 hours / week</option>
                     <option value="20+ hours / week">20+ hours / week</option>
                   </select>
-                  <p id="mentor-weekly-hours-error" class="error-msg items-center gap-1.5 text-xs font-semibold text-danger mt-0.5">
-                    <span role="img" aria-label="Error">&#9888;</span>
+                  <p id="mentor-weekly-hours-error" class="error-msg items-start gap-1.5 text-xs font-semibold text-danger mt-0.5">
+                    <svg aria-hidden="true" class="w-3.5 h-3.5 shrink-0 mt-px" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 8v4"/><path d="M12 16h.01"/></svg><span class="sr-only">Error:</span>
                     <span>Please select how many hours per week you hope to teach.</span>
                   </p>
                 </div>
@@ -1535,8 +1535,8 @@ export function renderCareersPage() {
                     <option value="Willing to set up a pen tablet prior to onboarding">Not yet, but I can set up a pen tablet before starting</option>
                     <option value="Humanities / Writing specialist (live document annotation)">Humanities / Writing specialist (live document annotation)</option>
                   </select>
-                  <p id="mentor-stylus-setup-error" class="error-msg items-center gap-1.5 text-xs font-semibold text-danger mt-0.5">
-                    <span role="img" aria-label="Error">&#9888;</span>
+                  <p id="mentor-stylus-setup-error" class="error-msg items-start gap-1.5 text-xs font-semibold text-danger mt-0.5">
+                    <svg aria-hidden="true" class="w-3.5 h-3.5 shrink-0 mt-px" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 8v4"/><path d="M12 16h.01"/></svg><span class="sr-only">Error:</span>
                     <span>Please select your online whiteboard or stylus setup.</span>
                   </p>
                 </div>
@@ -1606,8 +1606,8 @@ export function renderCareersPage() {
                     </span>
                   </label>
                 </div>
-                <p id="mentor-bg-consent-error" class="error-msg items-center gap-1.5 text-xs font-semibold text-danger mt-0.5">
-                  <span role="img" aria-label="Error">&#9888;</span>
+                <p id="mentor-bg-consent-error" class="error-msg items-start gap-1.5 text-xs font-semibold text-danger mt-0.5">
+                  <svg aria-hidden="true" class="w-3.5 h-3.5 shrink-0 mt-px" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 8v4"/><path d="M12 16h.01"/></svg><span class="sr-only">Error:</span>
                   <span>Please confirm accuracy and background-check readiness to submit your application.</span>
                 </p>
               </div>

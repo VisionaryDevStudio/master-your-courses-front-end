@@ -676,8 +676,8 @@ export function renderLoginPage() {
             placeholder="you@example.com"
             class="${INPUT_SURFACE_CLASSES}"
           />
-          <div id="signin-email-error" class="error-msg items-center gap-1.5 text-xs font-semibold text-danger mt-0.5">
-            <span role="img" aria-label="Error">&#9888;</span>
+          <div id="signin-email-error" class="error-msg items-start gap-1.5 text-xs font-semibold text-danger mt-0.5">
+            <svg aria-hidden="true" class="w-3.5 h-3.5 shrink-0 mt-px" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 8v4"/><path d="M12 16h.01"/></svg><span class="sr-only">Error:</span>
             <span>Enter a valid email address (for example, you@example.com).</span>
           </div>
         </div>
@@ -719,8 +719,8 @@ export function renderLoginPage() {
               <span data-toggle-password-text>Show</span>
             </button>
           </div>
-          <div id="signin-password-error" class="error-msg items-center gap-1.5 text-xs font-semibold text-danger mt-0.5">
-            <span role="img" aria-label="Error">&#9888;</span>
+          <div id="signin-password-error" class="error-msg items-start gap-1.5 text-xs font-semibold text-danger mt-0.5">
+            <svg aria-hidden="true" class="w-3.5 h-3.5 shrink-0 mt-px" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 8v4"/><path d="M12 16h.01"/></svg><span class="sr-only">Error:</span>
             <span>Please enter your password to sign in.</span>
           </div>
         </div>
@@ -845,8 +845,8 @@ export function renderSignupPage() {
             placeholder="Student full name"
             class="${INPUT_SURFACE_CLASSES}"
           />
-          <div id="signup-name-error" class="error-msg items-center gap-1.5 text-xs font-semibold text-danger mt-0.5">
-            <span role="img" aria-label="Error">&#9888;</span>
+          <div id="signup-name-error" class="error-msg items-start gap-1.5 text-xs font-semibold text-danger mt-0.5">
+            <svg aria-hidden="true" class="w-3.5 h-3.5 shrink-0 mt-px" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 8v4"/><path d="M12 16h.01"/></svg><span class="sr-only">Error:</span>
             <span>Please enter your full name.</span>
           </div>
         </div>
@@ -869,8 +869,8 @@ export function renderSignupPage() {
             placeholder="you@example.com"
             class="${INPUT_SURFACE_CLASSES}"
           />
-          <div id="signup-email-error" class="error-msg items-center gap-1.5 text-xs font-semibold text-danger mt-0.5">
-            <span role="img" aria-label="Error">&#9888;</span>
+          <div id="signup-email-error" class="error-msg items-start gap-1.5 text-xs font-semibold text-danger mt-0.5">
+            <svg aria-hidden="true" class="w-3.5 h-3.5 shrink-0 mt-px" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 8v4"/><path d="M12 16h.01"/></svg><span class="sr-only">Error:</span>
             <span>Enter a valid email address (for example, you@example.com).</span>
           </div>
         </div>
@@ -908,8 +908,8 @@ export function renderSignupPage() {
               <span data-toggle-password-text>Show</span>
             </button>
           </div>
-          <div id="signup-password-error" class="error-msg items-center gap-1.5 text-xs font-semibold text-danger mt-0.5">
-            <span role="img" aria-label="Error">&#9888;</span>
+          <div id="signup-password-error" class="error-msg items-start gap-1.5 text-xs font-semibold text-danger mt-0.5">
+            <svg aria-hidden="true" class="w-3.5 h-3.5 shrink-0 mt-px" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 8v4"/><path d="M12 16h.01"/></svg><span class="sr-only">Error:</span>
             <span>Include 8+ characters, uppercase &amp; lowercase letters, and a number.</span>
           </div>
         </div>

@@ -2529,7 +2529,6 @@ test("uses the premium methodology card system without saturated utility bars", 
   const section = html.match(/<section[^>]*id="methodology-section"[\s\S]*?<\/section>/)?.[0] ?? "";
   assert.match(section, /class="[^"]*methodology-grid/);
   assert.equal((section.match(/class="[^"]*methodology-card\b/g) ?? []).length, 6);
-  assert.equal((section.match(/methodology-card-accent/g) ?? []).length, 6);
   assert.equal((section.match(/methodology-icon/g) ?? []).length, 6);
   assert.equal((section.match(/methodology-tier/g) ?? []).length, 0);
   assert.doesNotMatch(section, /h-2 w-full bg-(?:blue|indigo|red|emerald|pink|purple)-500/);
@@ -2537,20 +2536,14 @@ test("uses the premium methodology card system without saturated utility bars", 
   assert.doesNotMatch(section, />Clear Progress Tracking Dashboard<\/h3>/);
 });
 
-test("restores six restrained methodology identities without repeated card tiers", () => {
+test("gives methodology cards one calm icon style with no rainbow accents", () => {
   const section = html.match(/<section[^>]*id="methodology-section"[\s\S]*?<\/section>/)?.[0] ?? "";
-  const accents = ["blue", "indigo", "rose", "emerald", "fuchsia", "violet"];
-
+  assert.equal((section.match(/class='methodology-icon'/g) ?? []).length, 6);
+  assert.doesNotMatch(section, /methodology-card-accent|accent-(?:blue|indigo|rose|emerald|fuchsia|violet)|icon-(?:blue|rose|emerald|fuchsia|violet)/);
+  assert.doesNotMatch(html, /\.(?:accent|icon)-(?:blue|rose|emerald|fuchsia|violet)\s*\{/);
+  assert.match(html, /\.methodology-icon\s*\{[^}]*background:[^}]*color:\s*#4f46e5/);
+  assert.match(html, /html\.dark \.methodology-icon\s*\{[^}]*color:\s*#a5b4fc/);
   assert.equal((section.match(/methodology-tier/g) ?? []).length, 0);
-  for (const accent of accents) {
-    assert.equal((section.match(new RegExp(`methodology-card-accent accent-${accent}`, "g")) ?? []).length, 1);
-    assert.equal((section.match(new RegExp(`methodology-icon icon-${accent}`, "g")) ?? []).length, 1);
-    assert.match(html, new RegExp(`\\.accent-${accent}\\s*\\{`));
-    assert.match(html, new RegExp(`\\.icon-${accent}\\s*\\{`));
-    assert.match(html, new RegExp(`html\\.dark \\.icon-${accent}\\s*\\{`));
-  }
-  assert.doesNotMatch(html, /\.methodology-card-accent\s*\{[^}]*background:/);
-  assert.doesNotMatch(section, /h-2 w-full bg-(?:blue|indigo|red|emerald|pink|purple)-500/);
 });
 
 test("keeps premium card spacing after removing repeated tiers", () => {
@@ -2562,8 +2555,6 @@ test("keeps premium card spacing after removing repeated tiers", () => {
 
 test("keeps methodology cards balanced across responsive layouts", () => {
   assert.match(html, /\.methodology-card\s*\{[\s\S]*border-radius:[\s\S]*box-shadow:/);
-  assert.match(html, /\.methodology-card-accent\s*\{[\s\S]*height:\s*(?:3px|0\.25rem)/);
-  assert.match(html, /\.methodology-card-accent\s*\{[^}]*flex:\s*0 0 3px/);
   assert.match(html, /@media \(max-width:\s*767px\)[\s\S]*\.methodology-card-body\s*\{[\s\S]*padding:/);
 });
 
@@ -3738,10 +3729,13 @@ test("renders live About Us page at about.html with big-picture hero, vision sec
   assert.match(aboutMain, /<cite[^>]*>All Our Children Learning<\/cite>/);
   assert.doesNotMatch(aboutMain, /MYC Mastery OS|2-Sigma|98th Percentile|role="tablist"/);
 
-  // Four formats, specialist mentors, selection standard
-  for (const format of ["1-on-1 Mentorship", "Live Group Cohorts", "On-Demand Courses", "Live Webinars"]) {
+  // Three core learning formats + Free Live Webinars callout, specialist mentors, selection standard
+  assert.match(aboutMain, /One Platform, Three Ways to Learn/);
+  for (const format of ["1-on-1 Mentorship", "Live Group Cohorts", "On-Demand Courses"]) {
     assert.match(aboutMain, new RegExp(">" + format + "</h3>"));
   }
+  assert.doesNotMatch(aboutMain, />Live Webinars<\/h3>/, "Free Live Webinars should be a try-us-first callout, not a 4th paid course card");
+  assert.match(aboutMain, /Free Live Webinars for Parents &amp; Students/);
   // Mentor cards use the 4:5 card crops (shared with the homepage), never the multi-MB originals
   assert.match(aboutMain, /src="\.\/mentors\/zoey-card\.webp"[^>]*srcset="[^"]*zoey-card-400\.webp 400w/);
   assert.match(aboutMain, /aspect-\[4\/5\][^"]*object-center/);

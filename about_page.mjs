@@ -4,7 +4,7 @@ import { buildAboutPageGraph } from "./seo_schemas.mjs";
 /*
  * About Us: one big-picture story, told in order.
  * 1. Hero (About Master Your Courses)  2. Our Vision (Simpler, Personalized, Collaborative)
- * 3. Old Way vs. New Way  4. Founder Story  5. Three Pillars  6. One Platform, Four Ways to Learn
+ * 3. Old Way vs. New Way  4. Founder Story  5. Three Pillars  6. One Platform, Three Ways to Learn
  * 7. Our Mentors  8. Reviews  9. Where We're Headed + FAQ + CTA
  */
 
@@ -16,8 +16,8 @@ export const ABOUT_PHOTOS = Object.freeze({
 export const ABOUT_STATS = [
   { value: "98%", label: "Scored a 4 or 5 on AP exams" },
   { value: "77%", label: "Scored a 5 on AP exams" },
-  { value: "50+", label: "Specialist mentors, researchers & doctors" },
-  { value: "< 3%", label: "Mentor applicant acceptance rate" }
+  { value: "50+", label: "Specialist mentors & researchers" },
+  { value: "<3%", label: "Mentor applicant acceptance rate" }
 ];
 
 export const FOUNDER = {
@@ -108,12 +108,6 @@ export const ABOUT_FORMATS = [
     text: "Self-paced unit videos, worked examples, and exam-style practice questions for students who want structured study on their own schedule.",
     href: "./programs/practice-courses.html",
     icon: '<rect x="3" y="4" width="18" height="13" rx="2"/><path d="m10 8.5 4 2-4 2z"/><path d="M8 21h8"/>'
-  },
-  {
-    title: "Live Webinars",
-    text: "Seasonal exam review sessions, FRQ walkthroughs, and live Q&As hosted by our mentors for students and parents.",
-    href: "./workshops/index.html",
-    icon: '<path d="M4 10v4"/><path d="M8 7v10"/><path d="M12 4v16"/><path d="M16 7v10"/><path d="M20 10v4"/>'
   }
 ];
 
@@ -644,29 +638,16 @@ export function renderAboutPage() {
 
         <dl data-hero-in style="--in-delay: 420ms;" class="mt-14 sm:mt-20 grid grid-cols-2 lg:grid-cols-4 gap-y-10 [&>div]:border-slate-200/90 dark:[&>div]:border-white/10 [&>div:nth-child(odd)]:border-r [&>div:nth-child(odd)]:pr-5 [&>div:nth-child(even)]:pl-5 lg:[&>div]:px-8 lg:[&>div:first-child]:pl-0 lg:[&>div:nth-child(2)]:border-r">
           ${ABOUT_STATS.map((stat, idx) => {
-            const accent = [
-              "bg-emerald-500/10 text-emerald-600 dark:bg-emerald-400/15 dark:text-emerald-300",
-              "bg-amber-500/10 text-amber-600 dark:bg-amber-400/15 dark:text-amber-300",
-              "bg-indigo-500/10 text-indigo-600 dark:bg-indigo-400/15 dark:text-indigo-300",
-              "bg-violet-500/10 text-violet-600 dark:bg-violet-400/15 dark:text-violet-300"
-            ][idx] || "bg-indigo-500/10 text-indigo-600";
-            const icon = [
-              '<circle cx="12" cy="9" r="6"/><path d="m8.5 14 -1.5 7 5-3 5 3-1.5-7"/>',
-              '<path d="M12 2.5l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4l-5.9 3.1 1.2-6.5L2.5 9.4l6.6-.9z"/>',
-              '<circle cx="9" cy="8" r="3.5"/><circle cx="17" cy="9" r="2.5"/><path d="M3 20a6 6 0 0 1 12 0"/><path d="M15 15.5a4.5 4.5 0 0 1 6 4.5"/>',
-              '<path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/>'
-            ][idx] || "";
             const m = /^\d{4}$/.test(stat.value) ? null : /^([\d,]+)(.*)$/.exec(stat.value);
             const countAttr = m ? ` data-count="${m[1].replace(/,/g, "")}" data-count-suffix="${escapeHtml(m[2])}"` : "";
             return `
           <div class="flex flex-col">
-            <span aria-hidden="true" class="order-first w-11 h-11 rounded-2xl inline-flex items-center justify-center mb-4 ${accent}"><svg class="w-[22px] h-[22px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${icon}</svg></span>
             <dt class="text-sm text-slate-600 dark:text-zinc-400 leading-snug">${escapeHtml(stat.label)}</dt>
-            <dd${countAttr} class="order-first text-3xl sm:text-[2.6rem] font-black font-display tabular-nums tracking-tight text-slate-950 dark:text-white mb-1.5 leading-none pt-1">${escapeHtml(stat.value)}</dd>
+            <dd${countAttr} class="order-first text-[2.1rem] sm:text-5xl font-black font-display tabular-nums tracking-tight text-slate-950 dark:text-white mb-2 leading-none">${escapeHtml(stat.value)}</dd>
           </div>`;
           }).join("")}
         </dl>
-        <p data-hero-in style="--in-delay: 480ms;" class="mt-4 text-xs sm:text-sm text-slate-500 dark:text-zinc-400 leading-relaxed max-w-5xl">
+        <p data-hero-in style="--in-delay: 480ms;" class="mt-10 text-xs sm:text-sm text-slate-500 dark:text-zinc-400 leading-relaxed max-w-5xl">
           AP figures reflect official May scores reported by our students. Beyond AP exams, our students have raised school grades from Cs to As, gained 300+ SAT points, earned AIME and USAPhO distinctions, and gone on to MIT, Stanford, Johns Hopkins, NYU, U of T, UBC, and Waterloo. <a href="./results.html" class="font-semibold text-brand hover:underline">See student results &rarr;</a>
         </p>
       </div>
@@ -915,10 +896,10 @@ export function renderAboutPage() {
           <div data-about-reveal class="max-w-3xl">
             ${eyebrow("How Families Learn With Us")}
             <h2 id="how-we-teach-heading" class="mt-5 text-[2rem] sm:text-4xl lg:text-[2.85rem] font-black font-display leading-[1.14] text-slate-950 dark:text-white">
-              One Platform, Four Ways to Learn
+              One Platform, Three Ways to Learn
             </h2>
             <p class="mt-4 text-base sm:text-lg text-slate-600 dark:text-zinc-300 leading-relaxed">
-              Every format runs on the same curriculum, practice banks, and specialist faculty. Families simply choose the setup that fits their student’s schedule and goals.
+              Every program runs on the same curriculum, practice banks, and specialist faculty. Families simply choose the setup that fits their student’s schedule and goals.
             </p>
           </div>
           <a href="./programs/index.html" class="shrink-0 self-start lg:self-auto min-h-[44px] px-5 py-2.5 rounded-full border border-slate-300 dark:border-white/15 bg-white dark:bg-white/5 hover:bg-slate-100 dark:hover:bg-white/10 text-sm font-bold text-slate-900 dark:text-white inline-flex items-center gap-2 transition-colors">
@@ -926,7 +907,7 @@ export function renderAboutPage() {
           </a>
         </div>
 
-        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
           ${ABOUT_FORMATS.map(
             (format, idx) => `
           <article data-about-reveal style="--reveal-delay: ${idx * 70}ms;" class="about-lift group relative rounded-3xl border border-slate-200/90 dark:border-white/10 hover:border-indigo-300 dark:hover:border-indigo-400/40 bg-white dark:bg-navy-900 p-6 sm:p-7 shadow-sm flex flex-col">
@@ -942,6 +923,21 @@ export function renderAboutPage() {
             }
           </article>`
           ).join("")}
+        </div>
+
+        <div data-about-reveal class="mt-5 rounded-2xl border border-slate-200/90 dark:border-white/10 bg-white/90 dark:bg-navy-900 px-5 py-4 sm:px-6 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div class="flex items-start sm:items-center gap-3.5">
+            <span class="w-9 h-9 rounded-xl bg-brand/10 text-brand inline-flex items-center justify-center shrink-0 mt-0.5 sm:mt-0" aria-hidden="true">
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10v4"/><path d="M8 7v10"/><path d="M12 4v16"/><path d="M16 7v10"/><path d="M20 10v4"/></svg>
+            </span>
+            <p class="text-sm text-slate-600 dark:text-zinc-300 leading-relaxed">
+              <strong class="font-bold text-slate-950 dark:text-white">Free Live Webinars for Parents &amp; Students:</strong> Join a free live session where our mentors teach a key exam topic, answer questions, and walk through how our programs work.
+            </p>
+          </div>
+          <a href="./workshops/index.html" class="shrink-0 text-sm font-bold text-brand hover:underline inline-flex items-center gap-1.5 pl-12 sm:pl-0">
+            <span>See Upcoming Webinars</span>
+            <span aria-hidden="true">&rarr;</span>
+          </a>
         </div>
 
         <!-- Integrated EdTech Platform Infrastructure Strip -->
