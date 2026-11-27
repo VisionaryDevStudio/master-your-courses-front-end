@@ -5,54 +5,71 @@ import { runInNewContext } from "node:vm";
 
 const html = readFileSync(new URL("../index.html", import.meta.url), "utf8");
 
-test("places a semantic four-review Facebook proof section before the closing CTA", () => {
-  const start = html.indexOf("<!-- Facebook Review Proof -->");
-  const end = html.indexOf("<!-- Facebook Review Proof End -->", start);
+test("places a semantic multi-platform review section before the closing CTA", () => {
+  const start = html.indexOf("<!-- Family Review Proof -->");
+  const end = html.indexOf("<!-- Family Review Proof End -->", start);
   const section = html.slice(start, end);
   assert.ok(start > html.indexOf("The Track Record"));
   assert.ok(end < html.indexOf('id="closing-cta"'));
   assert.match(section, /id="facebook-reviews-section"/);
-  assert.match(section, /Reviews on Facebook/);
+  assert.doesNotMatch(section, /Reviews on Facebook/, "the header must not present the section as Facebook-only");
   assert.match(section, /Trusted by Parents &amp; Students/);
-  assert.doesNotMatch(section, /facebook-review-eyebrow/);
-  assert.match(section, /role="region"[^>]*aria-label="Facebook review excerpts"/);
+  // each card names its own source; no extra platform logo row in the header
+  assert.doesNotMatch(section, /class="review-platforms"/);
+  assert.match(section, /role="region"[^>]*aria-label="Family review excerpts"/);
   assert.match(section, /<ul[^>]*id="facebook-reviews-track"/);
-  assert.match(section, /id="facebook-review-prev"[^>]*aria-label="Previous Facebook reviews"/);
-  assert.match(section, /id="facebook-review-next"[^>]*aria-label="Next Facebook reviews"/);
-  assert.match(section, /id="facebook-review-position"[^>]*aria-hidden="true"/);
+  assert.match(section, /id="facebook-review-prev"[^>]*aria-label="Previous reviews"/);
+  assert.match(section, /id="facebook-review-next"[^>]*aria-label="Next reviews"/);
+  assert.match(section, /id="facebook-review-position"[^>]*aria-hidden="true">1 \/ 12</);
   assert.match(section, /id="facebook-review-announcement"[^>]*aria-live="polite"/);
-  assert.doesNotMatch(section, /4\.9|234 reviews|View all Facebook|autoplay/);
+  assert.match(section, /<a href="results\.html#family-reviews">Read more family reviews/);
+  assert.doesNotMatch(section, /Read all family reviews/, "the homepage set is a selection, so never claim \"all\"");
+  const sectionText = section.replace(/<svg[\s\S]*?<\/svg>/g, "");
+  assert.doesNotMatch(sectionText, /4\.9|234 reviews|aggregateRating|autoplay/, "no invented rating totals");
 });
 
-test("keeps approved Facebook excerpts in one guarded data model", () => {
-  assert.match(html, /const FACEBOOK_REVIEWS = Object\.freeze\(\[/);
-  const expectedExcerpts = [
-    "I have enrolled my 11th grader for AP physics. I am very happy with the outcome. Masoud is a very soft spoken, dedicated and hardworking teacher. He works very closely with students and keeps them on track with learning.",
-    "Enrolling in Master Your Courses' Grade Boost Program for AP Chemistry and AP Calculus BC was a game-changer for me. I experienced a remarkable improvement in my grades, going from a C to an A in AP Calculus BC and from a B to an A in AP Chemistry.",
-    "You guys have an AMAZING skill set as TEACHERS!! Your teaching methods for math makes understanding and solving math easy! I was never very good in math because I didn't understand it and thought I couldn't!",
-    "My 10th grader was struggling with Math & Chemistry. I found MasterYourCourses. They've wonderful online platform, all tutors are knowledgeable & experienced. We'll definitely plan to keep working.",
-  ];
-  assert.deepEqual(
-    Array.from(new URL("../index.html", import.meta.url) ? html.match(/avatar:\s*["']([^"']+)["']/g) ?? [] : []),
-    [
-      'avatar: "testimonies/maulishah.png"',
-      'avatar: "testimonies/shivamfacebookphoto.jpg"',
-      'avatar: "testimonies/velma.jpg"',
-      'avatar: "testimonies/farhana.jpg"'
-    ]
-  );
-  assert.match(html, /Facebook review excerpt/);
-  const dataSource = html.match(/const FACEBOOK_REVIEWS = Object\.freeze\(\[[\s\S]*?\]\);/)?.[0] ?? "";
-  assert.doesNotMatch(dataSource, /https?:\/\//);
+test("shows every sourced review on the homepage, verbatim from the Results page, platforms mixed up front", async () => {
+  const { PLATFORM_REVIEWS } = await import("../results_page.mjs");
+  const dataSource = html.match(/const SITE_REVIEWS = Object\.freeze\(\[[\s\S]*?\]\);/)?.[0] ?? "";
+  assert.ok(dataSource, "SITE_REVIEWS data block is missing");
+  assert.doesNotMatch(dataSource, /https?:\/\//, "profile URLs live in one map, not per review");
   const context = {};
-  runInNewContext(`${dataSource}; this.reviews = FACEBOOK_REVIEWS;`, context);
-  assert.equal(context.reviews.length, 4);
-  assert.deepEqual(Array.from(context.reviews, review => review.name), ["Mauli Shah", "Shivam Maji", "Velma Burke", "Farhana Hanip"]);
-  assert.deepEqual(Array.from(context.reviews, review => review.excerpt), expectedExcerpts);
+  runInNewContext(`${dataSource}; this.reviews = SITE_REVIEWS;`, context);
+  const reviews = Array.from(context.reviews);
+
+  assert.equal(reviews.length, PLATFORM_REVIEWS.length, "every Results review appears on the homepage");
+  assert.deepEqual(new Set(reviews.map(r => r.name)), new Set(PLATFORM_REVIEWS.map(r => r.name)));
+  for (const review of reviews) {
+    const source = PLATFORM_REVIEWS.find(r => r.name === review.name);
+    assert.ok(source.excerpt.startsWith(review.excerpt), `${review.name}: homepage excerpt must be the verbatim opening of the Results review`);
+    assert.equal(review.platform, source.platform, `${review.name}: platform`);
+    assert.equal(review.alsoOn, source.alsoOn?.platformLabel, `${review.name}: cross-post`);
+    assert.equal(review.date, source.date, `${review.name}: date`);
+  }
+  // first three visible cards: one per platform, led by a parent
+  assert.deepEqual(reviews.slice(0, 3).map(r => r.platform).sort(), ["facebook", "google", "trustpilot"]);
+  assert.equal(PLATFORM_REVIEWS.find(r => r.name === reviews[0].name).role, "Parent");
+  // honest ratings: Facebook has no stars (only "recommends"); stars only where verified on the platform
+  for (const review of reviews) {
+    const source = PLATFORM_REVIEWS.find(r => r.name === review.name);
+    if (review.platform === "facebook") assert.equal(review.rating, undefined, `${review.name}: Facebook reviews carry no star rating`);
+    assert.equal(review.rating, source.rating, `${review.name}: rating must match the verified Results data`);
+    assert.equal(review.highlight, source.highlightPhrase, `${review.name}: same highlight as Results`);
+    assert.ok(review.excerpt.includes(review.highlight), `${review.name}: highlight must fall inside the homepage excerpt`);
+    assert.equal(review.tags, undefined, `${review.name}: no marketing tag chips on homepage cards`);
+  }
+  assert.match(html, /if \(review\.platform === "facebook"\) \{\s*return `<p class="facebook-review-recommends">/);
+  assert.match(html, /<mark class="review-highlight">/);
+  assert.doesNotMatch(html, /facebook-review-tags/);
+  assert.match(html, /\.facebook-review-avatar\.is-initials\s*\{\s*background:\s*rgb\(224 231 255\)/);
+  assert.match(html, /function renderReviewSource\(review\)/);
+  assert.match(html, /<div class="review-source"><span class="review-source-label">/, "card source is a label, not an outbound link");
+  assert.match(html, /\$\{renderReviewSource\(review\)\}/);
+  assert.doesNotMatch(html, /also on \$\{|review-source-also/, "cards name only the platform the review was posted on");
 });
 
 test("keeps native touch panning and one valid accessible star rating per review", () => {
-  const cssStart = html.indexOf("/* Facebook review proof */");
+  const cssStart = html.indexOf("/* Family review proof (Google, Trustpilot & Facebook) */");
   const css = html.slice(cssStart, html.indexOf("</style>", cssStart));
   assert.match(css, /#facebook-reviews-viewport\s*\{[^}]*touch-action:\s*pan-x pan-y/);
   assert.match(css, /\.facebook-review-avatar\s*\{[^}]*box-shadow:\s*0 0 0 3px rgb\(99 102 241 \/ \.14\)/);
@@ -66,9 +83,11 @@ test("uses the existing local logo as the page icon", () => {
 });
 
 test("defines responsive Facebook proof card sizing with reusable track tokens", () => {
-  const cssStart = html.indexOf("/* Facebook review proof */");
+  const cssStart = html.indexOf("/* Family review proof (Google, Trustpilot & Facebook) */");
   const css = html.slice(cssStart, html.indexOf("</style>", cssStart));
   assert.match(css, /#facebook-reviews-track\s*\{[\s\S]*--review-card-count:\s*1[\s\S]*--review-card-gap:\s*1rem/);
+  // visually-hidden link text inside off-screen cards must not escape the scroller and widen the page
+  assert.match(css, /#facebook-reviews-track\s*\{\s*position:\s*relative;/);
   assert.match(css, /@media \(min-width:\s*768px\) and \(max-width:\s*1023px\)\s*\{[\s\S]*#facebook-reviews-track\s*\{\s*--review-card-count:\s*2/);
   assert.match(css, /@media \(min-width:\s*1024px\)\s*\{[\s\S]*#facebook-reviews-track\s*\{\s*--review-card-count:\s*3/);
   assert.match(css, /scroll-snap-type:\s*x mandatory/);
@@ -212,7 +231,7 @@ function createFacebookReviewCarouselHarness() {
   assert.notEqual(facebookReviewCarouselStart, -1, "Facebook review carousel marker is missing");
   assert.notEqual(facebookReviewCarouselEnd, -1, "Facebook review carousel end marker is missing");
   assert.doesNotMatch(facebookReviewCarouselSource, /setInterval|setTimeout/);
-  const context = { FACEBOOK_REVIEWS: Array.from({ length: 4 }), document: { getElementById: id => elements[id] ?? null }, window };
+  const context = { SITE_REVIEWS: Array.from({ length: 4 }), document: { getElementById: id => elements[id] ?? null }, window };
   runInNewContext(facebookReviewCarouselSource, context);
 
   return {
@@ -2890,6 +2909,7 @@ test("wires every homepage navigation and Coming Soon link to an existing file o
       continue;
     }
     if (/^https?:\/\//.test(href)) continue;
+    if (href.startsWith("${")) continue; // runtime template value (e.g. review platform profile)
     const cleanPath = href.split("?")[0].split("#")[0];
     const targetUrl = new URL(`../${cleanPath}`, import.meta.url);
     assert.equal(existsSync(targetUrl), true, `Missing target page on disk for href="${href}"`);
@@ -3449,16 +3469,15 @@ test("renders live parent-focused Student Results page at results.html with vide
 
   // Twelve deduplicated Google, Trustpilot, and Facebook reviews (6x2 grid) with cross-platform matching
   assert.equal((resultsHtml.match(/class="platform-review-card\b/g) ?? []).length, 12, "Expected 12 unique family review cards without duplicate names");
-  assert.match(resultsHtml, /<form id="reviews-filter-form"[^>]*aria-label="Filter reviews by platform"/);
+  // 12 reviews need no platform filter: each card shows its source once, so no filter bar, counter or cross-post chip
+  assert.doesNotMatch(resultsHtml, /reviews-filter-form|results-filter-pill|reviews-visible-count|data-review-platforms=|Also reviewed on/);
   assert.doesNotMatch(resultsHtml, /Parents Only/, "Parents Only filter pill must be removed");
-  assert.match(resultsHtml, /\.platform-review-card\[hidden\]\s*\{\s*display:\s*none\s*!important;/, "Hidden review cards must override Tailwind .flex so platform filters actually hide non-matching cards");
-  assert.match(resultsHtml, /card\.classList\.toggle\("hidden",\s*!show\)/, "Platform filter JS must toggle Tailwind hidden class alongside .hidden attribute");
+  assert.match(resultsHtml, /\.platform-review-card\[hidden\]\s*\{\s*display:\s*none\s*!important;/, "Hidden review cards must override Tailwind .flex so build-phase gating actually hides later-phase cards");
+  assert.match(resultsHtml, /card\.classList\.toggle\("hidden",\s*!show\)/, "Build-phase gating must toggle Tailwind hidden class alongside .hidden attribute");
   assert.equal((resultsHtml.match(/data-review-platform="trustpilot"/g) ?? []).length, 4, "Expected 4 real Trustpilot primary reviews");
   assert.equal((resultsHtml.match(/data-review-platform="facebook"/g) ?? []).length, 7, "Expected 7 real Facebook primary reviews");
   assert.equal((resultsHtml.match(/data-review-platform="google"/g) ?? []).length, 1, "Expected 1 Google-exclusive review card (ItsFrozone) alongside 2 cross-posted Google reviews");
-  assert.equal((resultsHtml.match(/data-review-platforms="[^"]*\bgoogle\b[^"]*"/g) ?? []).length, 3, "All 3 Google reviews (Arushi, ItsFrozone, Shivam) must match the Google filter");
   assert.match(resultsHtml, /ItsFrozone/);
-  assert.match(resultsHtml, /href="https:\/\/share\.google\/cBL2KtR6B1Tf5YcvD"/);
   assert.match(resultsHtml, /Bobby Kapoor/);
   assert.match(resultsHtml, /Arushi Ajmera/);
   assert.match(resultsHtml, /Tony Lim/);
@@ -3488,10 +3507,16 @@ test("renders live parent-focused Student Results page at results.html with vide
   assert.match(resultsHtml, /\.case-step-list\s*>\s*li:not\(:last-child\)::before/, "Progress spine must connect between steps 1->2 and 2->3 without extending through or past step 3");
   assert.doesNotMatch(resultsHtml, /\.case-step-list::before/, "Full-list ::before line must not bleed through or past circle 3");
   assert.equal((resultsHtml.match(/class="scorecard-ledger-top\b/g) ?? []).length, 4, "Outcome summaries must render distinct scorecard ledger headers");
+  // Facebook reviews show "Recommends" (Facebook has no stars); stars only on verified Trustpilot and Google reviews
+  assert.equal((resultsHtml.match(/aria-label="5 out of 5 stars"/g) ?? []).length, 5, "only verified Trustpilot and Google ratings show stars");
+  assert.equal((resultsHtml.match(/Recommends Master Your Courses/g) ?? []).length, 7, "each Facebook review shows Recommends");
+  assert.doesNotMatch(resultsHtml, /src="\.\/assets\/reviewer-placeholder\.svg"/, "reviewers without photos get neutral initials, not the purple placeholder");
   assert.equal((resultsHtml.match(/class="review-highlight"/g) ?? []).length, 12, "All 12 written reviews must highlight their key ROI takeaway phrase");
-  assert.match(resultsHtml, /href="https:\/\/ca\.trustpilot\.com\/review\/masteryourcourses\.com"/);
-  assert.match(resultsHtml, /href="https:\/\/www\.facebook\.com\/Masteryourcourseswithmas\/"/);
-  assert.match(resultsHtml, /id="reviews-live-announcer"[^>]*role="status"[^>]*aria-live="polite"/);
+  // review platforms are named as plain labels for now, never outbound links (footer social icons excepted)
+  const resultsMainOnly = resultsHtml.slice(resultsHtml.indexOf("<main"), resultsHtml.indexOf("</main>"));
+  assert.doesNotMatch(resultsMainOnly, /href="https:\/\/(?:share\.google|ca\.trustpilot\.com|www\.trustpilot\.com|www\.facebook\.com)[^"]*"/, "Results must not link out to review profiles");
+  // one source mark per review (the chip at the top of each card), not repeated in the footer or beside the heading
+  assert.doesNotMatch(resultsMainOnly, /aria-label="Review platforms"|>Review on (?:Google|Trustpilot|Facebook)/);
 
   // sitemap.xml must now index live results.html
   const sitemapXml = readFileSync(new URL("../sitemap.xml", import.meta.url), "utf8");
@@ -3557,7 +3582,8 @@ test("renders live Contact Us page at contact.html with email, 888 toll-free pla
   assert.match(contactMain, /id="calgary-live-status"/);
   assert.match(contactMain, /never a call center/i);
   assert.match(contactMain, /src="\.\/mentors\/zoey\.png"/);
-  assert.match(contactMain, /href="https:\/\/share\.google\/cBL2KtR6B1Tf5YcvD"/);
+  assert.doesNotMatch(contactMain, /href="https:\/\/(?:share\.google|ca\.trustpilot\.com|www\.trustpilot\.com|www\.facebook\.com)[^"]*"/, "Contact must not link out to review profiles");
+  assert.match(contactMain, /Reviewed by Families On/);
 
   // Connected ContactPage + Place + PostalAddress + FAQPage JSON-LD graph & sitemap.xml indexing
   const ldMatch = contactHtml.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/);
@@ -3684,6 +3710,8 @@ test("renders live About Us page at about.html with big-picture hero, vision sec
   assert.match(aboutHtml, /#phase-switcher-dock\s*\{\s*display:\s*none\s*!important;/);
 
   const aboutMain = aboutHtml.slice(aboutHtml.indexOf("<main"), aboutHtml.indexOf("</main>"));
+  assert.doesNotMatch(aboutMain, /href="https:\/\/(?:share\.google|ca\.trustpilot\.com|www\.trustpilot\.com|www\.facebook\.com)[^"]*"/, "About must not link out to review profiles");
+  assert.doesNotMatch(aboutMain, /Read all reviews on/, "the About set is a selection, so never claim \"all\"");
   assert.doesNotMatch(aboutMain, /\bonclick=/i);
 
   // Big-picture Hero + Our Vision section right after, without local "Calgary-based" framing

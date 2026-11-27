@@ -1,4 +1,5 @@
 import { escapeHtml, renderSharedShell } from "./site_shell.mjs";
+import { renderPlatformIcon } from "./review_platforms.mjs";
 import {
   ORG_ID,
   ORGANIZATION_ENTITY,
@@ -443,6 +444,8 @@ export const SCREENSHOT_PROOFS = Object.freeze([
  * Six sourced external reviews across Facebook and Trustpilot (balanced 3 Parents + 3 Students),
  * with key ROI phrases highlighted for skimming parents.
  * Developer note: Add `platform: "google"` entries here anytime to light up a Google filter pill automatically.
+ * Ratings: set `rating` only when the star score is verified on the platform (Trustpilot ratings checked on the profile 2026-11-26; Google rating confirmed by the business 2026-11-26).
+ * Facebook has no star ratings (only "recommends"), so Facebook reviews never show stars.
  */
 export const PLATFORM_REVIEWS = Object.freeze([
   {
@@ -470,6 +473,7 @@ export const PLATFORM_REVIEWS = Object.freeze([
     phase: 1,
     platform: "trustpilot",
     platformLabel: "Trustpilot",
+    rating: 5,
     role: "Parent",
     name: "Tony Lim",
     initials: "TL",
@@ -489,6 +493,7 @@ export const PLATFORM_REVIEWS = Object.freeze([
     phase: 1,
     platform: "trustpilot",
     platformLabel: "Trustpilot",
+    rating: 5,
     role: "Parent",
     name: "Maggie Lau",
     initials: "ML",
@@ -547,6 +552,7 @@ export const PLATFORM_REVIEWS = Object.freeze([
     phase: 1,
     platform: "trustpilot",
     platformLabel: "Trustpilot",
+    rating: 5,
     alsoOn: {
       platform: "google",
       platformLabel: "Google",
@@ -614,6 +620,7 @@ export const PLATFORM_REVIEWS = Object.freeze([
     phase: 1,
     platform: "google",
     platformLabel: "Google",
+    rating: 5,
     role: "Student",
     name: "ItsFrozone",
     initials: "IF",
@@ -673,6 +680,7 @@ export const PLATFORM_REVIEWS = Object.freeze([
     phase: 1,
     platform: "trustpilot",
     platformLabel: "Trustpilot",
+    rating: 5,
     role: "Student",
     name: "Bobby Kapoor",
     initials: "BK",
@@ -725,15 +733,20 @@ export const RESULTS_FAQS = Object.freeze([
   }
 ]);
 
-function renderPlatformIcon(platform) {
-  if (platform === "google") {
-    return `<svg aria-hidden="true" class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24"><path fill="#4285F4" d="M23.49 12.27c0-.79-.07-1.54-.19-2.27H12v4.51h6.47c-.29 1.48-1.14 2.73-2.4 3.58v2.98h3.88c2.27-2.09 3.54-5.17 3.54-8.8Z"/><path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.88-2.98c-1.08.72-2.45 1.16-4.05 1.16-3.12 0-5.77-2.11-6.72-4.96H1.29v3.09C3.26 21.3 7.31 24 12 24Z"/><path fill="#FBBC05" d="M5.28 14.31A7.2 7.2 0 0 1 4.9 12c0-.8.14-1.58.38-2.31V6.6H1.29A11.99 11.99 0 0 0 0 12c0 1.93.46 3.77 1.29 5.4l3.99-3.09Z"/><path fill="#EA4335" d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.31 0 3.26 2.7 1.29 6.6l3.99 3.09c.95-2.85 3.6-4.94 6.72-4.94Z"/></svg>`;
+/**
+ * Honest rating line: verified stars where the platform has them, "Recommends" for Facebook, nothing when unverified.
+ */
+export function renderReviewRating(rev, { starsClass = "", recommendClass = "" } = {}) {
+  if (rev.platform === "facebook") {
+    return `<span class="${recommendClass}"><svg class="w-3.5 h-3.5 shrink-0" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 10v12"/><path d="M15 5.88 14 10h5.83a2 2 0 0 1 1.92 2.56l-2.33 8A2 2 0 0 1 17.5 22H4a2 2 0 0 1-2-2v-8a2 2 0 0 1 2-2h2.76a2 2 0 0 0 1.79-1.11L12 2a3.13 3.13 0 0 1 3 3.88Z"/></svg><span>Recommends Master Your Courses</span></span>`;
   }
-  if (platform === "trustpilot") {
-    return `<svg aria-hidden="true" class="w-3.5 h-3.5 shrink-0 text-[#00b67a]" viewBox="0 0 24 24" fill="currentColor"><path d="M12 1.75 14.95 8.8l7.55.62-5.75 4.95 1.75 7.38L12 17.8l-6.5 3.95 1.75-7.38L1.5 9.42l7.55-.62L12 1.75Z"/></svg>`;
+  if (rev.rating) {
+    const stars = "&#9733;".repeat(rev.rating);
+    return `<div class="${starsClass}" role="img" aria-label="${rev.rating} out of 5 stars"><span aria-hidden="true">${stars}</span></div>`;
   }
-  return `<svg aria-hidden="true" class="w-3.5 h-3.5 shrink-0 text-[#1877F2] dark:text-indigo-400" viewBox="0 0 24 24" fill="currentColor"><path d="M15.12 5.32H17V2.14A26.11 26.11 0 0 0 14.26 2c-2.72 0-4.58 1.66-4.58 4.7v2.62H6.61v3.56h3.07V22h3.68v-9.12h3.06l.46-3.56h-3.52V6.65c0-1.05.29-1.73 1.76-1.73Z"/></svg>`;
+  return "";
 }
+
 
 function highlightReviewExcerpt(excerpt, phrase) {
   const safeExcerpt = escapeHtml(excerpt);
@@ -927,59 +940,6 @@ export function renderResultsPage() {
       color: inherit;
     }
 
-    /* Zero-jump choice filter pills (card guide: 2px constant border + non-color check icon) */
-    .results-filter-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.4rem;
-      padding: 0.45rem 0.9rem;
-      border-radius: 9999px;
-      border: 2px solid hsl(var(--border));
-      background: hsl(var(--background));
-      color: hsl(var(--muted-foreground));
-      font-size: 0.875rem;
-      font-weight: 700;
-      cursor: pointer;
-      user-select: none;
-      white-space: nowrap;
-      transition: border-color 150ms ease, background-color 150ms ease, color 150ms ease;
-    }
-    .results-filter-pill:hover {
-      border-color: rgb(99 102 241 / 0.45);
-      color: hsl(var(--foreground));
-    }
-    .results-filter-pill > input[type="radio"] {
-      position: absolute;
-      inline-size: 1px;
-      block-size: 1px;
-      opacity: 0;
-      pointer-events: none;
-      margin: 0;
-    }
-    .results-filter-pill .pill-check {
-      display: none;
-      inline-size: 0.875rem;
-      block-size: 0.875rem;
-      flex-shrink: 0;
-    }
-    .results-filter-pill:has(> input:checked) {
-      border-color: #4f46e5;
-      background: rgb(79 70 229 / 0.09);
-      color: #3730a3;
-    }
-    .dark .results-filter-pill:has(> input:checked) {
-      border-color: #818cf8;
-      background: rgb(129 140 248 / 0.16);
-      color: #e0e7ff;
-    }
-    .results-filter-pill:has(> input:checked) .pill-check {
-      display: inline-block;
-    }
-    .results-filter-pill:has(> input:focus-visible) {
-      outline: 2px solid #6366f1;
-      outline-offset: 2px;
-    }
-
     @media (prefers-reduced-motion: reduce) {
       .video-story-poster img,
       .video-story-poster span {
@@ -991,10 +951,6 @@ export function renderResultsPage() {
       .results-stat-featured,
       .message-break-shell {
         border: 2px solid CanvasText;
-      }
-      .results-filter-pill:has(> input:checked) {
-        border-color: Highlight;
-        outline: 1px solid Highlight;
       }
       mark.review-highlight {
         background: Highlight;
@@ -1419,13 +1375,11 @@ export function renderResultsPage() {
 
   /* Sourced External Reviews with Highlighted ROI Phrases & Cross-Platform Deduplication (#6, #11) */
   const reviewCardsHtml = PLATFORM_REVIEWS.map(rev => {
-    const allPlatforms = [rev.platform, rev.alsoOn?.platform].filter(Boolean);
     const searchBlob = `${rev.name} ${rev.platformLabel} ${rev.alsoOn?.platformLabel || ""} ${rev.role} ${rev.context} ${rev.reviewTitle} ${rev.tags.join(" ")} ${rev.excerpt}`.toLowerCase();
     return `
       <article
         class="platform-review-card rounded-3xl border border-slate-200/90 dark:border-white/10 bg-white dark:bg-navy-900 p-6 shadow-sm flex flex-col gap-4"
         data-review-platform="${escapeHtml(rev.platform)}"
-        data-review-platforms="${escapeHtml(allPlatforms.join(" "))}"
         data-review-role="${escapeHtml(rev.role.toLowerCase())}"
         data-review-phase="${rev.phase || 1}"
         data-review-search="${escapeHtml(searchBlob)}"
@@ -1435,6 +1389,7 @@ export function renderResultsPage() {
           <div class="flex items-start justify-between gap-3">
             <div class="flex items-center gap-3 min-w-0">
               <div class="w-11 h-11 rounded-full bg-muted border border-border flex items-center justify-center overflow-hidden shrink-0 relative">
+                ${rev.avatar && !rev.avatar.includes("reviewer-placeholder") ? `
                 <img
                   src="${escapeHtml(rev.avatar)}"
                   alt=""
@@ -1443,8 +1398,8 @@ export function renderResultsPage() {
                   decoding="async"
                   class="w-full h-full object-cover ${escapeHtml(rev.avatarClass || "")}"
                   onerror="this.hidden=true;"
-                />
-                <span aria-hidden="true" class="absolute inset-0 flex items-center justify-center text-xs font-black font-display text-foreground/75 pointer-events-none ${rev.avatar && !rev.avatar.includes("reviewer-placeholder") ? "opacity-0" : ""}">${escapeHtml(rev.initials)}</span>
+                />` : ""}
+                <span aria-hidden="true" class="absolute inset-0 flex items-center justify-center text-xs font-extrabold font-display pointer-events-none ${rev.avatar && !rev.avatar.includes("reviewer-placeholder") ? "opacity-0" : "bg-indigo-100 text-indigo-700 dark:bg-indigo-900/60 dark:text-indigo-200"}">${escapeHtml(rev.initials)}</span>
               </div>
               <div class="min-w-0">
                 <h3 class="text-sm font-black font-display text-foreground truncate">${escapeHtml(rev.name)}</h3>
@@ -1457,18 +1412,14 @@ export function renderResultsPage() {
                 ${renderPlatformIcon(rev.platform)}
                 <span>${escapeHtml(rev.platformLabel)}</span>
               </span>
-              ${rev.alsoOn ? `
-              <span class="inline-flex items-center gap-1 rounded-full border border-border bg-muted/40 px-2 py-1 text-xs font-bold text-foreground" title="Also reviewed on ${escapeHtml(rev.alsoOn.platformLabel)}">
-                ${renderPlatformIcon(rev.alsoOn.platform)}
-                <span class="sr-only">and ${escapeHtml(rev.alsoOn.platformLabel)}</span>
-              </span>` : ""}
             </div>
           </div>
 
           <div class="flex items-center justify-between gap-2">
-            <div class="flex items-center gap-0.5 text-amber-400 text-sm leading-none" role="img" aria-label="5 out of 5 stars">
-              <span aria-hidden="true">&#9733;&#9733;&#9733;&#9733;&#9733;</span>
-            </div>
+            ${renderReviewRating(rev, {
+              starsClass: "flex items-center gap-0.5 text-amber-400 text-sm leading-none",
+              recommendClass: "inline-flex items-center gap-1.5 text-[13px] font-semibold text-muted-foreground"
+            }) || "<span></span>"}
             ${rev.date
               ? `<time datetime="${escapeHtml(rev.dateTime)}" class="text-[13px] font-medium text-muted-foreground">${escapeHtml(rev.date)}</time>`
               : `<span class="text-[13px] font-medium text-muted-foreground">Verified Review</span>`}
@@ -1484,21 +1435,9 @@ export function renderResultsPage() {
 
         <footer class="mt-auto pt-3 border-t border-border/60 flex items-center justify-between gap-2 text-xs font-semibold text-muted-foreground">
           <span>${rev.role === "Parent" ? "Parent Feedback" : "Student Feedback"}</span>
-          <div class="flex items-center gap-2">
-            <a href="${escapeHtml(rev.sourceUrl)}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 font-bold text-brand hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 rounded">
-              View on ${escapeHtml(rev.platformLabel)}
-            </a>
-            ${rev.alsoOn ? `
-            <span aria-hidden="true" class="text-border">&bull;</span>
-            <a href="${escapeHtml(rev.alsoOn.sourceUrl)}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 font-bold text-brand hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 rounded">
-              ${escapeHtml(rev.alsoOn.platformLabel)}
-            </a>` : ""}
-          </div>
         </footer>
       </article>`;
   }).join("");
-
-  const hasGoogleReviews = PLATFORM_REVIEWS.some(r => r.platform === "google" || r.alsoOn?.platform === "google");
 
   const bodyHtml = `
     <!-- Results Hero -->
@@ -1708,8 +1647,8 @@ export function renderResultsPage() {
 
     <!-- Family Reviews -->
     <section id="family-reviews" class="results-mist-band py-16 sm:py-20 px-6 border-b border-border/70" aria-labelledby="family-reviews-heading">
-      <div class="max-w-7xl mx-auto">
-        <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-8">
+      <div class="max-w-5xl mx-auto">
+        <div class="mb-8">
           <div class="max-w-2xl">
             <span class="inline-block text-xs font-extrabold uppercase tracking-widest text-muted-foreground font-display mb-2">Public Reviews</span>
             <h2 id="family-reviews-heading" class="text-3xl sm:text-4xl font-black font-display tracking-tight text-foreground">
@@ -1719,53 +1658,9 @@ export function renderResultsPage() {
               Unedited reviews written by parents and students across our public Google, Trustpilot, and Facebook profiles.
             </p>
           </div>
-
-          <div class="flex flex-wrap items-center gap-2.5">
-            <a href="https://share.google/cBL2KtR6B1Tf5YcvD" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 rounded-2xl border border-border bg-background px-3.5 py-2 text-xs font-bold text-foreground shadow-sm hover:border-indigo-500/45 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500">
-              ${renderPlatformIcon("google")}
-              <span>View Google Reviews</span>
-            </a>
-            <a href="https://ca.trustpilot.com/review/masteryourcourses.com" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 rounded-2xl border border-border bg-background px-3.5 py-2 text-xs font-bold text-foreground shadow-sm hover:border-indigo-500/45 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500">
-              ${renderPlatformIcon("trustpilot")}
-              <span>View Trustpilot Profile</span>
-            </a>
-            <a href="https://www.facebook.com/Masteryourcourseswithmas/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 rounded-2xl border border-border bg-background px-3.5 py-2 text-xs font-bold text-foreground shadow-sm hover:border-indigo-500/45 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500">
-              ${renderPlatformIcon("facebook")}
-              <span>View Facebook Reviews</span>
-            </a>
-          </div>
         </div>
 
-        <form id="reviews-filter-form" class="max-w-5xl mx-auto mb-8 flex flex-wrap items-center gap-2" onsubmit="event.preventDefault()" aria-label="Filter reviews by platform">
-          <label class="results-filter-pill">
-            <input type="radio" name="platform" value="all" checked />
-            <svg aria-hidden="true" class="pill-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6 9 17l-5-5"/></svg>
-            <span>All Reviews</span>
-          </label>
-          <label class="results-filter-pill">
-            <input type="radio" name="platform" value="trustpilot" />
-            <svg aria-hidden="true" class="pill-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6 9 17l-5-5"/></svg>
-            ${renderPlatformIcon("trustpilot")}
-            <span>Trustpilot</span>
-          </label>
-          <label class="results-filter-pill">
-            <input type="radio" name="platform" value="facebook" />
-            <svg aria-hidden="true" class="pill-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6 9 17l-5-5"/></svg>
-            ${renderPlatformIcon("facebook")}
-            <span>Facebook</span>
-          </label>
-          ${hasGoogleReviews ? `
-          <label class="results-filter-pill">
-            <input type="radio" name="platform" value="google" />
-            <svg aria-hidden="true" class="pill-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6 9 17l-5-5"/></svg>
-            ${renderPlatformIcon("google")}
-            <span>Google</span>
-          </label>` : ""}
-          <p id="reviews-visible-count" class="ml-auto text-sm font-semibold text-muted-foreground">Showing ${PLATFORM_REVIEWS.length} of ${PLATFORM_REVIEWS.length} family reviews</p>
-          <span id="reviews-live-announcer" class="sr-only" role="status" aria-live="polite"></span>
-        </form>
-
-        <div id="reviews-grid" class="max-w-5xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-5">
+        <div id="reviews-grid" class="grid grid-cols-1 md:grid-cols-2 gap-5">
           ${reviewCardsHtml}
         </div>
       </div>
@@ -2082,44 +1977,21 @@ export function renderResultsPage() {
         });
       }
 
-      // 3. Multi-Platform Reviews Filter (Phase-Aware + Polite Live Region)
-      const reviewForm = document.getElementById("reviews-filter-form");
+      // 3. Build-phase gating for review cards (cards from a later phase stay hidden unless X-Ray is on)
       const reviewCards = [...document.querySelectorAll(".platform-review-card")];
-      const reviewCountEl = document.getElementById("reviews-visible-count");
-      const reviewLiveEl = document.getElementById("reviews-live-announcer");
 
-      function applyReviewFilters({ announce = false } = {}) {
+      function applyReviewPhase() {
         const currentPhase = Number(document.documentElement.dataset.releasePhase || "1");
         const isXray = document.documentElement.dataset.phaseXray === "true";
-        const selected = reviewForm?.querySelector('input[name="platform"]:checked')?.value || "all";
-
-        let phaseTotal = 0;
-        let visibleCount = 0;
-
         reviewCards.forEach(card => {
-          const cardPhase = Number(card.dataset.reviewPhase || "1");
-          if (!isXray && cardPhase > currentPhase) {
-            card.hidden = true;
-            card.classList.add("hidden");
-            return;
-          }
-          phaseTotal += 1;
-          const platforms = (card.dataset.reviewPlatforms || card.dataset.reviewPlatform || "").split(" ");
-          const show = selected === "all" || platforms.includes(selected);
+          const show = isXray || Number(card.dataset.reviewPhase || "1") <= currentPhase;
           card.hidden = !show;
           card.classList.toggle("hidden", !show);
-          if (show) visibleCount += 1;
         });
-
-        const summary = "Showing " + visibleCount + " of " + phaseTotal + " family reviews";
-        if (reviewCountEl) reviewCountEl.textContent = summary;
-        if (announce && reviewLiveEl) reviewLiveEl.textContent = summary;
       }
 
-      reviewForm?.addEventListener("change", () => applyReviewFilters({ announce: true }));
-      reviewForm?.addEventListener("input", () => applyReviewFilters({ announce: true }));
-      window.addEventListener("myc:phasechange", () => applyReviewFilters({ announce: false }));
-      applyReviewFilters({ announce: false });
+      window.addEventListener("myc:phasechange", applyReviewPhase);
+      applyReviewPhase();
     })();
   </script>`;
 

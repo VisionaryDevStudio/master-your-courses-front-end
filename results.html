@@ -609,59 +609,6 @@
       color: inherit;
     }
 
-    /* Zero-jump choice filter pills (card guide: 2px constant border + non-color check icon) */
-    .results-filter-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.4rem;
-      padding: 0.45rem 0.9rem;
-      border-radius: 9999px;
-      border: 2px solid hsl(var(--border));
-      background: hsl(var(--background));
-      color: hsl(var(--muted-foreground));
-      font-size: 0.875rem;
-      font-weight: 700;
-      cursor: pointer;
-      user-select: none;
-      white-space: nowrap;
-      transition: border-color 150ms ease, background-color 150ms ease, color 150ms ease;
-    }
-    .results-filter-pill:hover {
-      border-color: rgb(99 102 241 / 0.45);
-      color: hsl(var(--foreground));
-    }
-    .results-filter-pill > input[type="radio"] {
-      position: absolute;
-      inline-size: 1px;
-      block-size: 1px;
-      opacity: 0;
-      pointer-events: none;
-      margin: 0;
-    }
-    .results-filter-pill .pill-check {
-      display: none;
-      inline-size: 0.875rem;
-      block-size: 0.875rem;
-      flex-shrink: 0;
-    }
-    .results-filter-pill:has(> input:checked) {
-      border-color: #4f46e5;
-      background: rgb(79 70 229 / 0.09);
-      color: #3730a3;
-    }
-    .dark .results-filter-pill:has(> input:checked) {
-      border-color: #818cf8;
-      background: rgb(129 140 248 / 0.16);
-      color: #e0e7ff;
-    }
-    .results-filter-pill:has(> input:checked) .pill-check {
-      display: inline-block;
-    }
-    .results-filter-pill:has(> input:focus-visible) {
-      outline: 2px solid #6366f1;
-      outline-offset: 2px;
-    }
-
     @media (prefers-reduced-motion: reduce) {
       .video-story-poster img,
       .video-story-poster span {
@@ -673,10 +620,6 @@
       .results-stat-featured,
       .message-break-shell {
         border: 2px solid CanvasText;
-      }
-      .results-filter-pill:has(> input:checked) {
-        border-color: Highlight;
-        outline: 1px solid Highlight;
       }
       mark.review-highlight {
         background: Highlight;
@@ -3667,8 +3610,8 @@
 
     <!-- Family Reviews -->
     <section id="family-reviews" class="results-mist-band py-16 sm:py-20 px-6 border-b border-border/70" aria-labelledby="family-reviews-heading">
-      <div class="max-w-7xl mx-auto">
-        <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-8">
+      <div class="max-w-5xl mx-auto">
+        <div class="mb-8">
           <div class="max-w-2xl">
             <span class="inline-block text-xs font-extrabold uppercase tracking-widest text-muted-foreground font-display mb-2">Public Reviews</span>
             <h2 id="family-reviews-heading" class="text-3xl sm:text-4xl font-black font-display tracking-tight text-foreground">
@@ -3678,58 +3621,13 @@
               Unedited reviews written by parents and students across our public Google, Trustpilot, and Facebook profiles.
             </p>
           </div>
-
-          <div class="flex flex-wrap items-center gap-2.5">
-            <a href="https://share.google/cBL2KtR6B1Tf5YcvD" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 rounded-2xl border border-border bg-background px-3.5 py-2 text-xs font-bold text-foreground shadow-sm hover:border-indigo-500/45 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500">
-              <svg aria-hidden="true" class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24"><path fill="#4285F4" d="M23.49 12.27c0-.79-.07-1.54-.19-2.27H12v4.51h6.47c-.29 1.48-1.14 2.73-2.4 3.58v2.98h3.88c2.27-2.09 3.54-5.17 3.54-8.8Z"/><path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.88-2.98c-1.08.72-2.45 1.16-4.05 1.16-3.12 0-5.77-2.11-6.72-4.96H1.29v3.09C3.26 21.3 7.31 24 12 24Z"/><path fill="#FBBC05" d="M5.28 14.31A7.2 7.2 0 0 1 4.9 12c0-.8.14-1.58.38-2.31V6.6H1.29A11.99 11.99 0 0 0 0 12c0 1.93.46 3.77 1.29 5.4l3.99-3.09Z"/><path fill="#EA4335" d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.31 0 3.26 2.7 1.29 6.6l3.99 3.09c.95-2.85 3.6-4.94 6.72-4.94Z"/></svg>
-              <span>View Google Reviews</span>
-            </a>
-            <a href="https://ca.trustpilot.com/review/masteryourcourses.com" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 rounded-2xl border border-border bg-background px-3.5 py-2 text-xs font-bold text-foreground shadow-sm hover:border-indigo-500/45 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500">
-              <svg aria-hidden="true" class="w-3.5 h-3.5 shrink-0 text-[#00b67a]" viewBox="0 0 24 24" fill="currentColor"><path d="M12 1.75 14.95 8.8l7.55.62-5.75 4.95 1.75 7.38L12 17.8l-6.5 3.95 1.75-7.38L1.5 9.42l7.55-.62L12 1.75Z"/></svg>
-              <span>View Trustpilot Profile</span>
-            </a>
-            <a href="https://www.facebook.com/Masteryourcourseswithmas/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 rounded-2xl border border-border bg-background px-3.5 py-2 text-xs font-bold text-foreground shadow-sm hover:border-indigo-500/45 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500">
-              <svg aria-hidden="true" class="w-3.5 h-3.5 shrink-0 text-[#1877F2] dark:text-indigo-400" viewBox="0 0 24 24" fill="currentColor"><path d="M15.12 5.32H17V2.14A26.11 26.11 0 0 0 14.26 2c-2.72 0-4.58 1.66-4.58 4.7v2.62H6.61v3.56h3.07V22h3.68v-9.12h3.06l.46-3.56h-3.52V6.65c0-1.05.29-1.73 1.76-1.73Z"/></svg>
-              <span>View Facebook Reviews</span>
-            </a>
-          </div>
         </div>
 
-        <form id="reviews-filter-form" class="max-w-5xl mx-auto mb-8 flex flex-wrap items-center gap-2" onsubmit="event.preventDefault()" aria-label="Filter reviews by platform">
-          <label class="results-filter-pill">
-            <input type="radio" name="platform" value="all" checked />
-            <svg aria-hidden="true" class="pill-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6 9 17l-5-5"/></svg>
-            <span>All Reviews</span>
-          </label>
-          <label class="results-filter-pill">
-            <input type="radio" name="platform" value="trustpilot" />
-            <svg aria-hidden="true" class="pill-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6 9 17l-5-5"/></svg>
-            <svg aria-hidden="true" class="w-3.5 h-3.5 shrink-0 text-[#00b67a]" viewBox="0 0 24 24" fill="currentColor"><path d="M12 1.75 14.95 8.8l7.55.62-5.75 4.95 1.75 7.38L12 17.8l-6.5 3.95 1.75-7.38L1.5 9.42l7.55-.62L12 1.75Z"/></svg>
-            <span>Trustpilot</span>
-          </label>
-          <label class="results-filter-pill">
-            <input type="radio" name="platform" value="facebook" />
-            <svg aria-hidden="true" class="pill-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6 9 17l-5-5"/></svg>
-            <svg aria-hidden="true" class="w-3.5 h-3.5 shrink-0 text-[#1877F2] dark:text-indigo-400" viewBox="0 0 24 24" fill="currentColor"><path d="M15.12 5.32H17V2.14A26.11 26.11 0 0 0 14.26 2c-2.72 0-4.58 1.66-4.58 4.7v2.62H6.61v3.56h3.07V22h3.68v-9.12h3.06l.46-3.56h-3.52V6.65c0-1.05.29-1.73 1.76-1.73Z"/></svg>
-            <span>Facebook</span>
-          </label>
-          
-          <label class="results-filter-pill">
-            <input type="radio" name="platform" value="google" />
-            <svg aria-hidden="true" class="pill-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6 9 17l-5-5"/></svg>
-            <svg aria-hidden="true" class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24"><path fill="#4285F4" d="M23.49 12.27c0-.79-.07-1.54-.19-2.27H12v4.51h6.47c-.29 1.48-1.14 2.73-2.4 3.58v2.98h3.88c2.27-2.09 3.54-5.17 3.54-8.8Z"/><path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.88-2.98c-1.08.72-2.45 1.16-4.05 1.16-3.12 0-5.77-2.11-6.72-4.96H1.29v3.09C3.26 21.3 7.31 24 12 24Z"/><path fill="#FBBC05" d="M5.28 14.31A7.2 7.2 0 0 1 4.9 12c0-.8.14-1.58.38-2.31V6.6H1.29A11.99 11.99 0 0 0 0 12c0 1.93.46 3.77 1.29 5.4l3.99-3.09Z"/><path fill="#EA4335" d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.31 0 3.26 2.7 1.29 6.6l3.99 3.09c.95-2.85 3.6-4.94 6.72-4.94Z"/></svg>
-            <span>Google</span>
-          </label>
-          <p id="reviews-visible-count" class="ml-auto text-sm font-semibold text-muted-foreground">Showing 12 of 12 family reviews</p>
-          <span id="reviews-live-announcer" class="sr-only" role="status" aria-live="polite"></span>
-        </form>
-
-        <div id="reviews-grid" class="max-w-5xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-5">
+        <div id="reviews-grid" class="grid grid-cols-1 md:grid-cols-2 gap-5">
           
       <article
         class="platform-review-card rounded-3xl border border-slate-200/90 dark:border-white/10 bg-white dark:bg-navy-900 p-6 shadow-sm flex flex-col gap-4"
         data-review-platform="facebook"
-        data-review-platforms="facebook"
         data-review-role="parent"
         data-review-phase="1"
         data-review-search="mauli shah facebook  parent parent of an 11th grader • ap physics patient, dedicated support in ap physics ap physics parent review i have enrolled my 11th grader for ap physics. i am very happy with the outcome. masoud is a very soft spoken, dedicated and hardworking teacher. he works very closely with students and keeps them on track with learning. it&#39;s worth every penny spent for his tutorial. i strongly recommend his class."
@@ -3739,6 +3637,7 @@
           <div class="flex items-start justify-between gap-3">
             <div class="flex items-center gap-3 min-w-0">
               <div class="w-11 h-11 rounded-full bg-muted border border-border flex items-center justify-center overflow-hidden shrink-0 relative">
+                
                 <img
                   src="./testimonies/maulishah.png"
                   alt=""
@@ -3748,7 +3647,7 @@
                   class="w-full h-full object-cover scale-[1.15] object-left"
                   onerror="this.hidden=true;"
                 />
-                <span aria-hidden="true" class="absolute inset-0 flex items-center justify-center text-xs font-black font-display text-foreground/75 pointer-events-none opacity-0">MS</span>
+                <span aria-hidden="true" class="absolute inset-0 flex items-center justify-center text-xs font-extrabold font-display pointer-events-none opacity-0">MS</span>
               </div>
               <div class="min-w-0">
                 <h3 class="text-sm font-black font-display text-foreground truncate">Mauli Shah</h3>
@@ -3758,17 +3657,14 @@
 
             <div class="shrink-0 flex flex-wrap items-center justify-end gap-1.5">
               <span class="inline-flex items-center gap-1.5 rounded-full border border-border bg-muted/40 px-2.5 py-1 text-xs font-bold text-foreground">
-                <svg aria-hidden="true" class="w-3.5 h-3.5 shrink-0 text-[#1877F2] dark:text-indigo-400" viewBox="0 0 24 24" fill="currentColor"><path d="M15.12 5.32H17V2.14A26.11 26.11 0 0 0 14.26 2c-2.72 0-4.58 1.66-4.58 4.7v2.62H6.61v3.56h3.07V22h3.68v-9.12h3.06l.46-3.56h-3.52V6.65c0-1.05.29-1.73 1.76-1.73Z"/></svg>
+                <svg aria-hidden="true" class="w-3.5 h-3.5 shrink-0 text-[#1877F2] dark:text-[#60a5fa]" viewBox="0 0 24 24" fill="currentColor"><path d="M15.12 5.32H17V2.14A26.11 26.11 0 0 0 14.26 2c-2.72 0-4.58 1.66-4.58 4.7v2.62H6.61v3.56h3.07V22h3.68v-9.12h3.06l.46-3.56h-3.52V6.65c0-1.05.29-1.73 1.76-1.73Z"/></svg>
                 <span>Facebook</span>
               </span>
-              
             </div>
           </div>
 
           <div class="flex items-center justify-between gap-2">
-            <div class="flex items-center gap-0.5 text-amber-400 text-sm leading-none" role="img" aria-label="5 out of 5 stars">
-              <span aria-hidden="true">&#9733;&#9733;&#9733;&#9733;&#9733;</span>
-            </div>
+            <span class="inline-flex items-center gap-1.5 text-[13px] font-semibold text-muted-foreground"><svg class="w-3.5 h-3.5 shrink-0" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 10v12"/><path d="M15 5.88 14 10h5.83a2 2 0 0 1 1.92 2.56l-2.33 8A2 2 0 0 1 17.5 22H4a2 2 0 0 1-2-2v-8a2 2 0 0 1 2-2h2.76a2 2 0 0 0 1.79-1.11L12 2a3.13 3.13 0 0 1 3 3.88Z"/></svg><span>Recommends Master Your Courses</span></span>
             <time datetime="2023-06-06" class="text-[13px] font-medium text-muted-foreground">June 6, 2023</time>
           </div>
 
@@ -3782,18 +3678,11 @@
 
         <footer class="mt-auto pt-3 border-t border-border/60 flex items-center justify-between gap-2 text-xs font-semibold text-muted-foreground">
           <span>Parent Feedback</span>
-          <div class="flex items-center gap-2">
-            <a href="https://www.facebook.com/Masteryourcourseswithmas/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 font-bold text-brand hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 rounded">
-              View on Facebook
-            </a>
-            
-          </div>
         </footer>
       </article>
       <article
         class="platform-review-card rounded-3xl border border-slate-200/90 dark:border-white/10 bg-white dark:bg-navy-900 p-6 shadow-sm flex flex-col gap-4"
         data-review-platform="trustpilot"
-        data-review-platforms="trustpilot"
         data-review-role="parent"
         data-review-phase="1"
         data-review-search="tony lim trustpilot  parent parent • sat math &amp; scholarships sat math improved from 420 to 740 sat math 420 → 740 scholarships our experience with masteryourcourses for sat math was absolutely fantastic. with their help, my daughter&#39;s sat math score improved from 420 to 740, and she even received scholarships as a result. i can&#39;t recommend them enough for anyone looking to excel in sat math."
@@ -3803,16 +3692,8 @@
           <div class="flex items-start justify-between gap-3">
             <div class="flex items-center gap-3 min-w-0">
               <div class="w-11 h-11 rounded-full bg-muted border border-border flex items-center justify-center overflow-hidden shrink-0 relative">
-                <img
-                  src="./assets/reviewer-placeholder.svg"
-                  alt=""
-                  aria-hidden="true"
-                  loading="lazy"
-                  decoding="async"
-                  class="w-full h-full object-cover "
-                  onerror="this.hidden=true;"
-                />
-                <span aria-hidden="true" class="absolute inset-0 flex items-center justify-center text-xs font-black font-display text-foreground/75 pointer-events-none ">TL</span>
+                
+                <span aria-hidden="true" class="absolute inset-0 flex items-center justify-center text-xs font-extrabold font-display pointer-events-none bg-indigo-100 text-indigo-700 dark:bg-indigo-900/60 dark:text-indigo-200">TL</span>
               </div>
               <div class="min-w-0">
                 <h3 class="text-sm font-black font-display text-foreground truncate">Tony Lim</h3>
@@ -3825,14 +3706,11 @@
                 <svg aria-hidden="true" class="w-3.5 h-3.5 shrink-0 text-[#00b67a]" viewBox="0 0 24 24" fill="currentColor"><path d="M12 1.75 14.95 8.8l7.55.62-5.75 4.95 1.75 7.38L12 17.8l-6.5 3.95 1.75-7.38L1.5 9.42l7.55-.62L12 1.75Z"/></svg>
                 <span>Trustpilot</span>
               </span>
-              
             </div>
           </div>
 
           <div class="flex items-center justify-between gap-2">
-            <div class="flex items-center gap-0.5 text-amber-400 text-sm leading-none" role="img" aria-label="5 out of 5 stars">
-              <span aria-hidden="true">&#9733;&#9733;&#9733;&#9733;&#9733;</span>
-            </div>
+            <div class="flex items-center gap-0.5 text-amber-400 text-sm leading-none" role="img" aria-label="5 out of 5 stars"><span aria-hidden="true">&#9733;&#9733;&#9733;&#9733;&#9733;</span></div>
             <time datetime="2023-05-17" class="text-[13px] font-medium text-muted-foreground">May 17, 2023</time>
           </div>
 
@@ -3846,18 +3724,11 @@
 
         <footer class="mt-auto pt-3 border-t border-border/60 flex items-center justify-between gap-2 text-xs font-semibold text-muted-foreground">
           <span>Parent Feedback</span>
-          <div class="flex items-center gap-2">
-            <a href="https://ca.trustpilot.com/review/masteryourcourses.com" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 font-bold text-brand hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 rounded">
-              View on Trustpilot
-            </a>
-            
-          </div>
         </footer>
       </article>
       <article
         class="platform-review-card rounded-3xl border border-slate-200/90 dark:border-white/10 bg-white dark:bg-navy-900 p-6 shadow-sm flex flex-col gap-4"
         data-review-platform="trustpilot"
-        data-review-platforms="trustpilot"
         data-review-role="parent"
         data-review-phase="1"
         data-review-search="maggie lau trustpilot  parent parent • computer science &amp; programming excellent programming course computer science parent review we were impressed by the level of instruction and individualized attention our son received in the programming course. the instructors went above and beyond to make sure he understood the material and was able to apply it to his projects. we&#39;re grateful for this opportunity and know that our son is well prepared for the future because of it."
@@ -3867,16 +3738,8 @@
           <div class="flex items-start justify-between gap-3">
             <div class="flex items-center gap-3 min-w-0">
               <div class="w-11 h-11 rounded-full bg-muted border border-border flex items-center justify-center overflow-hidden shrink-0 relative">
-                <img
-                  src="./assets/reviewer-placeholder.svg"
-                  alt=""
-                  aria-hidden="true"
-                  loading="lazy"
-                  decoding="async"
-                  class="w-full h-full object-cover "
-                  onerror="this.hidden=true;"
-                />
-                <span aria-hidden="true" class="absolute inset-0 flex items-center justify-center text-xs font-black font-display text-foreground/75 pointer-events-none ">ML</span>
+                
+                <span aria-hidden="true" class="absolute inset-0 flex items-center justify-center text-xs font-extrabold font-display pointer-events-none bg-indigo-100 text-indigo-700 dark:bg-indigo-900/60 dark:text-indigo-200">ML</span>
               </div>
               <div class="min-w-0">
                 <h3 class="text-sm font-black font-display text-foreground truncate">Maggie Lau</h3>
@@ -3889,14 +3752,11 @@
                 <svg aria-hidden="true" class="w-3.5 h-3.5 shrink-0 text-[#00b67a]" viewBox="0 0 24 24" fill="currentColor"><path d="M12 1.75 14.95 8.8l7.55.62-5.75 4.95 1.75 7.38L12 17.8l-6.5 3.95 1.75-7.38L1.5 9.42l7.55-.62L12 1.75Z"/></svg>
                 <span>Trustpilot</span>
               </span>
-              
             </div>
           </div>
 
           <div class="flex items-center justify-between gap-2">
-            <div class="flex items-center gap-0.5 text-amber-400 text-sm leading-none" role="img" aria-label="5 out of 5 stars">
-              <span aria-hidden="true">&#9733;&#9733;&#9733;&#9733;&#9733;</span>
-            </div>
+            <div class="flex items-center gap-0.5 text-amber-400 text-sm leading-none" role="img" aria-label="5 out of 5 stars"><span aria-hidden="true">&#9733;&#9733;&#9733;&#9733;&#9733;</span></div>
             <time datetime="2023-06-21" class="text-[13px] font-medium text-muted-foreground">June 21, 2023</time>
           </div>
 
@@ -3910,18 +3770,11 @@
 
         <footer class="mt-auto pt-3 border-t border-border/60 flex items-center justify-between gap-2 text-xs font-semibold text-muted-foreground">
           <span>Parent Feedback</span>
-          <div class="flex items-center gap-2">
-            <a href="https://ca.trustpilot.com/review/masteryourcourses.com" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 font-bold text-brand hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 rounded">
-              View on Trustpilot
-            </a>
-            
-          </div>
         </footer>
       </article>
       <article
         class="platform-review-card rounded-3xl border border-slate-200/90 dark:border-white/10 bg-white dark:bg-navy-900 p-6 shadow-sm flex flex-col gap-4"
         data-review-platform="facebook"
-        data-review-platforms="facebook"
         data-review-role="parent"
         data-review-phase="1"
         data-review-search="parsati maji facebook  parent parent of high schooler • stem tutoring sincere, dedicated teachers for high schoolers high school stem parent review i recommend this course to any high schooler. masoud is very soft spoken &amp; sincere, dedicated and consistent with his teachings. he tries to understand the problems behind the grades and creates strategies to fix them."
@@ -3931,6 +3784,7 @@
           <div class="flex items-start justify-between gap-3">
             <div class="flex items-center gap-3 min-w-0">
               <div class="w-11 h-11 rounded-full bg-muted border border-border flex items-center justify-center overflow-hidden shrink-0 relative">
+                
                 <img
                   src="./testimonies/parsati.jpg"
                   alt=""
@@ -3940,7 +3794,7 @@
                   class="w-full h-full object-cover scale-[1.7] origin-[62%_22%]"
                   onerror="this.hidden=true;"
                 />
-                <span aria-hidden="true" class="absolute inset-0 flex items-center justify-center text-xs font-black font-display text-foreground/75 pointer-events-none opacity-0">PM</span>
+                <span aria-hidden="true" class="absolute inset-0 flex items-center justify-center text-xs font-extrabold font-display pointer-events-none opacity-0">PM</span>
               </div>
               <div class="min-w-0">
                 <h3 class="text-sm font-black font-display text-foreground truncate">Parsati Maji</h3>
@@ -3950,17 +3804,14 @@
 
             <div class="shrink-0 flex flex-wrap items-center justify-end gap-1.5">
               <span class="inline-flex items-center gap-1.5 rounded-full border border-border bg-muted/40 px-2.5 py-1 text-xs font-bold text-foreground">
-                <svg aria-hidden="true" class="w-3.5 h-3.5 shrink-0 text-[#1877F2] dark:text-indigo-400" viewBox="0 0 24 24" fill="currentColor"><path d="M15.12 5.32H17V2.14A26.11 26.11 0 0 0 14.26 2c-2.72 0-4.58 1.66-4.58 4.7v2.62H6.61v3.56h3.07V22h3.68v-9.12h3.06l.46-3.56h-3.52V6.65c0-1.05.29-1.73 1.76-1.73Z"/></svg>
+                <svg aria-hidden="true" class="w-3.5 h-3.5 shrink-0 text-[#1877F2] dark:text-[#60a5fa]" viewBox="0 0 24 24" fill="currentColor"><path d="M15.12 5.32H17V2.14A26.11 26.11 0 0 0 14.26 2c-2.72 0-4.58 1.66-4.58 4.7v2.62H6.61v3.56h3.07V22h3.68v-9.12h3.06l.46-3.56h-3.52V6.65c0-1.05.29-1.73 1.76-1.73Z"/></svg>
                 <span>Facebook</span>
               </span>
-              
             </div>
           </div>
 
           <div class="flex items-center justify-between gap-2">
-            <div class="flex items-center gap-0.5 text-amber-400 text-sm leading-none" role="img" aria-label="5 out of 5 stars">
-              <span aria-hidden="true">&#9733;&#9733;&#9733;&#9733;&#9733;</span>
-            </div>
+            <span class="inline-flex items-center gap-1.5 text-[13px] font-semibold text-muted-foreground"><svg class="w-3.5 h-3.5 shrink-0" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 10v12"/><path d="M15 5.88 14 10h5.83a2 2 0 0 1 1.92 2.56l-2.33 8A2 2 0 0 1 17.5 22H4a2 2 0 0 1-2-2v-8a2 2 0 0 1 2-2h2.76a2 2 0 0 0 1.79-1.11L12 2a3.13 3.13 0 0 1 3 3.88Z"/></svg><span>Recommends Master Your Courses</span></span>
             <time datetime="2022-12-08" class="text-[13px] font-medium text-muted-foreground">December 8, 2022</time>
           </div>
 
@@ -3974,18 +3825,11 @@
 
         <footer class="mt-auto pt-3 border-t border-border/60 flex items-center justify-between gap-2 text-xs font-semibold text-muted-foreground">
           <span>Parent Feedback</span>
-          <div class="flex items-center gap-2">
-            <a href="https://www.facebook.com/Masteryourcourseswithmas/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 font-bold text-brand hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 rounded">
-              View on Facebook
-            </a>
-            
-          </div>
         </footer>
       </article>
       <article
         class="platform-review-card rounded-3xl border border-slate-200/90 dark:border-white/10 bg-white dark:bg-navy-900 p-6 shadow-sm flex flex-col gap-4"
         data-review-platform="facebook"
-        data-review-platforms="facebook"
         data-review-role="parent"
         data-review-phase="1"
         data-review-search="farhana hanip facebook  parent parent of a 10th grader • math &amp; chemistry support for 10th-grade math &amp; chemistry math &amp; chemistry parent review my 10th grader was struggling with math &amp; chemistry. i found masteryourcourses. they&#39;ve wonderful online platform, all tutors are knowledgeable &amp; experienced. we&#39;ll definitely plan to keep working."
@@ -3995,6 +3839,7 @@
           <div class="flex items-start justify-between gap-3">
             <div class="flex items-center gap-3 min-w-0">
               <div class="w-11 h-11 rounded-full bg-muted border border-border flex items-center justify-center overflow-hidden shrink-0 relative">
+                
                 <img
                   src="./testimonies/farhana.jpg"
                   alt=""
@@ -4004,7 +3849,7 @@
                   class="w-full h-full object-cover "
                   onerror="this.hidden=true;"
                 />
-                <span aria-hidden="true" class="absolute inset-0 flex items-center justify-center text-xs font-black font-display text-foreground/75 pointer-events-none opacity-0">FH</span>
+                <span aria-hidden="true" class="absolute inset-0 flex items-center justify-center text-xs font-extrabold font-display pointer-events-none opacity-0">FH</span>
               </div>
               <div class="min-w-0">
                 <h3 class="text-sm font-black font-display text-foreground truncate">Farhana Hanip</h3>
@@ -4014,17 +3859,14 @@
 
             <div class="shrink-0 flex flex-wrap items-center justify-end gap-1.5">
               <span class="inline-flex items-center gap-1.5 rounded-full border border-border bg-muted/40 px-2.5 py-1 text-xs font-bold text-foreground">
-                <svg aria-hidden="true" class="w-3.5 h-3.5 shrink-0 text-[#1877F2] dark:text-indigo-400" viewBox="0 0 24 24" fill="currentColor"><path d="M15.12 5.32H17V2.14A26.11 26.11 0 0 0 14.26 2c-2.72 0-4.58 1.66-4.58 4.7v2.62H6.61v3.56h3.07V22h3.68v-9.12h3.06l.46-3.56h-3.52V6.65c0-1.05.29-1.73 1.76-1.73Z"/></svg>
+                <svg aria-hidden="true" class="w-3.5 h-3.5 shrink-0 text-[#1877F2] dark:text-[#60a5fa]" viewBox="0 0 24 24" fill="currentColor"><path d="M15.12 5.32H17V2.14A26.11 26.11 0 0 0 14.26 2c-2.72 0-4.58 1.66-4.58 4.7v2.62H6.61v3.56h3.07V22h3.68v-9.12h3.06l.46-3.56h-3.52V6.65c0-1.05.29-1.73 1.76-1.73Z"/></svg>
                 <span>Facebook</span>
               </span>
-              
             </div>
           </div>
 
           <div class="flex items-center justify-between gap-2">
-            <div class="flex items-center gap-0.5 text-amber-400 text-sm leading-none" role="img" aria-label="5 out of 5 stars">
-              <span aria-hidden="true">&#9733;&#9733;&#9733;&#9733;&#9733;</span>
-            </div>
+            <span class="inline-flex items-center gap-1.5 text-[13px] font-semibold text-muted-foreground"><svg class="w-3.5 h-3.5 shrink-0" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 10v12"/><path d="M15 5.88 14 10h5.83a2 2 0 0 1 1.92 2.56l-2.33 8A2 2 0 0 1 17.5 22H4a2 2 0 0 1-2-2v-8a2 2 0 0 1 2-2h2.76a2 2 0 0 0 1.79-1.11L12 2a3.13 3.13 0 0 1 3 3.88Z"/></svg><span>Recommends Master Your Courses</span></span>
             <time datetime="2022-12-07" class="text-[13px] font-medium text-muted-foreground">December 7, 2022</time>
           </div>
 
@@ -4038,18 +3880,11 @@
 
         <footer class="mt-auto pt-3 border-t border-border/60 flex items-center justify-between gap-2 text-xs font-semibold text-muted-foreground">
           <span>Parent Feedback</span>
-          <div class="flex items-center gap-2">
-            <a href="https://www.facebook.com/Masteryourcourseswithmas/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 font-bold text-brand hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 rounded">
-              View on Facebook
-            </a>
-            
-          </div>
         </footer>
       </article>
       <article
         class="platform-review-card rounded-3xl border border-slate-200/90 dark:border-white/10 bg-white dark:bg-navy-900 p-6 shadow-sm flex flex-col gap-4"
         data-review-platform="trustpilot"
-        data-review-platforms="trustpilot google"
         data-review-role="student"
         data-review-phase="1"
         data-review-search="arushi ajmera trustpilot google student student • ap biology how master your courses has helped me ap biology b → a grade lift master your courses has been extremely helpful to me as a student taking ap bio. my tutor emily has a clear passion for teaching and goes overtime to explain difficult topics. with the unit videos, practice papers, and questions, my grade went from a b to an a. i could not be more grateful."
@@ -4059,16 +3894,8 @@
           <div class="flex items-start justify-between gap-3">
             <div class="flex items-center gap-3 min-w-0">
               <div class="w-11 h-11 rounded-full bg-muted border border-border flex items-center justify-center overflow-hidden shrink-0 relative">
-                <img
-                  src="./assets/reviewer-placeholder.svg"
-                  alt=""
-                  aria-hidden="true"
-                  loading="lazy"
-                  decoding="async"
-                  class="w-full h-full object-cover "
-                  onerror="this.hidden=true;"
-                />
-                <span aria-hidden="true" class="absolute inset-0 flex items-center justify-center text-xs font-black font-display text-foreground/75 pointer-events-none ">AA</span>
+                
+                <span aria-hidden="true" class="absolute inset-0 flex items-center justify-center text-xs font-extrabold font-display pointer-events-none bg-indigo-100 text-indigo-700 dark:bg-indigo-900/60 dark:text-indigo-200">AA</span>
               </div>
               <div class="min-w-0">
                 <h3 class="text-sm font-black font-display text-foreground truncate">Arushi Ajmera</h3>
@@ -4081,18 +3908,11 @@
                 <svg aria-hidden="true" class="w-3.5 h-3.5 shrink-0 text-[#00b67a]" viewBox="0 0 24 24" fill="currentColor"><path d="M12 1.75 14.95 8.8l7.55.62-5.75 4.95 1.75 7.38L12 17.8l-6.5 3.95 1.75-7.38L1.5 9.42l7.55-.62L12 1.75Z"/></svg>
                 <span>Trustpilot</span>
               </span>
-              
-              <span class="inline-flex items-center gap-1 rounded-full border border-border bg-muted/40 px-2 py-1 text-xs font-bold text-foreground" title="Also reviewed on Google">
-                <svg aria-hidden="true" class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24"><path fill="#4285F4" d="M23.49 12.27c0-.79-.07-1.54-.19-2.27H12v4.51h6.47c-.29 1.48-1.14 2.73-2.4 3.58v2.98h3.88c2.27-2.09 3.54-5.17 3.54-8.8Z"/><path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.88-2.98c-1.08.72-2.45 1.16-4.05 1.16-3.12 0-5.77-2.11-6.72-4.96H1.29v3.09C3.26 21.3 7.31 24 12 24Z"/><path fill="#FBBC05" d="M5.28 14.31A7.2 7.2 0 0 1 4.9 12c0-.8.14-1.58.38-2.31V6.6H1.29A11.99 11.99 0 0 0 0 12c0 1.93.46 3.77 1.29 5.4l3.99-3.09Z"/><path fill="#EA4335" d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.31 0 3.26 2.7 1.29 6.6l3.99 3.09c.95-2.85 3.6-4.94 6.72-4.94Z"/></svg>
-                <span class="sr-only">and Google</span>
-              </span>
             </div>
           </div>
 
           <div class="flex items-center justify-between gap-2">
-            <div class="flex items-center gap-0.5 text-amber-400 text-sm leading-none" role="img" aria-label="5 out of 5 stars">
-              <span aria-hidden="true">&#9733;&#9733;&#9733;&#9733;&#9733;</span>
-            </div>
+            <div class="flex items-center gap-0.5 text-amber-400 text-sm leading-none" role="img" aria-label="5 out of 5 stars"><span aria-hidden="true">&#9733;&#9733;&#9733;&#9733;&#9733;</span></div>
             <time datetime="2024-04-30" class="text-[13px] font-medium text-muted-foreground">April 30, 2024</time>
           </div>
 
@@ -4106,22 +3926,11 @@
 
         <footer class="mt-auto pt-3 border-t border-border/60 flex items-center justify-between gap-2 text-xs font-semibold text-muted-foreground">
           <span>Student Feedback</span>
-          <div class="flex items-center gap-2">
-            <a href="https://ca.trustpilot.com/review/masteryourcourses.com" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 font-bold text-brand hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 rounded">
-              View on Trustpilot
-            </a>
-            
-            <span aria-hidden="true" class="text-border">&bull;</span>
-            <a href="https://share.google/cBL2KtR6B1Tf5YcvD" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 font-bold text-brand hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 rounded">
-              Google
-            </a>
-          </div>
         </footer>
       </article>
       <article
         class="platform-review-card rounded-3xl border border-slate-200/90 dark:border-white/10 bg-white dark:bg-navy-900 p-6 shadow-sm flex flex-col gap-4"
         data-review-platform="facebook"
-        data-review-platforms="facebook"
         data-review-role="student"
         data-review-phase="1"
         data-review-search="miranda blacksmith facebook  student student • calculus steady help across two calculus courses calculus weekly support i have been receiving tutoring services for my calculus courses for the past few months, and my experience with masteryourcourses has been excellent thus far. their tutors are highly knowledgeable, and the comprehensive study materials and personalized attention have helped me master the material and achieve success in both courses."
@@ -4131,6 +3940,7 @@
           <div class="flex items-start justify-between gap-3">
             <div class="flex items-center gap-3 min-w-0">
               <div class="w-11 h-11 rounded-full bg-muted border border-border flex items-center justify-center overflow-hidden shrink-0 relative">
+                
                 <img
                   src="./testimonies/miranda.jpg"
                   alt=""
@@ -4140,7 +3950,7 @@
                   class="w-full h-full object-cover "
                   onerror="this.hidden=true;"
                 />
-                <span aria-hidden="true" class="absolute inset-0 flex items-center justify-center text-xs font-black font-display text-foreground/75 pointer-events-none opacity-0">MB</span>
+                <span aria-hidden="true" class="absolute inset-0 flex items-center justify-center text-xs font-extrabold font-display pointer-events-none opacity-0">MB</span>
               </div>
               <div class="min-w-0">
                 <h3 class="text-sm font-black font-display text-foreground truncate">Miranda Blacksmith</h3>
@@ -4150,17 +3960,14 @@
 
             <div class="shrink-0 flex flex-wrap items-center justify-end gap-1.5">
               <span class="inline-flex items-center gap-1.5 rounded-full border border-border bg-muted/40 px-2.5 py-1 text-xs font-bold text-foreground">
-                <svg aria-hidden="true" class="w-3.5 h-3.5 shrink-0 text-[#1877F2] dark:text-indigo-400" viewBox="0 0 24 24" fill="currentColor"><path d="M15.12 5.32H17V2.14A26.11 26.11 0 0 0 14.26 2c-2.72 0-4.58 1.66-4.58 4.7v2.62H6.61v3.56h3.07V22h3.68v-9.12h3.06l.46-3.56h-3.52V6.65c0-1.05.29-1.73 1.76-1.73Z"/></svg>
+                <svg aria-hidden="true" class="w-3.5 h-3.5 shrink-0 text-[#1877F2] dark:text-[#60a5fa]" viewBox="0 0 24 24" fill="currentColor"><path d="M15.12 5.32H17V2.14A26.11 26.11 0 0 0 14.26 2c-2.72 0-4.58 1.66-4.58 4.7v2.62H6.61v3.56h3.07V22h3.68v-9.12h3.06l.46-3.56h-3.52V6.65c0-1.05.29-1.73 1.76-1.73Z"/></svg>
                 <span>Facebook</span>
               </span>
-              
             </div>
           </div>
 
           <div class="flex items-center justify-between gap-2">
-            <div class="flex items-center gap-0.5 text-amber-400 text-sm leading-none" role="img" aria-label="5 out of 5 stars">
-              <span aria-hidden="true">&#9733;&#9733;&#9733;&#9733;&#9733;</span>
-            </div>
+            <span class="inline-flex items-center gap-1.5 text-[13px] font-semibold text-muted-foreground"><svg class="w-3.5 h-3.5 shrink-0" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 10v12"/><path d="M15 5.88 14 10h5.83a2 2 0 0 1 1.92 2.56l-2.33 8A2 2 0 0 1 17.5 22H4a2 2 0 0 1-2-2v-8a2 2 0 0 1 2-2h2.76a2 2 0 0 0 1.79-1.11L12 2a3.13 3.13 0 0 1 3 3.88Z"/></svg><span>Recommends Master Your Courses</span></span>
             <time datetime="2023-05-15" class="text-[13px] font-medium text-muted-foreground">May 15, 2023</time>
           </div>
 
@@ -4174,18 +3981,11 @@
 
         <footer class="mt-auto pt-3 border-t border-border/60 flex items-center justify-between gap-2 text-xs font-semibold text-muted-foreground">
           <span>Student Feedback</span>
-          <div class="flex items-center gap-2">
-            <a href="https://www.facebook.com/Masteryourcourseswithmas/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 font-bold text-brand hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 rounded">
-              View on Facebook
-            </a>
-            
-          </div>
         </footer>
       </article>
       <article
         class="platform-review-card rounded-3xl border border-slate-200/90 dark:border-white/10 bg-white dark:bg-navy-900 p-6 shadow-sm flex flex-col gap-4"
         data-review-platform="facebook"
-        data-review-platforms="facebook google"
         data-review-role="student"
         data-review-phase="1"
         data-review-search="shivam maji facebook google student student • ap calculus bc &amp; ap chemistry c to an a in ap calculus bc and b to an a in ap chemistry ap calculus bc ap chemistry enrolling in master your courses&#39; grade boost program for ap chemistry and ap calculus bc was a game-changer for me. i experienced a remarkable improvement in my grades, going from a c to an a in ap calculus bc and from a b to an a in ap chemistry."
@@ -4195,6 +3995,7 @@
           <div class="flex items-start justify-between gap-3">
             <div class="flex items-center gap-3 min-w-0">
               <div class="w-11 h-11 rounded-full bg-muted border border-border flex items-center justify-center overflow-hidden shrink-0 relative">
+                
                 <img
                   src="./testimonies/shivamfacebookphoto.jpg"
                   alt=""
@@ -4204,7 +4005,7 @@
                   class="w-full h-full object-cover "
                   onerror="this.hidden=true;"
                 />
-                <span aria-hidden="true" class="absolute inset-0 flex items-center justify-center text-xs font-black font-display text-foreground/75 pointer-events-none opacity-0">SM</span>
+                <span aria-hidden="true" class="absolute inset-0 flex items-center justify-center text-xs font-extrabold font-display pointer-events-none opacity-0">SM</span>
               </div>
               <div class="min-w-0">
                 <h3 class="text-sm font-black font-display text-foreground truncate">Shivam Maji</h3>
@@ -4214,21 +4015,14 @@
 
             <div class="shrink-0 flex flex-wrap items-center justify-end gap-1.5">
               <span class="inline-flex items-center gap-1.5 rounded-full border border-border bg-muted/40 px-2.5 py-1 text-xs font-bold text-foreground">
-                <svg aria-hidden="true" class="w-3.5 h-3.5 shrink-0 text-[#1877F2] dark:text-indigo-400" viewBox="0 0 24 24" fill="currentColor"><path d="M15.12 5.32H17V2.14A26.11 26.11 0 0 0 14.26 2c-2.72 0-4.58 1.66-4.58 4.7v2.62H6.61v3.56h3.07V22h3.68v-9.12h3.06l.46-3.56h-3.52V6.65c0-1.05.29-1.73 1.76-1.73Z"/></svg>
+                <svg aria-hidden="true" class="w-3.5 h-3.5 shrink-0 text-[#1877F2] dark:text-[#60a5fa]" viewBox="0 0 24 24" fill="currentColor"><path d="M15.12 5.32H17V2.14A26.11 26.11 0 0 0 14.26 2c-2.72 0-4.58 1.66-4.58 4.7v2.62H6.61v3.56h3.07V22h3.68v-9.12h3.06l.46-3.56h-3.52V6.65c0-1.05.29-1.73 1.76-1.73Z"/></svg>
                 <span>Facebook</span>
-              </span>
-              
-              <span class="inline-flex items-center gap-1 rounded-full border border-border bg-muted/40 px-2 py-1 text-xs font-bold text-foreground" title="Also reviewed on Google">
-                <svg aria-hidden="true" class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24"><path fill="#4285F4" d="M23.49 12.27c0-.79-.07-1.54-.19-2.27H12v4.51h6.47c-.29 1.48-1.14 2.73-2.4 3.58v2.98h3.88c2.27-2.09 3.54-5.17 3.54-8.8Z"/><path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.88-2.98c-1.08.72-2.45 1.16-4.05 1.16-3.12 0-5.77-2.11-6.72-4.96H1.29v3.09C3.26 21.3 7.31 24 12 24Z"/><path fill="#FBBC05" d="M5.28 14.31A7.2 7.2 0 0 1 4.9 12c0-.8.14-1.58.38-2.31V6.6H1.29A11.99 11.99 0 0 0 0 12c0 1.93.46 3.77 1.29 5.4l3.99-3.09Z"/><path fill="#EA4335" d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.31 0 3.26 2.7 1.29 6.6l3.99 3.09c.95-2.85 3.6-4.94 6.72-4.94Z"/></svg>
-                <span class="sr-only">and Google</span>
               </span>
             </div>
           </div>
 
           <div class="flex items-center justify-between gap-2">
-            <div class="flex items-center gap-0.5 text-amber-400 text-sm leading-none" role="img" aria-label="5 out of 5 stars">
-              <span aria-hidden="true">&#9733;&#9733;&#9733;&#9733;&#9733;</span>
-            </div>
+            <span class="inline-flex items-center gap-1.5 text-[13px] font-semibold text-muted-foreground"><svg class="w-3.5 h-3.5 shrink-0" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 10v12"/><path d="M15 5.88 14 10h5.83a2 2 0 0 1 1.92 2.56l-2.33 8A2 2 0 0 1 17.5 22H4a2 2 0 0 1-2-2v-8a2 2 0 0 1 2-2h2.76a2 2 0 0 0 1.79-1.11L12 2a3.13 3.13 0 0 1 3 3.88Z"/></svg><span>Recommends Master Your Courses</span></span>
             <time datetime="2023-05-16" class="text-[13px] font-medium text-muted-foreground">May 16, 2023</time>
           </div>
 
@@ -4242,22 +4036,11 @@
 
         <footer class="mt-auto pt-3 border-t border-border/60 flex items-center justify-between gap-2 text-xs font-semibold text-muted-foreground">
           <span>Student Feedback</span>
-          <div class="flex items-center gap-2">
-            <a href="https://www.facebook.com/Masteryourcourseswithmas/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 font-bold text-brand hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 rounded">
-              View on Facebook
-            </a>
-            
-            <span aria-hidden="true" class="text-border">&bull;</span>
-            <a href="https://share.google/cBL2KtR6B1Tf5YcvD" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 font-bold text-brand hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 rounded">
-              Google
-            </a>
-          </div>
         </footer>
       </article>
       <article
         class="platform-review-card rounded-3xl border border-slate-200/90 dark:border-white/10 bg-white dark:bg-navy-900 p-6 shadow-sm flex flex-col gap-4"
         data-review-platform="google"
-        data-review-platforms="google"
         data-review-role="student"
         data-review-phase="1"
         data-review-search="itsfrozone google  student student • physics &amp; math physics and math grade up nearly 10% physics &amp; math +10% grade lift took a physics and math class that tremendously improved my grade by almost 10%!"
@@ -4267,16 +4050,8 @@
           <div class="flex items-start justify-between gap-3">
             <div class="flex items-center gap-3 min-w-0">
               <div class="w-11 h-11 rounded-full bg-muted border border-border flex items-center justify-center overflow-hidden shrink-0 relative">
-                <img
-                  src="./assets/reviewer-placeholder.svg"
-                  alt=""
-                  aria-hidden="true"
-                  loading="lazy"
-                  decoding="async"
-                  class="w-full h-full object-cover "
-                  onerror="this.hidden=true;"
-                />
-                <span aria-hidden="true" class="absolute inset-0 flex items-center justify-center text-xs font-black font-display text-foreground/75 pointer-events-none ">IF</span>
+                
+                <span aria-hidden="true" class="absolute inset-0 flex items-center justify-center text-xs font-extrabold font-display pointer-events-none bg-indigo-100 text-indigo-700 dark:bg-indigo-900/60 dark:text-indigo-200">IF</span>
               </div>
               <div class="min-w-0">
                 <h3 class="text-sm font-black font-display text-foreground truncate">ItsFrozone</h3>
@@ -4289,14 +4064,11 @@
                 <svg aria-hidden="true" class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24"><path fill="#4285F4" d="M23.49 12.27c0-.79-.07-1.54-.19-2.27H12v4.51h6.47c-.29 1.48-1.14 2.73-2.4 3.58v2.98h3.88c2.27-2.09 3.54-5.17 3.54-8.8Z"/><path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.88-2.98c-1.08.72-2.45 1.16-4.05 1.16-3.12 0-5.77-2.11-6.72-4.96H1.29v3.09C3.26 21.3 7.31 24 12 24Z"/><path fill="#FBBC05" d="M5.28 14.31A7.2 7.2 0 0 1 4.9 12c0-.8.14-1.58.38-2.31V6.6H1.29A11.99 11.99 0 0 0 0 12c0 1.93.46 3.77 1.29 5.4l3.99-3.09Z"/><path fill="#EA4335" d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.31 0 3.26 2.7 1.29 6.6l3.99 3.09c.95-2.85 3.6-4.94 6.72-4.94Z"/></svg>
                 <span>Google</span>
               </span>
-              
             </div>
           </div>
 
           <div class="flex items-center justify-between gap-2">
-            <div class="flex items-center gap-0.5 text-amber-400 text-sm leading-none" role="img" aria-label="5 out of 5 stars">
-              <span aria-hidden="true">&#9733;&#9733;&#9733;&#9733;&#9733;</span>
-            </div>
+            <div class="flex items-center gap-0.5 text-amber-400 text-sm leading-none" role="img" aria-label="5 out of 5 stars"><span aria-hidden="true">&#9733;&#9733;&#9733;&#9733;&#9733;</span></div>
             <time datetime="2023-06-06" class="text-[13px] font-medium text-muted-foreground">June 6, 2023</time>
           </div>
 
@@ -4310,18 +4082,11 @@
 
         <footer class="mt-auto pt-3 border-t border-border/60 flex items-center justify-between gap-2 text-xs font-semibold text-muted-foreground">
           <span>Student Feedback</span>
-          <div class="flex items-center gap-2">
-            <a href="https://share.google/cBL2KtR6B1Tf5YcvD" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 font-bold text-brand hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 rounded">
-              View on Google
-            </a>
-            
-          </div>
         </footer>
       </article>
       <article
         class="platform-review-card rounded-3xl border border-slate-200/90 dark:border-white/10 bg-white dark:bg-navy-900 p-6 shadow-sm flex flex-col gap-4"
         data-review-platform="facebook"
-        data-review-platforms="facebook"
         data-review-role="student"
         data-review-phase="1"
         data-review-search="velma burke facebook  student math student • weekly sessions solving math questions independently in four months math weekly support you guys have an amazing skill set as teachers!! your teaching methods for math makes understanding and solving math easy! it has taken four months and i am amazed how i am able to understand and solve questions on my own!!"
@@ -4331,6 +4096,7 @@
           <div class="flex items-start justify-between gap-3">
             <div class="flex items-center gap-3 min-w-0">
               <div class="w-11 h-11 rounded-full bg-muted border border-border flex items-center justify-center overflow-hidden shrink-0 relative">
+                
                 <img
                   src="./testimonies/velma.jpg"
                   alt=""
@@ -4340,7 +4106,7 @@
                   class="w-full h-full object-cover object-top"
                   onerror="this.hidden=true;"
                 />
-                <span aria-hidden="true" class="absolute inset-0 flex items-center justify-center text-xs font-black font-display text-foreground/75 pointer-events-none opacity-0">VB</span>
+                <span aria-hidden="true" class="absolute inset-0 flex items-center justify-center text-xs font-extrabold font-display pointer-events-none opacity-0">VB</span>
               </div>
               <div class="min-w-0">
                 <h3 class="text-sm font-black font-display text-foreground truncate">Velma Burke</h3>
@@ -4350,17 +4116,14 @@
 
             <div class="shrink-0 flex flex-wrap items-center justify-end gap-1.5">
               <span class="inline-flex items-center gap-1.5 rounded-full border border-border bg-muted/40 px-2.5 py-1 text-xs font-bold text-foreground">
-                <svg aria-hidden="true" class="w-3.5 h-3.5 shrink-0 text-[#1877F2] dark:text-indigo-400" viewBox="0 0 24 24" fill="currentColor"><path d="M15.12 5.32H17V2.14A26.11 26.11 0 0 0 14.26 2c-2.72 0-4.58 1.66-4.58 4.7v2.62H6.61v3.56h3.07V22h3.68v-9.12h3.06l.46-3.56h-3.52V6.65c0-1.05.29-1.73 1.76-1.73Z"/></svg>
+                <svg aria-hidden="true" class="w-3.5 h-3.5 shrink-0 text-[#1877F2] dark:text-[#60a5fa]" viewBox="0 0 24 24" fill="currentColor"><path d="M15.12 5.32H17V2.14A26.11 26.11 0 0 0 14.26 2c-2.72 0-4.58 1.66-4.58 4.7v2.62H6.61v3.56h3.07V22h3.68v-9.12h3.06l.46-3.56h-3.52V6.65c0-1.05.29-1.73 1.76-1.73Z"/></svg>
                 <span>Facebook</span>
               </span>
-              
             </div>
           </div>
 
           <div class="flex items-center justify-between gap-2">
-            <div class="flex items-center gap-0.5 text-amber-400 text-sm leading-none" role="img" aria-label="5 out of 5 stars">
-              <span aria-hidden="true">&#9733;&#9733;&#9733;&#9733;&#9733;</span>
-            </div>
+            <span class="inline-flex items-center gap-1.5 text-[13px] font-semibold text-muted-foreground"><svg class="w-3.5 h-3.5 shrink-0" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 10v12"/><path d="M15 5.88 14 10h5.83a2 2 0 0 1 1.92 2.56l-2.33 8A2 2 0 0 1 17.5 22H4a2 2 0 0 1-2-2v-8a2 2 0 0 1 2-2h2.76a2 2 0 0 0 1.79-1.11L12 2a3.13 3.13 0 0 1 3 3.88Z"/></svg><span>Recommends Master Your Courses</span></span>
             <time datetime="2023-01-20" class="text-[13px] font-medium text-muted-foreground">January 20, 2023</time>
           </div>
 
@@ -4374,18 +4137,11 @@
 
         <footer class="mt-auto pt-3 border-t border-border/60 flex items-center justify-between gap-2 text-xs font-semibold text-muted-foreground">
           <span>Student Feedback</span>
-          <div class="flex items-center gap-2">
-            <a href="https://www.facebook.com/Masteryourcourseswithmas/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 font-bold text-brand hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 rounded">
-              View on Facebook
-            </a>
-            
-          </div>
         </footer>
       </article>
       <article
         class="platform-review-card rounded-3xl border border-slate-200/90 dark:border-white/10 bg-white dark:bg-navy-900 p-6 shadow-sm flex flex-col gap-4"
         data-review-platform="facebook"
-        data-review-platforms="facebook"
         data-review-role="student"
         data-review-phase="1"
         data-review-search="masumeh rajaie facebook  student university student • stem support fast responses and patient tutoring support university stem weekly support i highly recommend masteryourcourse. very friendly staff. very fast responds. sumit one of the tutors helped me a lot with my work. thank you so much to everyone for this amazing opportunity to get help and learn better."
@@ -4395,6 +4151,7 @@
           <div class="flex items-start justify-between gap-3">
             <div class="flex items-center gap-3 min-w-0">
               <div class="w-11 h-11 rounded-full bg-muted border border-border flex items-center justify-center overflow-hidden shrink-0 relative">
+                
                 <img
                   src="./testimonies/Masumeh_Rajaie.jpeg"
                   alt=""
@@ -4404,7 +4161,7 @@
                   class="w-full h-full object-cover object-top"
                   onerror="this.hidden=true;"
                 />
-                <span aria-hidden="true" class="absolute inset-0 flex items-center justify-center text-xs font-black font-display text-foreground/75 pointer-events-none opacity-0">MR</span>
+                <span aria-hidden="true" class="absolute inset-0 flex items-center justify-center text-xs font-extrabold font-display pointer-events-none opacity-0">MR</span>
               </div>
               <div class="min-w-0">
                 <h3 class="text-sm font-black font-display text-foreground truncate">Masumeh Rajaie</h3>
@@ -4414,17 +4171,14 @@
 
             <div class="shrink-0 flex flex-wrap items-center justify-end gap-1.5">
               <span class="inline-flex items-center gap-1.5 rounded-full border border-border bg-muted/40 px-2.5 py-1 text-xs font-bold text-foreground">
-                <svg aria-hidden="true" class="w-3.5 h-3.5 shrink-0 text-[#1877F2] dark:text-indigo-400" viewBox="0 0 24 24" fill="currentColor"><path d="M15.12 5.32H17V2.14A26.11 26.11 0 0 0 14.26 2c-2.72 0-4.58 1.66-4.58 4.7v2.62H6.61v3.56h3.07V22h3.68v-9.12h3.06l.46-3.56h-3.52V6.65c0-1.05.29-1.73 1.76-1.73Z"/></svg>
+                <svg aria-hidden="true" class="w-3.5 h-3.5 shrink-0 text-[#1877F2] dark:text-[#60a5fa]" viewBox="0 0 24 24" fill="currentColor"><path d="M15.12 5.32H17V2.14A26.11 26.11 0 0 0 14.26 2c-2.72 0-4.58 1.66-4.58 4.7v2.62H6.61v3.56h3.07V22h3.68v-9.12h3.06l.46-3.56h-3.52V6.65c0-1.05.29-1.73 1.76-1.73Z"/></svg>
                 <span>Facebook</span>
               </span>
-              
             </div>
           </div>
 
           <div class="flex items-center justify-between gap-2">
-            <div class="flex items-center gap-0.5 text-amber-400 text-sm leading-none" role="img" aria-label="5 out of 5 stars">
-              <span aria-hidden="true">&#9733;&#9733;&#9733;&#9733;&#9733;</span>
-            </div>
+            <span class="inline-flex items-center gap-1.5 text-[13px] font-semibold text-muted-foreground"><svg class="w-3.5 h-3.5 shrink-0" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 10v12"/><path d="M15 5.88 14 10h5.83a2 2 0 0 1 1.92 2.56l-2.33 8A2 2 0 0 1 17.5 22H4a2 2 0 0 1-2-2v-8a2 2 0 0 1 2-2h2.76a2 2 0 0 0 1.79-1.11L12 2a3.13 3.13 0 0 1 3 3.88Z"/></svg><span>Recommends Master Your Courses</span></span>
             <time datetime="2022-12-04" class="text-[13px] font-medium text-muted-foreground">December 4, 2022</time>
           </div>
 
@@ -4438,18 +4192,11 @@
 
         <footer class="mt-auto pt-3 border-t border-border/60 flex items-center justify-between gap-2 text-xs font-semibold text-muted-foreground">
           <span>Student Feedback</span>
-          <div class="flex items-center gap-2">
-            <a href="https://www.facebook.com/Masteryourcourseswithmas/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 font-bold text-brand hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 rounded">
-              View on Facebook
-            </a>
-            
-          </div>
         </footer>
       </article>
       <article
         class="platform-review-card rounded-3xl border border-slate-200/90 dark:border-white/10 bg-white dark:bg-navy-900 p-6 shadow-sm flex flex-col gap-4"
         data-review-platform="trustpilot"
-        data-review-platforms="trustpilot"
         data-review-role="student"
         data-review-phase="1"
         data-review-search="bobby kapoor trustpilot  student student • ap biology this class helped me raise my grade ap biology grade improvement this class helped me raise my grade by a substantial amount. there is access to many resources such as classes and videos. the teaching style is great, classes are open for student questions, and there is access to many ap-style questions as well."
@@ -4459,16 +4206,8 @@
           <div class="flex items-start justify-between gap-3">
             <div class="flex items-center gap-3 min-w-0">
               <div class="w-11 h-11 rounded-full bg-muted border border-border flex items-center justify-center overflow-hidden shrink-0 relative">
-                <img
-                  src="./assets/reviewer-placeholder.svg"
-                  alt=""
-                  aria-hidden="true"
-                  loading="lazy"
-                  decoding="async"
-                  class="w-full h-full object-cover "
-                  onerror="this.hidden=true;"
-                />
-                <span aria-hidden="true" class="absolute inset-0 flex items-center justify-center text-xs font-black font-display text-foreground/75 pointer-events-none ">BK</span>
+                
+                <span aria-hidden="true" class="absolute inset-0 flex items-center justify-center text-xs font-extrabold font-display pointer-events-none bg-indigo-100 text-indigo-700 dark:bg-indigo-900/60 dark:text-indigo-200">BK</span>
               </div>
               <div class="min-w-0">
                 <h3 class="text-sm font-black font-display text-foreground truncate">Bobby Kapoor</h3>
@@ -4481,14 +4220,11 @@
                 <svg aria-hidden="true" class="w-3.5 h-3.5 shrink-0 text-[#00b67a]" viewBox="0 0 24 24" fill="currentColor"><path d="M12 1.75 14.95 8.8l7.55.62-5.75 4.95 1.75 7.38L12 17.8l-6.5 3.95 1.75-7.38L1.5 9.42l7.55-.62L12 1.75Z"/></svg>
                 <span>Trustpilot</span>
               </span>
-              
             </div>
           </div>
 
           <div class="flex items-center justify-between gap-2">
-            <div class="flex items-center gap-0.5 text-amber-400 text-sm leading-none" role="img" aria-label="5 out of 5 stars">
-              <span aria-hidden="true">&#9733;&#9733;&#9733;&#9733;&#9733;</span>
-            </div>
+            <div class="flex items-center gap-0.5 text-amber-400 text-sm leading-none" role="img" aria-label="5 out of 5 stars"><span aria-hidden="true">&#9733;&#9733;&#9733;&#9733;&#9733;</span></div>
             <time datetime="2024-05-04" class="text-[13px] font-medium text-muted-foreground">May 4, 2024</time>
           </div>
 
@@ -4502,12 +4238,6 @@
 
         <footer class="mt-auto pt-3 border-t border-border/60 flex items-center justify-between gap-2 text-xs font-semibold text-muted-foreground">
           <span>Student Feedback</span>
-          <div class="flex items-center gap-2">
-            <a href="https://ca.trustpilot.com/review/masteryourcourses.com" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 font-bold text-brand hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 rounded">
-              View on Trustpilot
-            </a>
-            
-          </div>
         </footer>
       </article>
         </div>
@@ -5353,44 +5083,21 @@
         });
       }
 
-      // 3. Multi-Platform Reviews Filter (Phase-Aware + Polite Live Region)
-      const reviewForm = document.getElementById("reviews-filter-form");
+      // 3. Build-phase gating for review cards (cards from a later phase stay hidden unless X-Ray is on)
       const reviewCards = [...document.querySelectorAll(".platform-review-card")];
-      const reviewCountEl = document.getElementById("reviews-visible-count");
-      const reviewLiveEl = document.getElementById("reviews-live-announcer");
 
-      function applyReviewFilters({ announce = false } = {}) {
+      function applyReviewPhase() {
         const currentPhase = Number(document.documentElement.dataset.releasePhase || "1");
         const isXray = document.documentElement.dataset.phaseXray === "true";
-        const selected = reviewForm?.querySelector('input[name="platform"]:checked')?.value || "all";
-
-        let phaseTotal = 0;
-        let visibleCount = 0;
-
         reviewCards.forEach(card => {
-          const cardPhase = Number(card.dataset.reviewPhase || "1");
-          if (!isXray && cardPhase > currentPhase) {
-            card.hidden = true;
-            card.classList.add("hidden");
-            return;
-          }
-          phaseTotal += 1;
-          const platforms = (card.dataset.reviewPlatforms || card.dataset.reviewPlatform || "").split(" ");
-          const show = selected === "all" || platforms.includes(selected);
+          const show = isXray || Number(card.dataset.reviewPhase || "1") <= currentPhase;
           card.hidden = !show;
           card.classList.toggle("hidden", !show);
-          if (show) visibleCount += 1;
         });
-
-        const summary = "Showing " + visibleCount + " of " + phaseTotal + " family reviews";
-        if (reviewCountEl) reviewCountEl.textContent = summary;
-        if (announce && reviewLiveEl) reviewLiveEl.textContent = summary;
       }
 
-      reviewForm?.addEventListener("change", () => applyReviewFilters({ announce: true }));
-      reviewForm?.addEventListener("input", () => applyReviewFilters({ announce: true }));
-      window.addEventListener("myc:phasechange", () => applyReviewFilters({ announce: false }));
-      applyReviewFilters({ announce: false });
+      window.addEventListener("myc:phasechange", applyReviewPhase);
+      applyReviewPhase();
     })();
   </script>
   <!-- Release Phase Switcher -->

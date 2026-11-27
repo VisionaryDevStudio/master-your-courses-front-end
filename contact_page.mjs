@@ -1,4 +1,5 @@
 import { escapeHtml, renderSharedShell } from "./site_shell.mjs";
+import { renderPlatformLabels } from "./review_platforms.mjs";
 import { CONTACT_DETAILS, buildContactPageGraph } from "./seo_schemas.mjs";
 
 /**
@@ -808,33 +809,10 @@ export function renderContactPage() {
 
               <div class="max-lg:pt-5 max-lg:border-t lg:!mt-0 border-slate-200/80 dark:border-white/10">
                 <p class="text-xs font-extrabold uppercase tracking-widest text-slate-500 dark:text-zinc-400 font-display mb-3">
-                  Read Our Public Reviews
+                  Reviewed by Families On
                 </p>
-                <div class="grid grid-cols-3 gap-2">
-                  <a
-                    href="https://share.google/cBL2KtR6B1Tf5YcvD"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    class="min-h-[40px] px-2 py-2 rounded-xl border border-slate-200 dark:border-white/15 bg-slate-50 dark:bg-white/5 hover:border-indigo-500/50 hover:bg-white dark:hover:bg-white/10 text-[13px] font-bold text-slate-800 dark:text-zinc-200 inline-flex items-center justify-center gap-1 whitespace-nowrap transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500"
-                  >
-                    <span>Google</span><span aria-hidden="true" class="text-slate-400">&#8599;</span><span class="visually-hidden"> (opens in a new tab)</span>
-                  </a>
-                  <a
-                    href="https://ca.trustpilot.com/review/masteryourcourses.com"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    class="min-h-[40px] px-2 py-2 rounded-xl border border-slate-200 dark:border-white/15 bg-slate-50 dark:bg-white/5 hover:border-indigo-500/50 hover:bg-white dark:hover:bg-white/10 text-[13px] font-bold text-slate-800 dark:text-zinc-200 inline-flex items-center justify-center gap-1 whitespace-nowrap transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500"
-                  >
-                    <span>Trustpilot</span><span aria-hidden="true" class="text-slate-400">&#8599;</span><span class="visually-hidden"> (opens in a new tab)</span>
-                  </a>
-                  <a
-                    href="https://www.facebook.com/Masteryourcourseswithmas/"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    class="min-h-[40px] px-2 py-2 rounded-xl border border-slate-200 dark:border-white/15 bg-slate-50 dark:bg-white/5 hover:border-indigo-500/50 hover:bg-white dark:hover:bg-white/10 text-[13px] font-bold text-slate-800 dark:text-zinc-200 inline-flex items-center justify-center gap-1 whitespace-nowrap transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500"
-                  >
-                    <span>Facebook</span><span aria-hidden="true" class="text-slate-400">&#8599;</span><span class="visually-hidden"> (opens in a new tab)</span>
-                  </a>
+                <div class="flex flex-wrap items-center gap-x-5 gap-y-2 text-[13px] font-bold text-slate-800 dark:text-zinc-200">
+                  ${renderPlatformLabels()}
                 </div>
               </div>
 

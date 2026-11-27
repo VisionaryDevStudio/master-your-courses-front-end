@@ -1,4 +1,5 @@
 import { escapeHtml, renderSharedShell } from "./site_shell.mjs";
+import { renderPlatformLabels } from "./review_platforms.mjs";
 import { buildAboutPageGraph } from "./seo_schemas.mjs";
 
 /*
@@ -202,7 +203,7 @@ export const ABOUT_PROOF_VOICES = [
   },
   {
     name: "Bobby Kapoor",
-    role: "AP Physics Student",
+    role: "AP Biology Student",
     source: "Trustpilot Review",
     badge: "Practice Bank & Chat",
     avatar: "",
@@ -1090,11 +1091,9 @@ export function renderAboutPage() {
         </div>
         ${railDots("reviews", ABOUT_PROOF_VOICES.length, "lg:hidden", "dark")}
 
-        <div class="mt-8 flex flex-wrap items-center justify-center gap-3 text-sm font-bold">
-          <span class="w-full sm:w-auto text-center text-zinc-400 font-semibold">Read all reviews on</span>
-          <a href="https://share.google/cBL2KtR6B1Tf5YcvD" target="_blank" rel="noopener noreferrer" class="min-h-[40px] inline-flex items-center px-4 py-2 rounded-full border border-white/15 bg-white/5 hover:bg-white/10 text-zinc-100 transition-colors">Google <span aria-hidden="true">&nbsp;&#8599;</span><span class="sr-only"> (opens in a new tab)</span></a>
-          <a href="https://ca.trustpilot.com/review/masteryourcourses.com" target="_blank" rel="noopener noreferrer" class="min-h-[40px] inline-flex items-center px-4 py-2 rounded-full border border-white/15 bg-white/5 hover:bg-white/10 text-zinc-100 transition-colors">Trustpilot <span aria-hidden="true">&nbsp;&#8599;</span><span class="sr-only"> (opens in a new tab)</span></a>
-          <a href="https://www.facebook.com/Masteryourcourseswithmas/" target="_blank" rel="noopener noreferrer" class="min-h-[40px] inline-flex items-center px-4 py-2 rounded-full border border-white/15 bg-white/5 hover:bg-white/10 text-zinc-100 transition-colors">Facebook <span aria-hidden="true">&nbsp;&#8599;</span><span class="sr-only"> (opens in a new tab)</span></a>
+        <div class="mt-8 flex flex-wrap items-center justify-center gap-x-5 gap-y-2 text-sm font-bold text-zinc-100">
+          <span class="w-full sm:w-auto text-center text-zinc-400 font-semibold">Reviewed by families on</span>
+          ${renderPlatformLabels()}
         </div>
       </div>
     </section>

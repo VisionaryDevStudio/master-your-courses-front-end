@@ -314,48 +314,161 @@
       }
     ];
 
-    const FACEBOOK_REVIEWS = Object.freeze([
+    const SITE_REVIEWS = Object.freeze([
       {
         name: "Mauli Shah",
         initials: "MS",
         date: "June 6, 2023",
         dateTime: "2023-06-06",
-        tags: ["AP Physics", "Parent Review"],
-        excerpt: "I have enrolled my 11th grader for AP physics. I am very happy with the outcome. Masoud is a very soft spoken, dedicated and hardworking teacher. He works very closely with students and keeps them on track with learning.",
-        context: "Parent of 11th Grader · AP Physics",
+        platform: "facebook",
+        platformLabel: "Facebook",
+        excerpt: "I have enrolled my 11th grader for AP physics. I am very happy with the outcome. Masoud is a very soft spoken, dedicated and hardworking teacher. He works very closely with students and keeps them on track with learning. It's worth every penny spent for his tutorial.",
+        context: "Parent of an 11th Grader · AP Physics",
         avatar: "testimonies/maulishah.png",
-        avatarClass: "scale-[1.15] object-left"
+        avatarClass: "scale-[1.15] object-left",
+        highlight: "worth every penny spent for his tutorial"
+      },
+      {
+        name: "Tony Lim",
+        initials: "TL",
+        date: "May 17, 2023",
+        dateTime: "2023-05-17",
+        platform: "trustpilot",
+        platformLabel: "Trustpilot",
+        excerpt: "Our experience with MasterYourCourses for SAT Math was absolutely fantastic. With their help, my daughter's SAT Math score improved from 420 to 740, and she even received scholarships as a result.",
+        context: "Parent · SAT Math & Scholarships",
+        avatar: "assets/reviewer-placeholder.svg",
+        highlight: "improved from 420 to 740, and she even received scholarships",
+        rating: 5
+      },
+      {
+        name: "ItsFrozone",
+        initials: "IF",
+        date: "June 6, 2023",
+        dateTime: "2023-06-06",
+        platform: "google",
+        platformLabel: "Google",
+        excerpt: "Took a physics and math class that tremendously improved my grade by almost 10%!",
+        context: "Student · Physics & Math",
+        avatar: "assets/reviewer-placeholder.svg",
+        highlight: "tremendously improved my grade by almost 10%",
+        rating: 5
       },
       {
         name: "Shivam Maji",
         initials: "SM",
         date: "May 16, 2023",
         dateTime: "2023-05-16",
-        tags: ["AP Chemistry", "AP Calculus BC"],
+        platform: "facebook",
+        platformLabel: "Facebook",
+        alsoOn: "Google",
         excerpt: "Enrolling in Master Your Courses' Grade Boost Program for AP Chemistry and AP Calculus BC was a game-changer for me. I experienced a remarkable improvement in my grades, going from a C to an A in AP Calculus BC and from a B to an A in AP Chemistry.",
-        context: "AP Student · C to A in Calculus BC, B to A in Chemistry",
-        avatar: "testimonies/shivamfacebookphoto.jpg"
+        context: "Student · AP Calculus BC & AP Chemistry",
+        avatar: "testimonies/shivamfacebookphoto.jpg",
+        highlight: "going from a C to an A in AP Calculus BC and from a B to an A in AP Chemistry"
       },
       {
-        name: "Velma Burke",
-        initials: "VB",
-        date: "January 20, 2023",
-        dateTime: "2023-01-20",
-        tags: ["High School Math"],
-        excerpt: "You guys have an AMAZING skill set as TEACHERS!! Your teaching methods for math makes understanding and solving math easy! I was never very good in math because I didn't understand it and thought I couldn't!",
-        context: "1-on-1 Math Tutoring",
-        avatar: "testimonies/velma.jpg",
-        avatarClass: "object-top"
+        name: "Arushi Ajmera",
+        initials: "AA",
+        date: "April 30, 2024",
+        dateTime: "2024-04-30",
+        platform: "trustpilot",
+        platformLabel: "Trustpilot",
+        alsoOn: "Google",
+        excerpt: "Master Your Courses has been extremely helpful to me as a student taking AP Bio. My tutor Emily has a clear passion for teaching and goes overtime to explain difficult topics. With the unit videos, practice papers, and questions, my grade went from a B to an A.",
+        context: "Student · AP Biology",
+        avatar: "assets/reviewer-placeholder.svg",
+        highlight: "my grade went from a B to an A",
+        rating: 5
+      },
+      {
+        name: "Maggie Lau",
+        initials: "ML",
+        date: "June 21, 2023",
+        dateTime: "2023-06-21",
+        platform: "trustpilot",
+        platformLabel: "Trustpilot",
+        excerpt: "We were impressed by the level of instruction and individualized attention our son received in the programming course. The instructors went above and beyond to make sure he understood the material and was able to apply it to his projects.",
+        context: "Parent · Computer Science & Programming",
+        avatar: "assets/reviewer-placeholder.svg",
+        highlight: "went above and beyond to make sure he understood the material",
+        rating: 5
       },
       {
         name: "Farhana Hanip",
         initials: "FH",
         date: "December 7, 2022",
         dateTime: "2022-12-07",
-        tags: ["Math", "Chemistry"],
+        platform: "facebook",
+        platformLabel: "Facebook",
         excerpt: "My 10th grader was struggling with Math & Chemistry. I found MasterYourCourses. They've wonderful online platform, all tutors are knowledgeable & experienced. We'll definitely plan to keep working.",
-        context: "Parent of 10th Grader · Math & Chemistry",
-        avatar: "testimonies/farhana.jpg"
+        context: "Parent of a 10th Grader · Math & Chemistry",
+        avatar: "testimonies/farhana.jpg",
+        highlight: "wonderful online platform, all tutors are knowledgeable & experienced"
+      },
+      {
+        name: "Miranda Blacksmith",
+        initials: "MB",
+        date: "May 15, 2023",
+        dateTime: "2023-05-15",
+        platform: "facebook",
+        platformLabel: "Facebook",
+        excerpt: "I have been receiving tutoring services for my calculus courses for the past few months, and my experience with MasterYourCourses has been excellent thus far. Their tutors are highly knowledgeable, and the comprehensive study materials and personalized attention have helped me master the material and achieve success in both courses.",
+        context: "Student · Calculus",
+        avatar: "testimonies/miranda.jpg",
+        highlight: "comprehensive study materials and personalized attention"
+      },
+      {
+        name: "Velma Burke",
+        initials: "VB",
+        date: "January 20, 2023",
+        dateTime: "2023-01-20",
+        platform: "facebook",
+        platformLabel: "Facebook",
+        excerpt: "You guys have an AMAZING skill set as TEACHERS!! Your teaching methods for math makes understanding and solving math easy! It has taken four months and I am AMAZED how I am able to understand and solve questions on my own!!",
+        context: "Math Student · Weekly Sessions",
+        avatar: "testimonies/velma.jpg",
+        avatarClass: "object-top",
+        highlight: "teaching methods for math makes understanding and solving math easy"
+      },
+      {
+        name: "Bobby Kapoor",
+        initials: "BK",
+        date: "May 4, 2024",
+        dateTime: "2024-05-04",
+        platform: "trustpilot",
+        platformLabel: "Trustpilot",
+        excerpt: "This class helped me raise my grade by a substantial amount. There is access to many resources such as classes and videos.",
+        context: "Student · AP Biology",
+        avatar: "assets/reviewer-placeholder.svg",
+        highlight: "helped me raise my grade by a substantial amount",
+        rating: 5
+      },
+      {
+        name: "Parsati Maji",
+        initials: "PM",
+        date: "December 8, 2022",
+        dateTime: "2022-12-08",
+        platform: "facebook",
+        platformLabel: "Facebook",
+        excerpt: "I recommend this course to any high schooler. Masoud is very soft spoken & sincere, dedicated and consistent with his teachings. He tries to understand the problems behind the grades and creates strategies to fix them.",
+        context: "Parent of High Schooler · STEM Tutoring",
+        avatar: "testimonies/parsati.jpg",
+        avatarClass: "scale-[1.7] origin-[62%_22%]",
+        highlight: "understand the problems behind the grades"
+      },
+      {
+        name: "Masumeh Rajaie",
+        initials: "MR",
+        date: "December 4, 2022",
+        dateTime: "2022-12-04",
+        platform: "facebook",
+        platformLabel: "Facebook",
+        excerpt: "I highly recommend Masteryourcourse. Very friendly staff. Very fast responds. Sumit one of the tutors helped me a lot with my work. Thank you so much to everyone for this amazing opportunity to get help and learn better.",
+        context: "University Student · STEM Support",
+        avatar: "testimonies/Masumeh_Rajaie.jpeg",
+        avatarClass: "object-top",
+        highlight: "Sumit one of the tutors helped me a lot with my work"
       }
     ]);
 
@@ -1857,7 +1970,7 @@
       #closing-cta .closing-cta-action { transition: none; }
     }
 
-    /* Facebook review proof */
+    /* Family review proof (Google, Trustpilot & Facebook) */
     .facebook-reviews-section {
       background: #fffdf9;
       border-block: 1px solid rgb(203 213 225 / 0.72);
@@ -1867,24 +1980,25 @@
       border-color: rgb(63 63 70 / 0.9);
     }
     .facebook-reviews-intro { max-width: 44rem; margin-inline: auto; text-align: center; }
-    .facebook-source-badge {
-      display: inline-flex; align-items: center; gap: .5rem; padding: .45rem .85rem;
-      border: 1px solid rgb(24 119 242 / .22); border-radius: 999px;
-      color: #1877f2; background: rgb(24 119 242 / .08);
-      font-family: 'Outfit', sans-serif;
-      font-size: .75rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase;
+    .review-source a:focus-visible, .review-all-link a:focus-visible { outline: 2px solid rgb(99 102 241); outline-offset: 2px; }
+    .review-platform-icon { width: .95rem; height: .95rem; flex: none; }
+    .review-platform-icon--trustpilot { color: #00b67a; }
+    .review-platform-icon--facebook { color: #1877f2; }
+    .dark .review-platform-icon--facebook { color: #60a5fa; }
+    .review-source {
+      display: flex; flex-wrap: wrap; align-items: center; gap: .35rem .6rem;
+      margin-top: .9rem; padding-top: .85rem; border-top: 1px solid rgb(226 232 240);
+      font-size: .76rem; color: rgb(100 116 139);
     }
-    .dark .facebook-source-badge {
-      border-color: rgb(96 165 250 / .28);
-      color: #60a5fa;
-      background: rgb(24 119 242 / .14);
-    }
-    .facebook-source-badge-mark {
-      display: inline-flex; align-items: center; justify-content: center; width: 1.125rem; height: 1.125rem;
-      border-radius: 50%; background: #1877f2; color: white;
-    }
+    .dark .review-source { border-color: rgb(63 63 70); color: rgb(161 161 170); }
+    .review-source-label { display: inline-flex; align-items: center; gap: .4rem; color: rgb(30 41 59); font-weight: 700; }
+    .dark .review-source-label { color: rgb(228 228 231); }
+    .review-all-link { margin-top: 1.1rem; text-align: center; }
+    .review-all-link a { color: rgb(67 56 202); font-size: .9rem; font-weight: 700; }
+    .review-all-link a:hover { text-decoration: underline; text-underline-offset: 3px; }
+    .dark .review-all-link a { color: rgb(165 180 252); }
     .facebook-reviews-intro h2 {
-      margin-top: 1.25rem;
+      margin-top: 0;
       font-family: 'Outfit', sans-serif;
       font-size: clamp(1.875rem, 4vw, 3rem);
       font-weight: 900;
@@ -1901,7 +2015,7 @@
     }
     #facebook-reviews-viewport::-webkit-scrollbar { display: none; }
     #facebook-reviews-viewport:focus-visible { outline: 3px solid rgb(24 119 242 / .78); outline-offset: 4px; }
-    #facebook-reviews-track { --review-card-count: 1; --review-card-gap: 1rem; display: flex; align-items: stretch; gap: var(--review-card-gap); margin: 0; padding: 0; list-style: none; }
+    #facebook-reviews-track { position: relative; --review-card-count: 1; --review-card-gap: 1rem; display: flex; align-items: stretch; gap: var(--review-card-gap); margin: 0; padding: 0; list-style: none; }
     .facebook-review-card {
       flex: 0 0 min(82vw, 20rem); display: flex; flex-direction: column; min-height: 100%;
       scroll-snap-align: start; border: 1px solid rgb(203 213 225 / .9); border-radius: 1.25rem;
@@ -1911,15 +2025,25 @@
     .facebook-reviewer { display: flex; align-items: center; gap: .8rem; }
     .facebook-review-avatar { position: relative; width: 3rem; height: 3rem; flex: none; overflow: hidden; border-radius: 50%; box-shadow: 0 0 0 3px rgb(99 102 241 / .14); }
     .facebook-review-avatar img { display: block; width: 100%; height: 100%; object-fit: cover; }
-    .facebook-review-initials { position: absolute; inset: 0; display: grid; place-items: center; color: white; font-size: .72rem; font-weight: 900; letter-spacing: .04em; text-shadow: 0 1px 2px rgb(15 23 42 / .35); }
+    .facebook-review-avatar.is-initials { background: rgb(224 231 255); }
+    .dark .facebook-review-avatar.is-initials { background: rgb(49 46 129 / .55); }
+    .facebook-review-initials { position: absolute; inset: 0; display: grid; place-items: center; color: rgb(67 56 202); font-size: .82rem; font-weight: 800; letter-spacing: .03em; background: rgb(224 231 255); }
+    .dark .facebook-review-initials { color: rgb(199 210 254); background: rgb(49 46 129 / .55); }
     .facebook-reviewer-name { font-size: .95rem; font-weight: 800; color: rgb(15 23 42); }
     .dark .facebook-reviewer-name { color: rgb(244 244 245); }
     .facebook-reviewer time { display: block; margin-top: .18rem; color: rgb(100 116 139); font-size: .78rem; }
     .dark .facebook-reviewer time { color: rgb(161 161 170); }
     .facebook-review-stars { margin-top: 1.1rem; color: #d69e2e; letter-spacing: .1em; font-size: .95rem; }
-    .facebook-review-tags { display: flex; flex-wrap: wrap; gap: .4rem; margin-top: .9rem; }
-    .facebook-review-tags span { border-radius: 999px; background: rgb(224 231 255); color: rgb(55 48 163); padding: .28rem .56rem; font-size: .68rem; font-weight: 800; }
-    .dark .facebook-review-tags span { background: rgb(49 46 129 / .48); color: rgb(199 210 254); }
+    .facebook-review-recommends { display: flex; align-items: center; gap: .45rem; margin-top: 1.1rem; color: rgb(71 85 105); font-size: .8rem; font-weight: 600; }
+    .facebook-review-recommends svg { width: .95rem; height: .95rem; flex: none; }
+    .dark .facebook-review-recommends { color: rgb(161 161 170); }
+    .facebook-review-card mark.review-highlight {
+      background: linear-gradient(180deg, transparent 58%, rgb(16 185 129 / .2) 58%);
+      color: inherit; font-weight: 600; padding: 0;
+      -webkit-box-decoration-break: clone; box-decoration-break: clone;
+    }
+    .dark .facebook-review-card mark.review-highlight { background: linear-gradient(180deg, transparent 58%, rgb(52 211 153 / .22) 58%); }
+    @media (forced-colors: active) { .facebook-review-card mark.review-highlight { background: Highlight; color: HighlightText; } }
     .facebook-review-card blockquote { margin: 1rem 0 0; color: rgb(51 65 85); font-size: .94rem; line-height: 1.65; }
     .dark .facebook-review-card blockquote { color: rgb(228 228 231); }
     .facebook-review-context { margin-top: auto; padding-top: 1.1rem; color: rgb(100 116 139); font-size: .76rem; font-weight: 700; }
@@ -5447,51 +5571,71 @@
       }, { passive: true });
     </script>
   
-<!-- Facebook Review Proof -->
+<!-- Family Review Proof -->
 <section id="facebook-reviews-section" class="facebook-reviews-section section-space-major" aria-labelledby="facebook-reviews-heading">
   <div class="max-w-7xl mx-auto px-6">
     <div class="facebook-reviews-intro facebook-review-stage">
-      <span class="facebook-source-badge">
-        <span class="facebook-source-badge-mark" aria-hidden="true">
-          <svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor"><path d="M15.12 5.32H17V2.14A26.11 26.11 0 0 0 14.26 2c-2.72 0-4.58 1.66-4.58 4.7v2.62H6.61v3.56h3.07V22h3.68v-9.12h3.06l.46-3.56h-3.52V6.65c0-1.05.29-1.73 1.76-1.73Z"/></svg>
-        </span>
-        Reviews on Facebook
-      </span>
       <h2 id="facebook-reviews-heading">Trusted by Parents &amp; Students</h2>
       <p>Direct feedback from families and high schoolers on how personalized mentorship and structured prep raised their grades and confidence.</p>
     </div>
-    <div class="facebook-reviews-shell facebook-review-stage" role="region" aria-label="Facebook review excerpts">
+    <div class="facebook-reviews-shell facebook-review-stage" role="region" aria-label="Family review excerpts">
       <div id="facebook-reviews-viewport" tabindex="0">
         <ul id="facebook-reviews-track"></ul>
       </div>
       <div class="facebook-review-controls">
-        <button id="facebook-review-prev" type="button" aria-label="Previous Facebook reviews" disabled><span aria-hidden="true">←</span></button>
-        <span id="facebook-review-position" class="facebook-review-position" aria-hidden="true">1 / 4</span>
+        <button id="facebook-review-prev" type="button" aria-label="Previous reviews" disabled><span aria-hidden="true">←</span></button>
+        <span id="facebook-review-position" class="facebook-review-position" aria-hidden="true">1 / 12</span>
         <span id="facebook-review-announcement" class="sr-only" aria-live="polite" aria-atomic="true"></span>
-        <button id="facebook-review-next" type="button" aria-label="Next Facebook reviews"><span aria-hidden="true">→</span></button>
+        <button id="facebook-review-next" type="button" aria-label="Next reviews"><span aria-hidden="true">→</span></button>
       </div>
+      <p class="review-all-link"><a href="results.html#family-reviews">Read more family reviews <span aria-hidden="true">→</span></a></p>
     </div>
   </div>
 </section>
-<!-- Facebook Review Proof End -->
+<!-- Family Review Proof End -->
 <script>
   function escapeReviewText(value) {
     return String(value).replace(/[&<>"']/g, character => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[character]);
   }
 
+  const REVIEW_PLATFORM_ICONS = Object.freeze({"google":"<svg aria-hidden=\"true\" class=\"review-platform-icon\" viewBox=\"0 0 24 24\"><path fill=\"#4285F4\" d=\"M23.49 12.27c0-.79-.07-1.54-.19-2.27H12v4.51h6.47c-.29 1.48-1.14 2.73-2.4 3.58v2.98h3.88c2.27-2.09 3.54-5.17 3.54-8.8Z\"/><path fill=\"#34A853\" d=\"M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.88-2.98c-1.08.72-2.45 1.16-4.05 1.16-3.12 0-5.77-2.11-6.72-4.96H1.29v3.09C3.26 21.3 7.31 24 12 24Z\"/><path fill=\"#FBBC05\" d=\"M5.28 14.31A7.2 7.2 0 0 1 4.9 12c0-.8.14-1.58.38-2.31V6.6H1.29A11.99 11.99 0 0 0 0 12c0 1.93.46 3.77 1.29 5.4l3.99-3.09Z\"/><path fill=\"#EA4335\" d=\"M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.31 0 3.26 2.7 1.29 6.6l3.99 3.09c.95-2.85 3.6-4.94 6.72-4.94Z\"/></svg>","trustpilot":"<svg aria-hidden=\"true\" class=\"review-platform-icon review-platform-icon--trustpilot\" viewBox=\"0 0 24 24\" fill=\"currentColor\"><path d=\"M12 1.75 14.95 8.8l7.55.62-5.75 4.95 1.75 7.38L12 17.8l-6.5 3.95 1.75-7.38L1.5 9.42l7.55-.62L12 1.75Z\"/></svg>","facebook":"<svg aria-hidden=\"true\" class=\"review-platform-icon review-platform-icon--facebook\" viewBox=\"0 0 24 24\" fill=\"currentColor\"><path d=\"M15.12 5.32H17V2.14A26.11 26.11 0 0 0 14.26 2c-2.72 0-4.58 1.66-4.58 4.7v2.62H6.61v3.56h3.07V22h3.68v-9.12h3.06l.46-3.56h-3.52V6.65c0-1.05.29-1.73 1.76-1.73Z\"/></svg>"});
+
+  function renderReviewExcerpt(review) {
+    const text = escapeReviewText(review.excerpt);
+    const phrase = review.highlight ? escapeReviewText(review.highlight) : "";
+    return phrase && text.includes(phrase) ? text.replace(phrase, `<mark class="review-highlight">${phrase}</mark>`) : text;
+  }
+
+  // Facebook has no star ratings, only recommendations; stars appear only where the score is verified
+  function renderReviewRating(review) {
+    if (review.platform === "facebook") {
+      return `<p class="facebook-review-recommends"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 10v12"/><path d="M15 5.88 14 10h5.83a2 2 0 0 1 1.92 2.56l-2.33 8A2 2 0 0 1 17.5 22H4a2 2 0 0 1-2-2v-8a2 2 0 0 1 2-2h2.76a2 2 0 0 0 1.79-1.11L12 2a3.13 3.13 0 0 1 3 3.88Z"/></svg><span>Recommends Master Your Courses</span></p>`;
+    }
+    if (review.rating === 5) {
+      return `<div class="facebook-review-stars" role="img" aria-label="5 out of 5 stars"><span aria-hidden="true">★★★★★</span></div>`;
+    }
+    return "";
+  }
+
+  function renderReviewSource(review) {
+    return `<div class="review-source"><span class="review-source-label">${REVIEW_PLATFORM_ICONS[review.platform]}<span>Review on ${escapeReviewText(review.platformLabel)}</span></span></div>`;
+  }
+
   function renderFacebookReviews() {
     const track = document.getElementById("facebook-reviews-track");
     if (!track) return;
-    track.innerHTML = FACEBOOK_REVIEWS.map(review => `
+    track.innerHTML = SITE_REVIEWS.map(review => `
       <li class="facebook-review-card">
         <div class="facebook-reviewer">
-          <span class="facebook-review-avatar"><img src="${escapeReviewText(review.avatar)}" alt="" aria-hidden="true" class="${escapeReviewText(review.avatarClass || "")}" onerror="this.hidden=true;this.nextElementSibling.hidden=false;">${review.avatar && !review.avatar.includes("reviewer-placeholder") ? `<span class="facebook-review-initials" aria-hidden="true" hidden>${escapeReviewText(review.initials)}</span>` : `<span class="facebook-review-initials" aria-hidden="true">${escapeReviewText(review.initials)}</span>`}</span>
+          <span class="facebook-review-avatar${review.avatar.includes("reviewer-placeholder") ? " is-initials" : ""}">${review.avatar.includes("reviewer-placeholder")
+            ? `<span class="facebook-review-initials" aria-hidden="true">${escapeReviewText(review.initials)}</span>`
+            : `<img src="${escapeReviewText(review.avatar)}" alt="" aria-hidden="true" loading="lazy" decoding="async" class="${escapeReviewText(review.avatarClass || "")}" onerror="this.hidden=true;this.nextElementSibling.hidden=false;"><span class="facebook-review-initials" aria-hidden="true" hidden>${escapeReviewText(review.initials)}</span>`}</span>
           <div><span class="facebook-reviewer-name">${escapeReviewText(review.name)}</span><time datetime="${escapeReviewText(review.dateTime)}">${escapeReviewText(review.date)}</time></div>
         </div>
-        <div class="facebook-review-stars" role="img" aria-label="5 out of 5 stars"><span aria-hidden="true">★★★★★</span></div>
-        <div class="facebook-review-tags">${review.tags.map(tag => `<span>${escapeReviewText(tag)}</span>`).join("")}</div>
-        <blockquote>“${escapeReviewText(review.excerpt)}”</blockquote>
+        ${renderReviewRating(review)}
+        <blockquote>“${renderReviewExcerpt(review)}”</blockquote>
         <p class="facebook-review-context">${escapeReviewText(review.context)}</p>
+        ${renderReviewSource(review)}
       </li>`).join("");
   }
 
@@ -5514,29 +5658,29 @@
   }
 
   function getFacebookReviewMaxIndex() {
-    return Math.max(0, FACEBOOK_REVIEWS.length - getFacebookReviewPageSize());
+    return Math.max(0, SITE_REVIEWS.length - getFacebookReviewPageSize());
   }
 
   function syncFacebookReviewControls() {
     facebookReviewIndex = Math.min(Math.max(facebookReviewIndex, 0), getFacebookReviewMaxIndex());
     const pageSize = getFacebookReviewPageSize();
     const visibleStart = facebookReviewIndex + 1;
-    const visibleEnd = Math.min(FACEBOOK_REVIEWS.length, facebookReviewIndex + pageSize);
+    const visibleEnd = Math.min(SITE_REVIEWS.length, facebookReviewIndex + pageSize);
     facebookReviewPrevious.disabled = facebookReviewIndex === 0;
     facebookReviewNext.disabled = facebookReviewIndex === getFacebookReviewMaxIndex();
     const positionText = pageSize === 1
-      ? `${visibleStart} / ${FACEBOOK_REVIEWS.length}`
-      : `${visibleStart}–${visibleEnd} / ${FACEBOOK_REVIEWS.length}`;
+      ? `${visibleStart} / ${SITE_REVIEWS.length}`
+      : `${visibleStart}–${visibleEnd} / ${SITE_REVIEWS.length}`;
     if (facebookReviewPosition.textContent !== positionText) facebookReviewPosition.textContent = positionText;
   }
 
   function announceFacebookReviewPosition() {
     const pageSize = getFacebookReviewPageSize();
     const visibleStart = facebookReviewIndex + 1;
-    const visibleEnd = Math.min(FACEBOOK_REVIEWS.length, facebookReviewIndex + pageSize);
+    const visibleEnd = Math.min(SITE_REVIEWS.length, facebookReviewIndex + pageSize);
     const announcement = pageSize === 1
-      ? `Showing review ${visibleStart} of ${FACEBOOK_REVIEWS.length}`
-      : `Showing reviews ${visibleStart} through ${visibleEnd} of ${FACEBOOK_REVIEWS.length}`;
+      ? `Showing review ${visibleStart} of ${SITE_REVIEWS.length}`
+      : `Showing reviews ${visibleStart} through ${visibleEnd} of ${SITE_REVIEWS.length}`;
     if (facebookReviewAnnouncement.textContent !== announcement) facebookReviewAnnouncement.textContent = announcement;
   }
 
