@@ -633,3 +633,43 @@ export function buildAboutPageGraph({
     ]
   };
 }
+
+/**
+ * Dedicated FAQPage + Organization + WebSite + BreadcrumbList schema graph for /faq.html.
+ */
+export function buildFaqPageGraph({
+  routePath = "faq.html",
+  breadcrumb = ["FAQ"],
+  title = "Frequently Asked Questions",
+  description = "",
+  faqs = []
+}) {
+  const pageUrl = toCanonicalUrl(routePath);
+  return {
+    "@context": "https://schema.org",
+    "@graph": [
+      ORGANIZATION_ENTITY,
+      WEBSITE_ENTITY,
+      buildBreadcrumbSchema(routePath, breadcrumb),
+      {
+        "@type": "FAQPage",
+        "@id": `${pageUrl}#faq`,
+        url: pageUrl,
+        name: /master your courses/i.test(title) ? title : `${title} — Master Your Courses`,
+        description,
+        inLanguage: "en-US",
+        isPartOf: { "@id": WEBSITE_ID },
+        about: { "@id": ORG_ID },
+        breadcrumb: { "@id": `${pageUrl}#breadcrumb` },
+        mainEntity: faqs.map(({ question, answer }) => ({
+          "@type": "Question",
+          name: question,
+          acceptedAnswer: {
+            "@type": "Answer",
+            text: answer
+          }
+        }))
+      }
+    ]
+  };
+}

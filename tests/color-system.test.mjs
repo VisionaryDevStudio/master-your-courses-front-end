@@ -33,7 +33,7 @@ test("keeps the hand-written homepage color system in sync with the shared shell
 });
 
 test("injects the shared color system into every generated page family", () => {
-  for (const page of ["about.html", "careers.html", "contact.html", "results.html", "login.html", "signup.html", "programs/index.html"]) {
+  for (const page of ["about.html", "careers.html", "contact.html", "faq.html", "results.html", "login.html", "signup.html", "programs/index.html"]) {
     const html = read(page);
     assert.match(html, /success: "rgb\(var\(--color-success\) \/ <alpha-value>\)"/, `${page} lacks the color tokens`);
     assert.match(html, /--color-success: 4 120 87;/, `${page} lacks the role variables`);
@@ -41,7 +41,7 @@ test("injects the shared color system into every generated page family", () => {
 });
 
 test("uses one purple (violet) and three navies across page sources", () => {
-  const sources = ["index.html", "site_shell.mjs", "about_page.mjs", "careers_page.mjs", "contact_page.mjs", "results_page.mjs", "auth_pages.mjs", "programs_directory_page.mjs", "build_sitemap_pages.mjs"]
+  const sources = ["index.html", "site_shell.mjs", "about_page.mjs", "careers_page.mjs", "contact_page.mjs", "faq_page.mjs", "results_page.mjs", "auth_pages.mjs", "programs_directory_page.mjs", "build_sitemap_pages.mjs"]
     .map(read)
     .join("\n");
   assert.doesNotMatch(sources, /\bpurple-\d/);
@@ -49,7 +49,7 @@ test("uses one purple (violet) and three navies across page sources", () => {
 });
 
 test("keeps the editorial look: no gradient text, blurred glow blobs, or tinted glow shadows", () => {
-  const files = ["index.html", "site_shell.mjs", "about_page.mjs", "careers_page.mjs", "contact_page.mjs", "results_page.mjs", "auth_pages.mjs", "programs_directory_page.mjs", "build_sitemap_pages.mjs"];
+  const files = ["index.html", "site_shell.mjs", "about_page.mjs", "careers_page.mjs", "contact_page.mjs", "faq_page.mjs", "results_page.mjs", "auth_pages.mjs", "programs_directory_page.mjs", "build_sitemap_pages.mjs"];
   for (const file of files) {
     const src = read(file);
     assert.doesNotMatch(src, /bg-clip-text/, `${file}: gradient text`);

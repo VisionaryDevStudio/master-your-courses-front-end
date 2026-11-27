@@ -7,6 +7,7 @@ import { renderResultsPage } from "./results_page.mjs";
 import { renderAboutPage } from "./about_page.mjs";
 import { renderContactPage } from "./contact_page.mjs";
 import { renderCareersPage } from "./careers_page.mjs";
+import { renderFaqPage } from "./faq_page.mjs";
 import { renderLoginPage, renderSignupPage } from "./auth_pages.mjs";
 import { AP_HUB_BY_SLUG, buildApHubAndDeliveryPages, getApPracticeCoursePhase } from "./ap_courses_catalog.mjs";
 import { buildSatActHubAndDeliveryPages } from "./sat_act_catalog.mjs";
@@ -975,12 +976,16 @@ export const SITEMAP_PAGES = [
   },
   {
     path: "faq.html",
+    status: "live",
     group: "Company & Proof",
     breadcrumb: ["FAQ"],
     title: "Frequently Asked Questions",
-    subtitle: "Complete answers for parents and students on formats, mentor matching, timelines, scheduling, mock exams, and academic consultations.",
+    subtitle: "Answers for parents and students on 1-on-1 mentorship, live cohorts, on-demand courses, mentor matching, scheduling, platform tools, and tuition.",
     formats: [],
-    planned: ["Categorized FAQs: Programs & Formats, Mentor Matching, Scheduling, Diagnostics & Consultations", "Direct path to request an Academic Consultation"]
+    planned: [
+      "Searchable 6-category FAQ across formats, subjects & timelines, mentor matching, platform tools, scheduling, and tuition",
+      "Side-by-side 4-format comparison matrix and direct Academic Consultation access"
+    ]
   },
   {
     path: "contact.html",
@@ -1661,11 +1666,13 @@ for (const page of SITEMAP_PAGES) {
           ? renderContactPage()
           : page.path === "careers.html"
             ? renderCareersPage()
-            : page.path === "login.html"
-              ? renderLoginPage()
-              : page.path === "signup.html"
-                ? renderSignupPage()
-                : renderComingSoonPage(page);
+            : page.path === "faq.html"
+              ? renderFaqPage()
+              : page.path === "login.html"
+                ? renderLoginPage()
+                : page.path === "signup.html"
+                  ? renderSignupPage()
+                  : renderComingSoonPage(page);
   writeFileSync(fullPath, htmlOutput, "utf8");
 }
 

@@ -3809,3 +3809,62 @@ test("renders live About Us page at about.html with big-picture hero, vision sec
   const sitemapXml = readFileSync(new URL("../sitemap.xml", import.meta.url), "utf8");
   assert.match(sitemapXml, /<loc>https:\/\/masteryourcourses\.com\/about\.html<\/loc>/);
 });
+
+test("renders live Frequently Asked Questions page at faq.html with searchable 6-category directory, scrollspy rail, format comparison table, and 28-item FAQPage JSON-LD", () => {
+  const faqUrl = new URL("../faq.html", import.meta.url);
+  assert.equal(existsSync(faqUrl), true, "faq.html must exist on disk");
+  const faqHtml = readFileSync(faqUrl, "utf8");
+
+  assert.doesNotMatch(faqHtml, /Coming Soon/, "faq.html must be a live page, not Coming Soon");
+  assert.match(faqHtml, /<meta name="robots" content="index, follow/);
+  assert.match(faqHtml, /<link rel="canonical" href="https:\/\/masteryourcourses\.com\/faq\.html"\s*\/?>/);
+  assert.match(faqHtml, /<h1 id="main-heading" tabindex="-1"/);
+  assert.match(faqHtml, /<a href="\.\/faq\.html" aria-current="page"/, "Footer FAQ link must carry aria-current=page");
+  assert.match(faqHtml, /#phase-switcher-dock\s*\{\s*display:\s*none\s*!important;/);
+
+  const faqMain = faqHtml.slice(faqHtml.indexOf("<main"), faqHtml.indexOf("</main>"));
+  assert.doesNotMatch(faqMain, /\bonclick=/i, "FAQ main markup must wire events via addEventListener rather than inline onclick");
+  assert.doesNotMatch(faqMain, /—/, "FAQ main prose must stay free of AI-style editorial em-dashes");
+  assert.doesNotMatch(faqMain, /thousands of/i, "Use the verified 1,200+ figure across the site");
+  assert.doesNotMatch(faqMain, /Small (?:live|group|, interactive)/i, "Cohort copy must not restrict group cohorts to 'small'");
+  assert.doesNotMatch(faqMain, /free consultation|no-obligation/i, "Academic Consultation copy must stay free of 'free / no-obligation' phrasing");
+
+  // Search landmark, topic chips, live polite status announcer, and 4 quick-jump cards
+  assert.match(faqMain, /<search aria-label="Search and filter frequently asked questions"/);
+  assert.match(faqMain, /<label for="faq-search-input" class="visually-hidden">/);
+  assert.match(faqMain, /id="faq-live-announcer" role="status" aria-live="polite"/);
+  assert.equal((faqMain.match(/data-faq-chip="/g) ?? []).length, 7, "Expected 7 topic filter chips");
+  assert.equal((faqMain.match(/data-faq-jump/g) ?? []).length, 4, "Expected 4 hero quick-jump cards");
+
+  // 6 categories, scrollspy navigation with fallback, non-exclusive <details> accordions, and per-category Expand/Collapse all
+  assert.match(faqHtml, /#faq-category-nav\s*\{\s*scroll-target-group:\s*auto;/);
+  assert.match(faqHtml, /#faq-category-nav a:is\(:target-current, \.target-current\)/);
+  assert.equal((faqMain.match(/data-faq-category="/g) ?? []).length, 6, "Expected 6 FAQ category sections");
+  assert.equal((faqMain.match(/command="--toggle-all"/g) ?? []).length, 6, "Expected Expand/Collapse all control on each category");
+  assert.match(faqHtml, /Object\.hasOwn\(HTMLButtonElement\.prototype, "commandForElement"\)/, "Must provide click fallback where Invoker Commands are unsupported");
+  assert.equal((faqMain.match(/class="faq-item scroll-mt-28"/g) ?? []).length, 28, "Expected 28 complete FAQ items across all 6 categories");
+  assert.doesNotMatch(faqMain, /<details[^>]*\sname="/, "FAQ accordions must stay non-exclusive so families can compare multiple open answers");
+  assert.doesNotMatch(faqMain, /<summary>(?:(?!<\/summary>)[\s\S])*?<h[1-6]\b/i, "Headings must never be placed inside <summary>");
+  assert.equal((faqMain.match(/data-copy-faq-link="#faq-/g) ?? []).length, 28, "Every FAQ answer should offer a disambiguated Copy link control");
+
+  // Accessible 3-format comparison table + Free Live Webinars callout & FAQ
+  assert.match(faqMain, /id="format-comparison"/);
+  assert.match(faqMain, /Compare Our Three Ways to Learn Side by Side/);
+  assert.match(faqMain, /Are your Live Webinars free, and what happens during them\?/);
+  assert.match(faqMain, /Browse Free Live Webinars/);
+  assert.match(faqMain, /<table[\s\S]*?<caption class="visually-hidden">/);
+  assert.equal((faqMain.match(/<th scope="col"/g) ?? []).length, 4);
+  assert.equal((faqMain.match(/<th scope="row"/g) ?? []).length, 5);
+
+  // Connected JSON-LD FAQPage graph & sitemap.xml indexing
+  const ldMatch = faqHtml.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/);
+  assert.ok(ldMatch, "faq.html must include JSON-LD structured data");
+  const ld = JSON.parse(ldMatch[1]);
+  const faqNode = ld["@graph"].find(n => n["@type"] === "FAQPage");
+  assert.ok(faqNode, "faq.html JSON-LD must include FAQPage");
+  assert.equal(faqNode.mainEntity.length, 28, "FAQPage JSON-LD must expose all 28 Q&A pairs");
+  assert.ok(ld["@graph"].some(n => n["@type"] === "BreadcrumbList"));
+
+  const sitemapXml = readFileSync(new URL("../sitemap.xml", import.meta.url), "utf8");
+  assert.match(sitemapXml, /<loc>https:\/\/masteryourcourses\.com\/faq\.html<\/loc>/);
+});
