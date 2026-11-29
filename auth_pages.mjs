@@ -1,7 +1,9 @@
-import { escapeHtml } from "./site_shell.mjs";
+import { COLOR_ROLE_CSS, COLOR_TOKENS_TAILWIND, escapeHtml, rawPhaseDock, rawPhaseHead } from "./site_shell.mjs";
 import {
   DEFAULT_SOCIAL_IMAGE,
   DEFAULT_SOCIAL_IMAGE_ALT,
+  DEFAULT_SOCIAL_IMAGE_WIDTH,
+  DEFAULT_SOCIAL_IMAGE_HEIGHT,
   buildBreadcrumbSchema,
   toCanonicalUrl
 } from "./seo_schemas.mjs";
@@ -33,11 +35,18 @@ function renderMinimalAuthShell({
   <meta property="og:url" content="${escapeHtml(canonicalUrl)}" />
   <meta property="og:image" content="${escapeHtml(DEFAULT_SOCIAL_IMAGE)}" />
   <meta property="og:image:alt" content="${escapeHtml(DEFAULT_SOCIAL_IMAGE_ALT)}" />
+  <meta property="og:image:width" content="${DEFAULT_SOCIAL_IMAGE_WIDTH}" />
+  <meta property="og:image:height" content="${DEFAULT_SOCIAL_IMAGE_HEIGHT}" />
+  <meta property="og:image:type" content="image/jpeg" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="${escapeHtml(fullTitle)}" />
   <meta name="twitter:description" content="${escapeHtml(description)}" />
   <meta name="twitter:image" content="${escapeHtml(DEFAULT_SOCIAL_IMAGE)}" />
+  <meta name="twitter:image:alt" content="${escapeHtml(DEFAULT_SOCIAL_IMAGE_ALT)}" />
   <link rel="icon" href="./logo/logo.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="./apple-touch-icon.png" />
+  <meta name="theme-color" content="#f8fafc" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#020817" media="(prefers-color-scheme: dark)" />
   <script type="application/ld+json">${JSON.stringify(jsonLd)}</script>
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
@@ -56,7 +65,8 @@ function renderMinimalAuthShell({
             muted: {
               DEFAULT: "hsl(var(--muted) / <alpha-value>)",
               foreground: "hsl(var(--muted-foreground) / <alpha-value>)"
-            }
+            },
+            ${COLOR_TOKENS_TAILWIND}
           }
         }
       }
@@ -89,6 +99,7 @@ function renderMinimalAuthShell({
       --muted: 216 32% 93%;
       --muted-foreground: 215.4 16.3% 43%;
     }
+    ${COLOR_ROLE_CSS}
     .dark {
       --background: 224 50% 5%;
       --foreground: 210 40% 98%;
@@ -135,24 +146,19 @@ function renderMinimalAuthShell({
       fill: none;
     }
 
-    /* Soft atmospheric right-side canvas so light mode has depth and warmth */
+    /* Calm right-side canvas: a quiet vertical wash, no glow tints */
     html:not(.dark) .auth-right-canvas {
       background:
-        radial-gradient(circle at 82% 14%, rgb(99 102 241 / 0.09), transparent 30rem),
-        radial-gradient(circle at 18% 88%, rgb(16 185 129 / 0.05), transparent 26rem),
         linear-gradient(180deg, #f5f7fd 0%, #edf1fa 100%);
     }
     .dark .auth-right-canvas {
       background:
-        radial-gradient(circle at 76% 18%, rgb(99 102 241 / 0.11), transparent 30rem),
         #09090b;
     }
 
     /* Deep obsidian/indigo left showcase panel */
     .auth-showcase-panel {
       background:
-        radial-gradient(circle at 14% 18%, rgb(99 102 241 / 0.28), transparent 30rem),
-        radial-gradient(circle at 88% 84%, rgb(16 185 129 / 0.13), transparent 28rem),
         linear-gradient(160deg, #070914 0%, #0d1126 52%, #080a14 100%);
     }
 
@@ -264,6 +270,7 @@ function renderMinimalAuthShell({
       color: #34d399;
     }
   </style>
+  ${rawPhaseHead}
 </head>
 <body class="antialiased min-h-dvh flex flex-col font-sans text-foreground">
   <a href="#main-heading" class="skip-link visually-hidden">Skip to main content</a>
@@ -299,17 +306,17 @@ function renderMinimalAuthShell({
         </blockquote>
 
         <figcaption class="mt-8 pt-6 border-t border-white/10 flex items-center gap-3.5">
-          <div class="w-13 h-13 w-[52px] h-[52px] rounded-full bg-gradient-to-br from-indigo-400 via-purple-500 to-emerald-400 p-[2px] shrink-0 shadow-lg">
+          <div class="w-13 h-13 w-[52px] h-[52px] rounded-full bg-gradient-to-br from-indigo-400 via-violet-500 to-emerald-400 p-[2px] shrink-0 shadow-lg">
             <div class="w-full h-full rounded-full bg-zinc-950 flex items-center justify-center overflow-hidden relative">
               <img
-                src="./testimonies/masumeh.png"
+                src="./testimonies/Masumeh_Rajaie.jpeg"
                 alt="Portrait of Masumeh Rajaie"
                 width="52"
                 height="52"
-                class="w-full h-full object-cover object-center"
+                class="w-full h-full object-cover object-top"
                 onerror="this.hidden=true; this.nextElementSibling.hidden=false;"
               />
-              <span hidden aria-hidden="true" class="w-full h-full flex items-center justify-center bg-gradient-to-br from-indigo-500 to-purple-600 text-white text-xs font-black font-display tracking-wider">MR</span>
+              <span hidden aria-hidden="true" class="w-full h-full flex items-center justify-center bg-gradient-to-br from-indigo-500 to-violet-600 text-white text-xs font-black font-display tracking-wider">MR</span>
             </div>
           </div>
           <div class="min-w-0">
@@ -375,10 +382,10 @@ function renderMinimalAuthShell({
           <p>&ldquo;I highly recommend MasterYourCourses. Very friendly staff. Very fast responds. Sumit one of the tutors helped me a lot with my work. Thank you so much to everyone for this amazing opportunity to get help and learn better.&rdquo;</p>
         </blockquote>
         <figcaption class="mt-4 pt-4 border-t border-white/10 flex items-center gap-3">
-          <div class="w-11 h-11 rounded-full bg-gradient-to-br from-indigo-400 to-purple-500 p-[2px] shrink-0">
+          <div class="w-11 h-11 rounded-full bg-gradient-to-br from-indigo-400 to-violet-500 p-[2px] shrink-0">
             <div class="w-full h-full rounded-full bg-zinc-950 flex items-center justify-center overflow-hidden">
-              <img src="./testimonies/masumeh.png" alt="Portrait of Masumeh Rajaie" width="44" height="44" class="w-full h-full object-cover object-center" onerror="this.hidden=true; this.nextElementSibling.hidden=false;" />
-              <span hidden aria-hidden="true" class="w-full h-full flex items-center justify-center bg-gradient-to-br from-indigo-500 to-purple-600 text-white text-xs font-black font-display">MR</span>
+              <img src="./testimonies/Masumeh_Rajaie.jpeg" alt="Portrait of Masumeh Rajaie" width="44" height="44" class="w-full h-full object-cover object-top" onerror="this.hidden=true; this.nextElementSibling.hidden=false;" />
+              <span hidden aria-hidden="true" class="w-full h-full flex items-center justify-center bg-gradient-to-br from-indigo-500 to-violet-600 text-white text-xs font-black font-display">MR</span>
             </div>
           </div>
           <div>
@@ -605,6 +612,7 @@ function renderMinimalAuthShell({
       });
     })();
   </script>
+  ${rawPhaseDock}
 </body>
 </html>
 `;
@@ -625,7 +633,7 @@ export function renderLoginPage() {
   const formColumnHtml = `
     <div class="${CARD_SURFACE_CLASSES}">
       <div class="mb-6">
-        <span class="inline-block text-[11px] font-extrabold uppercase tracking-widest text-indigo-600 dark:text-indigo-400 font-display mb-1.5">Student &amp; Parent Portal</span>
+        <span class="inline-block text-[11px] font-extrabold uppercase tracking-widest text-brand font-display mb-1.5">Student &amp; Parent Portal</span>
         <h1 id="main-heading" tabindex="-1" class="text-2xl sm:text-[1.85rem] font-black font-display tracking-tight text-foreground leading-tight">
           Sign in to your account
         </h1>
@@ -668,8 +676,8 @@ export function renderLoginPage() {
             placeholder="you@example.com"
             class="${INPUT_SURFACE_CLASSES}"
           />
-          <div id="signin-email-error" class="error-msg items-center gap-1.5 text-xs font-semibold text-rose-600 dark:text-rose-400 mt-0.5">
-            <span role="img" aria-label="Error">&#9888;</span>
+          <div id="signin-email-error" class="error-msg items-start gap-1.5 text-xs font-semibold text-danger mt-0.5">
+            <svg aria-hidden="true" class="w-3.5 h-3.5 shrink-0 mt-px" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 8v4"/><path d="M12 16h.01"/></svg><span class="sr-only">Error:</span>
             <span>Enter a valid email address (for example, you@example.com).</span>
           </div>
         </div>
@@ -682,7 +690,7 @@ export function renderLoginPage() {
               id="forgot-password-trigger"
               aria-expanded="false"
               aria-controls="forgot-password-panel"
-              class="text-xs font-semibold text-indigo-600 dark:text-indigo-400 hover:text-indigo-500 hover:underline"
+              class="text-xs font-semibold text-brand hover:text-indigo-500 hover:underline"
             >
               Forgot password?
             </button>
@@ -711,15 +719,15 @@ export function renderLoginPage() {
               <span data-toggle-password-text>Show</span>
             </button>
           </div>
-          <div id="signin-password-error" class="error-msg items-center gap-1.5 text-xs font-semibold text-rose-600 dark:text-rose-400 mt-0.5">
-            <span role="img" aria-label="Error">&#9888;</span>
+          <div id="signin-password-error" class="error-msg items-start gap-1.5 text-xs font-semibold text-danger mt-0.5">
+            <svg aria-hidden="true" class="w-3.5 h-3.5 shrink-0 mt-px" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 8v4"/><path d="M12 16h.01"/></svg><span class="sr-only">Error:</span>
             <span>Please enter your password to sign in.</span>
           </div>
         </div>
 
         <div id="forgot-password-panel" hidden class="rounded-xl border border-indigo-500/25 bg-indigo-500/[0.06] p-3.5 text-xs text-muted-foreground leading-relaxed">
           <p class="font-bold text-foreground mb-0.5">Need a password reset?</p>
-          <p>Reset emails connect directly to your auth provider in production—or <a href="./contact.html" class="font-semibold text-indigo-600 dark:text-indigo-400 hover:underline">contact support</a> for immediate help.</p>
+          <p>Reset emails connect directly to your auth provider in production—or <a href="./contact.html" class="font-semibold text-brand hover:underline">contact support</a> for immediate help.</p>
         </div>
 
         <div
@@ -743,7 +751,7 @@ export function renderLoginPage() {
 
       <div class="mt-6 pt-5 border-t border-slate-200/80 dark:border-white/10 flex items-center justify-between gap-3 text-sm">
         <span class="text-muted-foreground">New here?</span>
-        <a href="./signup.html" class="font-bold text-indigo-600 dark:text-indigo-400 hover:text-indigo-500 hover:underline">
+        <a href="./signup.html" class="font-bold text-brand hover:text-indigo-500 hover:underline">
           Create a free account &rarr;
         </a>
       </div>
@@ -766,7 +774,7 @@ export function renderSignupPage() {
   const formColumnHtml = `
     <div class="${CARD_SURFACE_CLASSES}">
       <div class="mb-5">
-        <span class="inline-block text-[11px] font-extrabold uppercase tracking-widest text-emerald-600 dark:text-emerald-400 font-display mb-1">Free Student &amp; Parent Access</span>
+        <span class="inline-block text-[11px] font-extrabold uppercase tracking-widest text-success font-display mb-1">Free Student &amp; Parent Access</span>
         <h1 id="main-heading" tabindex="-1" class="text-2xl sm:text-[1.85rem] font-black font-display tracking-tight text-foreground leading-tight">
           Create your free account
         </h1>
@@ -837,8 +845,8 @@ export function renderSignupPage() {
             placeholder="Student full name"
             class="${INPUT_SURFACE_CLASSES}"
           />
-          <div id="signup-name-error" class="error-msg items-center gap-1.5 text-xs font-semibold text-rose-600 dark:text-rose-400 mt-0.5">
-            <span role="img" aria-label="Error">&#9888;</span>
+          <div id="signup-name-error" class="error-msg items-start gap-1.5 text-xs font-semibold text-danger mt-0.5">
+            <svg aria-hidden="true" class="w-3.5 h-3.5 shrink-0 mt-px" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 8v4"/><path d="M12 16h.01"/></svg><span class="sr-only">Error:</span>
             <span>Please enter your full name.</span>
           </div>
         </div>
@@ -861,8 +869,8 @@ export function renderSignupPage() {
             placeholder="you@example.com"
             class="${INPUT_SURFACE_CLASSES}"
           />
-          <div id="signup-email-error" class="error-msg items-center gap-1.5 text-xs font-semibold text-rose-600 dark:text-rose-400 mt-0.5">
-            <span role="img" aria-label="Error">&#9888;</span>
+          <div id="signup-email-error" class="error-msg items-start gap-1.5 text-xs font-semibold text-danger mt-0.5">
+            <svg aria-hidden="true" class="w-3.5 h-3.5 shrink-0 mt-px" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 8v4"/><path d="M12 16h.01"/></svg><span class="sr-only">Error:</span>
             <span>Enter a valid email address (for example, you@example.com).</span>
           </div>
         </div>
@@ -900,8 +908,8 @@ export function renderSignupPage() {
               <span data-toggle-password-text>Show</span>
             </button>
           </div>
-          <div id="signup-password-error" class="error-msg items-center gap-1.5 text-xs font-semibold text-rose-600 dark:text-rose-400 mt-0.5">
-            <span role="img" aria-label="Error">&#9888;</span>
+          <div id="signup-password-error" class="error-msg items-start gap-1.5 text-xs font-semibold text-danger mt-0.5">
+            <svg aria-hidden="true" class="w-3.5 h-3.5 shrink-0 mt-px" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 8v4"/><path d="M12 16h.01"/></svg><span class="sr-only">Error:</span>
             <span>Include 8+ characters, uppercase &amp; lowercase letters, and a number.</span>
           </div>
         </div>
@@ -931,7 +939,7 @@ export function renderSignupPage() {
 
       <div class="mt-5 pt-4 border-t border-slate-200/80 dark:border-white/10 flex items-center justify-between gap-3 text-sm">
         <span class="text-muted-foreground">Already have an account?</span>
-        <a href="./login.html" class="font-bold text-indigo-600 dark:text-indigo-400 hover:text-indigo-500 hover:underline">
+        <a href="./login.html" class="font-bold text-brand hover:text-indigo-500 hover:underline">
           Sign in &rarr;
         </a>
       </div>

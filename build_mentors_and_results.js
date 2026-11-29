@@ -98,7 +98,7 @@ const VIDEOS = [
     student: "Nisha & Maya", 
     school: "Parent & AP Biology Student", 
     youtubeId: "cUZIoMVWJos", 
-    quote: "Maya was overwhelmed by the sheer volume of AP Biology content, but the 1-on-1 mentorship broke it down into manageable, structured lessons. Her grades improved instantly, and the personalized guidance was a lifesaver. We couldn't have survived the year without it!"
+    quote: "Maya was overwhelmed by the sheer volume of AP Biology content, but the weekly sessions broke it down into manageable, structured lessons. Her grades improved instantly, and the supportive guidance was a lifesaver. We couldn't have survived the year without it!"
   }
 ];
 

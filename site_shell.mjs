@@ -4,6 +4,8 @@ import { fileURLToPath } from "node:url";
 import {
   DEFAULT_SOCIAL_IMAGE,
   DEFAULT_SOCIAL_IMAGE_ALT,
+  DEFAULT_SOCIAL_IMAGE_WIDTH,
+  DEFAULT_SOCIAL_IMAGE_HEIGHT,
   toCanonicalUrl
 } from "./seo_schemas.mjs";
 
@@ -21,6 +23,43 @@ function extractBetween(source, startToken, endToken) {
 const rawHeader = extractBetween(indexHtml, "<header ", "</header>");
 const rawFooter = extractBetween(indexHtml, "<footer ", "</footer>");
 const rawDialog = extractBetween(indexHtml, '<dialog id="consultation-modal"', "</dialog>");
+export const rawPhaseHead = extractBetween(indexHtml, "<!-- Release Phase Head -->", "<!-- /Release Phase Head -->");
+export const rawPhaseDock = extractBetween(indexHtml, "<!-- Release Phase Switcher -->", "<!-- /Release Phase Switcher -->");
+
+/*
+ * Color system (see COLORS.md). Single source for every generated page:
+ * the shared shell and the auth pages both inject these.
+ * index.html is hand-written and carries a copy that must match.
+ */
+export const COLOR_TOKENS_TAILWIND = `// Role colors (see COLORS.md). Each switches automatically between light and dark mode.
+            brand: "rgb(var(--color-brand) / <alpha-value>)",
+            accent: "rgb(var(--color-accent) / <alpha-value>)",
+            success: "rgb(var(--color-success) / <alpha-value>)",
+            rating: "rgb(var(--color-rating) / <alpha-value>)",
+            danger: "rgb(var(--color-danger) / <alpha-value>)",
+            // Dark surfaces, deepest to raised
+            navy: {
+              950: "#060b17",
+              900: "#0b1222",
+              800: "#121b30"
+            }`;
+
+export const COLOR_ROLE_CSS = `/* Role colors: light mode (RGB channels) */
+    :root {
+      --color-brand: 79 70 229; /* indigo-600 */
+      --color-accent: 124 58 237; /* violet-600 */
+      --color-success: 4 120 87; /* emerald-700, AA on white */
+      --color-rating: 245 158 11; /* amber-500 */
+      --color-danger: 225 29 72; /* rose-600 */
+    }
+    /* Role colors: dark mode */
+    .dark {
+      --color-brand: 129 140 248; /* indigo-400 */
+      --color-accent: 167 139 250; /* violet-400 */
+      --color-success: 52 211 153; /* emerald-400 */
+      --color-rating: 251 191 36; /* amber-400 */
+      --color-danger: 251 113 133; /* rose-400 */
+    }`;
 
 export function escapeHtml(value) {
   return String(value).replace(/[&<>"']/g, ch => ({
@@ -72,17 +111,33 @@ export function renderSharedShell({
     ...(canonicalUrl ? [`<meta property="og:url" content="${escapeHtml(canonicalUrl)}" />`] : []),
     `<meta property="og:image" content="${escapeHtml(ogImage)}" />`,
     `<meta property="og:image:alt" content="${escapeHtml(ogImageAlt)}" />`,
+    ...(ogImage === DEFAULT_SOCIAL_IMAGE
+      ? [
+          `<meta property="og:image:width" content="${DEFAULT_SOCIAL_IMAGE_WIDTH}" />`,
+          `<meta property="og:image:height" content="${DEFAULT_SOCIAL_IMAGE_HEIGHT}" />`,
+          `<meta property="og:image:type" content="image/jpeg" />`
+        ]
+      : []),
     `<meta name="twitter:card" content="summary_large_image" />`,
     `<meta name="twitter:title" content="${escapeHtml(fullTitle)}" />`,
     ...(description ? [`<meta name="twitter:description" content="${escapeHtml(description)}" />`] : []),
-    `<meta name="twitter:image" content="${escapeHtml(ogImage)}" />`
+    `<meta name="twitter:image" content="${escapeHtml(ogImage)}" />`,
+    `<meta name="twitter:image:alt" content="${escapeHtml(ogImageAlt)}" />`
   ].map(tag => `\n  ${tag}`).join("");
   const schemaTag = jsonLd
     ? `\n  <script type="application/ld+json">${JSON.stringify(jsonLd)}</script>`
     : "";
 
-  const headerHtml = rewriteRelativePaths(rawHeader, prefix);
-  const footerHtml = rewriteRelativePaths(rawFooter, prefix);
+  const targetCurrentHref = canonicalPath ? `${prefix}${canonicalPath}` : "";
+  const currentLinkRe = targetCurrentHref
+    ? new RegExp(`(<a\\s+href="${targetCurrentHref.replace(/[.*+?^${}()|[\\]\\\\]/g, "\\\\$&")}")(?![^>]*aria-current=)`, "g")
+    : null;
+  const headerHtml = currentLinkRe
+    ? rewriteRelativePaths(rawHeader, prefix).replace(currentLinkRe, '$1 aria-current="page"')
+    : rewriteRelativePaths(rawHeader, prefix);
+  const footerHtml = currentLinkRe
+    ? rewriteRelativePaths(rawFooter, prefix).replace(currentLinkRe, '$1 aria-current="page"')
+    : rewriteRelativePaths(rawFooter, prefix);
   const dialogHtml = rewriteRelativePaths(rawDialog, prefix);
 
   return `<!DOCTYPE html>
@@ -92,7 +147,10 @@ export function renderSharedShell({
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>${escapeHtml(fullTitle)}</title>
   <meta name="robots" content="${robotsDirective}" />${metaDesc}${canonicalTag}${socialTags}
-  <link rel="icon" href="${prefix}logo/logo.svg" type="image/svg+xml" />${schemaTag}
+  <link rel="icon" href="${prefix}logo/logo.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="${prefix}apple-touch-icon.png" />
+  <meta name="theme-color" content="#f8fafc" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#020817" media="(prefers-color-scheme: dark)" />${schemaTag}
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
     function getInitialTheme() {
@@ -129,7 +187,8 @@ export function renderSharedShell({
             muted: {
               DEFAULT: "hsl(var(--muted) / <alpha-value>)",
               foreground: "hsl(var(--muted-foreground) / <alpha-value>)"
-            }
+            },
+            ${COLOR_TOKENS_TAILWIND}
           }
         }
       }
@@ -147,6 +206,7 @@ export function renderSharedShell({
       --surface-indigo: 235 42% 93%;
       --surface-warm: 32 30% 94%;
     }
+    ${COLOR_ROLE_CSS}
     .dark {
       --background: 222.2 84% 4.9%;
       --foreground: 210 40% 98%;
@@ -205,21 +265,15 @@ export function renderSharedShell({
       .section-space-major { padding-block: 7rem; }
       .section-space-dense { padding-block: 5.5rem; }
     }
+    /* Flat, editorial section surfaces: no glow tints */
     html:not(.dark) .surface-hero {
-      background:
-        radial-gradient(circle at 82% 24%, rgb(99 102 241 / 0.11), transparent 32rem),
-        radial-gradient(circle at 18% 76%, rgb(16 185 129 / 0.06), transparent 28rem),
-        hsl(var(--surface-paper));
+      background: hsl(var(--surface-paper));
     }
     html:not(.dark) .surface-mist {
-      background:
-        linear-gradient(180deg, rgb(255 255 255 / 0.35), transparent 18rem),
-        hsl(var(--surface-mist));
+      background: hsl(var(--surface-mist));
     }
     html:not(.dark) .surface-indigo {
-      background:
-        radial-gradient(circle at 50% 0%, rgb(99 102 241 / 0.09), transparent 34rem),
-        hsl(var(--surface-indigo));
+      background: hsl(var(--surface-indigo));
     }
 
     /* Shared Mega-Menu & Mobile Popover */
@@ -294,8 +348,16 @@ export function renderSharedShell({
     }
     .dark .mega-item-card:hover {
       border-color: rgb(129 140 248 / 0.45);
-      background: #121d38;
+      background: #121b30;
       box-shadow: 0 8px 20px -6px rgb(0 0 0 / 0.5);
+    }
+    .mega-callout-banner {
+      border: 1px solid rgb(99 102 241 / 0.22);
+      background: linear-gradient(90deg, rgb(238 242 255 / 0.85) 0%, rgb(248 250 252 / 0.9) 100%);
+    }
+    .dark .mega-callout-banner {
+      border-color: rgb(129 140 248 / 0.28);
+      background: linear-gradient(90deg, rgb(49 46 129 / 0.28) 0%, rgb(15 23 42 / 0.72) 100%);
     }
     .mega-list-link {
       display: flex;
@@ -328,7 +390,7 @@ export function renderSharedShell({
     }
     .dark .mega-list-link:hover,
     .dark .mega-list-link:focus-visible {
-      background: #121d38;
+      background: #121b30;
       border-color: rgb(129 140 248 / 0.45);
       color: #818cf8;
     }
@@ -474,6 +536,17 @@ export function renderSharedShell({
       }
     }
 
+    header a[aria-current="page"] {
+      color: hsl(var(--foreground));
+      text-decoration: underline;
+      text-decoration-color: #6366f1;
+      text-decoration-thickness: 2px;
+      text-underline-offset: 6px;
+    }
+    .dark header a[aria-current="page"] {
+      text-decoration-color: #818cf8;
+    }
+
     /* Native Qualifying Consultation Dialog */
     dialog:modal {
       overscroll-behavior: contain;
@@ -521,6 +594,7 @@ export function renderSharedShell({
     }
 ${extraHeadCss}
   </style>
+  ${rawPhaseHead}
 </head>
 <body class="antialiased min-h-screen flex flex-col font-sans text-foreground overflow-x-clip">
   <a href="#main-heading" class="skip-link visually-hidden">Skip to main content</a>
@@ -796,6 +870,7 @@ ${bodyHtml}
     });
   </script>
 ${extraBodyScripts}
+  ${rawPhaseDock}
 </body>
 </html>
 `;
