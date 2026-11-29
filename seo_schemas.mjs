@@ -324,9 +324,16 @@ export function buildCoursePageGraph({
     }))
   };
 
+  const matchedFaculty = instructorIds.length
+    ? FACULTY_ENTITIES.filter(entity => instructorIds.includes(entity["@id"]))
+    : [];
+
   return {
     "@context": "https://schema.org",
     "@graph": [
+      ORGANIZATION_ENTITY,
+      WEBSITE_ENTITY,
+      ...matchedFaculty,
       buildBreadcrumbSchema(routePath, breadcrumb),
       {
         "@type": "WebPage",

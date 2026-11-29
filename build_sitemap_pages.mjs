@@ -8,6 +8,14 @@ import { renderAboutPage } from "./about_page.mjs";
 import { renderContactPage } from "./contact_page.mjs";
 import { renderCareersPage } from "./careers_page.mjs";
 import { renderFaqPage } from "./faq_page.mjs";
+import {
+  renderApBiologyHubPage,
+  renderApBiologyCohortPage,
+  renderApBiologyOneOnOnePage,
+  renderApBiologyProgramPage,
+  isApBiologyProgramPage,
+  AP_BIO_PROGRAM_ROUTES
+} from "./ap_biology_pages.mjs";
 import { renderLoginPage, renderSignupPage } from "./auth_pages.mjs";
 import { AP_HUB_BY_SLUG, buildApHubAndDeliveryPages, getApPracticeCoursePhase } from "./ap_courses_catalog.mjs";
 import { buildSatActHubAndDeliveryPages } from "./sat_act_catalog.mjs";
@@ -142,6 +150,7 @@ export const SITEMAP_PAGES = [
 
   // AP Courses: 22 Subject Comparison Hubs + 66 Dedicated Delivery Pages (1-on-1, Cohort, Practice Course)
   ...buildApHubAndDeliveryPages(),
+  ...AP_BIO_PROGRAM_ROUTES,
 
   // Digital SAT, PSAT & ACT: 3 Exam Comparison Hubs + 9 Dedicated Delivery Pages
   ...satActExamHubs,
@@ -1668,7 +1677,15 @@ for (const page of SITEMAP_PAGES) {
             ? renderCareersPage()
             : page.path === "faq.html"
               ? renderFaqPage()
-              : page.path === "login.html"
+              : page.path === "programs/ap-biology.html"
+                ? renderApBiologyHubPage()
+                : page.path === "programs/ap-biology-cohort.html"
+                  ? renderApBiologyCohortPage()
+                  : page.path === "programs/ap-biology-1-on-1.html"
+                    ? renderApBiologyOneOnOnePage()
+                    : isApBiologyProgramPage(page.path)
+                    ? renderApBiologyProgramPage(page.path)
+                    : page.path === "login.html"
                 ? renderLoginPage()
                 : page.path === "signup.html"
                   ? renderSignupPage()

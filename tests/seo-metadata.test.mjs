@@ -7,7 +7,24 @@ const read = path => readFileSync(new URL(path, root), "utf8");
 const attr = (html, re) => html.match(re)?.[1] ?? "";
 const decode = s => s.replace(/&amp;/g, "&").replace(/&#39;/g, "'").replace(/&quot;/g, '"');
 
-const LIVE_PAGES = ["index.html", "about.html", "programs/index.html", "results.html", "contact.html", "careers.html", "login.html", "signup.html"];
+const LIVE_PAGES = [
+  "index.html",
+  "about.html",
+  "programs/index.html",
+  "programs/ap-biology.html",
+  "programs/ap-biology-cohort.html",
+  "programs/ap-biology-1-on-1.html",
+  "programs/ap-biology-summer-head-start.html",
+  "programs/ap-biology-september-yearlong.html",
+  "programs/ap-biology-january-cohort.html",
+  "programs/ap-biology-spring-crash-course.html",
+  "results.html",
+  "contact.html",
+  "careers.html",
+  "faq.html",
+  "login.html",
+  "signup.html"
+];
 const INDEXABLE = LIVE_PAGES.filter(p => !/login|signup/.test(p));
 
 test("keeps titles and descriptions within search-result display limits on live pages", () => {

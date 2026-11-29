@@ -2998,22 +2998,26 @@ test("enforces EdTech SEO metadata, connected Schema.org graphs, and Coming Soon
   assert.match(programsHtml, /<link rel="canonical" href="https:\/\/masteryourcourses\.com\/programs\/"\s*\/?>/);
   assert.match(programsHtml, /<meta property="og:image" content="https:\/\/masteryourcourses\.com\/[^"]+"/);
 
-  const apBioHtml = readFileSync(new URL("../programs/ap-biology.html", import.meta.url), "utf8");
-  assert.match(apBioHtml, /<meta name="robots" content="noindex, follow"\s*\/?>/, "Coming Soon pages must be noindex, follow");
-  const apBioLdMatch = apBioHtml.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/);
-  assert.ok(apBioLdMatch, "Nested route should include BreadcrumbList JSON-LD");
-  const apBioLd = JSON.parse(apBioLdMatch[1]);
-  const crumbItems = apBioLd["@graph"].find(n => n["@type"] === "BreadcrumbList").itemListElement;
+  const apChemSoonHtml = readFileSync(new URL("../programs/ap-chemistry.html", import.meta.url), "utf8");
+  assert.match(apChemSoonHtml, /<meta name="robots" content="noindex, follow"\s*\/?>/, "Coming Soon pages must be noindex, follow");
+  const apChemLdMatch = apChemSoonHtml.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/);
+  assert.ok(apChemLdMatch, "Nested route should include BreadcrumbList JSON-LD");
+  const apChemLd = JSON.parse(apChemLdMatch[1]);
+  const crumbItems = apChemLd["@graph"].find(n => n["@type"] === "BreadcrumbList").itemListElement;
   assert.equal(crumbItems.length, 4);
   for (const crumb of crumbItems) {
     assert.match(crumb.item, /^https:\/\/masteryourcourses\.com\//, `Breadcrumb item "${crumb.name}" must have an absolute URL`);
   }
 
-  // Validate sitemap.xml excludes unfinished Coming Soon placeholders
+  // Validate sitemap.xml indexes live AP Biology pages while excluding unfinished Coming Soon placeholders
   const sitemapXml = readFileSync(new URL("../sitemap.xml", import.meta.url), "utf8");
   assert.match(sitemapXml, /<loc>https:\/\/masteryourcourses\.com\/<\/loc>/);
   assert.match(sitemapXml, /<loc>https:\/\/masteryourcourses\.com\/programs\/<\/loc>/);
-  assert.doesNotMatch(sitemapXml, /ap-biology\.html/, "Unfinished Coming Soon pages must not bloat sitemap.xml");
+  assert.match(sitemapXml, /<loc>https:\/\/masteryourcourses\.com\/programs\/ap-biology\.html<\/loc>/);
+  assert.match(sitemapXml, /<loc>https:\/\/masteryourcourses\.com\/programs\/ap-biology-cohort\.html<\/loc>/);
+  assert.match(sitemapXml, /<loc>https:\/\/masteryourcourses\.com\/programs\/ap-biology-1-on-1\.html<\/loc>/);
+  assert.doesNotMatch(sitemapXml, /ap-chemistry\.html/, "Unfinished Coming Soon pages must not bloat sitemap.xml");
+  assert.doesNotMatch(sitemapXml, /ap-biology-practice-course\.html/, "Deferred self-paced placeholder must stay out of sitemap.xml until built");
 
   // Validate reusable EdTech schema builders for upcoming Course, Book, Tool, Guide & Event pages
   const schemas = await import("../seo_schemas.mjs");
@@ -3101,12 +3105,23 @@ test("generates 22 AP Subject Comparison Hubs and 66 dedicated AP delivery place
       const subUrl = new URL(`../programs/${subFile}`, import.meta.url);
       assert.equal(existsSync(subUrl), true, `Missing AP delivery page programs/${subFile}`);
       assert.ok(hubHtml.includes(`href="../programs/${subFile}"`), `${course.slug} hub must link to ${subFile}`);
-      assert.doesNotMatch(sitemapXml, new RegExp(subFile), `Coming Soon ${subFile} must stay out of sitemap.xml`);
 
       const subHtml = readFileSync(subUrl, "utf8");
-      assert.match(subHtml, /<meta name="robots" content="noindex, follow"\s*\/?>/);
+      const isLiveApBioDelivery = course.slug === "ap-biology" && (suffix === "1-on-1" || suffix === "cohort");
+      if (isLiveApBioDelivery) {
+        assert.match(subHtml, /<meta name="robots" content="index, follow/);
+        assert.match(sitemapXml, new RegExp(subFile));
+      } else {
+        assert.doesNotMatch(sitemapXml, new RegExp(subFile), `Coming Soon ${subFile} must stay out of sitemap.xml`);
+        assert.match(subHtml, /<meta name="robots" content="noindex, follow"\s*\/?>/);
+      }
       assert.ok(subHtml.includes(`href="../programs/${course.slug}.html"`), `${subFile} must link back to ${course.slug} comparison hub`);
-      assert.match(subHtml, /id="ap-sibling-paths"/, `${subFile} must render sibling delivery path switcher`);
+      if (subFile === "ap-biology-cohort.html") {
+        // The live AP Biology cohort page is a focused sales page: no links out to other formats
+        assert.doesNotMatch(subHtml, /id="ap-sibling-paths"/, "AP Biology cohort page must not link out to other learning formats");
+      } else {
+        assert.match(subHtml, /id="ap-sibling-paths"/, `${subFile} must render sibling delivery path switcher`);
+      }
 
       const ldMatch = subHtml.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/);
       assert.ok(ldMatch, `${subFile} must include BreadcrumbList JSON-LD`);
@@ -3328,7 +3343,39 @@ test("scopes Phase 1 Programs strictly to the 15 cohort-ready AP courses (with O
   assert.match(programsDirHtml, /href="\.\/ap-chemistry-practice-course\.html" data-phase="2" class="program-format-sublink/, "Non-Bio AP Practice Course pills must be tagged data-phase=2");
 
   const apBioHubHtml = readFileSync(new URL("../programs/ap-biology.html", import.meta.url), "utf8");
-  assert.match(apBioHubHtml, /href="\.\.\/programs\/ap-biology-practice-course\.html" class="group rounded-2xl/, "AP Biology Comparison Hub must keep Practice Course in Phase 1");
+  assert.match(apBioHubHtml, /<a href="\.\.\/programs\/ap-biology-practice-course\.html" class="/, "AP Biology Comparison Hub must keep Practice Course in Phase 1");
+  assert.doesNotMatch(apBioHubHtml, /ap-biology-practice-course\.html" data-phase="2"/, "AP Biology Practice Course links must not be deferred to Phase 2");
+
+  // Hub layout: three format cards with tuition up front, then a real side-by-side comparison
+  const apBioHubMain = apBioHubHtml.slice(apBioHubHtml.indexOf("<main"), apBioHubHtml.indexOf("</main>"));
+  for (const key of ["1-on-1", "cohort", "practice-course"]) {
+    assert.ok(apBioHubMain.includes(`id="path-${key}"`), `Hub must render format card #path-${key}`);
+    assert.ok(apBioHubMain.includes(`href="#path-${key}"`), `Hub quick guide must link to #path-${key}`);
+  }
+  assert.equal((apBioHubMain.match(/class="ap-path-card /g) ?? []).length, 3, "Hub must show exactly three format cards");
+  assert.match(apBioHubMain, /class="ap-path-card ap-path-card-featured /, "Live Group Cohort card should be visually elevated as the featured centerpiece");
+  assert.match(apBioHubHtml, /grid-template-rows:\s*subgrid/, "Format cards must use CSS subgrid on desktop so titles, tuition wells, checklists, and CTAs align horizontally");
+  assert.match(apBioHubMain, /\$495/);
+  assert.match(apBioHubMain, /data-hub-cohort-pill[^>]*>Enrolling Now/, "Hub Cohort card must spotlight only the currently open cohort");
+  assert.match(apBioHubHtml, /const HUB_COHORT = \{/, "Hub must dynamically sync its Cohort column to the active enrollment window");
+  assert.match(apBioHubMain, /Coming soon/, "Practice Course card must say it is not open yet");
+  assert.equal((apBioHubMain.match(/<th scope="col">/g) ?? []).length, 3, "Comparison table must have one column per format");
+  assert.equal((apBioHubMain.match(/<th scope="row">/g) ?? []).length, 9, "Comparison table must cover all 9 parent decision rows including school unit order and parent visibility");
+  assert.doesNotMatch(apBioHubMain, /@container \(width < 600px\)|--col-2:/, "Comparison must stay side by side, not the stacked fallback");
+
+  // Hub shows student results for every format instead of a single-instructor spotlight
+  assert.doesNotMatch(apBioHubMain, /zoey-instructor-heading/, "Zoey's full profile belongs on the cohort page, not the comparison hub");
+  assert.match(apBioHubMain, /id="ap-bio-results-heading"/);
+  assert.doesNotMatch(apBioHubMain, /every two weeks/i, "Hub must not invite families to wait for a later start date");
+  const { VIDEO_STORIES } = await import("../results_page.mjs");
+  const { AP_BIO_VIDEO_STORIES } = await import("../ap_biology_pages.mjs");
+  assert.equal(AP_BIO_VIDEO_STORIES.length, 4);
+  for (const story of AP_BIO_VIDEO_STORIES) {
+    const source = VIDEO_STORIES.find(v => v.id === story.id);
+    assert.ok(source?.quote.includes(story.quote), `AP Biology quote for ${story.id} must be verbatim from the Results page`);
+    assert.equal(story.after, source.outcomeBadge, `AP Biology outcome for ${story.id} must match the Results page`);
+    assert.ok(apBioHubMain.includes(`href="../results.html#video-story-${story.id}"`), `Hub must link ${story.id} to its Results story`);
+  }
 
   const apChemHubHtml = readFileSync(new URL("../programs/ap-chemistry.html", import.meta.url), "utf8");
   assert.match(apChemHubHtml, /href="\.\.\/programs\/ap-chemistry-practice-course\.html" data-phase="2"/, "AP Chemistry Comparison Hub must defer Practice Course to Phase 2");
@@ -3867,4 +3914,178 @@ test("renders live Frequently Asked Questions page at faq.html with searchable 6
 
   const sitemapXml = readFileSync(new URL("../sitemap.xml", import.meta.url), "utf8");
   assert.match(sitemapXml, /<loc>https:\/\/masteryourcourses\.com\/faq\.html<\/loc>/);
+});
+
+test("renders live AP Biology Hub, Live Group Cohort overview with 4 program pages, and 1-on-1 Mentorship pages with public pricing, syllabi, and Course JSON-LD", async () => {
+  const hubHtml = readFileSync(new URL("../programs/ap-biology.html", import.meta.url), "utf8");
+  const cohortHtml = readFileSync(new URL("../programs/ap-biology-cohort.html", import.meta.url), "utf8");
+  const oneOnOneHtml = readFileSync(new URL("../programs/ap-biology-1-on-1.html", import.meta.url), "utf8");
+
+  for (const [name, pageHtml] of [
+    ["ap-biology.html", hubHtml],
+    ["ap-biology-cohort.html", cohortHtml],
+    ["ap-biology-1-on-1.html", oneOnOneHtml]
+  ]) {
+    assert.doesNotMatch(pageHtml, /Coming Soon/, `${name} must be a live page`);
+    assert.match(pageHtml, /<meta name="robots" content="index, follow/);
+    const main = pageHtml.slice(pageHtml.indexOf("<main"), pageHtml.indexOf("</main>"));
+    assert.doesNotMatch(main, /\bonclick=/i, `${name} must not use inline onclick inside <main>`);
+    assert.doesNotMatch(main, /—/, `${name} main prose must stay free of AI-style editorial em-dashes`);
+    assert.doesNotMatch(main, /thousands of/i, `${name} must use 1,200+ rather than 'thousands of'`);
+    assert.doesNotMatch(main, /Small (?:live|group|, interactive)/i, `${name} must not restrict group cohorts to 'small'`);
+    assert.doesNotMatch(main, /free consultation|no-obligation/i, `${name} must avoid 'free / no-obligation consultation' wording`);
+
+    const ld = JSON.parse(pageHtml.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1]);
+    assert.ok(ld["@graph"].some(n => n["@type"] === "Course"), `${name} JSON-LD must include Course`);
+    assert.ok(ld["@graph"].some(n => n["@type"] === "FAQPage"), `${name} JSON-LD must include FAQPage`);
+    assert.ok(ld["@graph"].some(n => n["@type"] === "EducationalOrganization"), `${name} JSON-LD must include EducationalOrganization`);
+  }
+
+  // Cohort overview: what every program includes, who is behind it, then a list of 4 programs that each open their own page
+  const cohortMain = cohortHtml.slice(cohortHtml.indexOf("<main"), cohortHtml.indexOf("</main>"));
+  const heroHtml = cohortMain.slice(0, cohortMain.indexOf('id="cohort-inside"'));
+  assert.doesNotMatch(heroHtml, /\$\d/, "No price in the hero");
+  assert.doesNotMatch(heroHtml, /youtube|<iframe/i, "No video in the hero");
+  assert.match(heroHtml, /src="\.\.\/assets\/ap-biology\/class-water-hero\.webp"/, "Hero shows a real class photo");
+  assert.match(heroHtml, /aria-label="This week on the student calendar"/, "Hero pairs the class photo with a calendar");
+  assert.doesNotMatch(cohortMain, /href="\.\.\/programs\/ap-biology-(?:1-on-1|practice-course)\.html"/, "Cohort pages must not link out to other learning formats");
+  // The overview is short enough to read top to bottom: no sticky section menu
+  assert.doesNotMatch(cohortMain, /class="ap-subnav"/, "No in-page menu on the overview");
+  for (const id of ["cohort-inside", "cohort-mentors", "cohort-programs", "cohort-faq"]) {
+    assert.ok(cohortMain.includes(`id="${id}"`), `Missing section #${id}`);
+  }
+  for (const label of ["Graded FRQ with instructor feedback", "Multiple-choice practice results", "Student calendar with office hours", "Weekly progress report for parents"]) {
+    assert.ok(cohortMain.includes(`aria-label="${label}"`), `Missing product view: ${label}`);
+  }
+  // Real platform screenshots (student names removed) for the class, community, video lessons, and MCQ practice
+  for (const file of ["class-water-hero", "community-thread", "vault-lesson-full", "mcq-question", "frq-figure-2"]) {
+    assert.match(cohortMain, new RegExp(`src="\\.\\./assets/ap-biology/${file}\\.webp"`), `Missing real image: ${file}`);
+    assert.ok(existsSync(new URL(`../assets/ap-biology/${file}.webp`, import.meta.url)), `Missing asset file: ${file}.webp`);
+  }
+  assert.doesNotMatch(cohortHtml, /Pramod|Prisha|madhavoct|pratidevar|Claire Nguyen|nailak|aiza2222|cailaeunbihan/i, "No student names from the screenshots");
+  assert.doesNotMatch(cohortMain, /\bsample\b|placeholder|lorem/i, "No placeholder wording on the page");
+  // Each feature row carries a student quote taken word for word from the video stories
+  {
+    const { VIDEO_STORIES } = await import("../results_page.mjs");
+    const quotes = [...cohortMain.matchAll(/<figure class="mt-7 rounded-2xl[\s\S]*?<blockquote[^>]*>&ldquo;([\s\S]*?)&rdquo;<\/blockquote>/g)].map(m => m[1].replace(/&amp;/g, "&").replace(/&#39;/g, "’"));
+    assert.equal(quotes.length, 4, "Four feature rows carry a student quote");
+    for (const q of quotes) assert.ok(VIDEO_STORIES.some(v => v.quote.includes(q)), `Feature quote must be verbatim: ${q}`);
+    assert.doesNotMatch(cohortMain, /★/, "No star ratings on quotes that were not star reviews");
+  }
+  // The program stands on its own: mentors are shown as a team, never "designed by" one person
+  assert.doesNotMatch(cohortMain, /designed by Zoey|Zoey’s role|Zoey designed/i);
+  assert.match(cohortMain, /data-mentor-carousel/);
+  assert.ok((cohortMain.match(/data-mentor-slide="/g) ?? []).length >= 2 && cohortMain.includes("Meet Zoey,") && cohortMain.includes("Meet Elena Z.,"), "Meet the Mentors has a full-width slide per mentor");
+  const programs = {
+    summer: "ap-biology-summer-head-start.html",
+    september: "ap-biology-september-yearlong.html",
+    january: "ap-biology-january-cohort.html",
+    spring: "ap-biology-spring-crash-course.html"
+  };
+  for (const [key, file] of Object.entries(programs)) {
+    assert.match(cohortMain, new RegExp(`<a href="\\.\\./programs/${file}" data-program-row="${key}"`), `Overview must list and link the ${key} program`);
+  }
+  assert.doesNotMatch(cohortMain, /<dialog/, "The overview sends families to a program page; enrollment happens there");
+  assert.doesNotMatch(cohortHtml, /ap-biology-(?:summer-head-start|september-yearlong|january-cohort|spring-crash-course)\.html#/, "Cross-page links from the cohort overview must land at the top of the program page without a hash jump");
+  assert.match(cohortMain, /id="ap-bio-results-heading"/);
+  // One program is featured as "Enrolling now" by time of year; the others stay linked as "later in the school year"
+  assert.match(cohortHtml, /const AP_BIO_ENROLLMENT_WINDOWS = \{"september":\{"from":\[7,1\],"to":\[10,31\]\},"january":\{"from":\[11,1\],"to":\[2,29\]\},"spring":\{"from":\[3,1\],"to":\[4,18\]\},"summer":\{"from":\[4,19\],"to":\[6,30\]\}\}/);
+  for (const key of ["summer", "september", "january", "spring"]) {
+    assert.match(cohortMain, new RegExp(`data-featured-card="${key}"`), `Missing featured card for ${key}`);
+    assert.match(cohortMain, new RegExp(`data-later-card="${key}"`), `Missing later card for ${key}`);
+  }
+  assert.equal((cohortMain.match(/<article data-featured-card="[a-z]+" class=/g) ?? []).length, 1, "Exactly one program is featured without script");
+  assert.doesNotMatch(cohortMain, /data-timeline|four live programs/i, "No year-round timeline or four-equal-options framing");
+  assert.match(cohortMain, /Open for Enrollment/, "Featured cohort card must clearly badge Open for Enrollment");
+  assert.match(cohortMain, /Why starting now matters:/, "Active cohort card must explain why starting now beats waiting");
+  const drawerMatch = cohortMain.match(/<details class="ap-future-drawer[\s\S]*?<\/details>/)?.[0] ?? "";
+  assert.ok(drawerMatch, "Off-season SEO links must live inside a collapsed <details class=\"ap-future-drawer\"> disclosure");
+  assert.doesNotMatch(drawerMatch.match(/<details[^>]*>/)?.[0] ?? "", /\bopen\b/, "Off-season drawer must start closed by default");
+  assert.doesNotMatch(drawerMatch, /\$\d/, "Off-season SEO drawer must not display prices that undercut or distract from the open cohort");
+  assert.match(cohortMain, /Register for Free Webinar/, "Overview must connect hesitant visitors to Free Live Webinars");
+  assert.match(cohortMain, /data-mentor-status[^>]*role="status"[^>]*aria-live="polite"/, "Mentor carousel must include a polite status region");
+  assert.doesNotMatch(cohortMain, /aria-controls="help-panel-/, "Help tablist must omit redundant aria-controls and use hidden=until-found");
+  assert.match(cohortMain, /id="help-panel-community"[^>]*hidden="until-found"/);
+  assert.match(heroHtml, /class-water-hero\.webp"[^>]*fetchpriority="high"/, "Hero LCP class photo must set fetchpriority=high");
+  assert.doesNotMatch(heroHtml, /class-water-hero\.webp"[^>]*loading="lazy"/, "Hero LCP class photo must not be lazy-loaded");
+  assert.match(cohortMain, /community-thread\.webp"[^>]*fetchpriority="low"/, "Hidden community tab screenshot must deprioritize fetchpriority");
+  assert.match(cohortMain, /frq-figure-2\.webp" width="1200" height="560"/, "FRQ Figure 2 must use crisp 2x dimensions");
+  assert.match(cohortMain, /maxresdefault\.jpg/, "Video story cards must prefer crisp 1280x720 maxresdefault thumbnails");
+  assert.doesNotMatch(cohortMain, /\b(?:bg|border)-blue-/, "Cohort page product shots must use brand role tokens rather than ad-hoc blue utilities");
+
+  // Program pages: one sales page per program, with its own cohorts, teacher, and only its real payment options
+  const sitemapXmlLive = readFileSync(new URL("../sitemap.xml", import.meta.url), "utf8");
+  const programMain = {};
+  for (const [key, file] of Object.entries(programs)) {
+    const html = readFileSync(new URL(`../programs/${file}`, import.meta.url), "utf8");
+    const main = html.slice(html.indexOf("<main"), html.indexOf("</main>"));
+    programMain[key] = main;
+    assert.match(html, /<meta name="robots" content="index, follow/, `${file} is a live, indexable page`);
+    assert.match(sitemapXmlLive, new RegExp(file), `${file} must be in sitemap.xml`);
+    assert.doesNotMatch(main, /\bonclick=/i, `${file} must not use inline onclick`);
+    assert.doesNotMatch(main, /—/, `${file} must stay free of em-dashes`);
+    assert.doesNotMatch(main, /thousands of|Small (?:live|group|, interactive)|free consultation|no-obligation/i, `${file} copy rules`);
+    assert.doesNotMatch(main, /countdown|ends in|guarantee|20% of|80% of|\$799|\$997/i, `${file}: no fake urgency, guarantees, 80/20 claims, or retired prices`);
+    assert.doesNotMatch(main.slice(0, main.indexOf("<dialog")), /\bsample\b|placeholder|lorem/i, `${file}: no placeholder wording`);
+    assert.doesNotMatch(main, /href="\.\.\/programs\/ap-biology-(?:1-on-1|practice-course)\.html"/, `${file} must not link out to other learning formats`);
+    const ld = JSON.parse(html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1]);
+    for (const type of ["Course", "FAQPage", "EducationalOrganization", "BreadcrumbList"]) {
+      assert.ok(ld["@graph"].some(n => n["@type"] === type), `${file} JSON-LD must include ${type}`);
+    }
+    const crumbs = ld["@graph"].find(n => n["@type"] === "BreadcrumbList").itemListElement;
+    assert.equal(crumbs[4].item, "https://masteryourcourses.com/programs/ap-biology-cohort.html", `${file} breadcrumb goes through the cohort overview`);
+    // Public website program pages lead with cohort dates & weekly structure in the hero (no upfront price before value is explained)
+    const hero = main.slice(0, main.indexOf('<nav aria-label="On this page"'));
+    assert.doesNotMatch(hero, /\$\d/, `${file}: hero must not display tuition right at the top`);
+    assert.match(hero, /href="#program-enroll"/, `${file}: hero CTA leads smoothly to the dates & tuition section`);
+    assert.match(hero, /Next cohort/, `${file}: hero shows the next cohort`);
+    for (const id of ["program-why", "program-included", "program-mentors", "program-schedule", "program-faq", "program-enroll"]) {
+      assert.ok(main.includes(`id="${id}"`) && main.includes(`href="#${id}"`), `${file} section nav must link to #${id}`);
+    }
+    // Cohorts and tuition close the page together in one dark section, like the webinar sales pages
+    const enroll = main.slice(main.indexOf(`<section id="program-enroll"`));
+    assert.match(enroll, /^<section id="program-enroll"[^>]*class="bg-navy-950/, `${file} closes on a dark enroll section`);
+    assert.ok(enroll.includes(`id="program-cohorts"`) && enroll.includes(`id="program-tuition"`), `${file} enroll section holds cohorts and tuition`);
+    // Sales-page sections: at a glance, mentor, why, success gallery, dated schedule, FAQ, pricing close
+    assert.match(main, /data-gallery[\s>]/, `${file} has the success gallery`);
+    assert.match(main, /class="ap-date-chip\b/, `${file} lists classes or weeks with dates`);
+    assert.match(main, /Live Class Schedule/, `${file} has the live class schedule band`);
+    if (!file.includes("january")) assert.match(main, /<article data-cohort-id="[a-z0-9-]+"[\s\S]*?<p class="text-xs text-zinc-400">Teachers?<\/p>/, `${file}: each cohort names its teacher`);
+    assert.match(main, /data-mentor-carousel/, `${file} shows the mentors`);
+    assert.match(main, /Teaching (?:Summer|September|January|Spring) 2027|Teaches (?:Tuesdays|Thursdays)/, `${file} marks who teaches its cohort`);
+    assert.doesNotMatch(main, /designed by Zoey|taught by Zoey/i, `${file} does not rely on one person`);
+    assert.match(main, /<dialog id="ap-cohort-enroll-dialog" closedby="any" aria-labelledby="ap-cohort-dialog-title"/);
+    assert.doesNotMatch(main.match(/<dialog[^>]*>/)?.[0] ?? "", /role="dialog"|aria-modal/);
+    assert.match(html, /<a href="\.\.\/programs\/ap-biology-cohort\.html#cohort-programs"/, `${file} links back to all cohort programs`);
+  }
+  const plansIn = key => [...programMain[key].matchAll(/<input type="radio" name="dialog_cohort_plan" value="([a-z0-9]+)"/g)].map(m => m[1]);
+  assert.deepEqual(plansIn("september"), ["yearlong", "3pay", "3month", "monthly"]);
+  assert.deepEqual(plansIn("january"), ["yearlong", "3pay"], "January is prepay or 3 payments only");
+  assert.doesNotMatch(programMain.january, /\$1,247|\$447/, "January never shows the 3-month or monthly plans");
+  for (const key of ["summer", "spring"]) {
+    assert.deepEqual(plansIn(key), []);
+    assert.match(programMain[key], /\$697[\s\S]*one payment/, `${key} is one payment of $697`);
+  }
+  assert.match(programMain.september, /\$2,497/);
+  assert.match(programMain.september, /3 payments of \$849/);
+  assert.match(programMain.september, /\$1,247/);
+  assert.match(programMain.september, /\$447/);
+  assert.match(programMain.january, /Tue · Semester 2/);
+  assert.match(programMain.january, /Thu · Semester 1/);
+  assert.equal((programMain.january.match(/<details class="ap-week-card\b/g) ?? []).length, 17, "January renders 17 expandable dual-track week cards");
+  assert.match(programMain.january, /Included Progress Checkpoints[\s\S]*?8 Unit Tests[\s\S]*?3 Full-Length AP Mock Exams/, "January highlights its 8 unit tests and 3 mock exams");
+  assert.doesNotMatch(programMain.january, /Personalized homework|adapts automatically/i, "January avoids unbuilt automatic homework claims");
+  assert.doesNotMatch(programMain.january, /class-water-hero\.webp|frq-figure-2\.webp/, "January does not repeat overview screenshots from ap-biology-cohort.html");
+  const dated = key => (programMain[key].match(/class="ap-date-chip\b/g) ?? []).length;
+  assert.equal(dated("january"), 17, "January lists all 17 dual-track weeks with date badges");
+  assert.equal(dated("september"), 34, "September lists all 34 weekly classes with dates");
+  assert.equal(dated("summer"), 10);
+  assert.equal(dated("spring"), 8);
+  assert.match(programMain.spring, /3 full-length mock exams/);
+
+  // 1-on-1 page: Consultation primary lane + 5-hour Direct-Buy Starter Pack secondary lane
+  const oneMain = oneOnOneHtml.slice(oneOnOneHtml.indexOf("<main"), oneOnOneHtml.indexOf("</main>"));
+  assert.match(oneMain, /Book an Academic Consultation for a Custom Hour Plan/);
+  assert.match(oneMain, /5-Hour Diagnostic &amp; Starter Pack/);
+  assert.match(oneMain, /<dialog id="starter-pack-dialog" closedby="any" aria-labelledby="starter-dialog-title"/);
 });

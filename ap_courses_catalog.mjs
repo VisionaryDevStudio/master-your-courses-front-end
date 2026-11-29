@@ -345,6 +345,7 @@ export const AP_BREADCRUMB_HUB_URLS = Object.freeze(
 export function buildApHubAndDeliveryPages() {
   const hubPages = AP_COURSES_CATALOG.map(course => ({
     path: `programs/${course.slug}.html`,
+    ...(course.slug === "ap-biology" ? { status: "live" } : {}),
     phase: getApCoursePhase(course.slug),
     group: course.hubGroup,
     breadcrumb: ["Programs", "AP Prep", course.subject],
@@ -358,6 +359,7 @@ export function buildApHubAndDeliveryPages() {
 
   const oneOnOnePages = AP_COURSES_CATALOG.map(course => ({
     path: `programs/${course.slug}-1-on-1.html`,
+    ...(course.slug === "ap-biology" ? { status: "live" } : {}),
     phase: getApCoursePhase(course.slug),
     group: "AP Prep — 1-on-1 Mentorship",
     breadcrumb: ["Programs", "AP Prep", course.subject, "1-on-1 Mentorship"],
@@ -375,6 +377,7 @@ export function buildApHubAndDeliveryPages() {
 
   const cohortPages = AP_COURSES_CATALOG.map(course => ({
     path: `programs/${course.slug}-cohort.html`,
+    ...(course.slug === "ap-biology" ? { status: "live" } : {}),
     phase: getApCoursePhase(course.slug),
     group: "AP Prep — Live Group Cohorts",
     breadcrumb: ["Programs", "AP Prep", course.subject, "Live Group Cohort"],
