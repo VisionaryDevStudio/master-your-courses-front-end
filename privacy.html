@@ -4,14 +4,14 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Privacy Policy — Master Your Courses</title>
-  <meta name="robots" content="noindex, follow" />
-  <meta name="description" content="How Master Your Courses protects student and family information across our mentorship and learning platform." />
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
+  <meta name="description" content="How Master Your Courses collects, uses, shares and protects information from parents and students, and the choices you have." />
   <link rel="canonical" href="https://masteryourcourses.com/privacy.html" />
   <meta property="og:site_name" content="Master Your Courses" />
   <meta property="og:locale" content="en_US" />
   <meta property="og:type" content="website" />
   <meta property="og:title" content="Privacy Policy — Master Your Courses" />
-  <meta property="og:description" content="How Master Your Courses protects student and family information across our mentorship and learning platform." />
+  <meta property="og:description" content="How Master Your Courses collects, uses, shares and protects information from parents and students, and the choices you have." />
   <meta property="og:url" content="https://masteryourcourses.com/privacy.html" />
   <meta property="og:image" content="https://masteryourcourses.com/assets/og/social-card.jpg" />
   <meta property="og:image:alt" content="Master Your Courses: personalized mentorship for AP, SAT, Olympiad and MCAT success" />
@@ -20,14 +20,14 @@
   <meta property="og:image:type" content="image/jpeg" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Privacy Policy — Master Your Courses" />
-  <meta name="twitter:description" content="How Master Your Courses protects student and family information across our mentorship and learning platform." />
+  <meta name="twitter:description" content="How Master Your Courses collects, uses, shares and protects information from parents and students, and the choices you have." />
   <meta name="twitter:image" content="https://masteryourcourses.com/assets/og/social-card.jpg" />
   <meta name="twitter:image:alt" content="Master Your Courses: personalized mentorship for AP, SAT, Olympiad and MCAT success" />
   <link rel="icon" href="./logo/logo.svg" type="image/svg+xml" />
   <link rel="apple-touch-icon" href="./apple-touch-icon.png" />
   <meta name="theme-color" content="#f8fafc" media="(prefers-color-scheme: light)" />
   <meta name="theme-color" content="#020817" media="(prefers-color-scheme: dark)" />
-  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","@id":"https://masteryourcourses.com/privacy.html#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://masteryourcourses.com/"},{"@type":"ListItem","position":2,"name":"Legal","item":"https://masteryourcourses.com/privacy.html"},{"@type":"ListItem","position":3,"name":"Privacy Policy","item":"https://masteryourcourses.com/privacy.html"}]}]}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","@id":"https://masteryourcourses.com/privacy.html#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://masteryourcourses.com/"},{"@type":"ListItem","position":2,"name":"Privacy Policy","item":"https://masteryourcourses.com/privacy.html"}]}]}</script>
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
     function getInitialTheme() {
@@ -496,6 +496,13 @@
       box-shadow: 0 0 0 2px rgb(239 68 68 / 0.2);
     }
 
+    .legal-prose h2 { margin-top: 3rem; margin-bottom: 0.85rem; font-weight: 900; font-size: 1.45rem; line-height: 1.25; color: rgb(2 6 23); scroll-margin-top: 6.5rem; }
+    .legal-prose h3 { margin-top: 1.5rem; margin-bottom: 0.5rem; font-weight: 800; font-size: 1.05rem; color: rgb(15 23 42); }
+    .dark .legal-prose h2, .dark .legal-prose h3 { color: #fff; }
+    .legal-prose > section:first-child h2 { margin-top: 0; }
+    .legal-prose p + p, .legal-prose ul + p, .legal-prose p + ul { margin-top: 0.85rem; }
+    .legal-prose ul { list-style: disc; padding-left: 1.25rem; display: grid; gap: 0.6rem; }
+    .legal-toc a { display: block; padding: 0.3rem 0; }
   </style>
   <!-- Release Phase Head -->
   <script id="release-phase-init">
@@ -538,6 +545,12 @@
       display: none !important;
     }
 
+    /* Phases 1-2 footer: the Free Resources column waits for Phase 3, so the other link columns share its space */
+    @media (min-width: 1024px) {
+      html:not([data-release-phase="3"]):not([data-phase-xray="true"]) footer .footer-link-col {
+        grid-column: span 3 / span 3;
+      }
+    }
     /* Phase 1 Free Resources bento layout */
     html[data-release-phase="1"]:not([data-phase-xray="true"]) #resources-mega-menu .programs-mega-panel {
       width: min(94dvw, 54rem);
@@ -1903,56 +1916,88 @@
 
   <main class="flex-1 pt-16 md:pt-20">
 
-    <section class="relative overflow-hidden py-16 sm:py-24 px-6">
-      <div class="max-w-3xl mx-auto relative z-10 text-center">
-        <nav aria-label="Breadcrumb" class="text-xs sm:text-sm font-medium text-slate-500 dark:text-zinc-400 mb-6 flex flex-wrap items-center justify-center gap-2">
-          <a href="./index.html" class="hover:text-indigo-500 transition-colors">Home</a> <span aria-hidden="true" class="text-slate-400">/</span> <span class="text-slate-900 dark:text-white font-bold">Legal</span> <span aria-hidden="true" class="text-slate-400">/</span> <span class="text-slate-900 dark:text-white font-bold" aria-current="page">Privacy Policy</span>
-        </nav>
-
-        <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-indigo-500/10 border border-indigo-500/25 text-indigo-700 dark:text-indigo-300 text-xs font-extrabold uppercase tracking-widest font-display mb-6">
-          <span class="w-2 h-2 rounded-full bg-indigo-500 animate-pulse" aria-hidden="true"></span>
-          Coming Soon
-        </div>
-
-        <h1 id="main-heading" tabindex="-1" class="text-3xl sm:text-5xl md:text-6xl font-black font-display tracking-tight leading-[1.08]">
-          Privacy Policy
-        </h1>
-
-        <p class="mt-5 text-base sm:text-xl text-slate-600 dark:text-zinc-300 max-w-2xl mx-auto leading-relaxed">
-          How Master Your Courses protects student and family information across our mentorship and learning platform.
-        </p>
-
-        
-        
-        
-
-        <div class="mt-10 text-left rounded-3xl border border-slate-200/90 dark:border-white/10 bg-white/90 dark:bg-zinc-900/90 shadow-xl p-6 sm:p-8">
-          <div class="border-b border-slate-200/80 dark:border-white/10 pb-4 mb-5">
-            <h2 class="text-sm sm:text-base font-extrabold uppercase tracking-wider font-display text-brand">
-              What You’ll Find on This Page
-            </h2>
+    <section class="surface-hero surface-full-bleed pt-10 pb-10 sm:pt-14 sm:pb-12 border-b border-slate-200/90 dark:border-white/10">
+      <div class="max-w-6xl mx-auto px-6">
+        <nav aria-label="Breadcrumb" class="text-xs sm:text-sm text-slate-500 dark:text-zinc-400 flex flex-wrap items-center gap-x-2"><a href="./index.html" class="hover:text-brand transition-colors">Home</a> <span aria-hidden="true" class="text-slate-400">/</span> <span class="text-slate-900 dark:text-white font-bold" aria-current="page">Privacy Policy</span></nav>
+        <h1 class="mt-6 text-4xl sm:text-5xl font-black font-display tracking-tight text-slate-950 dark:text-white">Privacy Policy</h1>
+        <p class="mt-3 text-base sm:text-lg text-slate-600 dark:text-zinc-300 max-w-2xl">How we collect, use and protect information from parents and students, and the choices you have.</p>
+        <p class="mt-3 text-sm text-slate-500 dark:text-zinc-400">Last updated November 29, 2026</p>
+      </div>
+    </section>
+    <section class="surface-full-bleed section-space-major">
+      <div class="max-w-6xl mx-auto px-6 grid grid-cols-1 lg:grid-cols-12 gap-10">
+        <nav aria-label="On this page" class="lg:col-span-4">
+          <div class="lg:sticky lg:top-28 rounded-2xl border border-slate-200/90 dark:border-white/10 bg-white dark:bg-navy-900 p-5">
+            <p class="text-xs font-extrabold uppercase tracking-widest text-brand font-display mb-2">On This Page</p>
+            <ol class="legal-toc text-sm"><li><a href="#overview" class="text-slate-600 dark:text-zinc-300 hover:text-brand transition-colors">1. Overview</a></li><li><a href="#collect" class="text-slate-600 dark:text-zinc-300 hover:text-brand transition-colors">2. Information We Collect</a></li><li><a href="#use" class="text-slate-600 dark:text-zinc-300 hover:text-brand transition-colors">3. How We Use Information</a></li><li><a href="#share" class="text-slate-600 dark:text-zinc-300 hover:text-brand transition-colors">4. How We Share Information</a></li><li><a href="#children" class="text-slate-600 dark:text-zinc-300 hover:text-brand transition-colors">5. Children and Students</a></li><li><a href="#retention" class="text-slate-600 dark:text-zinc-300 hover:text-brand transition-colors">6. How Long We Keep Information</a></li><li><a href="#security" class="text-slate-600 dark:text-zinc-300 hover:text-brand transition-colors">7. How We Protect Information</a></li><li><a href="#transfers" class="text-slate-600 dark:text-zinc-300 hover:text-brand transition-colors">8. Where Information Is Stored</a></li><li><a href="#rights" class="text-slate-600 dark:text-zinc-300 hover:text-brand transition-colors">9. Your Choices and Rights</a></li><li><a href="#changes" class="text-slate-600 dark:text-zinc-300 hover:text-brand transition-colors">10. Changes to This Policy</a></li><li><a href="#contact" class="text-slate-600 dark:text-zinc-300 hover:text-brand transition-colors">11. Contact Us</a></li></ol>
           </div>
-          <ul class="space-y-3">
-            
-              <li class="flex items-start gap-3 text-sm sm:text-base text-slate-700 dark:text-zinc-300">
-                <svg aria-hidden="true" class="w-5 h-5 text-emerald-500 shrink-0 mt-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
-                <span>Data collection, student privacy protections &amp; retention policy</span>
-              </li>
-              <li class="flex items-start gap-3 text-sm sm:text-base text-slate-700 dark:text-zinc-300">
-                <svg aria-hidden="true" class="w-5 h-5 text-emerald-500 shrink-0 mt-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
-                <span>Contact details for privacy inquiries</span>
-              </li>
-          </ul>
-        </div>
-        
-        
-
-        <div class="mt-10 flex flex-col sm:flex-row items-center justify-center gap-4">
-          <a href="./index.html" class="w-full sm:w-auto px-8 py-4 rounded-full bg-slate-950 text-white dark:bg-white dark:text-slate-950 font-bold text-sm sm:text-base hover:scale-[1.02] transition-transform shadow-lg text-center">
-            &larr; Back to Homepage
-          </a>
-          <a href="./programs/index.html" class="w-full sm:w-auto px-8 py-4 rounded-full border border-slate-300 dark:border-white/15 bg-white/70 dark:bg-white/5 font-bold text-sm sm:text-base hover:bg-slate-100 dark:hover:bg-white/10 transition-colors text-center">Explore All Programs &rarr;</a>
-        </div>
+        </nav>
+        <article class="legal-prose lg:col-span-8 text-base text-slate-700 dark:text-zinc-300 leading-relaxed">
+          <section id="overview" aria-labelledby="overview-h"><h2 id="overview-h" class="font-display">1. Overview</h2>
+    <p>Master Your Courses Inc. (“Master Your Courses”, “we”, “us”) provides tutoring, live classes and online courses to students and families in the United States and Canada. This Privacy Policy explains what personal information we collect, how we use and share it, how long we keep it, and the choices and rights you have. It applies to our website, accounts, courses, live classes, sessions and student community.</p>
+    <p>Many of our students are minors, so we take particular care with their information. See <a href="#children" class="font-semibold text-brand hover:underline">Children and Students</a> below.</p></section>
+          <section id="collect" aria-labelledby="collect-h"><h2 id="collect-h" class="font-display">2. Information We Collect</h2>
+    <h3>Information you give us</h3>
+    <ul>
+      <li><strong>Request, consultation and contact forms:</strong> name, email, phone number (optional), whether you are a parent or student, the student’s grade, the program and format you are interested in, preferred start time, and any message you send.</li>
+      <li><strong>Account information:</strong> name, email address and password, or the name and email from your Google account if you choose “Continue with Google”. If a student asks a parent to pay, we collect the parent’s email to send them a secure link.</li>
+      <li><strong>Student information:</strong> grade, school courses and goals, and other details you choose to share to help us plan lessons.</li>
+      <li><strong>Payment information:</strong> plan, billing history and billing contact details. Card details are entered directly with our payment provider, Stripe. We receive only limited details, such as the card brand, last four digits and expiry date.</li>
+      <li><strong>Learning activity and content:</strong> lessons watched, practice and exam answers, scores, written work submitted for feedback, community posts and messages with mentors.</li>
+      <li><strong>Live classes and sessions:</strong> attendance and, where a class or session is recorded, the recording.</li>
+      <li><strong>Job applications:</strong> if you apply to teach with us, the information in your application.</li>
+    </ul>
+    <h3>Information collected automatically</h3>
+    <ul>
+      <li><strong>Device and usage information:</strong> browser type, device type, IP address, pages visited and the time of visits, collected by our servers and service providers to run and secure the site.</li>
+      <li><strong>Browser storage:</strong> small items stored in your browser, such as your light or dark mode setting and keeping you signed in. See our <a href="./cookies.html" class="font-semibold text-brand hover:underline">Cookie Policy</a>.</li>
+    </ul></section>
+          <section id="use" aria-labelledby="use-h"><h2 id="use-h" class="font-display">3. How We Use Information</h2>
+    <ul>
+      <li><strong>To respond to you:</strong> to contact you about a request or consultation and help you choose a program.</li>
+      <li><strong>To provide the Services:</strong> to create accounts, match students with mentors, run classes and sessions, deliver course content, mark written work and track progress.</li>
+      <li><strong>To keep parents informed:</strong> to share progress, attendance and account updates with the parent on the account.</li>
+      <li><strong>To manage payments:</strong> to start and end free trials, process charges and renewals, send receipts and trial reminders, and prevent fraud.</li>
+      <li><strong>To communicate:</strong> to send service, billing and schedule messages, and, if you have not opted out, updates about our programs.</li>
+      <li><strong>To improve:</strong> to understand how our materials are used and make them better.</li>
+      <li><strong>To stay safe and meet legal duties:</strong> to protect students and our team, enforce our <a href="./terms.html" class="font-semibold text-brand hover:underline">Terms of Service</a>, and comply with law.</li>
+    </ul>
+    <p>We do not sell personal information, and we do not use students’ information for targeted advertising.</p></section>
+          <section id="share" aria-labelledby="share-h"><h2 id="share-h" class="font-display">4. How We Share Information</h2>
+    <p>We share personal information only as described here:</p>
+    <ul>
+      <li><strong>Mentors and staff</strong> who teach or support the student see the information they need to do so.</li>
+      <li><strong>Parents</strong> on an account can see their student’s progress and account information.</li>
+      <li><strong>Service providers</strong> that help us run Master Your Courses, such as payment processing (Stripe), sign-in (Google), video hosting and playback, live classes, email, scheduling and cloud hosting. They may use the information only to provide their services to us.</li>
+      <li><strong>Legal and safety reasons:</strong> when required by law, or when needed to protect the safety of a student or another person.</li>
+      <li><strong>Business changes:</strong> if our business is reorganized or sold, information may be transferred to the new owner, who must protect it in line with this policy.</li>
+    </ul>
+    <p>Other students in a class or community can see a student’s first name and anything the student chooses to post there.</p></section>
+          <section id="children" aria-labelledby="children-h"><h2 id="children-h" class="font-display">5. Children and Students</h2>
+    <ul>
+      <li>If a student is under 13, a parent must create the account or give consent before the student uses the Services. We collect only the information needed to teach the student.</li>
+      <li>Parents can review their child’s information, ask us to correct or delete it, and withdraw consent at any time by emailing <a href="mailto:info@masteryourcourses.com" class="font-semibold text-brand hover:underline">info@masteryourcourses.com</a>. Withdrawing consent may mean the student can no longer use the Services.</li>
+      <li>If we learn we have collected information from a child under 13 without a parent’s consent, we will delete it.</li>
+    </ul></section>
+          <section id="retention" aria-labelledby="retention-h"><h2 id="retention-h" class="font-display">6. How Long We Keep Information</h2>
+    <p>We keep personal information for as long as an account is active or as needed to provide the Services. After an account is closed, we keep information only as long as needed for legal, tax, accounting or safety reasons, or to resolve disputes, and then delete it or make it anonymous. Request details from people who do not enroll are kept only as long as needed to follow up, unless you ask us to delete them sooner.</p></section>
+          <section id="security" aria-labelledby="security-h"><h2 id="security-h" class="font-display">7. How We Protect Information</h2>
+    <p>We use reasonable safeguards to protect personal information, including encrypted connections, access limited to people who need it, and trusted payment processing. No system is completely secure, so please keep your password private and tell us right away if you think your account has been accessed without permission.</p></section>
+          <section id="transfers" aria-labelledby="transfers-h"><h2 id="transfers-h" class="font-display">8. Where Information Is Stored</h2>
+    <p>We are based in Canada and serve families in Canada and the United States. Our service providers may store or process information in Canada, the United States or other countries. When information is stored outside your province, state or country, it may be subject to the laws of that place.</p></section>
+          <section id="rights" aria-labelledby="rights-h"><h2 id="rights-h" class="font-display">9. Your Choices and Rights</h2>
+    <p>Depending on where you live, you may have the right to:</p>
+    <ul>
+      <li>ask what personal information we hold about you or your student, and get a copy;</li>
+      <li>ask us to correct information that is inaccurate;</li>
+      <li>ask us to delete information, subject to legal limits;</li>
+      <li>withdraw consent, or opt out of marketing messages at any time.</li>
+    </ul>
+    <p>To make a request, email <a href="mailto:info@masteryourcourses.com" class="font-semibold text-brand hover:underline">info@masteryourcourses.com</a>. We may need to confirm your identity first, and we will respond within the time required by the law that applies to you. You can also update account details in your account settings, and every marketing email includes an unsubscribe link. If you are not satisfied with our response, you may contact the privacy regulator where you live.</p></section>
+          <section id="changes" aria-labelledby="changes-h"><h2 id="changes-h" class="font-display">10. Changes to This Policy</h2>
+    <p>We may update this policy as our Services change. If we make an important change, we will update the date at the top of this page and let account holders know by email.</p></section>
+          <section id="contact" aria-labelledby="contact-h"><h2 id="contact-h" class="font-display">11. Contact Us</h2><p>For privacy questions or requests, contact us:</p><p>Master Your Courses Inc.<br />Suite 3016, Canada Trust Centre, 3000-421 7th Avenue SW, Calgary, AB T2P 4K9<br />Email: <a href="mailto:info@masteryourcourses.com" class="font-semibold text-brand hover:underline">info@masteryourcourses.com</a><br />Phone: <a href="tel:+18885550199" class="font-semibold text-brand hover:underline">1 (888) 555-0199</a></p></section>
+        </article>
       </div>
     </section>
   </main>
@@ -1972,27 +2017,28 @@
               <p class="text-slate-400 leading-relaxed mb-6 max-w-sm text-sm">
                  Helping ambitious students excel across 22 AP exams, the Digital SAT, STEM Olympiads, and university coursework through first-principles instruction and personalized mentorship.
               </p>
+              <!-- DEV: Instagram, X, YouTube, TikTok and WhatsApp use stand-in addresses. Swap in the real profile links and WhatsApp number. -->
               <div class="flex gap-3">
                  <a href="https://www.facebook.com/Masteryourcourseswithmas/" target="_blank" rel="noopener noreferrer" aria-label="Visit our Facebook" class="w-10 h-10 rounded-full bg-white/5 flex items-center justify-center text-slate-400 hover:bg-indigo-500 hover:text-white transition-colors shadow-sm">
                     <svg aria-hidden="true" class="lucide w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>
                  </a>
-                 <a href="./social.html?platform=instagram" aria-label="Visit our Instagram" class="w-10 h-10 rounded-full bg-white/5 flex items-center justify-center text-slate-400 hover:bg-pink-600 hover:text-white transition-colors shadow-sm">
+                 <a href="https://www.instagram.com/masteryourcourses/" target="_blank" rel="noopener noreferrer" aria-label="Visit our Instagram" class="w-10 h-10 rounded-full bg-white/5 flex items-center justify-center text-slate-400 hover:bg-pink-600 hover:text-white transition-colors shadow-sm">
                     <svg aria-hidden="true" class="lucide w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="20" x="2" y="2" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" x2="17.51" y1="6.5" y2="6.5"/></svg>
                  </a>
-                 <a href="./social.html?platform=x" aria-label="Visit our X (formerly Twitter)" class="w-10 h-10 rounded-full bg-white/5 flex items-center justify-center text-slate-400 hover:bg-slate-800 hover:text-white transition-colors shadow-sm">
+                 <a href="https://x.com/masteryourcourses" target="_blank" rel="noopener noreferrer" aria-label="Visit our X (formerly Twitter)" class="w-10 h-10 rounded-full bg-white/5 flex items-center justify-center text-slate-400 hover:bg-slate-800 hover:text-white transition-colors shadow-sm">
                     <svg aria-hidden="true" viewBox="0 0 24 24" class="w-4 h-4" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
                  </a>
-                 <a href="./social.html?platform=youtube" aria-label="Visit our YouTube channel" class="w-10 h-10 rounded-full bg-white/5 flex items-center justify-center text-slate-400 hover:bg-red-600 hover:text-white transition-colors shadow-sm">
+                 <a href="https://www.youtube.com/@masteryourcourses" target="_blank" rel="noopener noreferrer" aria-label="Visit our YouTube channel" class="w-10 h-10 rounded-full bg-white/5 flex items-center justify-center text-slate-400 hover:bg-red-600 hover:text-white transition-colors shadow-sm">
                     <svg aria-hidden="true" class="lucide w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 17a24.12 24.12 0 0 1 0-10 2 2 0 0 1 1.4-1.4 49.56 49.56 0 0 1 16.2 0A2 2 0 0 1 21.5 7a24.12 24.12 0 0 1 0 10 2 2 0 0 1-1.4 1.4 49.55 49.55 0 0 1-16.2 0A2 2 0 0 1 2.5 17"/><path d="m10 15 5-3-5-3z"/></svg>
                  </a>
-                 <a href="./social.html?platform=tiktok" aria-label="Visit our TikTok" class="w-10 h-10 rounded-full bg-white/5 flex items-center justify-center text-slate-400 hover:bg-[#ff0050] hover:text-white transition-colors shadow-sm">
+                 <a href="https://www.tiktok.com/@masteryourcourses" target="_blank" rel="noopener noreferrer" aria-label="Visit our TikTok" class="w-10 h-10 rounded-full bg-white/5 flex items-center justify-center text-slate-400 hover:bg-[#ff0050] hover:text-white transition-colors shadow-sm">
                     <svg aria-hidden="true" viewBox="0 0 24 24" class="w-4 h-4" fill="currentColor"><path d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93v7.2c0 2.22-1.28 4.22-3.32 5.06-2.05.84-4.52.48-6.16-1.04-1.64-1.52-2.31-3.92-1.74-6.07.57-2.15 2.45-3.8 4.67-4.13.06 1.34.09 2.68.14 4.02-.91.24-1.72.93-2.08 1.83-.36.9-.17 1.96.48 2.67.65.71 1.68 1.02 2.6.78.92-.24 1.6-.98 1.8-1.92.2-1.03.14-2.08.14-3.12V.02h-.68z"/></svg>
                  </a>
               </div>
            </div>
 
            <!-- Column 1: AP, SAT, ACT & Pre-Health -->
-           <div class="lg:col-span-2">
+           <div class="footer-link-col lg:col-span-2">
               <h4 class="font-bold text-white mb-4 md:mb-5 uppercase tracking-widest text-[10px] md:text-xs font-display">Test &amp; AP Prep</h4>
               <ul class="space-y-2.5 text-sm">
                  <li><a href="./programs/ap-prep.html" class="text-indigo-400 hover:text-indigo-300 transition-colors font-bold">All 22 AP Courses &rarr;</a></li>
@@ -2008,7 +2054,7 @@
            </div>
 
            <!-- Column 2: Olympiads, Formats & Books -->
-           <div class="lg:col-span-2">
+           <div class="footer-link-col lg:col-span-2">
               <h4 class="font-bold text-white mb-4 md:mb-5 uppercase tracking-widest text-[10px] md:text-xs font-display">Olympiads<span data-phase="3"> &amp; Formats</span></h4>
               <ul class="space-y-2.5 text-sm">
                  <li><a href="./programs/competition-prep.html" class="text-indigo-400 hover:text-indigo-300 transition-colors font-bold">All 12 Olympiads &rarr;</a></li>
@@ -2045,7 +2091,7 @@
            </div>
 
            <!-- Column 4: Tutoring & Company -->
-           <div class="lg:col-span-2">
+           <div class="footer-link-col lg:col-span-2">
               <h4 class="font-bold text-white mb-4 md:mb-5 uppercase tracking-widest text-[10px] md:text-xs font-display">Company &amp; Tutoring</h4>
               <ul class="space-y-2.5 text-sm">
                  <li><a href="./programs/high-school-tutoring.html" class="text-slate-400 hover:text-white transition-colors font-medium">High School Tutoring</a></li>
@@ -2076,7 +2122,6 @@
            <div class="flex flex-wrap justify-center items-center gap-4 md:gap-6 text-xs md:text-sm font-bold text-slate-400">
               <a href="./privacy.html" aria-current="page" class="hover:text-white transition-colors">Privacy Policy</a>
               <a href="./terms.html" class="hover:text-white transition-colors">Terms of Service</a>
-              <a href="./refund-policy.html" class="hover:text-white transition-colors">Returns &amp; Refunds</a>
               <a href="./cookies.html" class="hover:text-white transition-colors">Cookie Policy</a>
               <a href="./sitemap.html" class="hover:text-white transition-colors">Site Map</a>
            </div>

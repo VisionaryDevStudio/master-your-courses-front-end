@@ -20,6 +20,7 @@ import {
 import { renderLoginPage, renderSignupPage } from "./auth_pages.mjs";
 import { AP_HUB_BY_SLUG, buildApHubAndDeliveryPages, getApPracticeCoursePhase } from "./ap_courses_catalog.mjs";
 import { releasePhaseForPath, phaseAttr } from "./release_phases.mjs";
+import { isLegalPath, renderLegalPage, REFUND_REDIRECT_PATH, renderRefundRedirectPage } from "./legal_pages.mjs";
 import { isAdvisorCoursePath, isTrackOverviewPath, isOneOnOneServicePath, coursePagePhase, renderAdvisorCoursePage, renderTrackOverviewPage, renderOneOnOneServicePage } from "./advisor_course_pages.mjs";
 import { buildSatActHubAndDeliveryPages } from "./sat_act_catalog.mjs";
 import { buildCompetitionHubAndDeliveryPages } from "./competition_catalog.mjs";
@@ -1106,8 +1107,8 @@ export const SITEMAP_PAGES = [
   {
     path: "refund-policy.html",
     group: "Legal & Social",
-    breadcrumb: ["Legal", "Returns & Refund Policy"],
-    title: "Shipping, Returns & Refund Policy",
+    breadcrumb: ["Legal", "Refunds & Cancellations (in Terms)"],
+    title: "Refunds & Cancellations (redirects to Terms)",
     subtitle: "Clear return, shipping, and refund terms for physical textbooks, digital practice courses, live group cohorts, and 1-on-1 mentorship.",
     formats: [],
     planned: [
@@ -1139,6 +1140,7 @@ export const SITEMAP_PAGES = [
 
 // Advisor course pages and course overviews are real pages; release phases: see release_phases.mjs.
 for (const page of SITEMAP_PAGES) {
+  if (isLegalPath(page.path)) page.status = "live";
   const isRequestPage = isAdvisorCoursePath(page.path) || isTrackOverviewPath(page.path) || isOneOnOneServicePath(page.path);
   if (isRequestPage && coursePagePhase(page.path) === 1) page.status = "live";
   page.phase = page.status === "live" ? 1 : releasePhaseForPath(page.path);
@@ -1685,6 +1687,10 @@ for (const page of SITEMAP_PAGES) {
           ? renderContactPage()
           : page.path === "careers.html"
             ? renderCareersPage()
+            : isLegalPath(page.path)
+              ? renderLegalPage(page.path)
+            : page.path === REFUND_REDIRECT_PATH
+              ? renderRefundRedirectPage()
             : page.path === "faq.html"
               ? renderFaqPage()
               : isAdvisorCoursePath(page.path)

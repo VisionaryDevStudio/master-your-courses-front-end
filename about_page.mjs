@@ -1121,7 +1121,7 @@ export function renderAboutPage() {
                 <span data-goal-dot style="--dot: #4f46e5;" class="goal-dot relative z-10 w-9 h-9 rounded-full bg-indigo-50 dark:bg-[#161d3d] text-indigo-700 dark:text-indigo-300 text-sm font-black font-display inline-flex items-center justify-center shrink-0">1</span>
                 <div>
                   <h3 class="text-lg font-black font-display text-slate-950 dark:text-white">Self-Paced Courseware &amp; Study Books for Every Exam</h3>
-                  <p class="mt-1 text-[15px] text-slate-600 dark:text-zinc-300 leading-relaxed">Growing our on-demand unit video libraries, worked-example banks, and digital and print study books across AP, Digital SAT/ACT, Math and Science Olympiads, IB, and MCAT/DAT so every live program is backed by complete self-paced materials.</p>
+                  <p class="mt-1 text-[15px] text-slate-600 dark:text-zinc-300 leading-relaxed">Growing our on-demand unit video libraries, worked-example banks, and digital and print study books across AP, Digital SAT/ACT, Math and Science Olympiads<span class="phase-before-3"> and IB</span><span data-phase="3">, IB, and MCAT/DAT</span> so every live program is backed by complete study materials.</p>
                 </div>
               </li>
               <li data-about-reveal style="--reveal-delay: 70ms;" class="flex gap-4">

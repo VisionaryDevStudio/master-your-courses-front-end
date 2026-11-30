@@ -2,7 +2,7 @@
  * Release phases: one rule for every page, used by the sitemap, the page templates and the menus.
  *  Phase 1: what families can use now: live pages, course and 1-on-1 program pages (full or
  *           advisor, see advisor_course_pages.mjs; MCAT/DAT and medical/dental admissions are Phase 3),
- *           the overview pages, and the legal and contact utility pages that live buttons depend on.
+ *           the overview pages, and the legal and consultation pages that live buttons depend on.
  *  Phase 2: the per-format pages (1-on-1 / cohort / on-demand) of AP courses not launched in full.
  *  Phase 3: everything else (mentors, how it works, free resources, format pages of SAT/ACT,
  *           competitions and MCAT/DAT, tutoring, research, books, pricing, ...).
@@ -23,10 +23,7 @@ const PHASE_1_PATHS = new Set([
   "signup.html",
   "privacy.html",
   "terms.html",
-  "refund-policy.html",
   "cookies.html",
-  "social.html",
-  "whatsapp.html",
   "book-consultation.html"
 ]);
 

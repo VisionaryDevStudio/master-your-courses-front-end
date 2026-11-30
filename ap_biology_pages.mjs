@@ -5326,7 +5326,7 @@ export const AP_BIO_COURSE_FAQS = Object.freeze([
   {
     question: "How does the 3-day free trial work?",
     answer:
-      "Choose a plan and start your trial. Your teen gets full access for 72 hours: every lesson, practice set, FRQ, mock exam and the community. If it isn’t a fit, cancel before the 72 hours are up and you won’t be charged. If you keep it, your plan starts automatically."
+      "Choose a plan and start your trial. Your teen gets full access for 72 hours: every lesson, practice set, FRQ, mock exam and the community. If it isn’t a fit, cancel in Billing & Subscription before the 72 hours are up and you won’t be charged. If you keep it, your plan starts automatically. Charges after the trial are non-refundable, and you can cancel future renewals anytime."
   },
   {
     question: "What’s included, and what isn’t?",
@@ -5629,7 +5629,7 @@ function renderApBioCourseDialog() {
               <div class="grid grid-cols-2 gap-3"><div class="ap-pay-field">Expiry<span>MM / YY</span></div><div class="ap-pay-field">CVC<span>123</span></div></div>
               <p class="flex items-center gap-1.5 text-[11px] text-slate-500 dark:text-zinc-400"><svg aria-hidden="true" class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect width="18" height="11" x="3" y="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>Payments are processed securely by Stripe.</p>
             </div>
-            <p class="text-xs text-slate-600 dark:text-zinc-300 leading-relaxed">You won’t be charged today. Cancel before <strong data-trial-end class="text-slate-950 dark:text-white"></strong> and you won’t pay anything.</p>
+            <p class="text-xs text-slate-600 dark:text-zinc-300 leading-relaxed">You won’t be charged today. Cancel in Billing &amp; Subscription before <strong data-trial-end class="text-slate-950 dark:text-white"></strong> and you won’t pay anything. Charges after the trial are non-refundable. <a href="../terms.html#refunds-and-cancellations" target="_blank" rel="noopener" class="font-semibold text-brand hover:underline">Terms</a></p>
             <div class="ap-trial-cta"><button type="button" id="ap-enroll-pay" class="${AP_BIO_TRIAL_PRIMARY}">Start My Free Trial</button></div>
             <p class="text-center text-sm text-slate-600 dark:text-zinc-300">Is a parent paying? <button type="button" data-trial-to-parent class="font-bold text-brand hover:underline">Send them a link instead</button></p>
           </div>

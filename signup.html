@@ -317,6 +317,12 @@
       display: none !important;
     }
 
+    /* Phases 1-2 footer: the Free Resources column waits for Phase 3, so the other link columns share its space */
+    @media (min-width: 1024px) {
+      html:not([data-release-phase="3"]):not([data-phase-xray="true"]) footer .footer-link-col {
+        grid-column: span 3 / span 3;
+      }
+    }
     /* Phase 1 Free Resources bento layout */
     html[data-release-phase="1"]:not([data-phase-xray="true"]) #resources-mega-menu .programs-mega-panel {
       width: min(94dvw, 54rem);

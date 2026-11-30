@@ -574,7 +574,7 @@ export function renderContactPage() {
                   <option value="">Choose a topic...</option>
                   <option value="Program Questions & Course Fit">Program Questions &amp; Course Fit</option>
                   <option value="1-on-1 Mentorship or Live Group Cohorts">1-on-1 Mentorship or Live Group Cohorts</option>
-                  <option value="On-Demand Practice Courses & Textbooks">On-Demand Practice Courses &amp; Textbooks</option>
+                  <option value="On-Demand Courses & Study Materials">On-Demand Courses &amp; Study Materials</option>
                   <option value="Current Student / Enrolled Family Support">Current Student / Enrolled Family Support</option>
                   <option value="Scheduling, Billing, or Account Help">Scheduling, Billing, or Account Help</option>
                   <option value="School, Club, or District Partnership">School, Club, or District Partnership</option>
@@ -1133,8 +1133,8 @@ export function renderContactPage() {
         programs: "Program Questions & Course Fit",
         mentorship: "1-on-1 Mentorship or Live Group Cohorts",
         cohort: "1-on-1 Mentorship or Live Group Cohorts",
-        practice: "On-Demand Practice Courses & Textbooks",
-        books: "On-Demand Practice Courses & Textbooks",
+        practice: "On-Demand Courses & Study Materials",
+        books: "On-Demand Courses & Study Materials",
         support: "Current Student / Enrolled Family Support",
         billing: "Scheduling, Billing, or Account Help",
         school: "School, Club, or District Partnership",

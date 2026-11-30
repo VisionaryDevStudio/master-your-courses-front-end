@@ -104,7 +104,7 @@ export const FAQ_CATEGORIES = Object.freeze([
             <li><strong class="text-slate-900 dark:text-white">College Entrance &amp; Merit Exams:</strong> Digital SAT, PSAT/NMSQT (National Merit), and ACT.</li>
             <li><strong class="text-slate-900 dark:text-white">12 Math, Science &amp; CS Olympiads:</strong> AMC 8/10/12, MATHCOUNTS, AIME, USA(J)MO, Waterloo CEMC/Euclid, F=ma, USAPhO, USNCO, USABO, and USACO.</li>
             <li><strong class="text-slate-900 dark:text-white">School, IB &amp; University STEM:</strong> High School Honors, IB Diploma (HL &amp; SL), Calculus I to III, Linear Algebra, General &amp; Organic Chemistry, and University Physics.</li>
-            <li><strong class="text-slate-900 dark:text-white">Pre-Health, Research &amp; Admissions:</strong> MCAT, DAT, independent research papers, Regeneron STS / ISEF science fairs, and selective U.S., Canadian, and BS/MD admissions.</li>
+            <li><strong class="text-slate-900 dark:text-white"><span data-phase="3">Pre-Health, </span>Research &amp; Admissions:</strong> <span data-phase="3">MCAT, DAT, </span>independent research papers, Regeneron STS / ISEF science fairs, and selective U.S., Canadian, and BS/MD admissions.</li>
           </ul>
           <p class="mt-3">Browse every subject on our <a href="./programs/index.html" class="font-semibold text-brand hover:underline">All Programs</a> page.</p>`
       },
@@ -164,15 +164,15 @@ export const FAQ_CATEGORIES = Object.freeze([
         id: "faq-research-and-prehealth",
         topics: ["timelines", "mentors"],
         keywords: "stem research paper publication isef regeneron sts mcat dat medical dental admissions",
-        question: "How do your STEM Research, Olympiad, and MCAT/DAT programs work?",
+        question: "How do your STEM Research and Olympiad programs work?",
         answerText:
-          "In our Competition tracks, former Olympiad medalists and researchers train students on proof writing, mechanics derivations, chemical mechanisms, and algorithms for AMC/AIME/USAMO, F=ma/USAPhO, USNCO, USABO, and USACO. In 1-on-1 Research Mentorship, PhD faculty guide students through literature review, quantitative or computational modeling, manuscript writing, or Regeneron STS / ISEF project defense. For pre-health students, MD, DMD, and science faculty lead structured MCAT and DAT preparation plus medical and dental admissions advising.",
+          "In our Competition tracks, former Olympiad medalists and researchers train students on proof writing, mechanics derivations, chemical mechanisms, and algorithms for AMC/AIME/USAMO, F=ma/USAPhO, USNCO, USABO, and USACO. In 1-on-1 Research Mentorship, PhD faculty guide students through literature review, quantitative or computational modeling, manuscript writing, or Regeneron STS / ISEF project defense.",
         answerHtml:
           `<p>Each advanced track pairs students directly with specialists who have competed, published, or practiced in that exact arena:</p>
           <ul role="list" class="mt-3 space-y-1.5 list-disc pl-5">
             <li><strong class="text-slate-900 dark:text-white">Olympiads:</strong> Proof discovery, multi-step problem sets, and past-contest walkthroughs for AMC/AIME/USAMO, Waterloo Euclid, F=ma/USAPhO, USNCO, USABO, and USACO.</li>
             <li><strong class="text-slate-900 dark:text-white">1-on-1 STEM Research:</strong> Topic scoping, modeling, formal paper drafting, and live judge Q&amp;A defense for Regeneron STS, ISEF, and research supplements with PhD researchers.</li>
-            <li><strong class="text-slate-900 dark:text-white">MCAT, DAT &amp; Pre-Health:</strong> Passage-based science review, CARS, and PAT spatial coaching led by MD, DMD, and academic science mentors.</li>
+            <li data-phase="3"><strong class="text-slate-900 dark:text-white">MCAT, DAT &amp; Pre-Health:</strong> Passage-based science review, CARS, and PAT spatial coaching led by MD, DMD, and academic science mentors.</li>
           </ul>`
       }
     ]
@@ -389,7 +389,7 @@ export const FAQ_CATEGORIES = Object.freeze([
         answerHtml:
           `<p>Plans are structured around how much live specialist instruction your student needs:</p>
           <ul role="list" class="mt-3 space-y-1.5 list-disc pl-5">
-            <li><strong class="text-slate-900 dark:text-white">On-Demand Practice Courses &amp; Textbooks:</strong> Direct self-serve access for independent study.</li>
+            <li><strong class="text-slate-900 dark:text-white">On-Demand Practice Courses<span data-phase="3"> &amp; Textbooks</span>:</strong> Direct self-serve access for independent study.</li>
             <li><strong class="text-slate-900 dark:text-white">Live Group Cohorts:</strong> Seasonal cohort tuition that includes weekly live classes, replays, and full practice-platform access.</li>
             <li><strong class="text-slate-900 dark:text-white">1-on-1 Mentorship:</strong> Custom plans mapped out during your Academic Consultation around subject level, weekly session frequency, and target exam date, with platform resources and portal chat included.</li>
           </ul>

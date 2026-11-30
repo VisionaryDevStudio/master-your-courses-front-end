@@ -537,6 +537,12 @@
       display: none !important;
     }
 
+    /* Phases 1-2 footer: the Free Resources column waits for Phase 3, so the other link columns share its space */
+    @media (min-width: 1024px) {
+      html:not([data-release-phase="3"]):not([data-phase-xray="true"]) footer .footer-link-col {
+        grid-column: span 3 / span 3;
+      }
+    }
     /* Phase 1 Free Resources bento layout */
     html[data-release-phase="1"]:not([data-phase-xray="true"]) #resources-mega-menu .programs-mega-panel {
       width: min(94dvw, 54rem);
@@ -1911,7 +1917,7 @@
           Master Your Courses — Complete Site Map
         </h1>
         <p class="text-base sm:text-lg text-slate-600 dark:text-zinc-300 leading-relaxed">
-          Every page in the Master Your Courses platform (244 routes total: 65 live pages and 179 Coming Soon routes). Click any card below to inspect live pages or planned page structures.
+          Every page in the Master Your Courses platform (244 routes total: 68 live pages and 176 Coming Soon routes). Click any card below to inspect live pages or planned page structures.
         </p>
       </div>
 
@@ -5088,12 +5094,12 @@
               <span class="mt-3 text-[11px] font-mono text-slate-400 dark:text-zinc-500">/book-consultation.html &rarr;</span>
             </a>
           </li>
-          <li>
+          <li data-phase="3">
             <a href="./whatsapp.html" class="group flex flex-col justify-between h-full rounded-2xl border border-slate-200/80 dark:border-white/10 bg-slate-50/70 dark:bg-zinc-950/60 p-4 hover:border-indigo-500/50 hover:bg-indigo-500/[0.04] transition-all">
               <div>
                 <div class="flex items-center justify-between gap-2 mb-1.5">
                   <span class="font-bold text-sm text-slate-900 dark:text-white group-hover:text-brand transition-colors">Message Our Academic Team on WhatsApp</span>
-                  <span class="flex items-center gap-1 shrink-0"><span class="shrink-0 text-[10px] font-extrabold uppercase tracking-wider px-2 py-0.5 rounded-full bg-indigo-500/15 text-indigo-700 dark:text-indigo-300">P1</span><span class="shrink-0 text-[10px] font-extrabold uppercase tracking-wider px-2 py-0.5 rounded-full bg-amber-500/15 text-amber-700 dark:text-amber-300">Soon</span></span>
+                  <span class="flex items-center gap-1 shrink-0"><span class="shrink-0 text-[10px] font-extrabold uppercase tracking-wider px-2 py-0.5 rounded-full bg-slate-500/15 text-slate-700 dark:text-zinc-300">P3</span><span class="shrink-0 text-[10px] font-extrabold uppercase tracking-wider px-2 py-0.5 rounded-full bg-amber-500/15 text-amber-700 dark:text-amber-300">Soon</span></span>
                 </div>
                 <p class="text-xs text-slate-500 dark:text-zinc-400 line-clamp-2 leading-relaxed">Direct messaging channel for quick parent questions before scheduling an Academic Consultation.</p>
               </div>
@@ -5140,7 +5146,7 @@
               <div>
                 <div class="flex items-center justify-between gap-2 mb-1.5">
                   <span class="font-bold text-sm text-slate-900 dark:text-white group-hover:text-brand transition-colors">Privacy Policy</span>
-                  <span class="flex items-center gap-1 shrink-0"><span class="shrink-0 text-[10px] font-extrabold uppercase tracking-wider px-2 py-0.5 rounded-full bg-indigo-500/15 text-indigo-700 dark:text-indigo-300">P1</span><span class="shrink-0 text-[10px] font-extrabold uppercase tracking-wider px-2 py-0.5 rounded-full bg-amber-500/15 text-amber-700 dark:text-amber-300">Soon</span></span>
+                  <span class="flex items-center gap-1 shrink-0"><span class="shrink-0 text-[10px] font-extrabold uppercase tracking-wider px-2 py-0.5 rounded-full bg-indigo-500/15 text-indigo-700 dark:text-indigo-300">P1</span><span class="shrink-0 text-[10px] font-extrabold uppercase tracking-wider px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-700 dark:text-emerald-300">Live</span></span>
                 </div>
                 <p class="text-xs text-slate-500 dark:text-zinc-400 line-clamp-2 leading-relaxed">How Master Your Courses protects student and family information across our mentorship and learning platform.</p>
               </div>
@@ -5152,19 +5158,19 @@
               <div>
                 <div class="flex items-center justify-between gap-2 mb-1.5">
                   <span class="font-bold text-sm text-slate-900 dark:text-white group-hover:text-brand transition-colors">Terms of Service</span>
-                  <span class="flex items-center gap-1 shrink-0"><span class="shrink-0 text-[10px] font-extrabold uppercase tracking-wider px-2 py-0.5 rounded-full bg-indigo-500/15 text-indigo-700 dark:text-indigo-300">P1</span><span class="shrink-0 text-[10px] font-extrabold uppercase tracking-wider px-2 py-0.5 rounded-full bg-amber-500/15 text-amber-700 dark:text-amber-300">Soon</span></span>
+                  <span class="flex items-center gap-1 shrink-0"><span class="shrink-0 text-[10px] font-extrabold uppercase tracking-wider px-2 py-0.5 rounded-full bg-indigo-500/15 text-indigo-700 dark:text-indigo-300">P1</span><span class="shrink-0 text-[10px] font-extrabold uppercase tracking-wider px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-700 dark:text-emerald-300">Live</span></span>
                 </div>
                 <p class="text-xs text-slate-500 dark:text-zinc-400 line-clamp-2 leading-relaxed">Enrollment terms, session scheduling policies, cohort guidelines, and platform usage terms.</p>
               </div>
               <span class="mt-3 text-[11px] font-mono text-slate-400 dark:text-zinc-500">/terms.html &rarr;</span>
             </a>
           </li>
-          <li>
+          <li data-phase="3">
             <a href="./refund-policy.html" class="group flex flex-col justify-between h-full rounded-2xl border border-slate-200/80 dark:border-white/10 bg-slate-50/70 dark:bg-zinc-950/60 p-4 hover:border-indigo-500/50 hover:bg-indigo-500/[0.04] transition-all">
               <div>
                 <div class="flex items-center justify-between gap-2 mb-1.5">
-                  <span class="font-bold text-sm text-slate-900 dark:text-white group-hover:text-brand transition-colors">Shipping, Returns &amp; Refund Policy</span>
-                  <span class="flex items-center gap-1 shrink-0"><span class="shrink-0 text-[10px] font-extrabold uppercase tracking-wider px-2 py-0.5 rounded-full bg-indigo-500/15 text-indigo-700 dark:text-indigo-300">P1</span><span class="shrink-0 text-[10px] font-extrabold uppercase tracking-wider px-2 py-0.5 rounded-full bg-amber-500/15 text-amber-700 dark:text-amber-300">Soon</span></span>
+                  <span class="font-bold text-sm text-slate-900 dark:text-white group-hover:text-brand transition-colors">Refunds &amp; Cancellations (redirects to Terms)</span>
+                  <span class="flex items-center gap-1 shrink-0"><span class="shrink-0 text-[10px] font-extrabold uppercase tracking-wider px-2 py-0.5 rounded-full bg-slate-500/15 text-slate-700 dark:text-zinc-300">P3</span><span class="shrink-0 text-[10px] font-extrabold uppercase tracking-wider px-2 py-0.5 rounded-full bg-amber-500/15 text-amber-700 dark:text-amber-300">Soon</span></span>
                 </div>
                 <p class="text-xs text-slate-500 dark:text-zinc-400 line-clamp-2 leading-relaxed">Clear return, shipping, and refund terms for physical textbooks, digital practice courses, live group cohorts, and 1-on-1 mentorship.</p>
               </div>
@@ -5176,19 +5182,19 @@
               <div>
                 <div class="flex items-center justify-between gap-2 mb-1.5">
                   <span class="font-bold text-sm text-slate-900 dark:text-white group-hover:text-brand transition-colors">Cookie Policy</span>
-                  <span class="flex items-center gap-1 shrink-0"><span class="shrink-0 text-[10px] font-extrabold uppercase tracking-wider px-2 py-0.5 rounded-full bg-indigo-500/15 text-indigo-700 dark:text-indigo-300">P1</span><span class="shrink-0 text-[10px] font-extrabold uppercase tracking-wider px-2 py-0.5 rounded-full bg-amber-500/15 text-amber-700 dark:text-amber-300">Soon</span></span>
+                  <span class="flex items-center gap-1 shrink-0"><span class="shrink-0 text-[10px] font-extrabold uppercase tracking-wider px-2 py-0.5 rounded-full bg-indigo-500/15 text-indigo-700 dark:text-indigo-300">P1</span><span class="shrink-0 text-[10px] font-extrabold uppercase tracking-wider px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-700 dark:text-emerald-300">Live</span></span>
                 </div>
                 <p class="text-xs text-slate-500 dark:text-zinc-400 line-clamp-2 leading-relaxed">Details on essential session cookies, theme preferences, and analytics controls.</p>
               </div>
               <span class="mt-3 text-[11px] font-mono text-slate-400 dark:text-zinc-500">/cookies.html &rarr;</span>
             </a>
           </li>
-          <li>
+          <li data-phase="3">
             <a href="./social.html" class="group flex flex-col justify-between h-full rounded-2xl border border-slate-200/80 dark:border-white/10 bg-slate-50/70 dark:bg-zinc-950/60 p-4 hover:border-indigo-500/50 hover:bg-indigo-500/[0.04] transition-all">
               <div>
                 <div class="flex items-center justify-between gap-2 mb-1.5">
                   <span class="font-bold text-sm text-slate-900 dark:text-white group-hover:text-brand transition-colors">Master Your Courses — Official Social Channels</span>
-                  <span class="flex items-center gap-1 shrink-0"><span class="shrink-0 text-[10px] font-extrabold uppercase tracking-wider px-2 py-0.5 rounded-full bg-indigo-500/15 text-indigo-700 dark:text-indigo-300">P1</span><span class="shrink-0 text-[10px] font-extrabold uppercase tracking-wider px-2 py-0.5 rounded-full bg-amber-500/15 text-amber-700 dark:text-amber-300">Soon</span></span>
+                  <span class="flex items-center gap-1 shrink-0"><span class="shrink-0 text-[10px] font-extrabold uppercase tracking-wider px-2 py-0.5 rounded-full bg-slate-500/15 text-slate-700 dark:text-zinc-300">P3</span><span class="shrink-0 text-[10px] font-extrabold uppercase tracking-wider px-2 py-0.5 rounded-full bg-amber-500/15 text-amber-700 dark:text-amber-300">Soon</span></span>
                 </div>
                 <p class="text-xs text-slate-500 dark:text-zinc-400 line-clamp-2 leading-relaxed">Follow our exam-strategy breakdowns, AP/SAT study tips, and student spotlights across Facebook, Instagram, YouTube, TikTok, and X.</p>
               </div>
@@ -5218,27 +5224,28 @@
               <p class="text-slate-400 leading-relaxed mb-6 max-w-sm text-sm">
                  Helping ambitious students excel across 22 AP exams, the Digital SAT, STEM Olympiads, and university coursework through first-principles instruction and personalized mentorship.
               </p>
+              <!-- DEV: Instagram, X, YouTube, TikTok and WhatsApp use stand-in addresses. Swap in the real profile links and WhatsApp number. -->
               <div class="flex gap-3">
                  <a href="https://www.facebook.com/Masteryourcourseswithmas/" target="_blank" rel="noopener noreferrer" aria-label="Visit our Facebook" class="w-10 h-10 rounded-full bg-white/5 flex items-center justify-center text-slate-400 hover:bg-indigo-500 hover:text-white transition-colors shadow-sm">
                     <svg aria-hidden="true" class="lucide w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>
                  </a>
-                 <a href="./social.html?platform=instagram" aria-label="Visit our Instagram" class="w-10 h-10 rounded-full bg-white/5 flex items-center justify-center text-slate-400 hover:bg-pink-600 hover:text-white transition-colors shadow-sm">
+                 <a href="https://www.instagram.com/masteryourcourses/" target="_blank" rel="noopener noreferrer" aria-label="Visit our Instagram" class="w-10 h-10 rounded-full bg-white/5 flex items-center justify-center text-slate-400 hover:bg-pink-600 hover:text-white transition-colors shadow-sm">
                     <svg aria-hidden="true" class="lucide w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="20" x="2" y="2" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" x2="17.51" y1="6.5" y2="6.5"/></svg>
                  </a>
-                 <a href="./social.html?platform=x" aria-label="Visit our X (formerly Twitter)" class="w-10 h-10 rounded-full bg-white/5 flex items-center justify-center text-slate-400 hover:bg-slate-800 hover:text-white transition-colors shadow-sm">
+                 <a href="https://x.com/masteryourcourses" target="_blank" rel="noopener noreferrer" aria-label="Visit our X (formerly Twitter)" class="w-10 h-10 rounded-full bg-white/5 flex items-center justify-center text-slate-400 hover:bg-slate-800 hover:text-white transition-colors shadow-sm">
                     <svg aria-hidden="true" viewBox="0 0 24 24" class="w-4 h-4" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
                  </a>
-                 <a href="./social.html?platform=youtube" aria-label="Visit our YouTube channel" class="w-10 h-10 rounded-full bg-white/5 flex items-center justify-center text-slate-400 hover:bg-red-600 hover:text-white transition-colors shadow-sm">
+                 <a href="https://www.youtube.com/@masteryourcourses" target="_blank" rel="noopener noreferrer" aria-label="Visit our YouTube channel" class="w-10 h-10 rounded-full bg-white/5 flex items-center justify-center text-slate-400 hover:bg-red-600 hover:text-white transition-colors shadow-sm">
                     <svg aria-hidden="true" class="lucide w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 17a24.12 24.12 0 0 1 0-10 2 2 0 0 1 1.4-1.4 49.56 49.56 0 0 1 16.2 0A2 2 0 0 1 21.5 7a24.12 24.12 0 0 1 0 10 2 2 0 0 1-1.4 1.4 49.55 49.55 0 0 1-16.2 0A2 2 0 0 1 2.5 17"/><path d="m10 15 5-3-5-3z"/></svg>
                  </a>
-                 <a href="./social.html?platform=tiktok" aria-label="Visit our TikTok" class="w-10 h-10 rounded-full bg-white/5 flex items-center justify-center text-slate-400 hover:bg-[#ff0050] hover:text-white transition-colors shadow-sm">
+                 <a href="https://www.tiktok.com/@masteryourcourses" target="_blank" rel="noopener noreferrer" aria-label="Visit our TikTok" class="w-10 h-10 rounded-full bg-white/5 flex items-center justify-center text-slate-400 hover:bg-[#ff0050] hover:text-white transition-colors shadow-sm">
                     <svg aria-hidden="true" viewBox="0 0 24 24" class="w-4 h-4" fill="currentColor"><path d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93v7.2c0 2.22-1.28 4.22-3.32 5.06-2.05.84-4.52.48-6.16-1.04-1.64-1.52-2.31-3.92-1.74-6.07.57-2.15 2.45-3.8 4.67-4.13.06 1.34.09 2.68.14 4.02-.91.24-1.72.93-2.08 1.83-.36.9-.17 1.96.48 2.67.65.71 1.68 1.02 2.6.78.92-.24 1.6-.98 1.8-1.92.2-1.03.14-2.08.14-3.12V.02h-.68z"/></svg>
                  </a>
               </div>
            </div>
 
            <!-- Column 1: AP, SAT, ACT & Pre-Health -->
-           <div class="lg:col-span-2">
+           <div class="footer-link-col lg:col-span-2">
               <h4 class="font-bold text-white mb-4 md:mb-5 uppercase tracking-widest text-[10px] md:text-xs font-display">Test &amp; AP Prep</h4>
               <ul class="space-y-2.5 text-sm">
                  <li><a href="./programs/ap-prep.html" class="text-indigo-400 hover:text-indigo-300 transition-colors font-bold">All 22 AP Courses &rarr;</a></li>
@@ -5254,7 +5261,7 @@
            </div>
 
            <!-- Column 2: Olympiads, Formats & Books -->
-           <div class="lg:col-span-2">
+           <div class="footer-link-col lg:col-span-2">
               <h4 class="font-bold text-white mb-4 md:mb-5 uppercase tracking-widest text-[10px] md:text-xs font-display">Olympiads<span data-phase="3"> &amp; Formats</span></h4>
               <ul class="space-y-2.5 text-sm">
                  <li><a href="./programs/competition-prep.html" class="text-indigo-400 hover:text-indigo-300 transition-colors font-bold">All 12 Olympiads &rarr;</a></li>
@@ -5291,7 +5298,7 @@
            </div>
 
            <!-- Column 4: Tutoring & Company -->
-           <div class="lg:col-span-2">
+           <div class="footer-link-col lg:col-span-2">
               <h4 class="font-bold text-white mb-4 md:mb-5 uppercase tracking-widest text-[10px] md:text-xs font-display">Company &amp; Tutoring</h4>
               <ul class="space-y-2.5 text-sm">
                  <li><a href="./programs/high-school-tutoring.html" class="text-slate-400 hover:text-white transition-colors font-medium">High School Tutoring</a></li>
@@ -5322,7 +5329,6 @@
            <div class="flex flex-wrap justify-center items-center gap-4 md:gap-6 text-xs md:text-sm font-bold text-slate-400">
               <a href="./privacy.html" class="hover:text-white transition-colors">Privacy Policy</a>
               <a href="./terms.html" class="hover:text-white transition-colors">Terms of Service</a>
-              <a href="./refund-policy.html" class="hover:text-white transition-colors">Returns &amp; Refunds</a>
               <a href="./cookies.html" class="hover:text-white transition-colors">Cookie Policy</a>
               <a href="./sitemap.html" aria-current="page" class="hover:text-white transition-colors">Site Map</a>
            </div>

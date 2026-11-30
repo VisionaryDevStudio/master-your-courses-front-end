@@ -479,7 +479,7 @@ export function renderProgramsDirectoryPage() {
             <div>
               <h3 class="text-xl font-black font-display text-foreground">Live Group Cohorts</h3>
               <p class="text-sm text-muted-foreground mt-2 leading-relaxed">
-                Small, interactive weekly classes with motivated peers preparing for the exact same AP, SAT, ACT, Olympiad, or MCAT exam date.
+                Interactive weekly classes with motivated peers preparing for the exact same AP, SAT, ACT<span class="phase-before-3">, or Olympiad</span><span data-phase="3">, Olympiad, or MCAT</span> exam date.
               </p>
               <ul class="mt-5 space-y-2.5 text-sm text-foreground/90">
                 <li class="flex items-start gap-2.5"><svg aria-hidden="true" class="lucide w-4 h-4 text-emerald-500 shrink-0 mt-1" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg><span>Structured syllabus with live Q&amp;A and session replays</span></li>

@@ -2197,7 +2197,7 @@ test("uses a booking-first advisor conversion panel in the open mobile sheet", (
     /<p class="advisor-booking-copy text-muted-foreground">Choose a convenient time to discuss your student’s goals\.<\/p>/
   );
   assert.equal((advisorMenu.match(/id="advisor-whatsapp-link"/g) ?? []).length, 1);
-  assert.match(advisorMenu, /id="advisor-whatsapp-link"[^>]*href="whatsapp\.html"/);
+  assert.match(advisorMenu, /id="advisor-whatsapp-link"[^>]*href="https:\/\/wa\.me\/\d+"[^>]*target="_blank"[^>]*rel="noopener noreferrer"/, "WhatsApp opens the chat directly in a new tab");
   assert.match(whatsappLink, /<span>Prefer to message us\? <strong>Chat on WhatsApp<\/strong><\/span>/);
   assert.doesNotMatch(advisorMenu, /tel:\+18001234567|mailto:admissions@masteryourcourses\.com|Call an Advisor|Email Admissions/);
   assert.match(html, /@media \(max-width:\s*767px\)[\s\S]*border-radius:\s*1\.5rem/);
@@ -2855,7 +2855,7 @@ test("exposes a two-level Programs mega-menu with all 22 AP courses, SAT formats
     assert.ok(footer.includes(`href="${formatRoute}"`), `Footer missing format overview ${formatRoute}`);
   }
 
-  for (const companyRoute of ["about.html", "methodology.html", "mentors.html", "results.html", "pricing.html", "schools.html", "faq.html", "contact.html", "careers.html", "login.html", "signup.html", "refund-policy.html"]) {
+  for (const companyRoute of ["about.html", "methodology.html", "mentors.html", "results.html", "pricing.html", "schools.html", "faq.html", "contact.html", "careers.html", "login.html", "signup.html"]) {
     assert.ok(html.includes(`href="${companyRoute}"`), `Homepage missing company/support route ${companyRoute}`);
   }
 
