@@ -250,7 +250,7 @@ export function renderContactPage() {
           </h1>
 
           <p class="mt-5 text-base sm:text-xl text-slate-600 dark:text-zinc-300 leading-relaxed max-w-2xl">
-            Have a question about <span class="phase-only-1">our AP courses</span><span data-phase="2">our AP, SAT/ACT, Olympiad, MCAT/DAT, or 1-on-1 programs</span>, scheduling, or support for an enrolled student? Send us a message below, email our desk directly, or give us a call.
+            Have a question about <span class="phase-before-3">our AP, SAT/ACT, Olympiad, tutoring, or research and admissions programs</span><span data-phase="3">our AP, SAT/ACT, Olympiad, MCAT/DAT, or 1-on-1 programs</span>, scheduling, or support for an enrolled student? Send us a message below, email our desk directly, or give us a call.
           </p>
         </div>
 
@@ -763,7 +763,7 @@ export function renderContactPage() {
                   <dt class="font-bold text-slate-800 dark:text-zinc-200">Enrolled Family Support</dt>
                   <dd class="min-[420px]:text-right font-semibold text-success">Same-day priority</dd>
                 </div>
-                <div class="py-3.5 flex flex-col min-[420px]:flex-row min-[420px]:items-start justify-between gap-x-4 gap-y-0.5">
+                <div data-phase="3" class="py-3.5 flex flex-col min-[420px]:flex-row min-[420px]:items-start justify-between gap-x-4 gap-y-0.5">
                   <dt class="font-bold text-slate-800 dark:text-zinc-200">Schools &amp; Educators</dt>
                   <dd class="min-[420px]:text-right">
                     <a href="./schools.html" class="font-bold text-brand hover:underline">School Partnerships &rarr;</a>

@@ -401,7 +401,7 @@ function renderMinimalAuthShell({
         <div class="flex flex-wrap items-center justify-center gap-4 font-semibold">
           <a href="./privacy.html" class="hover:text-foreground transition-colors">Privacy</a>
           <a href="./terms.html" class="hover:text-foreground transition-colors">Terms</a>
-          <a href="./schools.html" class="hover:text-foreground transition-colors">Schools &amp; Educators</a>
+          <a href="./schools.html" data-phase="3" class="hover:text-foreground transition-colors">Schools &amp; Educators</a>
           <a href="./contact.html" class="hover:text-foreground transition-colors">Help</a>
         </div>
       </footer>

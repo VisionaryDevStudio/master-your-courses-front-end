@@ -19,6 +19,8 @@ import {
 } from "./ap_biology_pages.mjs";
 import { renderLoginPage, renderSignupPage } from "./auth_pages.mjs";
 import { AP_HUB_BY_SLUG, buildApHubAndDeliveryPages, getApPracticeCoursePhase } from "./ap_courses_catalog.mjs";
+import { releasePhaseForPath, phaseAttr } from "./release_phases.mjs";
+import { isAdvisorCoursePath, isTrackOverviewPath, isOneOnOneServicePath, coursePagePhase, renderAdvisorCoursePage, renderTrackOverviewPage, renderOneOnOneServicePage } from "./advisor_course_pages.mjs";
 import { buildSatActHubAndDeliveryPages } from "./sat_act_catalog.mjs";
 import { buildCompetitionHubAndDeliveryPages } from "./competition_catalog.mjs";
 import { buildMcatDatHubAndDeliveryPages } from "./mcat_dat_catalog.mjs";
@@ -1135,6 +1137,13 @@ export const SITEMAP_PAGES = [
   }
 ];
 
+// Advisor course pages and course overviews are real pages; release phases: see release_phases.mjs.
+for (const page of SITEMAP_PAGES) {
+  const isRequestPage = isAdvisorCoursePath(page.path) || isTrackOverviewPath(page.path) || isOneOnOneServicePath(page.path);
+  if (isRequestPage && coursePagePhase(page.path) === 1) page.status = "live";
+  page.phase = page.status === "live" ? 1 : releasePhaseForPath(page.path);
+}
+
 const HUB_PATHS = new Set(Object.values(BREADCRUMB_HUB_URLS));
 
 /** Format hubs list every program page sold in that format (the subject × format directory). */
@@ -1678,6 +1687,12 @@ for (const page of SITEMAP_PAGES) {
             ? renderCareersPage()
             : page.path === "faq.html"
               ? renderFaqPage()
+              : isAdvisorCoursePath(page.path)
+                ? renderAdvisorCoursePage(page.path)
+              : isTrackOverviewPath(page.path)
+                ? renderTrackOverviewPage(page.path, new Map(SITEMAP_PAGES.map(p => [p.path, p])))
+              : isOneOnOneServicePath(page.path)
+                ? renderOneOnOneServicePage(page)
               : page.path === "programs/ap-biology.html"
                 ? renderApBiologyHubPage()
                 : page.path === "programs/ap-biology-cohort.html"

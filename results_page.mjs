@@ -1,4 +1,5 @@
 import { escapeHtml, renderSharedShell } from "./site_shell.mjs";
+import { phaseAttr, releasePhaseForPath } from "./release_phases.mjs";
 import { renderPlatformIcon } from "./review_platforms.mjs";
 import {
   ORG_ID,
@@ -1097,7 +1098,7 @@ export function renderResultsPage() {
             <svg aria-hidden="true" class="w-3.5 h-3.5 fill-current" viewBox="0 0 24 24"><polygon points="5 3 19 12 5 21 5 3"/></svg>
             <span>Watch ${cs.student.split(" ")[0]}’s Video</span>
           </button>` : `<span class="text-sm font-semibold text-muted-foreground">Reported Score Jump</span>`}
-        <a href="${escapeHtml(cs.programHref)}" class="text-sm font-bold text-muted-foreground hover:text-foreground transition-colors">
+        <a href="${escapeHtml(cs.programHref)}"${phaseAttr(cs.programHref)} class="text-sm font-bold text-muted-foreground hover:text-foreground transition-colors">
           ${escapeHtml(cs.programLabel)}
         </a>
       </footer>
@@ -1206,7 +1207,7 @@ export function renderResultsPage() {
             ${video.quoteCredit ? `<p class="text-xs font-semibold text-zinc-400">${escapeHtml(video.quoteCredit)}</p>` : ""}
           </div>
 
-          <a href="${escapeHtml(video.programHref)}" class="inline-flex items-center gap-1.5 text-sm font-bold text-indigo-400 hover:text-indigo-300 transition-colors">
+          <a href="${escapeHtml(video.programHref)}"${phaseAttr(video.programHref)} class="inline-flex items-center gap-1.5 text-sm font-bold text-indigo-400 hover:text-indigo-300 transition-colors">
             <span>Compare ${escapeHtml(video.programLabel)}</span>
           </a>
         </div>
@@ -1246,7 +1247,7 @@ export function renderResultsPage() {
           </div>
           <blockquote class="text-sm sm:text-base text-zinc-300 italic leading-relaxed border-l-2 border-white/20 pl-4 flex-1">&ldquo;${escapeHtml(video.quote)}&rdquo;</blockquote>
           <div class="pt-4 border-t border-white/10 flex flex-wrap items-center justify-between gap-3">
-            <a href="${escapeHtml(video.programHref)}" class="text-sm font-bold text-indigo-400 hover:text-indigo-300 transition-colors">Compare ${escapeHtml(video.programLabel)}</a>
+            <a href="${escapeHtml(video.programHref)}"${phaseAttr(video.programHref)} class="text-sm font-bold text-indigo-400 hover:text-indigo-300 transition-colors">Compare ${escapeHtml(video.programLabel)}</a>
             <button type="button" data-open-video-modal="${idx}" class="text-sm font-bold text-white hover:text-indigo-300 transition-colors">Watch Video</button>
           </div>
         </div>
@@ -1797,7 +1798,7 @@ export function renderResultsPage() {
   <script>
     window.MYC_SHOW_PHASE_SWITCHER = false;
     (function () {
-      const VIDEO_DATA = ${JSON.stringify(VIDEO_STORIES)};
+      const VIDEO_DATA = ${JSON.stringify(VIDEO_STORIES.map(v => ({ ...v, programPhase: releasePhaseForPath(v.programHref) })))};
       const MESSAGE_PROOF_DATA = ${JSON.stringify(MESSAGE_PROOFS)};
       const PROOF_DATA = ${JSON.stringify(SCREENSHOT_PROOFS)};
 
@@ -1837,6 +1838,8 @@ export function renderResultsPage() {
         if (videoDialogQuote) videoDialogQuote.textContent = "\\u201C" + video.quote + "\\u201D";
         if (videoDialogProgram) {
           videoDialogProgram.href = video.programHref;
+          if (video.programPhase > 1) videoDialogProgram.dataset.phase = String(video.programPhase);
+          else delete videoDialogProgram.dataset.phase;
           videoDialogProgram.textContent = "Compare " + video.programLabel;
         }
         videoDialog.showModal();

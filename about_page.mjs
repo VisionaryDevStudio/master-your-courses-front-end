@@ -1,4 +1,5 @@
 import { escapeHtml, renderSharedShell } from "./site_shell.mjs";
+import { phaseAttr } from "./release_phases.mjs";
 import { renderPlatformLabels } from "./review_platforms.mjs";
 import { buildAboutPageGraph } from "./seo_schemas.mjs";
 
@@ -919,14 +920,14 @@ export function renderAboutPage() {
             <p class="mt-2 text-sm text-slate-600 dark:text-zinc-300 leading-relaxed">${escapeHtml(format.text)}</p>
             ${
               format.href
-                ? `<a href="${escapeHtml(format.href)}" class="mt-auto pt-5 text-sm font-bold text-brand inline-flex items-center gap-1.5 after:absolute after:inset-0 after:rounded-3xl focus-visible:outline-none focus-visible:after:ring-2 focus-visible:after:ring-indigo-500">Learn More<span class="sr-only"> about ${escapeHtml(format.title)}</span><span aria-hidden="true" class="about-nudge">&rarr;</span></a>`
+                ? `<a href="${escapeHtml(format.href)}"${phaseAttr(format.href)} class="mt-auto pt-5 text-sm font-bold text-brand inline-flex items-center gap-1.5 after:absolute after:inset-0 after:rounded-3xl focus-visible:outline-none focus-visible:after:ring-2 focus-visible:after:ring-indigo-500">Learn More<span class="sr-only"> about ${escapeHtml(format.title)}</span><span aria-hidden="true" class="about-nudge">&rarr;</span></a>`
                 : ""
             }
           </article>`
           ).join("")}
         </div>
 
-        <div data-about-reveal class="mt-5 rounded-2xl border border-slate-200/90 dark:border-white/10 bg-white/90 dark:bg-navy-900 px-5 py-4 sm:px-6 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div data-about-reveal data-phase="3" class="mt-5 rounded-2xl border border-slate-200/90 dark:border-white/10 bg-white/90 dark:bg-navy-900 px-5 py-4 sm:px-6 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <div class="flex items-start sm:items-center gap-3.5">
             <span class="w-9 h-9 rounded-xl bg-brand/10 text-brand inline-flex items-center justify-center shrink-0 mt-0.5 sm:mt-0" aria-hidden="true">
               <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10v4"/><path d="M8 7v10"/><path d="M12 4v16"/><path d="M16 7v10"/><path d="M20 10v4"/></svg>
@@ -966,7 +967,7 @@ export function renderAboutPage() {
           <ul role="list" class="flex flex-wrap gap-2">
             ${ABOUT_SUBJECTS.map(
               subject =>
-                `<li><a href="${escapeHtml(subject.href)}" class="inline-flex min-h-[36px] items-center px-3.5 py-1.5 rounded-full border border-slate-200/90 dark:border-white/10 bg-white dark:bg-navy-900 hover:border-indigo-400 dark:hover:border-indigo-400/60 hover:text-indigo-700 dark:hover:text-indigo-300 hover:-translate-y-0.5 text-sm font-semibold text-slate-700 dark:text-zinc-200 transition">${escapeHtml(subject.label)}</a></li>`
+                `<li${phaseAttr(subject.href)}><a href="${escapeHtml(subject.href)}" class="inline-flex min-h-[36px] items-center px-3.5 py-1.5 rounded-full border border-slate-200/90 dark:border-white/10 bg-white dark:bg-navy-900 hover:border-indigo-400 dark:hover:border-indigo-400/60 hover:text-indigo-700 dark:hover:text-indigo-300 hover:-translate-y-0.5 text-sm font-semibold text-slate-700 dark:text-zinc-200 transition">${escapeHtml(subject.label)}</a></li>`
             ).join("")}
           </ul>
         </div>
@@ -987,7 +988,7 @@ export function renderAboutPage() {
             </p>
           </div>
           <div class="flex flex-wrap gap-2.5 shrink-0">
-            <a href="./mentors.html" class="min-h-[44px] px-5 py-2.5 rounded-full border border-slate-300 dark:border-white/15 bg-white dark:bg-white/5 hover:bg-slate-100 dark:hover:bg-white/10 text-sm font-bold text-slate-900 dark:text-white inline-flex items-center gap-1.5 transition-colors">
+            <a href="./mentors.html" data-phase="3" class="min-h-[44px] px-5 py-2.5 rounded-full border border-slate-300 dark:border-white/15 bg-white dark:bg-white/5 hover:bg-slate-100 dark:hover:bg-white/10 text-sm font-bold text-slate-900 dark:text-white inline-flex items-center gap-1.5 transition-colors">
               <span>Meet All Mentors</span><span aria-hidden="true">&rarr;</span>
             </a>
             <a href="./careers.html" class="min-h-[44px] px-5 py-2.5 rounded-full bg-indigo-500/10 hover:bg-indigo-500/15 text-sm font-bold text-indigo-700 dark:text-indigo-300 inline-flex items-center gap-1.5 transition-colors">
@@ -1127,7 +1128,7 @@ export function renderAboutPage() {
                 <span data-goal-dot style="--dot: #059669;" class="goal-dot relative z-10 w-9 h-9 rounded-full bg-emerald-50 dark:bg-[#0d2a26] text-emerald-700 dark:text-emerald-300 text-sm font-black font-display inline-flex items-center justify-center shrink-0">2</span>
                 <div>
                   <h3 class="text-lg font-black font-display text-slate-950 dark:text-white">Free Tools for Every Family</h3>
-                  <p class="mt-1 text-[15px] text-slate-600 dark:text-zinc-300 leading-relaxed">Publishing free readiness checks, AP and GPA calculators, past FRQ guides, and study planners for students and parents. <a href="./resources/index.html" class="font-semibold text-brand hover:underline">Visit the Free Learning Hub</a></p>
+                  <p class="mt-1 text-[15px] text-slate-600 dark:text-zinc-300 leading-relaxed">Publishing free readiness checks, AP and GPA calculators, past FRQ guides, and study planners for students and parents. <a href="./resources/index.html" data-phase="3" class="font-semibold text-brand hover:underline">Visit the Free Learning Hub</a></p>
                 </div>
               </li>
               <li data-about-reveal style="--reveal-delay: 140ms;" class="flex gap-4">

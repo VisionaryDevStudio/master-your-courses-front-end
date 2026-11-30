@@ -1504,8 +1504,8 @@ export function renderApBiologyHubPage() {
 
         ${renderApBioCompareTable(hubPaths, compareRows)}
 
-        <!-- Free Live Webinar Callout -->
-        <div class="mt-8 rounded-2xl border border-slate-200/90 dark:border-white/10 bg-white dark:bg-navy-900 p-5 sm:px-6 sm:py-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4 shadow-sm">
+        <!-- Free Live Webinar Callout (webinars are a Phase 3 free resource) -->
+        <div data-phase="3" class="mt-8 rounded-2xl border border-slate-200/90 dark:border-white/10 bg-white dark:bg-navy-900 p-5 sm:px-6 sm:py-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4 shadow-sm">
           <div class="flex items-start gap-3.5">
             <span class="ap-path-icon ap-path-icon-sm mt-0.5">
               <svg aria-hidden="true" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="23 7 16 12 23 17 23 7"/><rect width="15" height="14" x="1" y="5" rx="2"/></svg>
@@ -4115,8 +4115,8 @@ export function renderApBiologyCohortPage() {
 
         ${AP_BIO_PROGRAMS.map(p => renderApBioFeaturedCard(p, featuredKey)).join("")}
 
-        <!-- Free Live Webinar + Academic Consultation Strip -->
-        <div class="mt-8 rounded-2xl border border-slate-200/90 dark:border-white/10 bg-white dark:bg-navy-900 p-5 sm:px-6 sm:py-5 flex flex-col md:flex-row md:items-center justify-between gap-4 shadow-sm">
+        <!-- Free Live Webinar + Academic Consultation Strip (webinars are a Phase 3 free resource) -->
+        <div data-phase="3" class="mt-8 rounded-2xl border border-slate-200/90 dark:border-white/10 bg-white dark:bg-navy-900 p-5 sm:px-6 sm:py-5 flex flex-col md:flex-row md:items-center justify-between gap-4 shadow-sm">
           <div class="flex items-start gap-3.5">
             <span class="ap-path-icon ap-path-icon-sm mt-0.5">
               <svg aria-hidden="true" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="23 7 16 12 23 17 23 7"/><rect width="15" height="14" x="1" y="5" rx="2"/></svg>

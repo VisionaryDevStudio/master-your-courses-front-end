@@ -2998,8 +2998,10 @@ test("enforces EdTech SEO metadata, connected Schema.org graphs, and Coming Soon
   assert.match(programsHtml, /<link rel="canonical" href="https:\/\/masteryourcourses\.com\/programs\/"\s*\/?>/);
   assert.match(programsHtml, /<meta property="og:image" content="https:\/\/masteryourcourses\.com\/[^"]+"/);
 
+  const apChemFormatSoonHtml = readFileSync(new URL("../programs/ap-chemistry-1-on-1.html", import.meta.url), "utf8");
+  assert.match(apChemFormatSoonHtml, /<meta name="robots" content="noindex, follow"\s*\/?>/, "Coming Soon pages must be noindex, follow");
   const apChemSoonHtml = readFileSync(new URL("../programs/ap-chemistry.html", import.meta.url), "utf8");
-  assert.match(apChemSoonHtml, /<meta name="robots" content="noindex, follow"\s*\/?>/, "Coming Soon pages must be noindex, follow");
+  assert.match(apChemSoonHtml, /<meta name="robots" content="index, follow/, "Advisor course pages are real pages and must be indexed");
   const apChemLdMatch = apChemSoonHtml.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/);
   assert.ok(apChemLdMatch, "Nested route should include BreadcrumbList JSON-LD");
   const apChemLd = JSON.parse(apChemLdMatch[1]);
@@ -3016,7 +3018,8 @@ test("enforces EdTech SEO metadata, connected Schema.org graphs, and Coming Soon
   assert.match(sitemapXml, /<loc>https:\/\/masteryourcourses\.com\/programs\/ap-biology\.html<\/loc>/);
   assert.match(sitemapXml, /<loc>https:\/\/masteryourcourses\.com\/programs\/ap-biology-cohort\.html<\/loc>/);
   assert.match(sitemapXml, /<loc>https:\/\/masteryourcourses\.com\/programs\/ap-biology-1-on-1\.html<\/loc>/);
-  assert.doesNotMatch(sitemapXml, /ap-chemistry\.html/, "Unfinished Coming Soon pages must not bloat sitemap.xml");
+  assert.doesNotMatch(sitemapXml, /ap-chemistry-(1-on-1|cohort|practice-course)\.html/, "Unfinished Coming Soon pages must not bloat sitemap.xml");
+  assert.match(sitemapXml, /<loc>https:\/\/masteryourcourses\.com\/programs\/ap-chemistry\.html<\/loc>/, "Advisor course pages belong in sitemap.xml");
   assert.match(sitemapXml, /<loc>https:\/\/masteryourcourses\.com\/programs\/ap-biology-practice-course\.html<\/loc>/, "Launched AP Biology On-Demand course must be in sitemap.xml");
 
   // Validate reusable EdTech schema builders for upcoming Course, Book, Tool, Guide & Event pages
@@ -3088,6 +3091,28 @@ test("polishes Outlier Results section with tabular numerals, fluid clamp sizing
   assert.match(html, /html\.dark \.results-card-featured\s*\{[\s\S]*#132142[\s\S]*rgb\(52 211 153 \/ 0\.42\)/);
 });
 
+function assertCourseHub(hubHtml, hubFile, subFile, sitemapXml, isFull, phase = 1) {
+  if (isFull) {
+    assert.match(hubHtml, /id="ap-delivery-paths"/, `${hubFile} must present 3-way delivery path chooser`);
+    assert.ok(hubHtml.includes(`href="../programs/${subFile}"`), `${hubFile} must link to ${subFile}`);
+    return;
+  }
+  // Advisor course page: indexed, one request pop-up tied to the course, no links to unbuilt format pages
+  if (phase === 1) {
+    assert.match(hubHtml, /<meta name="robots" content="index, follow/, `${hubFile} must be indexed`);
+    assert.match(sitemapXml, new RegExp(`/programs/${hubFile.replace(".", "\\.")}<`), `${hubFile} must be in sitemap.xml`);
+  } else {
+    assert.match(hubHtml, /<meta name="robots" content="noindex, follow"/, `Phase ${phase} ${hubFile} must stay out of search`);
+    assert.doesNotMatch(sitemapXml, new RegExp(`/programs/${hubFile.replace(".", "\\.")}<`), `Phase ${phase} ${hubFile} must stay out of sitemap.xml`);
+  }
+  assert.match(hubHtml, /<dialog id="advisor-request-dialog"/, `${hubFile} must include the course request pop-up`);
+  assert.match(hubHtml, /<select id="adv-format" name="format"/, `${hubFile} pop-up must ask which format interests them`);
+  assert.equal((hubHtml.match(/data-open-advisor data-format=/g) ?? []).length, 3, `${hubFile} must offer one request button per format`);
+  assert.ok(!hubHtml.includes(`href="../programs/${subFile}"`), `${hubFile} must not link to unbuilt ${subFile}`);
+  const main = hubHtml.slice(hubHtml.indexOf("<main"), hubHtml.indexOf("</main>"));
+  assert.doesNotMatch(main, /—|free consultation|no-obligation|self[- ]paced/i, `${hubFile} copy rules`);
+}
+
 test("generates 22 AP Subject Comparison Hubs and 66 dedicated AP delivery placeholder pages with two-way navigation", async () => {
   const { AP_COURSES_CATALOG } = await import("../ap_courses_catalog.mjs");
   assert.equal(AP_COURSES_CATALOG.length, 22, "Expected all 22 AP courses in catalog");
@@ -3098,13 +3123,12 @@ test("generates 22 AP Subject Comparison Hubs and 66 dedicated AP delivery place
     const hubUrl = new URL(`../programs/${course.slug}.html`, import.meta.url);
     assert.equal(existsSync(hubUrl), true, `Missing AP comparison hub for ${course.slug}`);
     const hubHtml = readFileSync(hubUrl, "utf8");
-    assert.match(hubHtml, /id="ap-delivery-paths"/, `${course.slug} hub must present 3-way delivery path chooser`);
 
     for (const suffix of ["1-on-1", "cohort", "practice-course"]) {
       const subFile = `${course.slug}-${suffix}.html`;
       const subUrl = new URL(`../programs/${subFile}`, import.meta.url);
       assert.equal(existsSync(subUrl), true, `Missing AP delivery page programs/${subFile}`);
-      assert.ok(hubHtml.includes(`href="../programs/${subFile}"`), `${course.slug} hub must link to ${subFile}`);
+      assertCourseHub(hubHtml, `${course.slug}.html`, subFile, sitemapXml, course.slug === "ap-biology");
 
       const subHtml = readFileSync(subUrl, "utf8");
       const isLiveApBioDelivery = course.slug === "ap-biology";
@@ -3145,13 +3169,12 @@ test("structures SAT, PSAT & ACT into 1 track overview, 3 exam comparison hubs, 
     const hubUrl = new URL(`../programs/${exam.hubFile}`, import.meta.url);
     assert.equal(existsSync(hubUrl), true, `Missing ${exam.hubFile}`);
     const hubHtml = readFileSync(hubUrl, "utf8");
-    assert.match(hubHtml, /id="ap-delivery-paths"/, `${exam.hubFile} must show 3-way delivery path chooser`);
 
     for (const suffix of ["1-on-1", "cohort", "practice-course"]) {
       const subFile = `${exam.slug}-${suffix}.html`;
       const subUrl = new URL(`../programs/${subFile}`, import.meta.url);
       assert.equal(existsSync(subUrl), true, `Missing programs/${subFile}`);
-      assert.ok(hubHtml.includes(`href="../programs/${subFile}"`), `${exam.hubFile} must link to ${subFile}`);
+      assertCourseHub(hubHtml, exam.hubFile, subFile, readFileSync(new URL("../sitemap.xml", import.meta.url), "utf8"), false);
 
       const subHtml = readFileSync(subUrl, "utf8");
       assert.ok(subHtml.includes(`href="../programs/${exam.hubFile}"`), `${subFile} must link back to ${exam.hubFile}`);
@@ -3179,14 +3202,13 @@ test("structures Competition Prep into 1 track overview, 12 contest comparison h
     const hubUrl = new URL(`../programs/${contest.hubFile}`, import.meta.url);
     assert.equal(existsSync(hubUrl), true, `Missing ${contest.hubFile}`);
     const hubHtml = readFileSync(hubUrl, "utf8");
-    assert.match(hubHtml, /id="ap-delivery-paths"/, `${contest.hubFile} must show 3-way delivery path chooser`);
 
     for (const suffix of ["1-on-1", "cohort", "practice-course"]) {
       const subFile = `${contest.slug}-${suffix}.html`;
       const subUrl = new URL(`../programs/${subFile}`, import.meta.url);
       assert.equal(existsSync(subUrl), true, `Missing programs/${subFile}`);
-      assert.ok(hubHtml.includes(`href="../programs/${subFile}"`), `${contest.hubFile} must link to ${subFile}`);
-      assert.ok(programsDirHtml.includes(`href="./${subFile}"`), `programs/index.html must expose quick-jump pill to ./${subFile}`);
+      assertCourseHub(hubHtml, contest.hubFile, subFile, sitemapXml, false);
+      assert.ok(!programsDirHtml.includes(`href="./${subFile}"`), `programs/index.html must not link unbuilt ./${subFile}`);
       assert.doesNotMatch(sitemapXml, new RegExp(subFile), `Coming Soon ${subFile} must stay out of sitemap.xml`);
 
       const subHtml = readFileSync(subUrl, "utf8");
@@ -3219,14 +3241,13 @@ test("structures MCAT & DAT Prep into 1 track overview, 2 exam comparison hubs, 
     const hubUrl = new URL(`../programs/${exam.hubFile}`, import.meta.url);
     assert.equal(existsSync(hubUrl), true, `Missing ${exam.hubFile}`);
     const hubHtml = readFileSync(hubUrl, "utf8");
-    assert.match(hubHtml, /id="ap-delivery-paths"/, `${exam.hubFile} must show 3-way delivery path chooser`);
 
     for (const suffix of ["1-on-1", "cohort", "practice-course"]) {
       const subFile = `${exam.slug}-${suffix}.html`;
       const subUrl = new URL(`../programs/${subFile}`, import.meta.url);
       assert.equal(existsSync(subUrl), true, `Missing programs/${subFile}`);
-      assert.ok(hubHtml.includes(`href="../programs/${subFile}"`), `${exam.hubFile} must link to ${subFile}`);
-      assert.ok(programsDirHtml.includes(`href="./${subFile}"`), `programs/index.html must expose quick-jump pill to ./${subFile}`);
+      assertCourseHub(hubHtml, exam.hubFile, subFile, sitemapXml, false, 3);
+      assert.ok(!programsDirHtml.includes(`href="./${subFile}"`), `programs/index.html must not link unbuilt ./${subFile}`);
       assert.doesNotMatch(sitemapXml, new RegExp(subFile), `Coming Soon ${subFile} must stay out of sitemap.xml`);
 
       const subHtml = readFileSync(subUrl, "utf8");
@@ -3297,50 +3318,71 @@ test("renders accessible floating 3-phase release switcher toolbar across homepa
   }
 });
 
-test("scopes Phase 1 Programs strictly to the 15 cohort-ready AP courses (with On-Demand Practice Course only for AP Biology) and defers the rest to Phase 2", async () => {
-  const { AP_COURSES_CATALOG, getApCoursePhase, getApPracticeCoursePhase } = await import("../ap_courses_catalog.mjs");
+test("Phase 1 shows every course and 1-on-1 program page except MCAT/DAT and medical/dental admissions; unbuilt format pages wait for Phase 2/3", async () => {
+  const { AP_COURSES_CATALOG, getApPracticeCoursePhase } = await import("../ap_courses_catalog.mjs");
+  const { releasePhaseForPath } = await import("../release_phases.mjs");
+  const { ALL_COURSES, ADVISOR_COURSES, FULL_COURSES } = await import("../advisor_course_pages.mjs");
+  assert.equal(ALL_COURSES.length, 39, "22 APs, SAT/PSAT/ACT, 12 competitions and MCAT/DAT");
+  assert.equal(ADVISOR_COURSES.length, 38);
+  assert.deepEqual([...FULL_COURSES], ["ap-biology"]);
 
-  const phase1Slugs = AP_COURSES_CATALOG.filter(c => getApCoursePhase(c.slug) === 1).map(c => c.slug);
-  const phase2Slugs = AP_COURSES_CATALOG.filter(c => getApCoursePhase(c.slug) === 2).map(c => c.slug);
-  assert.equal(phase1Slugs.length, 15, "Expected 15 cohort-ready AP courses in Phase 1");
-  assert.equal(getApPracticeCoursePhase("ap-biology"), 1, "AP Biology Practice Course must be Phase 1");
   for (const course of AP_COURSES_CATALOG) {
-    if (course.slug !== "ap-biology") {
-      assert.equal(getApPracticeCoursePhase(course.slug), 2, `${course.slug} Practice Course must be deferred to Phase 2`);
-    }
+    const expected = course.slug === "ap-biology" ? 1 : 2;
+    assert.equal(releasePhaseForPath(`programs/${course.slug}.html`), 1, `${course.slug} course page must be Phase 1`);
+    assert.equal(releasePhaseForPath(`programs/${course.slug}-cohort.html`), expected, `${course.slug} format pages must be Phase ${expected}`);
+    assert.equal(getApPracticeCoursePhase(course.slug), expected, `${course.slug} Practice Course must be Phase ${expected}`);
   }
-  assert.deepEqual(
-    phase2Slugs,
-    [
-      "ap-physics-2",
-      "ap-environmental-science",
-      "ap-precalculus",
-      "ap-computer-science-principles",
-      "ap-english-language",
-      "ap-english-literature",
-      "ap-human-geography"
-    ]
-  );
+  for (const c of ALL_COURSES) {
+    const expected = c.track === "mcat-dat" ? 3 : 1;
+    assert.equal(releasePhaseForPath(c.path), expected, `${c.path} must be Phase ${expected}`);
+  }
+  const { ONE_ON_ONE_SERVICES } = await import("../advisor_course_pages.mjs");
+  assert.equal(ONE_ON_ONE_SERVICES.length, 8);
+  for (const svc of ONE_ON_ONE_SERVICES) {
+    const expected = svc.key === "medical-dental-admissions" ? 3 : 1;
+    assert.equal(releasePhaseForPath(svc.path), expected, `${svc.path} must be Phase ${expected}`);
+    const html = readFileSync(new URL(`../${svc.path}`, import.meta.url), "utf8");
+    assert.match(html, /<dialog id="advisor-request-dialog"/, `${svc.path} must include the request pop-up`);
+    assert.doesNotMatch(html, /id="adv-format"/, `${svc.path} is 1-on-1 only: no format question`);
+    assert.match(html, /<input type="hidden" name="format" value="1-on-1 Mentorship"/);
+    assert.match(html, expected === 1 ? /content="index, follow/ : /content="noindex, follow"/);
+  }
+  for (const p of ["programs/mcat-dat-prep.html", "programs/medical-dental-admissions.html"]) assert.equal(releasePhaseForPath(p), 3);
+  for (const p of ["programs/course-tutoring.html", "programs/research-admissions.html"]) assert.equal(releasePhaseForPath(p), 1);
+  for (const p of ["programs/sat-1-on-1.html", "programs/amc-10-cohort.html", "programs/mcat-practice-course.html"]) {
+    assert.equal(releasePhaseForPath(p), 3, `${p} must be Phase 3`);
+  }
 
   const indexHtml = readFileSync(new URL("../index.html", import.meta.url), "utf8");
   const megaPanel0 = indexHtml.slice(indexHtml.indexOf('id="mega-panel-0"'), indexHtml.indexOf('id="mega-panel-1"'));
-  for (const slug of phase1Slugs) {
-    assert.doesNotMatch(megaPanel0, new RegExp(`<li data-phase="2"><a href="programs/${slug}\\.html"`), `${slug} must remain in Phase 1`);
+  for (const course of AP_COURSES_CATALOG) {
+    assert.match(megaPanel0, new RegExp(`<li><a href="programs/${course.slug}\\.html"`), `${course.slug} must be in the Phase 1 mega-menu`);
   }
-  for (const slug of phase2Slugs) {
-    assert.match(megaPanel0, new RegExp(`<li data-phase="2"><a href="programs/${slug}\\.html"`), `${slug} must be tagged data-phase="2" in mega-menu`);
+  for (const panelIdx of [1, 2, 4, 5]) {
+    assert.match(indexHtml, new RegExp(`<a id="mega-tab-${panelIdx}" href=`), `mega-tab-${panelIdx} must be Phase 1`);
+    assert.match(indexHtml, new RegExp(`<div id="mega-panel-${panelIdx}" role="tabpanel"`), `mega-panel-${panelIdx} must be Phase 1`);
   }
-  for (let panelIdx = 1; panelIdx <= 5; panelIdx += 1) {
-    assert.match(indexHtml, new RegExp(`id="mega-tab-${panelIdx}" data-phase="2"`), `mega-tab-${panelIdx} must be tagged data-phase="2"`);
-    assert.match(indexHtml, new RegExp(`id="mega-panel-${panelIdx}" data-phase="2"`), `mega-panel-${panelIdx} must be tagged data-phase="2"`);
+  for (const panelIdx of [3]) {
+    assert.match(indexHtml, new RegExp(`id="mega-tab-${panelIdx}" data-phase="3"`), `mega-tab-${panelIdx} must be tagged data-phase="3"`);
+    assert.match(indexHtml, new RegExp(`id="mega-panel-${panelIdx}" data-phase="3"`), `mega-panel-${panelIdx} must be tagged data-phase="3"`);
+  }
+  for (const href of ["mentors.html", "methodology.html", "pricing.html", "schools.html"]) {
+    assert.doesNotMatch(indexHtml, new RegExp(`<li(?! data-phase="3")[^>]*>\\s*<a href="${href.replace(".", "\\.")}"`), `${href} links must be Phase 3`);
   }
 
   const programsDirHtml = readFileSync(new URL("../programs/index.html", import.meta.url), "utf8");
-  for (const secId of ["sat-act", "competition", "mcat-dat", "tutoring", "research-admissions"]) {
-    assert.match(programsDirHtml, new RegExp(`data-directory-section="${secId}" data-phase="2"`), `Directory section ${secId} must be Phase 2`);
+  for (const secId of ["ap", "sat-act", "competition", "tutoring", "research-admissions"]) {
+    assert.match(programsDirHtml, new RegExp(`data-directory-section="${secId}" class=`), `Directory section ${secId} must be Phase 1`);
   }
-  assert.match(programsDirHtml, /href="\.\/ap-biology-practice-course\.html" class="program-format-sublink/, "AP Biology Practice Course pill must remain Phase 1");
-  assert.match(programsDirHtml, /href="\.\/ap-chemistry-practice-course\.html" data-phase="2" class="program-format-sublink/, "Non-Bio AP Practice Course pills must be tagged data-phase=2");
+  for (const secId of ["mcat-dat"]) {
+    assert.match(programsDirHtml, new RegExp(`data-directory-section="${secId}" data-phase="3"`), `Directory section ${secId} must be Phase 3`);
+  }
+  assert.match(programsDirHtml, /href="\.\/ap-biology-practice-course\.html" class="program-format-sublink/, "AP Biology format pills link to the live pages");
+  assert.doesNotMatch(programsDirHtml, /href="\.\/ap-chemistry-(1-on-1|cohort|practice-course)\.html"/, "Advisor course format pills must not link to unbuilt pages");
+
+  const apChemOverview = readFileSync(new URL("../programs/ap-prep.html", import.meta.url), "utf8");
+  assert.match(apChemOverview, /<meta name="robots" content="index, follow/, "AP Prep overview is a real page");
+  for (const course of AP_COURSES_CATALOG) assert.ok(apChemOverview.includes(`href="../programs/${course.slug}.html"`), `ap-prep.html must list ${course.slug}`);
 
   const apBioHubHtml = readFileSync(new URL("../programs/ap-biology.html", import.meta.url), "utf8");
   assert.match(apBioHubHtml, /<a href="\.\.\/programs\/ap-biology-practice-course\.html" class="/, "AP Biology Comparison Hub must keep Practice Course in Phase 1");
@@ -3380,61 +3422,27 @@ test("scopes Phase 1 Programs strictly to the 15 cohort-ready AP courses (with O
   }
 
   const apChemHubHtml = readFileSync(new URL("../programs/ap-chemistry.html", import.meta.url), "utf8");
-  assert.match(apChemHubHtml, /href="\.\.\/programs\/ap-chemistry-practice-course\.html" data-phase="2"/, "AP Chemistry Comparison Hub must defer Practice Course to Phase 2");
-  assert.match(apChemHubHtml, /exam-paths-grid-p1-two/, "Non-Bio AP Comparison Hub must adapt to 2 columns in Phase 1");
+  assert.match(apChemHubHtml, /<dialog id="advisor-request-dialog"/, "AP Chemistry is an advisor course page");
+  assert.doesNotMatch(apChemHubHtml, /ap-chemistry-practice-course\.html/, "AP Chemistry page must not link to its unbuilt format pages");
 });
 
-test("scopes Phase 1 Free Resources strictly to AP-applicable resources and defers SAT, ACT, Olympiad, MCAT/DAT, University, and College/Summer guides to Phase 2", () => {
+test("moves Free Resources, How It Works and Meet Our Mentors to Phase 3", () => {
   const indexHtml = readFileSync(new URL("../index.html", import.meta.url), "utf8");
-  const resMenu = indexHtml.slice(indexHtml.indexOf('id="resources-mega-menu"'), indexHtml.indexOf('<!-- Mobile Header -->'));
+  assert.match(indexHtml, /<div id="resources-mega-wrapper" data-phase="3"/, "Free Resources menu must be Phase 3");
+  assert.match(indexHtml, /<li data-phase="3">\s*<button[^>]*aria-controls="mobile-sub-resources"/, "Mobile Free Resources must be Phase 3");
+  assert.match(indexHtml, /<!-- Column 3: Free Resources & SEO Tools -->\s*<div data-phase="3"/, "Footer Free Resources column must be Phase 3");
+  assert.match(indexHtml, /<div data-phase="3" class="mt-5 text-center">\s*<a href="mentors\.html"/, "Homepage Meet All Mentors button must be Phase 3");
 
-  for (const apResource of [
-    "practice/ap-practice-questions.html",
-    "mock-exams/ap-diagnostics.html",
-    "solutions/ap-frq-solutions.html",
-    "tools/ap-score-calculators.html",
-    "tools/gpa-calculator.html",
-    "tools/study-schedule-planner.html",
-    "guides/ap-study-guides.html",
-    "guides/video-lessons.html",
-    "workshops/index.html"
-  ]) {
-    assert.doesNotMatch(resMenu, new RegExp(`href="${apResource.replace(".", "\\.")}"[^>]*data-phase="2"`), `${apResource} must stay in Phase 1`);
+  const sitemapHtml = readFileSync(new URL("../sitemap.html", import.meta.url), "utf8");
+  for (const path of ["mentors.html", "methodology.html", "resources/index.html", "practice/ap-practice-questions.html", "tools/ap-score-calculators.html"]) {
+    assert.match(sitemapHtml, new RegExp(`<li data-phase="3">\\s*<a href="\\./${path.replace(/[./]/g, m => "\\" + m)}"`), `${path} must be Phase 3 in the sitemap`);
+  }
+  for (const path of ["programs/ap-biology-practice-course.html", "about.html", "privacy.html"]) {
+    assert.match(sitemapHtml, new RegExp(`<li>\\s*<a href="\\./${path.replace(/[./]/g, m => "\\" + m)}"`), `${path} must be Phase 1 in the sitemap`);
   }
 
-  for (const deferredResource of [
-    "practice/ap-flashcards.html",
-    "practice/sat-practice-questions.html",
-    "practice/competition-problems.html",
-    "practice/university-stem-problems.html",
-    "mock-exams/digital-sat-diagnostic.html",
-    "mock-exams/amc-placement-test.html",
-    "solutions/amc-aime-solutions.html",
-    "solutions/waterloo-euclid-solutions.html",
-    "solutions/olympiad-solutions.html",
-    "tools/digital-sat-score-calculator.html",
-    "tools/amc-aime-cutoff-calculator.html",
-    "guides/sat-prep-guides.html",
-    "guides/olympiad-roadmaps.html",
-    "guides/university-stem-guides.html",
-    "guides/mcat-dat-study-guides.html"
-  ]) {
-    assert.match(resMenu, new RegExp(`href="${deferredResource.replace(".", "\\.")}"[^>]*data-phase="2"`), `${deferredResource} must be deferred to Phase 2`);
-  }
-  assert.match(resMenu, /id="resource-tab-5" data-phase="2"/, "College, Scholarships & Summer tab must be Phase 2");
-  assert.match(resMenu, /id="resource-panel-5" data-phase="2"/, "College, Scholarships & Summer panel must be Phase 2");
-
-  const practiceHubHtml = readFileSync(new URL("../practice/index.html", import.meta.url), "utf8");
-  assert.match(practiceHubHtml, /<li data-phase="2">\s*<a href="\.\.\/practice\/ap-flashcards\.html"/, "practice/index.html must defer AP Flashcards to Phase 2");
-
-  // Phase 1 dedicated 3x3 single-view Free Resources layout (zero dead space while preserving P2/P3 two-level rail)
-  const bentoMatch = resMenu.match(/<div id="resources-p1-bento" class="phase-only-1 p-5">([\s\S]*?)<div class="resources-two-level-grid grid grid-cols-12">/);
-  assert.ok(bentoMatch, "Phase 1 dedicated 3x3 Free Resources bento view must precede two-level grid");
-  const bentoHtml = bentoMatch[1];
-  assert.equal((bentoHtml.match(/class="resources-p1-bento-col"/g) ?? []).length, 3, "Phase 1 Free Resources must have 3 balanced columns");
-  assert.equal((bentoHtml.match(/class="mega-item-card\b/g) ?? []).length, 9, "Phase 1 Free Resources must display all 9 AP cards in a 3x3 layout");
-  assert.match(indexHtml, /grid-template-rows:\s*auto repeat\(3,\s*1fr\);\s*grid-template-rows:\s*subgrid;/, "Phase 1 Free Resources columns must pair subgrid with explicit fallback rows");
-  assert.match(indexHtml, /html\[data-release-phase="1"\]:not\(\[data-phase-xray="true"\]\)\s*#resources-mega-menu\s*\.resources-two-level-grid\s*\{\s*display:\s*none\s*!important;/);
+  const contactHtml = readFileSync(new URL("../contact.html", import.meta.url), "utf8");
+  assert.match(contactHtml, /<span class="phase-before-3">our AP, SAT\/ACT, Olympiad, tutoring, or research and admissions programs<\/span><span data-phase="3">/);
 });
 
 test("renders live parent-focused Student Results page at results.html with videos, case studies, snapshots lightbox, and sourced Facebook/Trustpilot reviews", () => {
