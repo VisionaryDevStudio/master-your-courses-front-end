@@ -3017,7 +3017,7 @@ test("enforces EdTech SEO metadata, connected Schema.org graphs, and Coming Soon
   assert.match(sitemapXml, /<loc>https:\/\/masteryourcourses\.com\/programs\/ap-biology-cohort\.html<\/loc>/);
   assert.match(sitemapXml, /<loc>https:\/\/masteryourcourses\.com\/programs\/ap-biology-1-on-1\.html<\/loc>/);
   assert.doesNotMatch(sitemapXml, /ap-chemistry\.html/, "Unfinished Coming Soon pages must not bloat sitemap.xml");
-  assert.doesNotMatch(sitemapXml, /ap-biology-practice-course\.html/, "Deferred self-paced placeholder must stay out of sitemap.xml until built");
+  assert.match(sitemapXml, /<loc>https:\/\/masteryourcourses\.com\/programs\/ap-biology-practice-course\.html<\/loc>/, "Launched AP Biology On-Demand course must be in sitemap.xml");
 
   // Validate reusable EdTech schema builders for upcoming Course, Book, Tool, Guide & Event pages
   const schemas = await import("../seo_schemas.mjs");
@@ -3107,7 +3107,7 @@ test("generates 22 AP Subject Comparison Hubs and 66 dedicated AP delivery place
       assert.ok(hubHtml.includes(`href="../programs/${subFile}"`), `${course.slug} hub must link to ${subFile}`);
 
       const subHtml = readFileSync(subUrl, "utf8");
-      const isLiveApBioDelivery = course.slug === "ap-biology" && (suffix === "1-on-1" || suffix === "cohort");
+      const isLiveApBioDelivery = course.slug === "ap-biology";
       if (isLiveApBioDelivery) {
         assert.match(subHtml, /<meta name="robots" content="index, follow/);
         assert.match(sitemapXml, new RegExp(subFile));
@@ -3355,10 +3355,12 @@ test("scopes Phase 1 Programs strictly to the 15 cohort-ready AP courses (with O
   assert.equal((apBioHubMain.match(/class="ap-path-card /g) ?? []).length, 3, "Hub must show exactly three format cards");
   assert.match(apBioHubMain, /class="ap-path-card ap-path-card-featured /, "Live Group Cohort card should be visually elevated as the featured centerpiece");
   assert.match(apBioHubHtml, /grid-template-rows:\s*subgrid/, "Format cards must use CSS subgrid on desktop so titles, tuition wells, checklists, and CTAs align horizontally");
-  assert.match(apBioHubMain, /\$495/);
+  assert.match(apBioHubMain, /\$1,490/);
+  assert.doesNotMatch(apBioHubMain, /\$495|starter pack/i, "Hub must not advertise the retired 1-on-1 starter pack");
   assert.match(apBioHubMain, /data-hub-cohort-pill[^>]*>Enrolling Now/, "Hub Cohort card must spotlight only the currently open cohort");
   assert.match(apBioHubHtml, /const HUB_COHORT = \{/, "Hub must dynamically sync its Cohort column to the active enrollment window");
-  assert.match(apBioHubMain, /Coming soon/, "Practice Course card must say it is not open yet");
+  assert.match(apBioHubMain, /3-Day Free Trial/, "Practice Course card must show the free trial");
+  assert.doesNotMatch(apBioHubMain, /Coming soon|Self-paced/i, "Practice Course is live: no Coming soon or self-paced wording on the hub");
   assert.equal((apBioHubMain.match(/<th scope="col">/g) ?? []).length, 3, "Comparison table must have one column per format");
   assert.equal((apBioHubMain.match(/<th scope="row">/g) ?? []).length, 9, "Comparison table must cover all 9 parent decision rows including school unit order and parent visibility");
   assert.doesNotMatch(apBioHubMain, /@container \(width < 600px\)|--col-2:/, "Comparison must stay side by side, not the stacked fallback");
@@ -4083,9 +4085,10 @@ test("renders live AP Biology Hub, Live Group Cohort overview with 4 program pag
   assert.equal(dated("spring"), 8);
   assert.match(programMain.spring, /3 full-length mock exams/);
 
-  // 1-on-1 page: Consultation primary lane + 5-hour Direct-Buy Starter Pack secondary lane
+  // 1-on-1 page: consultation first, plans from 10 hours, no direct-buy starter pack
   const oneMain = oneOnOneHtml.slice(oneOnOneHtml.indexOf("<main"), oneOnOneHtml.indexOf("</main>"));
-  assert.match(oneMain, /Book an Academic Consultation for a Custom Hour Plan/);
-  assert.match(oneMain, /5-Hour Diagnostic &amp; Starter Pack/);
-  assert.match(oneMain, /<dialog id="starter-pack-dialog" closedby="any" aria-labelledby="starter-dialog-title"/);
+  assert.match(oneMain, /data-open-consultation/);
+  assert.match(oneMain, /\$1,490/);
+  assert.match(oneMain, /\$3,290/);
+  assert.doesNotMatch(oneMain, /\$495|Starter Pack|starter-pack-dialog/, "1-on-1 must not sell a starter pack");
 });

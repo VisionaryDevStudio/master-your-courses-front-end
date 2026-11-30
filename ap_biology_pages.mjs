@@ -20,10 +20,10 @@ export const AP_BIOLOGY_PRICING = Object.freeze({
   // 10-Session Focused Cohorts (Summer Head-Start & Spring Exam Crash Course)
   summer10Session: 697,
   crash10Session: 697,
-  // 1-on-1 Fast-Track Direct-Buy Starter Pack (larger 12-36+ hr packages are scoped on the consultation)
-  oneOnOneStarter: {
-    hours: 5,
-    price: 495
+  // 1-on-1 plans: set on a consultation; the Focused Plan is the minimum
+  oneOnOne: {
+    focused: { hours: 10, price: 1490 },
+    semester: { hours: 24, price: 3290 }
   }
 });
 
@@ -213,7 +213,7 @@ function renderApBioSiblingSwitcher(activeMode) {
   const modes = [
     { key: "1-on-1", eyebrow: "Private Coaching", label: "1-on-1 Mentorship", href: "../programs/ap-biology-1-on-1.html" },
     { key: "cohort", eyebrow: "Seasonal Group Classes", label: "Live Group Cohort", href: "../programs/ap-biology-cohort.html" },
-    { key: "practice-course", eyebrow: "Self-Paced 24/7", label: "On-Demand Practice Course", href: "../programs/ap-biology-practice-course.html" }
+    { key: "practice-course", eyebrow: "On-Demand · Free Trial", label: "On-Demand Practice Course", href: "../programs/ap-biology-practice-course.html" }
   ];
   return `
     <div id="ap-sibling-paths" class="mt-7 rounded-2xl border border-slate-200/90 dark:border-white/10 bg-slate-50/90 dark:bg-navy-900 p-4 sm:p-5">
@@ -966,7 +966,7 @@ export const AP_BIO_HUB_FAQS = Object.freeze([
   {
     question: "Should we choose 1-on-1 Mentorship or a Live Group Cohort for AP Biology?",
     answer:
-      "Choose 1-on-1 Mentorship if your student needs to raise a school grade right away, has a teacher who covers units out of the standard order, or needs flexible scheduling around sports and activities. Choose our Live Group Cohort if your student thrives on a steady weekly class schedule with live Q&A, graded FRQs, and bookable office hours. Independent self-studiers can preview our On-Demand Practice Course. If you are torn between 1-on-1 and the current cohort, book a consultation and we will give you a straightforward recommendation."
+      "Choose 1-on-1 Mentorship if your student needs to raise a school grade right away, has a teacher who covers units out of the standard order, or needs flexible scheduling around sports and activities. Choose our Live Group Cohort if your student thrives on a steady weekly class schedule with live Q&A, graded FRQs, and bookable office hours. Students who work well on their own can start a 3-day free trial of our On-Demand Practice Course. If you are torn between 1-on-1 and the current cohort, book a consultation and we will give you a straightforward recommendation."
   },
   {
     question: "My student studies hard and memorizes every term. Why are they still losing points?",
@@ -981,7 +981,7 @@ export const AP_BIO_HUB_FAQS = Object.freeze([
   {
     question: "Can we switch formats later or add 1-on-1 sessions before a big midterm?",
     answer:
-      "Yes. You are never locked into a format that stops fitting. Many families enroll in a weekly Live Group Cohort and add a few private 1-on-1 sessions before a major school exam, or start with the 5-Hour 1-on-1 Starter Pack ($495) and step into a longer plan once they see how well their student clicks with their mentor."
+      "Yes. You are never locked into a format that stops fitting. Many families enroll in a weekly Live Group Cohort and add a 10-hour 1-on-1 Focused Plan before major school exams, or move between formats as their student’s needs change."
   },
   {
     question: "Can we see how your biology mentors teach before enrolling?",
@@ -1095,13 +1095,13 @@ function getApBioHubPaths(featuredKey) {
       pill: "Private 1-on-1",
       pillStyle: "brand-tint",
       quickNeed: "Needs to raise a class grade fast or match one teacher’s unit order",
-      quickMeta: `From ${fmtUsd(AP_BIOLOGY_PRICING.oneOnOneStarter.price)}`,
-      colSub: `Private • From ${fmtUsd(AP_BIOLOGY_PRICING.oneOnOneStarter.price)}`,
+      quickMeta: `From ${fmtUsd(AP_BIOLOGY_PRICING.oneOnOne.focused.price)}`,
+      colSub: `Private • From ${fmtUsd(AP_BIOLOGY_PRICING.oneOnOne.focused.price)}`,
       bestFor: "Lifting a B or C quickly, or matching your school teacher’s exact test schedule",
       summary: "One dedicated AP Biology specialist works privately with your student around their upcoming unit exams, lab reports, and target May score.",
-      price: fmtUsd(AP_BIOLOGY_PRICING.oneOnOneStarter.price),
-      priceUnit: `for ${AP_BIOLOGY_PRICING.oneOnOneStarter.hours}-hr starter pack`,
-      priceNote: "Or custom 12, 24, or 36+ hour plans scoped on a consultation",
+      price: fmtUsd(AP_BIOLOGY_PRICING.oneOnOne.focused.price),
+      priceUnit: `for ${AP_BIOLOGY_PRICING.oneOnOne.focused.hours} hours`,
+      priceNote: `Or ${AP_BIOLOGY_PRICING.oneOnOne.semester.hours} hours for ${fmtUsd(AP_BIOLOGY_PRICING.oneOnOne.semester.price)}. Plans set on a 20-minute call.`,
       bullets: [
         "Dedicated AP Biology specialist (&lt;3% mentor acceptance rate)",
         "Matched 100% to your school teacher’s unit order &amp; test dates",
@@ -1134,26 +1134,26 @@ function getApBioHubPaths(featuredKey) {
     {
       key: "practice-course",
       featured: false,
-      live: false,
+      live: true,
       name: "On-Demand Practice Course",
       href: "../programs/ap-biology-practice-course.html",
-      pill: "Coming soon",
-      pillStyle: "neutral",
-      quickNeed: "Studies well solo and wants videos, drills, and mock exams 24/7",
-      quickMeta: "Coming soon",
-      colSub: "Self-Paced • Coming soon",
-      bestFor: "Self-motivated learners who want structured AP practice on their own schedule",
-      summary: "Concise unit concept videos, exam-style stimulus questions, and timed full-length mock exams your student works through anytime.",
-      price: "Self-paced",
-      priceUnit: "24/7 access",
-      priceNote: "Tuition published when enrollment opens",
+      pill: "3-Day Free Trial",
+      pillStyle: "brand-tint",
+      quickNeed: "Works well on their own and wants lessons, practice and mock exams anytime",
+      quickMeta: `${fmtUsd(AP_BIO_COURSE_PRICING.yearly)}/year`,
+      colSub: `On-Demand • ${fmtUsd(AP_BIO_COURSE_PRICING.yearly)}/year`,
+      bestFor: "Motivated students who want the full course and practice on their own schedule",
+      summary: "Video lessons for all 8 units, exam-style practice, FRQs graded by our instructors, mock exams and a private community, built by Johns Hopkins experts.",
+      price: fmtUsd(AP_BIO_COURSE_PRICING.yearly),
+      priceUnit: "per year",
+      priceNote: `Or ${fmtUsd(AP_BIO_COURSE_PRICING.monthly)}/month. Both start with a 3-day free trial.`,
       bullets: [
-        "Short visual lessons &amp; summary sheets for all 8 units",
-        "Stimulus-based MCQ sets built around experimental lab data",
-        "Practice FRQs with point-by-point rubric walkthroughs",
-        "Timed full-length mock exams to benchmark readiness"
+        "Short video lessons &amp; summary sheets for all 8 units",
+        "Exam-style multiple choice built on lab data",
+        "FRQs graded by our instructors against the official rubric",
+        "Unit tests, mock exams &amp; an instructor-answered community"
       ],
-      cta: "Preview Practice Course",
+      cta: "Start 3-Day Free Trial",
       ctaStyle: "outline"
     }
   ];
@@ -1166,7 +1166,7 @@ function getApBioCompareRows(paths, featuredKey) {
     ["Live teacher instruction", [
       { yes: true, text: "Private 1-on-1 live whiteboard coaching" },
       { yes: true, text: "Weekly live interactive classes + Office Hours" },
-      { yes: false, text: "Recorded lessons only (no live teacher)" }
+      { yes: false, text: "Video lessons; instructors answer questions in the community" }
     ]],
     ["Matches school unit order?", [
       { yes: true, text: "100% tailored to your teacher’s unit sequence &amp; test dates" },
@@ -1176,32 +1176,32 @@ function getApBioCompareRows(paths, featuredKey) {
     ["Schedule &amp; start timing", [
       "Start within 48–72 hours; pick afternoons, evenings, or weekends",
       `<span data-hub-cohort-schedule>${cm.tableSchedule}</span>`,
-      "Self-paced anytime once enrollment opens"
+      "Start today with a 3-day free trial, then study anytime"
     ]],
     ["Program length", [
-      `${AP_BIOLOGY_PRICING.oneOnOneStarter.hours}-hour starter pack, or custom 12, 24, or 36+ hour plans`,
+      `${AP_BIOLOGY_PRICING.oneOnOne.focused.hours}-hour minimum, ${AP_BIOLOGY_PRICING.oneOnOne.semester.hours}-hour semester, or custom full-year plans`,
       `<span data-hub-cohort-length>${cm.tableLength}</span>`,
       "All 8 units of videos, drills &amp; full-length mock exams"
     ]],
     ["FRQ &amp; homework feedback", [
       "Live line-by-line FRQ coaching + mid-week portal chat",
       "Instructor-graded FRQs, weekly practice feedback &amp; Office Hours",
-      "Self-scored with step-by-step rubric breakdowns"
+      "Instructor-graded FRQs against the official rubric"
     ]],
     ["Parent visibility", [
       "Regular written progress updates &amp; syllabus check-ins",
       "Weekly parent progress report (attendance, quiz scores &amp; focus areas)",
-      "On-platform score &amp; completion dashboard"
+      "Progress tracking: lessons done &amp; scores by topic"
     ]],
     ["AP Biology Vault", [
       { yes: true, text: "Included (videos, notes, drills &amp; mocks)" },
       { yes: true, text: "Included (videos, notes, drills &amp; mocks)" },
-      { yes: true, text: "Included (core self-study library)" }
+      { yes: true, text: "Included (the full course library)" }
     ]],
     ["Public website tuition", [
-      `<strong>${fmtUsd(AP_BIOLOGY_PRICING.oneOnOneStarter.price)}</strong> (${AP_BIOLOGY_PRICING.oneOnOneStarter.hours}-hr starter) or custom hour plan`,
+      `<strong>${fmtUsd(AP_BIOLOGY_PRICING.oneOnOne.focused.price)}</strong> (${AP_BIOLOGY_PRICING.oneOnOne.focused.hours} hours) or a custom plan`,
       `<span data-hub-cohort-tuition>${cm.tableTuition}</span>`,
-      "Published when enrollment opens"
+      `<strong>${fmtUsd(AP_BIO_COURSE_PRICING.yearly)}</strong>/year or ${fmtUsd(AP_BIO_COURSE_PRICING.monthly)}/month, with a 3-day free trial`
     ]]
   ];
 }
@@ -1385,7 +1385,7 @@ export function renderApBiologyHubPage() {
   const compareRows = getApBioCompareRows(hubPaths, featuredKey);
   const title = "AP Biology Tutoring, Cohorts & Exam Prep";
   const description =
-    "98% of our AP students score a 4 or 5 (77% score a 5). Compare 1-on-1 AP Biology tutoring, live weekly cohorts, and self-paced practice side by side.";
+    "98% of our AP students score a 4 or 5 (77% score a 5). Compare 1-on-1 AP Biology tutoring, live weekly cohorts, and our on-demand course side by side.";
 
   const jsonLd = buildCoursePageGraph({
     routePath: "programs/ap-biology.html",
@@ -2749,6 +2749,7 @@ const AP_BIO_SHOTS = Object.freeze({
   classMcqTips: { file: "class-mcq-tips-hero", w: 1600, h: 900, small: 960, alt: "Zoey teaching a live AP Biology class on multiple-choice strategy, with students sharing takeaways in the class chat" },
   community: { file: "community-thread", w: 1135, h: 800, small: 900, alt: "Student question on designing a catalase enzyme lab and Zoey’s step-by-step mentor answer in the AP Biology community" },
   vault: { file: "vault-lesson-full", w: 1600, h: 642, small: 960, alt: "Unit 2 Plant vs. Animal Cells video lesson in the AP Biology Vault, with unit lessons and check quizzes listed beside it" },
+  oneOnOne: { file: "one-on-one-session", w: 1600, h: 742, small: 960, alt: "Cora, an AP Biology mentor, teaching a 1-on-1 session on how dehydration synthesis forms a glycosidic bond" },
   mcq: { file: "mcq-question", w: 1200, h: 877, small: 800, alt: "Exam-style AP Biology multiple-choice question on membrane transport rates with the correct answer and explanation highlighted" }
 });
 
@@ -2764,7 +2765,7 @@ function renderRealShot(key, sizes = "(min-width: 1024px) 680px, 92vw", label = 
 
 /* ---------- Generated views in the platform's own style ---------- */
 // Graded FRQ: the real question and figures from the platform, with a student answer graded against the rubric
-function renderFrqShot() {
+function renderFrqShot(variant = false) {
   const parts = [
     {
       label: "A",
@@ -2793,7 +2794,7 @@ function renderFrqShot() {
   const nextSteps = [
     ["target", "Rubric habit", "Name the mechanism and cite graph values."],
     ["video", "Review lesson", "2.6 Endomembrane, Part 2 (15 min)."],
-    ["calendar", "Office hours", "Bring Part (C) Thu at 9:00 PM ET."]
+    variant === "1on1" ? ["calendar", "Next session", "Bring Part (C) to Thursday’s session."] : variant ? ["messages", "Ask the community", "Post Part (C) for an instructor answer."] : ["calendar", "Office hours", "Bring Part (C) Thu at 9:00 PM ET."]
   ];
   return `
           <figure class="ap-shot ap-platform" aria-label="Graded FRQ with instructor feedback">
@@ -3070,9 +3071,9 @@ const AP_BIO_TEACHERS = Object.freeze({
     role: "MSc, Microbiology & Immunology",
     headline: "Clinical Researcher",
     rating: false,
-    portrait: "../assets/ap-biology/mentor-cora-400.webp",
-    card: "../assets/ap-biology/mentor-cora.webp",
-    cardSrcset: "../assets/ap-biology/mentor-cora-400.webp 400w, ../assets/ap-biology/mentor-cora.webp 800w",
+    portrait: "../mentors/cora-card-400.webp",
+    card: "../mentors/cora-card.webp",
+    cardSrcset: "../mentors/cora-card-400.webp 400w, ../mentors/cora-card.webp 800w",
     short: "MSc, Microbiology &amp; Immunology · Clinical researcher",
     credentials: [
       "MSc in Microbiology &amp; Immunology",
@@ -3081,6 +3082,25 @@ const AP_BIO_TEACHERS = Object.freeze({
       "Biology instructor since 2023"
     ],
     bio: "Cora holds an MSc in microbiology and immunology, after an honours degree in the same field with a minor in genetics. She is a clinical researcher and has taught biology since 2023."
+  },
+  emily: {
+    name: "Emily DeSousa",
+    title: "AP Biology Instructor",
+    role: "MSc, Biotechnology, Johns Hopkins University",
+    headline: "Johns Hopkins Researcher",
+    rating: false,
+    portrait: "../mentors/emily-card-400.webp",
+    card: "../mentors/emily-card.webp",
+    cardSrcset: "../mentors/emily-card-400.webp 400w, ../mentors/emily-card.webp 800w",
+    short: "MSc, Biotechnology, Johns Hopkins University",
+    credentials: [
+      "MSc in Biotechnology, Johns Hopkins University",
+      "Cancer biology researcher, Biochemistry &amp; Molecular Biology, Johns Hopkins",
+      "Undergraduate research in plant immunity, Queen’s University",
+      "Research intern, The Hospital for Sick Children, Toronto",
+      "Research Associate in drug discovery, General Proximity"
+    ],
+    bio: "Emily earned her MSc in Biotechnology at Johns Hopkins, where she studied how cancer-driving proteins switch on the genes behind tumour growth. She now works in drug discovery, and she brings a researcher’s eye for experiments and data to the course, the same skills the AP Biology exam tests."
   }
 });
 
@@ -4564,17 +4584,20 @@ function renderApBioDatedSchedule(p) {
 // Elevated light-surface Instructor Resume Card (matching januarycohort.html instead of repeating the dark mentor band from the overview page)
 function renderApBioProgramInstructorSection(p) {
   const pair = p.trackTeachers;
-  const teaching = pair
-    ? { [pair.tue]: "Teaches Tuesdays · Semester 2", [pair.thu]: "Teaches Thursdays · Semester 1" }
-    : Object.fromEntries(p.cohorts.map(c => [c.teacher, `Teaching ${c.label}`]));
-  const order = pair ? [pair.tue, pair.thu] : [...Object.keys(teaching), ...AP_BIO_MENTOR_ORDER.filter(k => !teaching[k])];
+  const team = p.team;
+  const teaching = team
+    ? {}
+    : pair
+      ? { [pair.tue]: "Teaches Tuesdays · Semester 2", [pair.thu]: "Teaches Thursdays · Semester 1" }
+      : Object.fromEntries(p.cohorts.map(c => [c.teacher, `Teaching ${c.label}`]));
+  const order = team ? team : pair ? [pair.tue, pair.thu] : [...Object.keys(teaching), ...AP_BIO_MENTOR_ORDER.filter(k => !teaching[k])];
   return `
     <section id="program-mentors" tabindex="-1" aria-labelledby="program-mentors-heading" aria-roledescription="carousel" data-mentor-carousel class="surface-hero surface-full-bleed section-space-major border-b border-slate-200/90 dark:border-white/10 ap-anchor overflow-hidden">
       <div class="max-w-6xl mx-auto px-6">
         <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-5 mb-12">
           <div class="max-w-3xl">
-            <span class="ap-pill">${pair ? "Meet Our Team" : "Meet Your Teen’s Instructor"}</span>
-            <h2 id="program-mentors-heading" class="mt-3 text-3xl sm:text-4xl font-black font-display tracking-tight text-slate-950 dark:text-white leading-tight">${pair ? "Learn From Top AP Biology Instructors" : "Meet Our Top AP Biology Instructors"}</h2>
+            <span class="ap-pill">${pair || team ? "Meet Our Team" : "Meet Your Teen’s Instructor"}</span>
+            <h2 id="program-mentors-heading" class="mt-3 text-3xl sm:text-4xl font-black font-display tracking-tight text-slate-950 dark:text-white leading-tight">${team ? p.teamHeading || "Built by Johns Hopkins Experts" : pair ? "Learn From Top AP Biology Instructors" : "Meet Our Top AP Biology Instructors"}</h2>
             
           </div>
           <div data-mentor-arrows class="flex items-center gap-2.5 shrink-0">
@@ -5266,42 +5289,931 @@ function renderApBioEnrollDialog(p) {
 }
 
 /* ============================================================================
- * 3. AP BIOLOGY 1-ON-1 MENTORSHIP (/programs/ap-biology-1-on-1.html)
+ * 2c. ON-DEMAND COURSE (/programs/ap-biology-practice-course.html)
+ * Everything from the live cohorts except the live classes and office hours.
  * ============================================================================ */
+const AP_BIO_COURSE_PRICING = Object.freeze({ yearly: 399, monthly: 79, trialHours: 72 });
+const AP_BIO_COURSE_SAVINGS = AP_BIO_COURSE_PRICING.monthly * 12 - AP_BIO_COURSE_PRICING.yearly;
+const AP_BIO_COURSE_PER_MONTH = (AP_BIO_COURSE_PRICING.yearly / 12).toFixed(2);
+
+const AP_BIO_COURSE_PLANS = Object.freeze({
+  yearly: {
+    label: "Yearly Plan",
+    price: fmtUsd(AP_BIO_COURSE_PRICING.yearly),
+    per: "/year",
+    after: `then ${fmtUsd(AP_BIO_COURSE_PRICING.yearly)} billed once a year`,
+    caption: `Yearly · ${fmtUsd(AP_BIO_COURSE_PRICING.yearly)}/year`
+  },
+  monthly: {
+    label: "Monthly Plan",
+    price: fmtUsd(AP_BIO_COURSE_PRICING.monthly),
+    per: "/month",
+    after: `then ${fmtUsd(AP_BIO_COURSE_PRICING.monthly)} a month`,
+    caption: `Monthly · ${fmtUsd(AP_BIO_COURSE_PRICING.monthly)}/month`
+  }
+});
+
+const AP_BIO_COURSE_INCLUDED = Object.freeze([
+  ["video", "Video Lessons for All 8 Units", "Short, visual lessons for every topic in the course, each followed by a quick check quiz and a printable summary sheet."],
+  ["target", "Exam-Style Multiple Choice", "Question sets built on lab data, graphs and experiments, with a clear explanation for every answer choice."],
+  ["pen", "FRQs Marked Against the Rubric", "Written answers marked point by point, with notes on the exact wording that earns credit."],
+  ["fileCheck", "Unit Tests &amp; Full-Length Mock Exams", "Timed tests that show where your teen stands before each school test and before the May exam."],
+  ["messages", "Private AP Biology Community", "Your teen posts a question and our instructors answer it, so nobody stays stuck on a topic."],
+  ["award", "Progress Tracking", "See which lessons are done, scores by topic and exactly what to review next."]
+]);
+
+export const AP_BIO_COURSE_FAQS = Object.freeze([
+  {
+    question: "How does the 3-day free trial work?",
+    answer:
+      "Choose a plan and start your trial. Your teen gets full access for 72 hours: every lesson, practice set, FRQ, mock exam and the community. If it isn’t a fit, cancel before the 72 hours are up and you won’t be charged. If you keep it, your plan starts automatically."
+  },
+  {
+    question: "What’s included, and what isn’t?",
+    answer:
+      "Everything from our live cohorts except the live parts: video lessons for all 8 units, exam-style multiple choice with explanations, FRQs marked against the official rubric, unit tests and full-length mock exams, the private community and progress tracking. Live classes and office hours are only part of our Live Group Cohorts."
+  },
+  {
+    question: "Who built the course?",
+    answer:
+      "Zoey and Emily DeSousa. Zoey is the 2025–26 National Virtual Teacher of the Year, holds a master’s from Johns Hopkins and has taught AP Biology since 2017. Emily earned her MSc in Biotechnology at Johns Hopkins, researched cancer biology in the university’s Biochemistry and Molecular Biology department, and now works in drug discovery."
+  },
+  {
+    question: "Who marks the FRQs?",
+    answer:
+      "Our AP Biology instructors mark every FRQ against the official College Board rubric. Your teen sees which points were earned, which were missed and how to word the answer for full credit."
+  },
+  {
+    question: "Can my teen use it alongside their school class?",
+    answer:
+      "Yes. Lessons and practice are organized by unit, so your teen can open whichever unit their class is on, review the night before a test, or work ahead."
+  },
+  {
+    question: "Should we choose the yearly or monthly plan?",
+    answer:
+      "The yearly plan is $399, about the cost of five months on the monthly plan, and covers a full school year through the May exam. The monthly plan is $79 and you can cancel anytime, which suits a short review before a test or the exam."
+  },
+  {
+    question: "I’m a student. Can I sign up myself?",
+    answer:
+      "Yes. Create your account, then either add a card or ask a parent to pay. If you ask a parent, we email them a secure link to add a card, and your free trial starts as soon as they do."
+  },
+  {
+    question: "Can we move to a live cohort later?",
+    answer:
+      "Yes. If your teen decides they want live classes with a teacher, book a consultation and we’ll help you choose the right cohort."
+  }
+]);
+
+// Hero card: one student's week inside the course
+function renderCourseWeekCard() {
+  const rows = [
+    [true, "3.5 Photosynthesis", "Watched"],
+    [true, "Practice set 3B", "17/20"],
+    [true, "FRQ 3.2", "Marked"],
+    [false, "Unit 3 test", "Sat"]
+  ];
+  return `<div class="ap-float-card ap-float-card-hero" aria-label="A week in the course">
+              <p class="px-4 pt-3.5 flex items-center justify-between gap-2 text-[11px] font-extrabold uppercase tracking-widest font-display"><span class="inline-flex items-center gap-1.5 text-slate-950 dark:text-white">${apBioIcon("calendar", "w-3.5 h-3.5 text-indigo-600 dark:text-indigo-300")}This week</span><span class="text-slate-400 dark:text-zinc-500">Unit 3</span></p>
+              <ul role="list" class="p-3.5 pt-2.5 space-y-1.5">
+                ${rows
+                  .map(
+                    ([done, text, meta]) => `<li class="flex items-center gap-2.5 rounded-lg px-2.5 py-2 text-xs ${done ? "bg-slate-50 dark:bg-white/5" : "border border-dashed border-slate-300 dark:border-white/15"}">
+                  <span class="shrink-0 w-5 h-5 rounded-full flex items-center justify-center ${done ? "bg-emerald-100 text-emerald-700 dark:bg-emerald-400/15 dark:text-emerald-300" : "border-2 border-slate-300 dark:border-white/20"}">${done ? `${apBioIcon("check", "w-3 h-3")}<span class="visually-hidden">Done</span>` : ""}</span>
+                  <span class="min-w-0 flex-1 truncate font-semibold text-slate-800 dark:text-zinc-100">${text}</span>
+                  <span class="shrink-0 font-bold tabular-nums ${done ? "text-emerald-700 dark:text-emerald-300" : "text-slate-500 dark:text-zinc-400"}">${meta}</span>
+                </li>`
+                  )
+                  .join("")}
+              </ul>
+            </div>`;
+}
+
+/* ----------------------------------------------------------------------------
+ * FREE LESSON VIDEO (Bitmovin)
+ * Developer: fill in `bitmovinKey` and one stream link (`hls` or `dash`), then run
+ * `node build_sitemap_pages.mjs`. Nothing else needs to change.
+ *  - The Bitmovin Player SDK is loaded only when a visitor presses play.
+ *  - Until a key and a stream are set, the play button stays as a still frame.
+ *  - `poster` is optional: a still from the lesson (16:9) shown before play.
+ * -------------------------------------------------------------------------- */
+const AP_BIO_FREE_LESSON = Object.freeze({
+  title: "Oxidative Phosphorylation",
+  unit: "Unit 3 · Cellular Energetics",
+  length: "2:39",
+  teacher: "emily",
+  bitmovinKey: "",
+  hls: "",
+  dash: "",
+  poster: "",
+  sdk: "https://cdn.bitmovin.com/player/web/8/bitmovinplayer.js"
+});
+
+function renderFreeLessonShot() {
+  const v = AP_BIO_FREE_LESSON;
+  const t = AP_BIO_TEACHERS[v.teacher];
+  return `
+          <figure id="free-lesson" class="ap-shot ap-platform ap-anchor" aria-label="Free AP Biology lesson: ${v.title}">
+            ${renderShotBar(`Learn · ${v.unit.split(" · ")[0]} · Free lesson`)}
+            <div data-bitmovin-player data-key="${escapeHtml(v.bitmovinKey)}" data-hls="${escapeHtml(v.hls)}" data-dash="${escapeHtml(v.dash)}" data-poster="${escapeHtml(v.poster)}" data-sdk="${escapeHtml(v.sdk)}" data-title="${escapeHtml(v.title)}" class="relative aspect-video overflow-hidden bg-navy-950">
+              ${v.poster ? `<img src="${escapeHtml(v.poster)}" alt="" width="1280" height="720" loading="lazy" decoding="async" class="absolute inset-0 w-full h-full object-cover" />` : `<div class="absolute inset-0 bg-[radial-gradient(120%_90%_at_20%_10%,rgb(79_70_229/0.55),transparent_60%),radial-gradient(90%_80%_at_90%_100%,rgb(16_185_129/0.25),transparent_60%)]" aria-hidden="true"></div>`}
+              <button type="button" data-lesson-play class="absolute inset-0 w-full h-full flex flex-col items-center justify-center gap-4 text-white group focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-inset focus-visible:ring-brand">
+                <span class="w-20 h-20 rounded-full bg-white text-navy-950 flex items-center justify-center shadow-2xl transition-transform group-hover:scale-105"><svg aria-hidden="true" class="w-8 h-8 ml-1 fill-current" viewBox="0 0 24 24"><polygon points="6 4 19 12 6 20 6 4"/></svg></span>
+                ${v.poster ? "" : `<span class="text-center px-6"><span class="block text-[11px] font-extrabold uppercase tracking-widest text-indigo-200 font-display">Watch a free lesson</span><span class="mt-1 block text-xl sm:text-2xl font-black font-display">${v.title}</span></span>`}
+                <span class="visually-hidden">Play the free lesson: ${v.title}, ${v.length}</span>
+              </button>
+            </div>
+            <figcaption class="px-4 py-3 sm:px-5 flex items-center gap-3 border-t border-slate-200 dark:border-white/10">
+              <img src="${t.portrait}" alt="" width="400" height="500" loading="lazy" decoding="async" class="w-9 h-9 rounded-full object-cover object-top shrink-0" />
+              <span class="min-w-0 flex-1">
+                <span class="block text-sm font-black font-display text-slate-950 dark:text-white truncate">${v.title}</span>
+                <span class="block text-xs text-slate-500 dark:text-zinc-400">${t.name} · MSc, Johns Hopkins</span>
+              </span>
+              <span class="shrink-0 px-2.5 py-1 rounded-full bg-slate-100 dark:bg-white/10 text-xs font-bold tabular-nums text-slate-700 dark:text-zinc-200">${v.length}</span>
+            </figcaption>
+          </figure>`;
+}
+
+// Loads the Bitmovin SDK on the first press of play, then swaps the still frame for the player
+function renderFreeLessonScript() {
+  return `
+      // Free lesson: Bitmovin player, loaded on demand (settings live in AP_BIO_FREE_LESSON)
+      document.querySelectorAll("[data-bitmovin-player]").forEach(mount => {
+        const btn = mount.querySelector("[data-lesson-play]");
+        const cfg = mount.dataset;
+        if (!btn) return;
+        const loadSdk = () => window.bitmovin?.player ? Promise.resolve() : new Promise((resolve, reject) => {
+          const s = document.createElement("script");
+          s.src = cfg.sdk; s.async = true; s.onload = resolve; s.onerror = reject;
+          document.head.appendChild(s);
+        });
+        btn.addEventListener("click", async () => {
+          if (!cfg.key || !(cfg.hls || cfg.dash)) { console.info("Free lesson: add the Bitmovin key and stream link in AP_BIO_FREE_LESSON"); return; }
+          btn.disabled = true;
+          try {
+            await loadSdk();
+            const stage = document.createElement("div");
+            stage.className = "absolute inset-0";
+            mount.appendChild(stage);
+            const player = new bitmovin.player.Player(stage, { key: cfg.key, playback: { autoplay: true } });
+            const source = { title: cfg.title };
+            if (cfg.hls) source.hls = cfg.hls;
+            if (cfg.dash) source.dash = cfg.dash;
+            if (cfg.poster) source.poster = cfg.poster;
+            await player.load(source);
+            [...mount.children].forEach(el => { if (el !== stage) el.remove(); });
+          } catch (err) {
+            console.error("Free lesson: Bitmovin player failed to load", err);
+            btn.disabled = false;
+          }
+        });
+      });`;
+}
+
+function apBioCourseFeatureRows() {
+  const accent = t => `<span class="text-brand">${t}</span>`;
+  const base = apBioFeatureRows();
+  return [
+    {
+      eyebrow: "Video Lessons",
+      heading: `Short Lessons That Make ${accent("Every Unit Click")}`,
+      text: "Every topic in the course is taught in a short visual lesson. Your teen can preview a topic before school covers it, or review the night before a unit test, and always sees what to watch next.",
+      points: [
+        ["All 8 units,", "following the College Board course framework"],
+        ["A check quiz after every lesson", "that points back to the exact minute to rewatch"],
+        ["Printable summary sheets", "for a fast review before each test"]
+      ],
+      shot: renderFreeLessonShot()
+    },
+    base.mcq,
+    {
+      ...base.frq,
+      text: "Free-response questions make up 50% of the AP Biology score, yet most school classes barely have time to grade them. Your teen writes the answer, and our instructors mark it point by point against the official rubric.",
+      points: [
+        ["Scored to official College Board rubrics,", "so your teen sees why each point was earned or missed"],
+        ["Sentence-level feedback", "showing how to fix Describe, Explain, Predict and Justify answers"],
+        ["A clear next step:", "the lesson to rewatch before trying a similar question"]
+      ],
+      quote: "",
+      shot: renderFrqShot(true)
+    },
+    {
+      eyebrow: "Private Community",
+      heading: `Stuck on a Question? ${accent("Ask Our Instructors")}`,
+      text: "When a lab report or worksheet gets confusing at 9 PM, your teen doesn’t have to wait for class. They post the question in our private AP Biology community and an instructor answers it step by step.",
+      points: [
+        ["Answered by our instructors,", "not just other students"],
+        ["Step-by-step explanations", "your teen can come back to before the test"],
+        ["Every past question searchable,", "so the answer is often already there"]
+      ],
+      shot: renderCommunityShot()
+    }
+  ];
+}
+
+/* ----------------------------------------------------------------------------
+ * Free-trial window: works for students and parents, with the account created inside it.
+ * Front-end prototype. Developer hooks are marked "DEV:" in renderApBioTrialScript.
+ *  - Signed-in visitors skip step 1: set window.MYC_USER = { email } before this script runs.
+ *  - No trial starts without a card on file. A student can send a parent a link to add it.
+ * -------------------------------------------------------------------------- */
+const AP_BIO_TRIAL_FIELD = "ap-enroll-control w-full rounded-xl border border-slate-300 dark:border-white/15 bg-white dark:bg-navy-950 px-4";
+const AP_BIO_TRIAL_LABEL = "block text-xs font-bold uppercase tracking-wider text-slate-700 dark:text-zinc-300 mb-1";
+const AP_BIO_TRIAL_PRIMARY = "w-full min-h-[50px] rounded-full bg-brand hover:opacity-95 text-white dark:text-navy-950 font-black font-display text-base transition-opacity focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand";
+const ICON_GOOGLE = `<svg aria-hidden="true" class="w-5 h-5" viewBox="0 0 24 24"><path fill="#4285F4" d="M23.5 12.3c0-.8-.1-1.6-.2-2.3H12v4.4h6.5a5.6 5.6 0 0 1-2.4 3.6v3h3.9c2.2-2.1 3.5-5.1 3.5-8.7Z"/><path fill="#34A853" d="M12 24c3.2 0 6-1.1 8-2.9l-3.9-3c-1.1.7-2.5 1.2-4.1 1.2-3.1 0-5.8-2.1-6.7-5H1.3v3.1A12 12 0 0 0 12 24Z"/><path fill="#FBBC05" d="M5.3 14.3a7.2 7.2 0 0 1 0-4.6V6.6h-4a12 12 0 0 0 0 10.8l4-3.1Z"/><path fill="#EA4335" d="M12 4.8c1.8 0 3.3.6 4.6 1.8l3.4-3.4A12 12 0 0 0 1.3 6.6l4 3.1c.9-2.9 3.6-4.9 6.7-4.9Z"/></svg>`;
+
+function renderApBioCourseDialog() {
+  return `<dialog id="ap-cohort-enroll-dialog" closedby="any" aria-labelledby="ap-cohort-dialog-title" class="ap-enroll-dialog ap-trial-dialog">
+      <div class="ap-trial-head flex items-start justify-between gap-4 px-6 pt-6 pb-4 border-b border-slate-200/80 dark:border-white/10">
+        <div>
+          <span class="inline-block text-[11px] font-extrabold uppercase tracking-widest text-brand font-display mb-1">AP Biology On-Demand Course</span>
+          <h1 id="ap-cohort-dialog-title" tabindex="-1" class="text-xl sm:text-2xl font-black font-display tracking-tight text-slate-950 dark:text-white focus:outline-none">Start Your 3-Day Free Trial</h1>
+        </div>
+        <button type="button" id="ap-cohort-dialog-close" aria-label="Close" class="shrink-0 w-10 h-10 rounded-full border border-slate-200 dark:border-white/15 flex items-center justify-center text-slate-500 hover:bg-slate-100 dark:hover:bg-navy-800 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand">
+          <svg aria-hidden="true" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+        </button>
+      </div>
+      <div class="ap-trial-body p-6 overflow-y-auto space-y-5">
+
+        <!-- Plan: shown as a summary, changeable in place -->
+        <div data-trial-plan-box class="ap-trial-plan rounded-2xl border border-slate-200/90 dark:border-white/10 bg-slate-50 dark:bg-navy-950 px-4 py-3">
+          <div class="flex items-center justify-between gap-3">
+            <p class="text-sm"><strong data-trial-plan-name class="font-bold text-slate-950 dark:text-white"></strong> <span data-trial-plan-after class="text-slate-500 dark:text-zinc-400"></span></p>
+            <button type="button" data-trial-plan-toggle aria-expanded="false" class="shrink-0 text-xs font-bold text-brand hover:underline">Change</button>
+          </div>
+          <fieldset data-trial-plan-options hidden class="mt-3">
+            <legend class="visually-hidden">Plan</legend>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+              ${Object.entries(AP_BIO_COURSE_PLANS)
+                .map(
+                  ([key, d]) => `<label class="ap-plan-choice rounded-xl p-3 cursor-pointer flex items-start gap-2.5">
+                <input type="radio" name="dialog_course_plan" value="${key}"${key === "yearly" ? " checked" : ""} class="mt-1 accent-[#4f46e5]" />
+                <span class="text-xs sm:text-sm"><strong class="block font-bold text-slate-950 dark:text-white">${d.label} &bull; ${d.price}${d.per}</strong><span class="text-slate-500 dark:text-zinc-400">${key === "yearly" ? `Save ${fmtUsd(AP_BIO_COURSE_SAVINGS)} vs. monthly` : "Cancel anytime"}</span></span>
+              </label>`
+                )
+                .join("\n              ")}
+            </div>
+          </fieldset>
+        </div>
+
+        <!-- Step 0: choose a plan (skipped when a plan was picked on a pricing card) -->
+        <div id="ap-enroll-step-0" hidden class="space-y-4">
+          <p data-step-label="Choose your plan" class="text-xs font-extrabold uppercase tracking-widest text-brand font-display">Choose your plan</p>
+          <fieldset>
+            <legend class="visually-hidden">Choose your plan</legend>
+            <div class="space-y-3">
+              <label class="ap-plan-choice rounded-2xl p-4 cursor-pointer flex items-start gap-3">
+                <input type="radio" name="trial_pick_plan" value="yearly" checked class="mt-1.5 accent-[#4f46e5]" />
+                <span class="flex-1 min-w-0">
+                  <span class="flex items-center justify-between gap-2"><strong class="font-bold text-slate-950 dark:text-white">${AP_BIO_COURSE_PLANS.yearly.label}</strong><span class="px-2.5 py-0.5 rounded-full bg-brand text-white dark:text-navy-950 text-[10px] font-extrabold uppercase tracking-wider font-display">Best Value</span></span>
+                  <span class="block mt-1 text-2xl font-black font-display tabular-nums text-slate-950 dark:text-white">${AP_BIO_COURSE_PLANS.yearly.price}<span class="text-sm font-normal text-slate-500 dark:text-zinc-400">/year</span></span>
+                  <span class="block mt-0.5 text-xs sm:text-sm text-slate-600 dark:text-zinc-300">Works out to $${AP_BIO_COURSE_PER_MONTH} a month · <strong class="font-bold text-emerald-700 dark:text-emerald-300">Save ${fmtUsd(AP_BIO_COURSE_SAVINGS)}</strong></span>
+                </span>
+              </label>
+              <label class="ap-plan-choice rounded-2xl p-4 cursor-pointer flex items-start gap-3">
+                <input type="radio" name="trial_pick_plan" value="monthly" class="mt-1.5 accent-[#4f46e5]" />
+                <span class="flex-1 min-w-0">
+                  <strong class="block font-bold text-slate-950 dark:text-white">${AP_BIO_COURSE_PLANS.monthly.label}</strong>
+                  <span class="block mt-1 text-2xl font-black font-display tabular-nums text-slate-950 dark:text-white">${AP_BIO_COURSE_PLANS.monthly.price}<span class="text-sm font-normal text-slate-500 dark:text-zinc-400">/month</span></span>
+                  <span class="block mt-0.5 text-xs sm:text-sm text-slate-600 dark:text-zinc-300">Pay as you go. Cancel anytime.</span>
+                </span>
+              </label>
+            </div>
+          </fieldset>
+          <p class="text-center text-sm text-slate-600 dark:text-zinc-300">Both plans start with 3 days free. <strong class="text-slate-950 dark:text-white">$0.00 due today.</strong></p>
+          <div class="ap-trial-cta"><button type="button" data-trial-plan-continue class="${AP_BIO_TRIAL_PRIMARY}">Continue</button></div>
+        </div>
+
+        <!-- Step 1: account -->
+        <div id="ap-enroll-step-1" class="space-y-4">
+          <p data-step-label="Create your account" class="text-xs font-extrabold uppercase tracking-widest text-brand font-display">Create your account</p>
+          <button type="button" data-trial-google class="w-full min-h-[50px] rounded-full border border-slate-300 dark:border-white/15 bg-white dark:bg-navy-950 hover:bg-slate-50 dark:hover:bg-navy-800 text-slate-900 dark:text-white font-bold text-base inline-flex items-center justify-center gap-3 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand">${ICON_GOOGLE}Continue with Google</button>
+          <p class="flex items-center gap-3 text-xs font-semibold text-slate-400 dark:text-zinc-500" aria-hidden="true"><span class="h-px flex-1 bg-slate-200 dark:bg-white/10"></span>or<span class="h-px flex-1 bg-slate-200 dark:bg-white/10"></span></p>
+          <form id="ap-trial-account-form" class="space-y-4" novalidate>
+            <div>
+              <label for="trial-email" class="${AP_BIO_TRIAL_LABEL}">Email</label>
+              <input type="email" id="trial-email" name="email" inputmode="email" autocomplete="email" required placeholder="you@example.com" class="${AP_BIO_TRIAL_FIELD}" />
+            </div>
+            <div>
+              <label for="trial-password" class="${AP_BIO_TRIAL_LABEL}">Password</label>
+              <div class="relative">
+                <input type="password" id="trial-password" name="password" autocomplete="new-password" required minlength="8" placeholder="At least 8 characters" class="${AP_BIO_TRIAL_FIELD} pr-20" />
+                <button type="button" data-trial-show-pass aria-controls="trial-password" aria-pressed="false" class="absolute inset-y-0 right-1 my-auto h-10 px-3 rounded-lg text-xs font-bold text-brand hover:bg-slate-100 dark:hover:bg-navy-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand">Show</button>
+              </div>
+            </div>
+            <p id="ap-trial-account-error" hidden role="alert" class="text-xs font-bold text-danger">Please enter a valid email and a password of at least 8 characters.</p>
+            <div class="ap-trial-cta"><button type="submit" data-trial-account-submit class="${AP_BIO_TRIAL_PRIMARY}">Create Account &amp; Continue</button></div>
+          </form>
+          <p class="text-center text-sm text-slate-600 dark:text-zinc-300"><span data-trial-mode-text>Already have an account?</span> <button type="button" data-trial-mode class="font-bold text-brand hover:underline">Sign in</button></p>
+        </div>
+
+        <!-- Step 2: card on file (or a student sends a parent the link) -->
+        <div id="ap-enroll-step-2" hidden class="space-y-4">
+          <p data-step-label="Start your trial" class="text-xs font-extrabold uppercase tracking-widest text-brand font-display">Start your trial</p>
+          <p class="text-sm text-slate-600 dark:text-zinc-300">Signed in as <strong data-trial-user class="text-slate-950 dark:text-white"></strong> · <button type="button" data-trial-not-you class="font-bold text-brand hover:underline">Not you?</button></p>
+          <div class="rounded-2xl border border-slate-200/90 dark:border-white/10 divide-y divide-slate-200/90 dark:divide-white/10 text-sm">
+            <div class="px-4 py-3 flex items-center justify-between gap-3"><span class="text-slate-600 dark:text-zinc-300">Free trial ends</span><strong data-trial-end class="text-right text-slate-950 dark:text-white"></strong></div>
+            <div class="px-4 py-3 flex items-center justify-between gap-3"><span class="text-slate-600 dark:text-zinc-300">Then</span><strong data-trial-then class="text-right text-slate-950 dark:text-white tabular-nums"></strong></div>
+            <div class="px-4 py-3 flex items-center justify-between gap-3 bg-slate-50 dark:bg-white/5 rounded-b-2xl"><span class="font-bold text-slate-950 dark:text-white">Due today</span><strong class="text-xl font-black font-display tabular-nums text-emerald-700 dark:text-emerald-300">$0.00</strong></div>
+          </div>
+          <div data-trial-card class="space-y-4">
+            <!-- DEV: Stripe Express Checkout Element. Stripe only shows the wallets the device supports. -->
+            <div data-stripe-express class="grid grid-cols-2 gap-2.5">
+              <button type="button" data-trial-express="apple" aria-label="Apple Pay" class="min-h-[48px] rounded-xl bg-black text-white inline-flex items-center justify-center gap-1 font-semibold text-lg dark:ring-1 dark:ring-white/20"><svg aria-hidden="true" class="w-[18px] h-[18px] -mt-0.5" viewBox="0 0 24 24" fill="currentColor"><path d="M16.4 12.6c0-2.5 2-3.6 2.1-3.7-1.2-1.7-3-1.9-3.6-2-1.5-.2-3 .9-3.8.9-.8 0-2-.9-3.3-.8a4.9 4.9 0 0 0-4.1 2.5c-1.8 3-.5 7.5 1.2 10 .8 1.2 1.8 2.6 3.1 2.5 1.2 0 1.7-.8 3.2-.8s1.9.8 3.2.8c1.3 0 2.2-1.2 3-2.4a10 10 0 0 0 1.4-2.8 4.3 4.3 0 0 1-2.4-4.2ZM14 5.2c.7-.8 1.1-1.9 1-3-1 0-2.1.7-2.8 1.5-.6.7-1.2 1.8-1 2.9 1 .1 2.1-.6 2.8-1.4Z"/></svg>Pay</button>
+              <button type="button" data-trial-express="google" aria-label="Google Pay" class="min-h-[48px] rounded-xl bg-black text-white inline-flex items-center justify-center gap-1.5 font-semibold text-lg dark:ring-1 dark:ring-white/20"><span class="w-5 h-5 rounded-full bg-white flex items-center justify-center">${ICON_GOOGLE.replace('class="w-5 h-5"', 'class="w-3.5 h-3.5"')}</span>Pay</button>
+            </div>
+            <p class="flex items-center gap-3 text-xs font-semibold text-slate-400 dark:text-zinc-500" aria-hidden="true"><span class="h-px flex-1 bg-slate-200 dark:bg-white/10"></span>or pay with card<span class="h-px flex-1 bg-slate-200 dark:bg-white/10"></span></p>
+            <div data-stripe-mount class="rounded-2xl border border-slate-200/90 dark:border-white/10 p-4 space-y-3" aria-label="Card details">
+              <p class="text-xs font-bold uppercase tracking-wider text-slate-700 dark:text-zinc-300">Card details</p>
+              <div class="ap-pay-field">Card number<span>1234 1234 1234 1234</span></div>
+              <div class="grid grid-cols-2 gap-3"><div class="ap-pay-field">Expiry<span>MM / YY</span></div><div class="ap-pay-field">CVC<span>123</span></div></div>
+              <p class="flex items-center gap-1.5 text-[11px] text-slate-500 dark:text-zinc-400"><svg aria-hidden="true" class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect width="18" height="11" x="3" y="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>Payments are processed securely by Stripe.</p>
+            </div>
+            <p class="text-xs text-slate-600 dark:text-zinc-300 leading-relaxed">You won’t be charged today. Cancel before <strong data-trial-end class="text-slate-950 dark:text-white"></strong> and you won’t pay anything.</p>
+            <div class="ap-trial-cta"><button type="button" id="ap-enroll-pay" class="${AP_BIO_TRIAL_PRIMARY}">Start My Free Trial</button></div>
+            <p class="text-center text-sm text-slate-600 dark:text-zinc-300">Is a parent paying? <button type="button" data-trial-to-parent class="font-bold text-brand hover:underline">Send them a link instead</button></p>
+          </div>
+          <form data-trial-parent-form hidden class="space-y-4" novalidate>
+            <div>
+              <label for="trial-parent-email" class="${AP_BIO_TRIAL_LABEL}">Parent’s email</label>
+              <input type="email" id="trial-parent-email" inputmode="email" autocomplete="off" required placeholder="parent@example.com" class="${AP_BIO_TRIAL_FIELD}" />
+            </div>
+            <p class="text-xs text-slate-600 dark:text-zinc-300 leading-relaxed">We’ll email your parent a secure link to add a card. Your free trial starts as soon as they do.</p>
+            <p data-trial-parent-error hidden role="alert" class="text-xs font-bold text-danger">Please enter a valid email address.</p>
+            <div class="ap-trial-cta"><button type="submit" class="${AP_BIO_TRIAL_PRIMARY}">Send Link to My Parent</button></div>
+            <p class="text-center text-sm text-slate-600 dark:text-zinc-300"><button type="button" data-trial-to-card class="font-bold text-brand hover:underline">I’ll add a card myself</button></p>
+          </form>
+        </div>
+
+        <!-- Step 3: done -->
+        <div id="ap-enroll-step-3" hidden class="space-y-5 text-center py-2">
+          <span class="mx-auto w-14 h-14 rounded-full bg-emerald-100 text-emerald-700 dark:bg-emerald-400/15 dark:text-emerald-300 flex items-center justify-center">${apBioIcon("check", "w-7 h-7")}</span>
+          <div>
+            <h2 data-done-title class="text-2xl font-black font-display text-slate-950 dark:text-white">Your Free Trial Has Started</h2>
+            <p data-done-line class="mt-2 text-sm text-slate-600 dark:text-zinc-300 leading-relaxed"></p>
+          </div>
+          <div data-done-student hidden><a href="../login.html" class="${AP_BIO_TRIAL_PRIMARY} inline-flex items-center justify-center gap-2">Start Your First Lesson ${ICON_ARROW}</a></div>
+          <form data-done-parent hidden class="text-left rounded-2xl border border-slate-200/90 dark:border-white/10 p-4 space-y-3" novalidate>
+            <label for="trial-teen-email" class="block text-sm font-bold text-slate-900 dark:text-white">Setting this up for your teen? Send them their login.</label>
+            <div class="flex flex-col sm:flex-row gap-2.5">
+              <input type="email" id="trial-teen-email" inputmode="email" autocomplete="off" placeholder="Your teen’s email" class="${AP_BIO_TRIAL_FIELD} flex-1" />
+              <button type="submit" class="min-h-[48px] px-5 rounded-full bg-brand hover:opacity-95 text-white dark:text-navy-950 font-black font-display text-sm">Send Invite</button>
+            </div>
+            <p data-teen-sent hidden role="status" class="text-xs font-bold text-emerald-700 dark:text-emerald-300"></p>
+          </form>
+          <button type="button" id="ap-enroll-done" class="w-full min-h-[50px] rounded-full border border-slate-300 dark:border-white/15 text-slate-900 dark:text-white font-bold text-base">Done</button>
+        </div>
+      </div>
+    </dialog>`;
+}
+
+function renderApBioTrialStyles() {
+  return `
+    .ap-trial-dialog [hidden] { display: none !important; }
+    .ap-trial-dialog .ap-trial-body { padding-bottom: 0; }
+    .ap-trial-dialog .ap-trial-body > :last-child { padding-bottom: 1.5rem; }
+    .ap-trial-dialog .ap-trial-cta {
+      position: sticky;
+      bottom: 0;
+      z-index: 1;
+      margin-inline: -1.5rem;
+      padding: 0.75rem 1.5rem;
+      background: #ffffff;
+    }
+    .dark .ap-trial-dialog .ap-trial-cta { background: #0b1222; }
+    @media (max-width: 639px) {
+      dialog.ap-trial-dialog {
+        width: 100vw;
+        max-width: 100vw;
+        height: 100dvh;
+        max-height: 100dvh;
+        margin: 0;
+        border: 0;
+        border-radius: 0;
+      }
+      .ap-trial-dialog .ap-trial-head { padding: 1rem 1rem 0.75rem; }
+      .ap-trial-dialog .ap-trial-body { flex: 1; padding: 1rem 1rem 0; }
+      .ap-trial-dialog .ap-trial-body > * + * { margin-top: 1rem; }
+      .ap-trial-dialog .ap-trial-body > :last-child { padding-bottom: 1.25rem; }
+      .ap-trial-dialog .ap-trial-plan { padding: 0.6rem 0.9rem; }
+      .ap-trial-dialog [id^="ap-enroll-step-"] > * + *,
+      .ap-trial-dialog form > * + *,
+      .ap-trial-dialog [data-trial-card] > * + * { margin-top: 0.8rem; }
+      .ap-trial-dialog .ap-trial-cta {
+        margin-inline: -1rem;
+        padding: 0.75rem 1rem calc(0.75rem + env(safe-area-inset-bottom));
+        box-shadow: 0 -10px 18px -12px rgb(15 23 42 / 0.25);
+      }
+      .dark .ap-trial-dialog .ap-trial-cta { box-shadow: 0 -10px 18px -12px rgb(0 0 0 / 0.7); }
+    }`;
+}
+
+function renderApBioTrialScript() {
+  const plans = Object.fromEntries(Object.entries(AP_BIO_COURSE_PLANS).map(([k, d]) => [k, { label: d.label, after: `· ${d.price}${d.per} after the trial`, then: `${d.price}${d.per}` }]));
+  return `
+      // Free-trial window (front-end prototype; the developer connects accounts, Stripe and emails at the DEV: lines)
+      const PLANS = ${JSON.stringify(plans)};
+      const TRIAL_HOURS = ${AP_BIO_COURSE_PRICING.trialHours};
+      const dialog = document.getElementById("ap-cohort-enroll-dialog");
+      const $ = s => dialog.querySelector(s);
+      const $$ = s => [...dialog.querySelectorAll(s)];
+      const steps = [0, 1, 2, 3].map(n => document.getElementById("ap-enroll-step-" + n));
+      let flow = [1, 2];
+      const show = n => {
+        steps.forEach((el, i) => { if (el) el.hidden = i !== n; });
+        $("[data-trial-plan-box]").hidden = n === 0 || n === 3;
+        const label = steps[n]?.querySelector("[data-step-label]");
+        if (label) label.textContent = (flow.length > 1 ? "Step " + (flow.indexOf(n) + 1) + " of " + flow.length + " · " : "") + label.dataset.stepLabel;
+      };
+      const validEmail = v => /^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(v);
+      const trialEnd = () => new Date(Date.now() + TRIAL_HOURS * 3600 * 1000).toLocaleDateString("en-US", { weekday: "short", month: "short", day: "numeric" });
+      const plan = () => $('input[name="dialog_course_plan"]:checked')?.value || "yearly";
+      let user = window.MYC_USER?.email || "";
+      let signIn = false;
+
+      const syncPlan = () => {
+        const p = PLANS[plan()];
+        $("[data-trial-plan-name]").textContent = p.label;
+        $("[data-trial-plan-after]").textContent = p.after;
+        $("[data-trial-then]").textContent = p.then;
+      };
+      const setPayer = toParent => {
+        $("[data-trial-card]").hidden = toParent;
+        $("[data-trial-parent-form]").hidden = !toParent;
+      };
+      const focusTop = () => { $(".ap-trial-body").scrollTop = 0; $("#ap-cohort-dialog-title").focus({ preventScroll: true }); };
+      const toPayment = email => {
+        user = email;
+        $("[data-trial-user]").textContent = email;
+        $$("[data-trial-end]").forEach(el => { el.textContent = trialEnd(); });
+        syncPlan(); setPayer(false); show(2); focusTop();
+      };
+      const done = (title, line, mode) => {
+        $("[data-done-title]").textContent = title;
+        $("[data-done-line]").textContent = line;
+        $("[data-done-student]").hidden = !mode;
+        $("[data-done-parent]").hidden = !mode;
+        $("[data-teen-sent]").hidden = true;
+        show(3); focusTop();
+      };
+
+      document.querySelectorAll("[data-open-trial]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const preset = PLANS[btn.dataset.plan] ? btn.dataset.plan : "";
+          const radio = $('input[name="dialog_course_plan"][value="' + (preset || "yearly") + '"]');
+          if (radio) radio.checked = true;
+          const pick = $('input[name="trial_pick_plan"][value="' + (preset || "yearly") + '"]');
+          if (pick) pick.checked = true;
+          flow = [...(preset ? [] : [0]), ...(user ? [] : [1]), 2];
+          $("[data-trial-plan-options]").hidden = true;
+          $("[data-trial-plan-toggle]").setAttribute("aria-expanded", "false");
+          $$("[role=alert]").forEach(el => { el.hidden = true; });
+          syncPlan();
+          if (!preset) show(0); else if (user) toPayment(user); else show(1);
+          dialog.showModal();
+          focusTop();
+        });
+      });
+      $("[data-trial-plan-continue]").addEventListener("click", () => {
+        const picked = $('input[name="trial_pick_plan"]:checked')?.value || "yearly";
+        const radio = $('input[name="dialog_course_plan"][value="' + picked + '"]');
+        if (radio) radio.checked = true;
+        syncPlan();
+        if (user) toPayment(user); else { show(1); focusTop(); }
+      });
+      $("[data-trial-plan-toggle]").addEventListener("click", e => {
+        const box = $("[data-trial-plan-options]");
+        box.hidden = !box.hidden;
+        e.currentTarget.setAttribute("aria-expanded", String(!box.hidden));
+      });
+      $$('input[name="dialog_course_plan"]').forEach(r => r.addEventListener("change", syncPlan));
+      $("[data-trial-to-parent]").addEventListener("click", () => { setPayer(true); $("#trial-parent-email").focus(); });
+      $("[data-trial-to-card]").addEventListener("click", () => setPayer(false));
+
+      // Step 1
+      $("[data-trial-mode]").addEventListener("click", e => {
+        signIn = !signIn;
+        e.currentTarget.textContent = signIn ? "Create one" : "Sign in";
+        $("[data-trial-mode-text]").textContent = signIn ? "New here?" : "Already have an account?";
+        $("[data-trial-account-submit]").textContent = signIn ? "Sign In & Continue" : "Create Account & Continue";
+        $("#trial-password").autocomplete = signIn ? "current-password" : "new-password";
+      });
+      $("[data-trial-show-pass]").addEventListener("click", e => {
+        const field = $("#trial-password");
+        const reveal = field.type === "password";
+        field.type = reveal ? "text" : "password";
+        e.currentTarget.textContent = reveal ? "Hide" : "Show";
+        e.currentTarget.setAttribute("aria-pressed", String(reveal));
+      });
+      $("[data-trial-google]").addEventListener("click", () => {
+        // DEV: Google sign-in. On success, call toPayment(googleEmail).
+        toPayment("you@gmail.com");
+      });
+      $("#ap-trial-account-form").addEventListener("submit", e => {
+        e.preventDefault();
+        const email = $("#trial-email").value.trim();
+        const ok = validEmail(email) && $("#trial-password").value.length >= 8;
+        $("#ap-trial-account-error").hidden = ok;
+        if (!ok) return;
+        // DEV: create the account (or sign in). Save the email
+        // now so a visitor who leaves at the card step can get a reminder email.
+        toPayment(email);
+      });
+
+      // Step 2
+      $("[data-trial-not-you]").addEventListener("click", () => { user = ""; if (!flow.includes(1)) flow.splice(flow.indexOf(2), 0, 1); show(1); focusTop(); });
+      const started = () => done("Your Free Trial Has Started", "Full access until " + trialEnd() + ". Cancel before then and you won’t be charged. We’ve sent the details to " + user + ".", "card");
+      $("#ap-enroll-pay").addEventListener("click", () => {
+        // DEV: Stripe SetupIntent / subscription with a ${AP_BIO_COURSE_PRICING.trialHours}-hour trial. Continue only once the card is saved.
+        started();
+      });
+      $$("[data-trial-express]").forEach(b => b.addEventListener("click", () => {
+        // DEV: handled by the Stripe Express Checkout Element (Apple Pay / Google Pay), same trial setup as the card.
+        started();
+      }));
+      $("[data-trial-parent-form]").addEventListener("submit", e => {
+        e.preventDefault();
+        const parent = $("#trial-parent-email").value.trim();
+        const ok = validEmail(parent);
+        $("[data-trial-parent-error]").hidden = ok;
+        if (!ok) return;
+        // DEV: email the parent a secure link to add a card. Start the trial only when the card is saved,
+        // then email the student that they're in.
+        done("We’ve Emailed Your Parent", "Your free trial starts as soon as " + parent + " adds a card. We’ll email you at " + user + " the moment it’s ready.", "");
+      });
+
+      // Step 3
+      $("[data-done-parent]").addEventListener("submit", e => {
+        e.preventDefault();
+        const teen = $("#trial-teen-email").value.trim();
+        if (!validEmail(teen)) return;
+        // DEV: invite the teen to the course.
+        const sent = $("[data-teen-sent]");
+        sent.textContent = "Invite sent to " + teen + ".";
+        sent.hidden = false;
+      });
+      $("#ap-enroll-done").addEventListener("click", () => dialog.close());
+      document.getElementById("ap-cohort-dialog-close")?.addEventListener("click", () => dialog.close());
+      if (!("closedBy" in HTMLDialogElement.prototype)) {
+        const outside = e => {
+          const r = dialog.getBoundingClientRect();
+          return e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom;
+        };
+        let pressedOut = false;
+        dialog.addEventListener("pointerdown", e => { pressedOut = outside(e); });
+        dialog.addEventListener("pointerup", e => { if (pressedOut && outside(e)) dialog.close(); });
+      }`;
+}
+
+function renderApBioTrialButton(plan, label, cls) {
+  return `<button type="button" data-open-trial${plan ? ` data-plan="${plan}"` : ""} class="${cls}"><span>${label}</span>${ICON_ARROW}</button>`;
+}
+
+export function renderApBiologyPracticeCoursePage() {
+  const path = "programs/ap-biology-practice-course.html";
+  const title = "AP Biology On-Demand Course · 3-Day Free Trial";
+  const description =
+    "Video lessons for all 8 units, exam-style practice, rubric-marked FRQs and an instructor-answered community. Built by Johns Hopkins experts. Try it free for 3 days.";
+  const jsonLd = buildCoursePageGraph({
+    routePath: path,
+    breadcrumb: ["Programs", "AP Prep", "AP Biology", "On-Demand Course"],
+    title: "AP Biology On-Demand Course",
+    description,
+    courseCode: "AP-BIO-ONDEMAND",
+    teaches: AP_BIOLOGY_UNITS.map(u => `${u.unit}: ${u.title}`),
+    formats: ["On-Demand Practice Course"],
+    instructorIds: ["https://masteryourcourses.com/#mentor-zoey"],
+    faqs: AP_BIO_COURSE_FAQS
+  });
+
+  const yearly = AP_BIO_COURSE_PLANS.yearly;
+  const monthly = AP_BIO_COURSE_PLANS.monthly;
+  const planBullets = AP_BIO_COURSE_INCLUDED.map(([, head]) => head);
+  const team = ["zoey", "emily"].map(k => AP_BIO_TEACHERS[k]);
+  const trialSteps = [
+    ["Today", "Pick a plan and start your trial. Nothing is charged, and your teen gets full access right away."],
+    ["Days 1 to 3", "Your teen watches lessons, tries practice sets, submits an FRQ and asks a question in the community."],
+    ["After 72 hours", "Your plan starts automatically. Not a fit? Cancel before then and you won’t pay anything."]
+  ];
+
+  const bodyHtml = `
+    <!-- 1. Hero -->
+    <section class="ap-hero-dark ap-dark-band relative overflow-hidden bg-navy-950 text-white pt-12 pb-16 sm:pt-16 sm:pb-24 border-b border-white/10">
+      <div class="max-w-7xl mx-auto px-6">
+        <nav aria-label="Breadcrumb" class="text-xs sm:text-sm font-medium text-zinc-400 mb-8 flex flex-wrap items-center gap-2">
+          <a href="../index.html" class="hover:text-white">Home</a><span aria-hidden="true">/</span>
+          <a href="../programs/ap-biology.html" class="hover:text-white">AP Biology</a><span aria-hidden="true">/</span>
+          <span class="text-white font-bold" aria-current="page">On-Demand Course</span>
+        </nav>
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 xl:gap-16 items-center">
+          <div class="lg:col-span-6">
+            <span class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full border border-white/15 bg-white/10 text-brand text-xs font-extrabold uppercase tracking-widest font-display">AP Biology · Built by Johns Hopkins Experts</span>
+            <h1 id="main-heading" tabindex="-1" class="mt-5 text-4xl sm:text-5xl lg:text-[3.1rem] font-black font-display tracking-tight leading-[1.08] text-white">Everything Your Teen Needs to <span class="text-brand">Score a 5</span> in AP Biology</h1>
+            <p class="mt-5 text-lg sm:text-xl text-zinc-300 leading-relaxed max-w-2xl">Short video lessons for all 8 units, exam-style practice with clear explanations, FRQs marked against the official rubric, and a private community where our instructors answer questions. Your teen studies whenever it fits, from the first unit to exam day.</p>
+            <div class="mt-8 flex flex-col sm:flex-row sm:items-center gap-3.5">
+              ${renderApBioTrialButton("", "Start My 3-Day Free Trial", "min-h-[52px] px-7 py-3.5 rounded-full bg-brand hover:opacity-95 text-navy-950 font-black font-display text-base inline-flex items-center justify-center gap-2 transition-opacity focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2 focus-visible:ring-offset-navy-950")}
+              <a href="#course-included" class="min-h-[52px] px-6 py-3.5 rounded-full border border-white/15 bg-white/5 hover:bg-white/10 text-white font-bold text-sm sm:text-base inline-flex items-center justify-center gap-2 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand">See What’s Inside</a>
+            </div>
+            <p class="mt-4 flex items-center gap-2 text-sm text-zinc-300"><span class="text-success">${apBioIcon("check", "w-4 h-4")}</span>72 hours of full access. Cancel before it ends and you pay nothing.</p>
+            <a href="#free-lesson" class="mt-3 inline-flex items-center gap-2 text-sm font-bold text-white hover:text-indigo-200 underline underline-offset-4 decoration-white/30"><span class="w-6 h-6 rounded-full bg-white/10 flex items-center justify-center"><svg aria-hidden="true" class="w-3 h-3 ml-0.5 fill-current" viewBox="0 0 24 24"><polygon points="6 4 19 12 6 20 6 4"/></svg></span>Watch a free lesson (${AP_BIO_FREE_LESSON.length})</a>
+            <div class="mt-9 pt-7 border-t border-white/10 flex items-center gap-4">
+              <div class="flex -space-x-3 shrink-0">
+                ${team.map(t => `<img src="${t.portrait}" alt="" width="400" height="500" loading="eager" decoding="async" class="w-12 h-12 rounded-full object-cover object-top border-2 border-navy-950" />`).join("")}
+              </div>
+              <p class="text-sm text-zinc-300 leading-snug">Built by <strong class="text-white">Zoey</strong>, 2025–26 National Virtual Teacher of the Year, and <strong class="text-white">Emily DeSousa</strong>, MSc in Biotechnology. Both studied at Johns Hopkins.</p>
+            </div>
+          </div>
+          <div class="lg:col-span-6">
+            <div class="ap-float-wrap ap-float-wrap-hero">
+              <div class="ap-float-main"><figure class="ap-shot ap-shot-real">${renderShotBar("Learn · Unit 2 · 2.3 Plant vs. Animal Cells")}${renderApBioImg("vault", "(min-width: 1024px) 620px, 92vw", { eager: true })}</figure></div>
+              ${renderCourseWeekCard()}
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    ${renderApBioSubnav(
+      [["course-included", "What’s Included"], ["program-mentors", "Instructors"], ["course-trial", "Free Trial"], ["program-results", "Results"], ["course-faq", "FAQ"]],
+      ["course-pricing", "Start Free Trial"]
+    )}
+
+    <!-- 2. At a glance -->
+    <section id="course-included" tabindex="-1" aria-labelledby="included-heading" class="surface-mist surface-full-bleed section-space-major border-b border-slate-200/90 dark:border-white/10 ap-anchor">
+      <div class="max-w-7xl mx-auto px-6">
+        <div class="max-w-3xl mx-auto text-center mb-12 sm:mb-14">
+          <span class="ap-pill">Inside the Course</span>
+          <h2 id="included-heading" class="mt-3 text-3xl sm:text-4xl font-black font-display tracking-tight text-slate-950 dark:text-white">The Same Course Our Live Students Use</h2>
+          <p class="mt-3 text-base sm:text-lg text-slate-600 dark:text-zinc-300 leading-relaxed">The lessons, practice, FRQ marking and community from our live cohorts, ready the moment your teen signs in.</p>
+        </div>
+        <ul role="list" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          ${AP_BIO_COURSE_INCLUDED.map(
+            ([icon, head, text]) => `
+          <li class="ap-card rounded-3xl p-7 sm:p-8">
+            <span class="ap-path-icon">${apBioIcon(icon)}</span>
+            <h3 class="mt-5 text-xl font-black font-display text-slate-950 dark:text-white">${head}</h3>
+            <p class="mt-2 text-sm text-slate-600 dark:text-zinc-300 leading-relaxed">${text}</p>
+          </li>`
+          ).join("")}
+        </ul>
+        <p class="mt-8 text-center text-sm text-slate-600 dark:text-zinc-300">Want a live teacher every week? Live classes and office hours are part of our <a href="../programs/ap-biology-cohort.html" class="font-bold text-brand hover:underline">Live Group Cohorts</a>.</p>
+
+        <div class="mt-16 sm:mt-24 space-y-16 sm:space-y-24">
+          ${renderApBioFeatureRows(apBioCourseFeatureRows())}
+        </div>
+
+        <div class="mt-14 sm:mt-16 text-center">
+          ${renderApBioTrialButton("", "Start My 3-Day Free Trial", AP_BIO_BTN_PRIMARY)}
+          <p class="mt-3 text-xs font-medium text-slate-500 dark:text-zinc-400">Full access for 72 hours. Cancel anytime before it ends.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. Instructors -->
+    ${renderApBioProgramInstructorSection({ team: ["zoey", "emily"] })}
+
+    <!-- 4. How the free trial works -->
+    <section id="course-trial" tabindex="-1" aria-labelledby="trial-heading" class="surface-mist surface-full-bleed section-space-major border-b border-slate-200/90 dark:border-white/10 ap-anchor">
+      <div class="max-w-6xl mx-auto px-6">
+        <div class="max-w-3xl mx-auto text-center mb-12">
+          <span class="ap-pill">Try It First</span>
+          <h2 id="trial-heading" class="mt-3 text-3xl sm:text-4xl font-black font-display tracking-tight text-slate-950 dark:text-white">See If It Works for Your Teen, Free for 3 Days</h2>
+          <p class="mt-3 text-base sm:text-lg text-slate-600 dark:text-zinc-300 leading-relaxed">Three days is enough to watch a few lessons, try a practice set and send in an FRQ. Then decide.</p>
+        </div>
+        <ol role="list" class="grid grid-cols-1 md:grid-cols-3 gap-6">
+          ${trialSteps
+            .map(
+              ([when, text], i) => `<li class="ap-card rounded-3xl p-7">
+            <span class="w-10 h-10 rounded-full bg-brand text-white dark:text-navy-950 font-black font-display flex items-center justify-center">${i + 1}</span>
+            <h3 class="mt-5 text-xl font-black font-display text-slate-950 dark:text-white">${when}</h3>
+            <p class="mt-2 text-sm sm:text-[15px] text-slate-600 dark:text-zinc-300 leading-relaxed">${text}</p>
+          </li>`
+            )
+            .join("")}
+        </ol>
+        <div class="mt-12 text-center">${renderApBioTrialButton("", "Start My 3-Day Free Trial", AP_BIO_BTN_DARK)}</div>
+      </div>
+    </section>
+
+    <!-- 5. Results -->
+    ${renderApBioSuccessGallery()}
+
+    <!-- 6. Pricing -->
+    <section id="course-pricing" tabindex="-1" aria-labelledby="pricing-heading" class="bg-navy-950 ap-dark-band text-white section-space-major border-b border-white/10 ap-anchor">
+      <div class="max-w-5xl mx-auto px-6">
+        <div class="max-w-3xl mx-auto text-center mb-12">
+          <span class="inline-block text-xs font-extrabold uppercase tracking-widest text-brand font-display">3-Day Free Trial on Both Plans</span>
+          <h2 id="pricing-heading" class="mt-2 text-3xl sm:text-5xl font-black font-display tracking-tight text-white">Ready to Help Your Teen Score a 5?</h2>
+          <p class="mt-3 text-base sm:text-lg text-zinc-300 leading-relaxed">Start with 72 hours of full access. Pay only if you keep it.</p>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-7 max-w-4xl mx-auto items-stretch">
+          <article class="ap-plan-card ap-plan-best relative rounded-3xl p-7 sm:p-8 flex flex-col bg-white text-slate-950 border-2 border-brand shadow-2xl">
+            <span class="absolute -top-3.5 left-1/2 -translate-x-1/2 px-4 py-1 rounded-full bg-brand text-navy-950 text-[11px] font-extrabold uppercase tracking-wider font-display whitespace-nowrap">Best Value</span>
+            <h3 class="text-xl sm:text-2xl font-black font-display text-center">${yearly.label}</h3>
+            <p class="mt-1.5 text-xs sm:text-sm text-slate-600 text-center">A full school year, through the May exam.</p>
+            <div class="my-6 text-center">
+              <p class="text-5xl font-black font-display tabular-nums text-slate-950">${yearly.price}<span class="text-xl font-normal text-slate-500">${yearly.per}</span></p>
+              <p class="mt-1 text-xs font-semibold text-slate-500">Works out to $${AP_BIO_COURSE_PER_MONTH} a month</p>
+              <span class="mt-2 inline-block px-3 py-1 rounded-lg bg-emerald-50 text-emerald-800 text-xs font-bold">Save ${fmtUsd(AP_BIO_COURSE_SAVINGS)} vs. paying monthly</span>
+            </div>
+            <ul role="list" class="space-y-3 mb-8 text-sm text-slate-700 flex-grow">
+              ${planBullets.map(item => `<li class="flex items-start gap-2.5"><span class="mt-0.5 text-emerald-600">${apBioIcon("check", "w-4 h-4")}</span><span>${item}</span></li>`).join("")}
+            </ul>
+            ${renderApBioTrialButton("yearly", "Start Free Trial", "mt-auto w-full min-h-[52px] px-6 py-3.5 rounded-2xl bg-brand hover:opacity-95 text-navy-950 font-black font-display text-base inline-flex items-center justify-center gap-2 transition-opacity focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand")}
+            <p class="mt-3 text-center text-xs text-slate-500">Free for 3 days, ${yearly.after}</p>
+          </article>
+
+          <article class="ap-plan-card relative rounded-3xl p-7 sm:p-8 flex flex-col bg-navy-900 text-white border border-white/15">
+            <h3 class="text-xl sm:text-2xl font-black font-display text-brand text-center">${monthly.label}</h3>
+            <p class="mt-1.5 text-xs sm:text-sm text-zinc-300 text-center">Pay as you go. Cancel anytime.</p>
+            <div class="my-6 text-center">
+              <p class="text-5xl font-black font-display tabular-nums text-white">${monthly.price}<span class="text-xl font-normal text-zinc-400">/mo</span></p>
+              <p class="mt-1 text-xs font-semibold text-zinc-300">Billed every month</p>
+            </div>
+            <ul role="list" class="space-y-3 mb-8 text-sm text-zinc-200 flex-grow">
+              ${planBullets.map(item => `<li class="flex items-start gap-2.5"><span class="mt-0.5 text-brand">${apBioIcon("check", "w-4 h-4")}</span><span>${item}</span></li>`).join("")}
+            </ul>
+            ${renderApBioTrialButton("monthly", "Start Free Trial", "mt-auto w-full min-h-[52px] px-6 py-3.5 rounded-2xl bg-white hover:bg-zinc-100 text-navy-950 font-black font-display text-base inline-flex items-center justify-center gap-2 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand")}
+            <p class="mt-3 text-center text-xs text-zinc-400">Free for 3 days, ${monthly.after}</p>
+          </article>
+        </div>
+        <p class="mt-8 text-center text-xs sm:text-sm text-zinc-400 flex flex-wrap items-center justify-center gap-2">
+          <svg aria-hidden="true" class="w-4 h-4 text-brand shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect width="18" height="11" x="3" y="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+          <span>Secure checkout via Stripe. Cancel before the trial ends and you won’t be charged.</span>
+        </p>
+      </div>
+    </section>
+
+    <!-- 7. FAQ -->
+    <section id="course-faq" tabindex="-1" aria-labelledby="course-faq-heading" class="surface-hero surface-full-bleed section-space-major ap-anchor">
+      <div class="max-w-3xl mx-auto px-6">
+        <div class="text-center mb-12">
+          <span class="ap-pill">Questions</span>
+          <h2 id="course-faq-heading" class="mt-3 text-3xl sm:text-5xl font-black font-display tracking-tight text-slate-950 dark:text-white">Frequently Asked Questions</h2>
+          <p class="mt-3 text-base text-slate-600 dark:text-zinc-300">Something else on your mind? <button type="button" data-open-consultation class="font-semibold text-brand hover:underline">Book a consultation</button> and talk with our team.</p>
+        </div>
+        <div class="space-y-3.5">${renderApBioFaqList(AP_BIO_COURSE_FAQS)}
+        </div>
+        ${renderApBioSiblingSwitcher("practice-course")}
+        <div class="ap-dark-band mt-14 rounded-[2.5rem] border border-white/10 bg-navy-950 text-white px-7 py-10 sm:px-12 sm:py-12 text-center shadow-2xl">
+          <h2 class="text-2xl sm:text-4xl font-black font-display text-white">Try the Full Course Free for 3 Days</h2>
+          <p class="mt-3 text-sm sm:text-base text-zinc-300 max-w-lg mx-auto">Every lesson, practice set, FRQ and the community. Cancel before the 72 hours are up and you pay nothing.</p>
+          <div class="mt-8">${renderApBioTrialButton("", "Start My 3-Day Free Trial", "min-h-[54px] px-9 py-3.5 rounded-2xl bg-brand hover:opacity-95 text-navy-950 font-black font-display text-base sm:text-lg inline-flex items-center justify-center gap-2 transition-opacity focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2 focus-visible:ring-offset-navy-950")}</div>
+        </div>
+      </div>
+    </section>
+
+    ${renderApBioCourseDialog()}
+  `;
+
+  const extraBodyScripts = `
+  <script>
+    (function () {${renderApBioStickyTopScript()}${renderApBioMentorScript()}${renderApBioGalleryScript()}${renderFreeLessonScript()}
+${renderApBioTrialScript()}
+    })();
+  </script>`;
+
+  return renderSharedShell({
+    prefix: "../",
+    title,
+    description,
+    canonicalPath: path,
+    noindex: false,
+    jsonLd,
+    extraHeadCss: renderSharedApBioStyles() + renderApBioCohortStyles() + renderApBioTrialStyles(),
+    bodyHtml,
+    extraBodyScripts
+  });
+}
+
+/* ============================================================================
+ * 3. AP BIOLOGY 1-ON-1 MENTORSHIP (/programs/ap-biology-1-on-1.html)
+ * Consultation first. Plans start at 10 hours so private time is priced as the premium option.
+ * ============================================================================ */
+const AP_BIO_ONE_PLANS = Object.freeze([
+  {
+    key: "focused",
+    name: "Focused Plan",
+    hours: AP_BIOLOGY_PRICING.oneOnOne.focused.hours,
+    price: AP_BIOLOGY_PRICING.oneOnOne.focused.price,
+    fit: "One unit, one upcoming test, or a short push before the exam.",
+    rhythm: "About 2 to 3 months of weekly sessions"
+  },
+  {
+    key: "semester",
+    name: "Semester Plan",
+    hours: AP_BIOLOGY_PRICING.oneOnOne.semester.hours,
+    price: AP_BIOLOGY_PRICING.oneOnOne.semester.price,
+    fit: "Raise the class grade and stay ahead for a full semester.",
+    rhythm: "About one session a week for a semester",
+    featured: true
+  },
+  {
+    key: "year",
+    name: "Full-Year Plan",
+    hours: 0,
+    price: 0,
+    fit: "From the first unit through the May exam, with extra sessions before big tests.",
+    rhythm: "40+ hours, planned around your teen’s school year"
+  }
+]);
+const apBioPerHour = plan => `$${Math.round(plan.price / plan.hours)}`;
 
 export const AP_BIO_ONE_ON_ONE_FAQS = Object.freeze([
   {
-    question: "How do 1-on-1 AP Biology hour packages work, and why do most families book a consultation first?",
+    question: "Why do we start with a call?",
     answer:
-      "Every AP Biology student comes in with a different school syllabus pace, current class grade, and exam timeline. During a 20-minute Academic Consultation, our advisory team evaluates where your student stands and recommends a tailored hour package (such as 12, 24, or 36+ hours) so you never overbuy or underbuy, then matches your dedicated specialist mentor."
+      "Every student starts in a different place. A teen trying to raise a C in October needs a different plan from one polishing FRQs in March. On a 20-minute call we look at your teen’s current grade, their school’s unit order and test dates, and their goal for May, then recommend the number of hours and a weekly rhythm so you never buy more than you need."
   },
   {
-    question: `Can we skip the call and start right away with the ${AP_BIOLOGY_PRICING.oneOnOneStarter.hours}-Hour Starter Pack?`,
-    answer:
-      `Yes. Families facing an upcoming unit exam, lab report, or midterm can purchase our ${AP_BIOLOGY_PRICING.oneOnOneStarter.hours}-Hour Diagnostic & Starter Pack (${fmtUsd(AP_BIOLOGY_PRICING.oneOnOneStarter.price)}) directly on this page. We match your student within 48 hours, run a baseline diagnostic, and if you decide to continue afterward, our team helps you step smoothly into a custom semester hour plan.`
+    question: "How much does 1-on-1 cost?",
+    answer: `Plans start at ${fmtUsd(AP_BIOLOGY_PRICING.oneOnOne.focused.price)} for ${AP_BIOLOGY_PRICING.oneOnOne.focused.hours} hours. Many families choose the ${AP_BIOLOGY_PRICING.oneOnOne.semester.hours}-hour Semester Plan (${fmtUsd(AP_BIOLOGY_PRICING.oneOnOne.semester.price)}). Full-year plans of 40 hours or more are quoted on the call. Every plan includes full access to our AP Biology course and practice.`
   },
   {
-    question: "How are 1-on-1 AP Biology mentors selected and matched?",
+    question: "How are mentors selected and matched?",
     answer:
-      "Fewer than 3% of applicants join our faculty, and every biology mentor teaches strictly within the life sciences. We match based on your student's current baseline, school syllabus rigor, learning personality, and schedule. If the fit ever feels less than ideal, let us know and we will rematch promptly."
+      "Fewer than 3% of applicants join our team, and every AP Biology mentor teaches only within the life sciences. We match on your teen’s starting point, their school’s pace, how they like to learn and their schedule. If the fit ever feels off, tell us and we’ll rematch promptly."
   },
   {
-    question: "Do 1-on-1 students also receive access to your AP Biology videos and practice bank?",
+    question: "Can we request a specific mentor?",
     answer:
-      "Yes. Alongside live 1-on-1 whiteboard sessions, students receive access to our AP Biology Vault (short unit videos, summary guides, stimulus-based MCQ sets, and past/mock FRQs) plus between-class portal chat with their mentor and regular parent progress updates."
+      "Yes. Mention it on the call and we’ll check that mentor’s availability. If their schedule is full, we’ll recommend the closest match for your teen’s needs."
   },
   {
-    question: "How flexible is scheduling around sports, clubs, and busy school weeks?",
+    question: "What’s included besides the live sessions?",
     answer:
-      "1-on-1 sessions schedule around your family's availability on weekday afternoons, evenings, and weekends across all time zones. Sessions can be rescheduled with advance notice when tournaments or school events arise, and extra sessions can be added right before midterms or May AP exams."
+      "Full access to our AP Biology course: video lessons for all 8 units, exam-style multiple choice with explanations, FRQs marked against the official rubric, unit tests and full-length mock exams. Your teen can also message their mentor between sessions, and you get regular progress updates."
+  },
+  {
+    question: "How flexible is scheduling?",
+    answer:
+      "Sessions are set around your family’s week, on weekday afternoons, evenings or weekends, in any time zone. With notice, sessions can be moved around tournaments and school events, and extra sessions can be added before midterms or the May exam."
+  },
+  {
+    question: "Can we combine 1-on-1 with a live cohort?",
+    answer:
+      "Yes. Some families join a Live Group Cohort for the weekly structure and add a Focused Plan for private help before big school tests. We can plan both on the same call."
   }
 ]);
+
+// Hero: a real 1-on-1 session, with a small card for the next session and plan hours
+function renderOnePlanCard() {
+  return `<div class="ap-float-wrap ap-float-wrap-hero">
+            <div class="ap-float-main"><figure class="ap-shot ap-shot-real">${renderShotBar("1-on-1 session · AP Biology")}${renderApBioImg("oneOnOne", "(min-width: 1024px) 620px, 92vw", { eager: true })}</figure></div>
+            <div class="ap-float-card ap-float-card-hero p-4" aria-label="Next session and plan hours">
+              <div class="flex items-center gap-3">
+                <span class="ap-date-chip"><span>Thu</span><strong>5<small class="text-[0.6em]">PM</small></strong></span>
+                <span class="min-w-0">
+                  <span class="block text-[10px] font-extrabold uppercase tracking-widest text-slate-500 dark:text-zinc-400 font-display">Next session · 1 hour</span>
+                  <span class="mt-0.5 block text-sm font-bold leading-snug text-slate-950 dark:text-white">Unit 4 review before Friday’s school test</span>
+                </span>
+              </div>
+              <div class="mt-3.5 pt-3 border-t border-slate-200 dark:border-white/10">
+                <div class="flex items-baseline justify-between text-[11px] font-bold"><span class="uppercase tracking-widest text-slate-500 dark:text-zinc-400 font-display">Semester plan</span><span class="tabular-nums text-slate-900 dark:text-white">9 of 24 hours used</span></div>
+                <div class="mt-1.5 h-1.5 rounded-full bg-slate-100 dark:bg-white/10 overflow-hidden"><div class="h-full w-[37.5%] rounded-full bg-indigo-500"></div></div>
+              </div>
+            </div>
+          </div>`;
+}
+
+function apBioOneFeatureRows() {
+  const accent = t => `<span class="text-brand">${t}</span>`;
+  const base = apBioFeatureRows();
+  return [
+    {
+      ...base.frq,
+      text: "Free-response questions make up 50% of the AP Biology score, and they are where most students lose points. Your teen’s mentor marks every FRQ point by point against the official rubric, then works on the weak spots in the next session.",
+      points: [
+        ["Scored to official College Board rubrics,", "so your teen sees why each point was earned or missed"],
+        ["Sentence-level feedback", "showing how to fix Describe, Explain, Predict and Justify answers"],
+        ["A clear next step:", "what to bring to the next session"]
+      ],
+      quote: "",
+      shot: renderFrqShot("1on1")
+    },
+    base.mcq,
+    {
+      ...base.video,
+      eyebrow: "The Full AP Biology Course",
+      heading: `Every Lesson and Practice Set, ${accent("Included With Every Plan")}`,
+      text: "Between sessions your teen has the whole course: short visual lessons for all 8 units, check quizzes and summary sheets. Sessions go further because the basics are already in place.",
+      points: [
+        ["Bite-sized visual lessons", "organized across Units 1 through 8"],
+        ["Check quizzes after every lesson", "that point back to the exact minute to rewatch"],
+        ["Printable summary sheets", "for a fast review before each test"]
+      ]
+    }
+  ];
+}
+
+function renderApBioOneButton(label, cls) {
+  return `<button type="button" data-open-consultation class="${cls}"><span>${label}</span>${ICON_ARROW}</button>`;
+}
 
 export function renderApBiologyOneOnOnePage() {
   const title = "1-on-1 AP Biology Tutoring & Mentorship";
   const description =
-    "Private 1-on-1 AP Biology mentorship matched to your school syllabus. Turn Cs and Bs into As and score a 5 with vetted biology specialists.";
-
+    "Private AP Biology mentoring matched to your teen’s school syllabus, with full course access. Plans from 10 hours. Book a call to get a personal plan.";
   const jsonLd = buildCoursePageGraph({
     routePath: "programs/ap-biology-1-on-1.html",
     breadcrumb: ["Programs", "AP Prep", "AP Biology", "1-on-1 Mentorship"],
@@ -5310,378 +6222,218 @@ export function renderApBiologyOneOnOnePage() {
     courseCode: "AP-BIO-1ON1",
     teaches: AP_BIOLOGY_UNITS.map(u => `${u.unit}: ${u.title}`),
     formats: ["1-on-1 Mentorship"],
-    instructorIds: ["https://masteryourcourses.com/#mentor-zoey", "https://masteryourcourses.com/#mentor-sherri-sadr"],
+    instructorIds: ["https://masteryourcourses.com/#mentor-zoey"],
     faqs: AP_BIO_ONE_ON_ONE_FAQS
   });
 
-  const starter = AP_BIOLOGY_PRICING.oneOnOneStarter;
+  const fit = [
+    ["target", "Needs a better grade, fast", "A low unit test or a slipping class grade, and the next test is weeks away."],
+    ["calendar", "School teaches in its own order", "Sessions follow your teen’s class, unit by unit, with the school’s test dates in mind."],
+    ["clock", "A busy week", "Sports, clubs or a part-time job. Sessions fit around them, not the other way around."],
+    ["award", "Aiming for a 5", "Targeted FRQ and lab-data work on exactly the skills your teen is missing."]
+  ];
+  const steps = [
+    ["Book a 20-minute call", "Tell us about your teen’s class, recent tests and goal for May."],
+    ["Get a personal plan", "We recommend the hours and weekly rhythm that fit, so you never overbuy."],
+    ["Meet your mentor", "Your teen is matched with an AP Biology mentor within 48 to 72 hours."],
+    ["Start sessions", "Live 1-on-1 sessions plus the full course, with regular updates for you."]
+  ];
+  const included = [
+    "Mentor matched within 48 to 72 hours",
+    "Sessions planned around your teen’s school",
+    "Full AP Biology course and practice",
+    "FRQs marked against the official rubric",
+    "Messaging with the mentor between sessions",
+    "Regular progress updates for parents"
+  ];
+  const darkBtn = "w-full min-h-[52px] px-6 py-3.5 rounded-2xl font-black font-display text-base inline-flex items-center justify-center gap-2 transition-opacity focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand";
 
   const bodyHtml = `
-    <!-- 1. 1-on-1 AP Biology Hero -->
-    <section class="surface-hero surface-full-bleed relative overflow-hidden pt-12 pb-14 sm:pt-16 sm:pb-20 border-b border-slate-200/90 dark:border-white/10">
+    <!-- 1. Hero -->
+    <section class="ap-hero-dark ap-dark-band relative overflow-hidden bg-navy-950 text-white pt-12 pb-16 sm:pt-16 sm:pb-24 border-b border-white/10">
       <div class="max-w-7xl mx-auto px-6">
-        ${renderBreadcrumb([
-          ["Programs", "../programs/index.html"],
-          ["AP Prep", "../programs/ap-prep.html"],
-          ["AP Biology", "../programs/ap-biology.html"],
-          ["1-on-1 Mentorship", ""]
-        ])}
-
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 xl:gap-14 items-center">
-          <div class="lg:col-span-7">
-            <span class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-brand/10 border border-brand/20 text-brand text-xs font-extrabold uppercase tracking-widest font-display mb-5">
-              Private 1-on-1 Specialist Coaching • Matched in 48–72 Hours
-            </span>
-
-            <h1 id="main-heading" tabindex="-1" class="text-3xl sm:text-5xl lg:text-[3.3rem] font-black font-display tracking-tight leading-[1.08] text-slate-950 dark:text-white">
-              1-on-1 <span class="text-brand">AP Biology Mentorship</span> Matched to Your Teacher’s Syllabus
-            </h1>
-
-            <p class="mt-5 text-base sm:text-xl text-slate-600 dark:text-zinc-300 leading-relaxed">
-              Whether your student needs to turn a C or B into an A before the next unit test or build rock-solid experimental FRQ intuition for a 5 in May, we pair them with a dedicated AP Biology specialist backed by our full online platform.
-            </p>
-
-            <div class="mt-7 flex flex-col sm:flex-row items-stretch sm:items-center gap-3.5">
-              <button type="button" data-open-consultation class="min-h-[48px] px-7 py-3.5 rounded-full bg-brand hover:opacity-95 text-white dark:text-navy-950 font-black font-display text-sm sm:text-base inline-flex items-center justify-center gap-2 transition-opacity focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand">
-                <span>Book a Consultation</span>${ICON_ARROW}
-              </button>
-              <a href="#ways-to-start" class="min-h-[48px] px-6 py-3.5 rounded-full border border-slate-300 dark:border-white/15 bg-white dark:bg-navy-900 hover:bg-slate-100 dark:hover:bg-navy-800 text-slate-900 dark:text-white font-bold text-sm sm:text-base inline-flex items-center justify-center transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand">
-                Or Buy ${starter.hours}-Hour Starter Pack (${fmtUsd(starter.price)})
-              </a>
+        <nav aria-label="Breadcrumb" class="text-xs sm:text-sm font-medium text-zinc-400 mb-8 flex flex-wrap items-center gap-2">
+          <a href="../index.html" class="hover:text-white">Home</a><span aria-hidden="true">/</span>
+          <a href="../programs/ap-biology.html" class="hover:text-white">AP Biology</a><span aria-hidden="true">/</span>
+          <span class="text-white font-bold" aria-current="page">1-on-1 Mentorship</span>
+        </nav>
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 xl:gap-16 items-center">
+          <div class="lg:col-span-6">
+            <span class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full border border-white/15 bg-white/10 text-brand text-xs font-extrabold uppercase tracking-widest font-display">AP Biology · Private 1-on-1</span>
+            <h1 id="main-heading" tabindex="-1" class="mt-5 text-4xl sm:text-5xl lg:text-[3.1rem] font-black font-display tracking-tight leading-[1.08] text-white">A Private AP Biology Mentor, <span class="text-brand">Built Around Your Teen’s Class</span></h1>
+            <p class="mt-5 text-lg sm:text-xl text-zinc-300 leading-relaxed max-w-2xl">Your teen works one-on-one with an AP Biology specialist who follows their school’s unit order and test dates. Between sessions, they have our full course: video lessons, exam-style practice and FRQs marked against the official rubric.</p>
+            <div class="mt-8 flex flex-col sm:flex-row sm:items-center gap-3.5">
+              ${renderApBioOneButton("Book a Consultation", "min-h-[52px] px-7 py-3.5 rounded-full bg-brand hover:opacity-95 text-navy-950 font-black font-display text-base inline-flex items-center justify-center gap-2 transition-opacity focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2 focus-visible:ring-offset-navy-950")}
+              <a href="#one-plans" class="min-h-[52px] px-6 py-3.5 rounded-full border border-white/15 bg-white/5 hover:bg-white/10 text-white font-bold text-sm sm:text-base inline-flex items-center justify-center gap-2 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand">See Plans</a>
             </div>
-          </div>
-
-          <aside aria-label="1-on-1 AP Biology student proof" class="lg:col-span-5">
-            <figure class="rounded-3xl border border-slate-200/90 dark:border-white/10 bg-slate-50/95 dark:bg-navy-900 p-6 sm:p-7 shadow-sm">
-              <div class="flex items-center justify-between gap-2">
-                <span class="px-2.5 py-1 rounded-full bg-success/10 text-success text-xs font-extrabold font-display">B to A Grade Lift</span>
-                <span class="text-xs font-semibold text-slate-500 dark:text-zinc-400">Google &amp; Trustpilot Review</span>
+            <p class="mt-4 flex items-center gap-2 text-sm text-zinc-300"><span class="text-success">${apBioIcon("check", "w-4 h-4")}</span>A 20-minute call to plan the right hours for your teen.</p>
+            <dl class="mt-10 grid grid-cols-3 max-w-xl divide-x divide-white/10">
+              <div class="pr-4">
+                <dt class="visually-hidden">Students scoring a 4 or 5</dt>
+                <dd class="text-2xl sm:text-3xl font-black font-display text-success tabular-nums">98%</dd>
+                <dd class="mt-1 text-xs sm:text-sm text-zinc-400 leading-snug">scored a 4 or 5</dd>
               </div>
-              <blockquote class="mt-4 text-sm sm:text-base text-slate-700 dark:text-zinc-200 leading-relaxed">
-                <p>&ldquo;My tutor, Emily, has a clear passion for teaching and even goes overtime to further explain certain topics I have difficulties with. There are also videos available for each unit and a multitude of practice papers and questions to go through for each unit.&rdquo;</p>
-              </blockquote>
-              <figcaption class="mt-4 pt-4 border-t border-slate-200/80 dark:border-white/10 text-xs sm:text-sm font-bold text-slate-950 dark:text-white">
-                Arushi Ajmera <span class="font-normal text-slate-500 dark:text-zinc-400">• AP Biology 1-on-1 Student</span>
-              </figcaption>
-            </figure>
-          </aside>
+              <div class="px-4 sm:px-6">
+                <dt class="visually-hidden">Mentor acceptance rate</dt>
+                <dd class="text-2xl sm:text-3xl font-black font-display text-white tabular-nums">&lt;3%</dd>
+                <dd class="mt-1 text-xs sm:text-sm text-zinc-400 leading-snug">of mentor applicants accepted</dd>
+              </div>
+              <div class="pl-4 sm:pl-6">
+                <dt class="visually-hidden">Time to be matched</dt>
+                <dd class="text-2xl sm:text-3xl font-black font-display text-white tabular-nums">48&ndash;72h</dd>
+                <dd class="mt-1 text-xs sm:text-sm text-zinc-400 leading-snug">to meet your mentor</dd>
+              </div>
+            </dl>
+          </div>
+          <div class="lg:col-span-6">${renderOnePlanCard()}
+          </div>
         </div>
-
-        ${renderApBioSiblingSwitcher("1-on-1")}
       </div>
     </section>
 
-    <!-- 2. How 1-on-1 Mentorship Works -->
-    <section aria-labelledby="how-1on1-works-heading" class="surface-mist surface-full-bleed section-space-major border-b border-slate-200/90 dark:border-white/10">
-      <div class="max-w-7xl mx-auto px-6">
-        <div class="max-w-3xl mb-10">
-          <span class="inline-block text-xs font-extrabold uppercase tracking-widest text-brand font-display">Beyond Hourly Tutoring</span>
-          <h2 id="how-1on1-works-heading" class="mt-2 text-2xl sm:text-4xl font-black font-display tracking-tight text-slate-950 dark:text-white">
-            A Complete Support System Around Every 1-on-1 Session
-          </h2>
-          <p class="mt-3 text-base sm:text-lg text-slate-600 dark:text-zinc-300 leading-relaxed">
-            Instead of improvising over homework worksheets, your mentor pairs individualized live instruction with our structured AP Biology curriculum and practice platform.
-          </p>
-        </div>
+    ${renderApBioSubnav(
+      [["one-fit", "Who It’s For"], ["one-included", "What’s Included"], ["program-mentors", "Mentors"], ["one-plans", "Plans"], ["program-results", "Results"], ["one-faq", "FAQ"]],
+      ["one-plans", "Book a Consultation"]
+    )}
 
-        <ol class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5">
-          ${[
-            [
-              "01",
-              "Diagnostic & Syllabus Mapping",
-              "We review your student’s current AP Biology unit, recent school tests, and target exam score to spot missing prerequisites right away."
-            ],
-            [
-              "02",
-              "Deliberate Specialist Match",
-              "Matched with one dedicated AP Biology specialist (<3% acceptance rate) who teaches strictly within the life sciences, backed by our prompt rematch promise."
-            ],
-            [
-              "03",
-              "Live Whiteboard & Vault Practice",
-              "Interactive 1-on-1 sessions on a shared digital whiteboard, paired with short unit videos and teacher-caliber stimulus MCQs & FRQs."
-            ],
-            [
-              "04",
-              "Portal Chat & Parent Updates",
-              "Students message their mentor in portal chat when mid-week lab or homework questions pop up, and parents receive clear progress updates."
-            ]
-          ]
+    <!-- 2. Who it's for + how it works -->
+    <section id="one-fit" tabindex="-1" aria-labelledby="fit-heading" class="surface-hero surface-full-bleed section-space-major border-b border-slate-200/90 dark:border-white/10 ap-anchor">
+      <div class="max-w-7xl mx-auto px-6">
+        <div class="max-w-3xl mx-auto text-center mb-12">
+          <span class="ap-pill">Who It’s For</span>
+          <h2 id="fit-heading" class="mt-3 text-3xl sm:text-4xl font-black font-display tracking-tight text-slate-950 dark:text-white">When Private Help Makes the Biggest Difference</h2>
+          <p class="mt-3 text-base sm:text-lg text-slate-600 dark:text-zinc-300 leading-relaxed">Most families choose 1-on-1 for one of these reasons.</p>
+        </div>
+        <ul role="list" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+          ${fit
             .map(
-              ([num, stepTitle, copy]) => `
-          <li class="rounded-3xl border border-slate-200/90 dark:border-white/10 bg-white dark:bg-navy-900 p-6">
-            <span class="text-xs font-black font-display text-brand uppercase tracking-widest">Step ${num}</span>
-            <h3 class="mt-2 text-lg font-black font-display text-slate-950 dark:text-white">${escapeHtml(stepTitle)}</h3>
-            <p class="mt-2 text-sm text-slate-600 dark:text-zinc-300 leading-relaxed">${escapeHtml(copy)}</p>
+              ([icon, head, text]) => `<li class="ap-card rounded-3xl p-7">
+            <span class="ap-path-icon">${apBioIcon(icon)}</span>
+            <h3 class="mt-5 text-lg font-black font-display text-slate-950 dark:text-white">${head}</h3>
+            <p class="mt-2 text-sm text-slate-600 dark:text-zinc-300 leading-relaxed">${text}</p>
           </li>`
             )
             .join("")}
-        </ol>
+        </ul>
+
+        <div class="mt-16 sm:mt-20 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
+          <div class="lg:col-span-7">
+            <span class="ap-pill">How It Works</span>
+            <h2 class="mt-3 text-3xl sm:text-4xl font-black font-display tracking-tight text-slate-950 dark:text-white">From First Call to First Session in a Few Days</h2>
+            <ol role="list" class="mt-8 space-y-5">
+              ${steps
+                .map(
+                  ([head, text], i) => `<li class="flex items-start gap-4">
+                <span class="shrink-0 w-10 h-10 rounded-full bg-brand text-white dark:text-navy-950 font-black font-display flex items-center justify-center">${i + 1}</span>
+                <span><span class="block text-lg font-black font-display text-slate-950 dark:text-white">${head}</span><span class="mt-0.5 block text-sm sm:text-[15px] text-slate-600 dark:text-zinc-300 leading-relaxed">${text}</span></span>
+              </li>`
+                )
+                .join("")}
+            </ol>
+            <div class="mt-9">${renderApBioOneButton("Book a Consultation", AP_BIO_BTN_PRIMARY)}</div>
+          </div>
+          <figure class="lg:col-span-5 ap-card rounded-[2rem] p-7 sm:p-8">
+            <div class="flex items-center justify-between gap-2">
+              <span class="px-2.5 py-1 rounded-full bg-success/10 text-success text-xs font-extrabold font-display">B to A Grade Lift</span>
+              <span class="text-xs font-semibold text-slate-500 dark:text-zinc-400">Google &amp; Trustpilot Review</span>
+            </div>
+            <blockquote class="mt-5 text-base sm:text-lg text-slate-700 dark:text-zinc-200 leading-relaxed">
+              <p>&ldquo;My tutor, Emily, has a clear passion for teaching and even goes overtime to further explain certain topics I have difficulties with. There are also videos available for each unit and a multitude of practice papers and questions to go through for each unit.&rdquo;</p>
+            </blockquote>
+            <figcaption class="mt-5 pt-5 border-t border-slate-200/80 dark:border-white/10 text-sm font-bold text-slate-950 dark:text-white">
+              Arushi Ajmera <span class="font-normal text-slate-500 dark:text-zinc-400">· AP Biology 1-on-1 Student</span>
+            </figcaption>
+          </figure>
+        </div>
       </div>
     </section>
 
-    <!-- 3. Two Clear Ways to Start (#ways-to-start: Consultation Primary + Direct Starter Pack) -->
-    <section id="ways-to-start" aria-labelledby="start-options-heading" class="surface-indigo surface-full-bleed section-space-major border-b border-slate-200/90 dark:border-white/10 scroll-mt-20">
+    <!-- 3. What every plan includes -->
+    <section id="one-included" tabindex="-1" aria-labelledby="one-included-heading" class="surface-mist surface-full-bleed section-space-major border-b border-slate-200/90 dark:border-white/10 ap-anchor">
       <div class="max-w-7xl mx-auto px-6">
-        <div class="max-w-3xl mb-10">
-          <span class="inline-block text-xs font-extrabold uppercase tracking-widest text-brand font-display">Flexible Enrollment</span>
-          <h2 id="start-options-heading" class="mt-2 text-2xl sm:text-4xl font-black font-display tracking-tight text-slate-950 dark:text-white">
-            Two Ways to Start 1-on-1 AP Biology Mentorship
-          </h2>
-          <p class="mt-3 text-base sm:text-lg text-slate-600 dark:text-zinc-300 leading-relaxed">
-            Most families map out a custom semester or full-year hour package on a quick consultation. If your student has a test coming up right away, you can also start directly with our ${starter.hours}-Hour Starter Pack.
-          </p>
+        <div class="max-w-3xl mx-auto text-center mb-12 sm:mb-16">
+          <span class="ap-pill">Beyond the Sessions</span>
+          <h2 id="one-included-heading" class="mt-3 text-3xl sm:text-4xl font-black font-display tracking-tight text-slate-950 dark:text-white">More Than an Hour a Week With a Tutor</h2>
+          <p class="mt-3 text-base sm:text-lg text-slate-600 dark:text-zinc-300 leading-relaxed">Every plan comes with our full AP Biology course, so each session builds on real practice instead of starting from scratch.</p>
         </div>
-
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
-          <!-- Primary Lane: Custom Hour Packages via Academic Consultation -->
-          <article class="lg:col-span-7 rounded-3xl border-2 border-brand bg-white dark:bg-navy-900 p-7 sm:p-9 shadow-md flex flex-col justify-between">
-            <div>
-              <div class="flex flex-wrap items-center justify-between gap-2">
-                <span class="px-3 py-1 rounded-full bg-brand/10 text-brand text-xs font-extrabold uppercase tracking-wider font-display">Recommended • Custom Packages</span>
-                <span class="text-xs font-bold text-slate-500 dark:text-zinc-400">12, 24, or 36+ Hour Plans</span>
-              </div>
-              <h3 class="mt-4 text-2xl sm:text-3xl font-black font-display text-slate-950 dark:text-white">
-                Book an Academic Consultation for a Custom Hour Plan
-              </h3>
-              <p class="mt-3 text-sm sm:text-base text-slate-600 dark:text-zinc-300 leading-relaxed">
-                Because a student trying to raise a C in October needs a different weekly cadence than a student polishing FRQs in March, we tailor 1-on-1 packages by hours during a focused planning call.
-              </p>
-
-              <ul role="list" class="mt-6 space-y-2.5 text-sm text-slate-700 dark:text-zinc-200">
-                <li class="flex items-start gap-2.5">${ICON_CHECK}<span>Advisor reviews current grade, teacher’s syllabus pace, and weeks until May</span></li>
-                <li class="flex items-start gap-2.5">${ICON_CHECK}<span>Clear recommendation on exact hour count (12, 24, or 36+ hours) &amp; weekly rhythm</span></li>
-                <li class="flex items-start gap-2.5">${ICON_CHECK}<span>Hand-picked AP Biology specialist match within 48 to 72 hours</span></li>
-                <li class="flex items-start gap-2.5">${ICON_CHECK}<span>Includes full AP Biology Vault, mock checkpoints, portal chat &amp; parent reports</span></li>
-              </ul>
-            </div>
-
-            <footer class="mt-8 pt-6 border-t border-slate-200/80 dark:border-white/10 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-              <div>
-                <p class="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-zinc-400">Tailored Hour Packages</p>
-                <p class="text-lg font-black font-display text-slate-950 dark:text-white">Scoped to your exact timeline</p>
-              </div>
-              <button
-                type="button"
-                data-open-consultation
-                class="min-h-[48px] px-7 py-3.5 rounded-full bg-brand hover:opacity-95 text-white dark:text-navy-950 font-black font-display text-sm sm:text-base inline-flex items-center justify-center gap-2 transition-opacity focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand"
-              >
-                <span>Book a Consultation</span>${ICON_ARROW}
-              </button>
-            </footer>
-          </article>
-
-          <!-- Fast-Track Lane: Direct-Buy Starter Pack -->
-          <article class="lg:col-span-5 rounded-3xl border border-slate-200/90 dark:border-white/10 bg-white dark:bg-navy-900 p-7 sm:p-9 shadow-sm flex flex-col justify-between">
-            <div>
-              <div class="flex flex-wrap items-center justify-between gap-2">
-                <span class="px-3 py-1 rounded-full bg-success/10 text-success text-xs font-extrabold uppercase tracking-wider font-display">Fast-Track • Skip the Call</span>
-                <span class="text-xs font-bold text-slate-500 dark:text-zinc-400">${starter.hours} Private Hours</span>
-              </div>
-              <h3 class="mt-4 text-2xl font-black font-display text-slate-950 dark:text-white">
-                ${starter.hours}-Hour Diagnostic &amp; Starter Pack
-              </h3>
-              <p class="mt-3 text-sm text-slate-600 dark:text-zinc-300 leading-relaxed">
-                Ready to begin right away ahead of an upcoming unit test or lab exam? Purchase ${starter.hours} private 1-on-1 hours directly, get matched within 48 hours, and decide on a longer package only after experiencing the sessions.
-              </p>
-
-              <ul role="list" class="mt-5 space-y-2.5 text-sm text-slate-700 dark:text-zinc-200">
-                <li class="flex items-start gap-2.5">${ICON_CHECK}<span>Readiness diagnostic + ${starter.hours} hours of live 1-on-1 AP Bio instruction</span></li>
-                <li class="flex items-start gap-2.5">${ICON_CHECK}<span>AP Biology Vault access &amp; between-class portal chat during your pack</span></li>
-                <li class="flex items-start gap-2.5">${ICON_CHECK}<span>Written post-pack progress summary &amp; semester roadmap</span></li>
-              </ul>
-            </div>
-
-            <footer class="mt-8 pt-6 border-t border-slate-200/80 dark:border-white/10">
-              <div class="flex items-baseline justify-between gap-2 mb-4">
-                <span class="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-zinc-400">Direct Starter Tuition</span>
-                <span class="text-3xl font-black font-display text-slate-950 dark:text-white tabular-nums">${fmtUsd(starter.price)}</span>
-              </div>
-              <button
-                type="button"
-                id="open-starter-pack-btn"
-                class="w-full min-h-[48px] px-6 py-3.5 rounded-full bg-slate-950 text-white dark:bg-white dark:text-navy-950 font-black font-display text-sm sm:text-base inline-flex items-center justify-center gap-2 hover:opacity-90 transition-opacity focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand"
-              >
-                <span>Buy ${starter.hours}-Hour Starter Pack</span>${ICON_ARROW}
-              </button>
-            </footer>
-          </article>
+        <div class="space-y-16 sm:space-y-24">
+          ${renderApBioFeatureRows(apBioOneFeatureRows())}
         </div>
       </div>
     </section>
 
-    <!-- 4. Biology Faculty Spotlight -->
-    ${renderZoeySpotlightSection({
-      contextLine:
-        "Our 1-on-1 AP Biology team includes certified AP classroom teachers like Zoey alongside MD, DMD, and graduate biology researchers like Dr. Sherri Sadr, each matched deliberately to your student’s goals."
-    })}
+    <!-- 4. Mentors -->
+    ${renderApBioProgramInstructorSection({ team: ["zoey", "emily", "elena", "cora"], teamHeading: "Learn From Our Top AP Biology Mentors" })}
 
-    <!-- 5. 1-on-1 FAQs -->
-    <section aria-labelledby="one-on-one-faq-heading" class="surface-hero surface-full-bleed section-space-major">
-      <div class="max-w-7xl mx-auto px-6">
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
-          <div class="lg:col-span-4">
-            <span class="inline-block text-xs font-extrabold uppercase tracking-widest text-brand font-display">1-on-1 Mentorship FAQ</span>
-            <h2 id="one-on-one-faq-heading" class="mt-2 text-2xl sm:text-3xl font-black font-display text-slate-950 dark:text-white">
-              Questions About Private Mentorship
-            </h2>
-            <p class="mt-3 text-sm sm:text-base text-slate-600 dark:text-zinc-300 leading-relaxed">
-              Prefer structured weekly group classes instead? View our <a href="../programs/ap-biology-cohort.html" class="font-semibold text-brand hover:underline">Live AP Biology Group Cohorts</a>.
-            </p>
-          </div>
-          <div class="lg:col-span-8 space-y-3">
-            ${AP_BIO_ONE_ON_ONE_FAQS.map(
-              (f, i) => `
-            <details class="ap-faq-item"${i === 0 ? " open" : ""}>
-              <summary>${escapeHtml(f.question)}</summary>
-              <div class="ap-faq-body text-sm sm:text-[15px] text-slate-600 dark:text-zinc-300 leading-relaxed">
-                <p>${escapeHtml(f.answer)}</p>
-              </div>
-            </details>`
-            ).join("")}
-          </div>
+    <!-- 5. Plans -->
+    <section id="one-plans" tabindex="-1" aria-labelledby="one-plans-heading" class="bg-navy-950 ap-dark-band text-white section-space-major border-b border-white/10 ap-anchor">
+      <div class="max-w-6xl mx-auto px-6">
+        <div class="max-w-3xl mx-auto text-center mb-12">
+          <span class="inline-block text-xs font-extrabold uppercase tracking-widest text-brand font-display">Plans &amp; Pricing</span>
+          <h2 id="one-plans-heading" class="mt-2 text-3xl sm:text-5xl font-black font-display tracking-tight text-white">Choose the Hours That Fit Your Teen</h2>
+          <p class="mt-3 text-base sm:text-lg text-zinc-300 leading-relaxed">We confirm the right plan with you on a 20-minute call before you pay anything.</p>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 items-stretch">
+          ${AP_BIO_ONE_PLANS.map(plan =>
+            plan.featured
+              ? `<article class="ap-plan-card ap-plan-best relative rounded-3xl p-7 sm:p-8 flex flex-col bg-white text-slate-950 border-2 border-brand shadow-2xl">
+            <span class="absolute -top-3.5 left-1/2 -translate-x-1/2 px-4 py-1 rounded-full bg-brand text-navy-950 text-[11px] font-extrabold uppercase tracking-wider font-display whitespace-nowrap">Recommended</span>
+            <h3 class="text-xl font-black font-display text-center">${plan.name}</h3>
+            <p class="mt-1.5 text-sm text-slate-600 text-center">${plan.fit}</p>
+            <div class="my-6 text-center">
+              <p class="text-5xl font-black font-display tabular-nums">${fmtUsd(plan.price)}</p>
+              <p class="mt-1 text-sm font-bold text-slate-700">${plan.hours} hours · ${apBioPerHour(plan)}/hour</p>
+              <p class="mt-1 text-xs text-slate-500">${plan.rhythm}</p>
+            </div>
+            <div class="mt-auto">${renderApBioOneButton("Book a Consultation", `${darkBtn} bg-brand hover:opacity-95 text-navy-950`)}</div>
+          </article>`
+              : `<article class="ap-plan-card relative rounded-3xl p-7 sm:p-8 flex flex-col bg-navy-900 text-white border border-white/15">
+            <h3 class="text-xl font-black font-display text-center text-white">${plan.name}</h3>
+            <p class="mt-1.5 text-sm text-zinc-300 text-center">${plan.fit}</p>
+            <div class="my-6 text-center">
+              <p class="text-5xl font-black font-display tabular-nums text-white">${plan.price ? fmtUsd(plan.price) : "Custom"}</p>
+              <p class="mt-1 text-sm font-bold text-zinc-200">${plan.price ? `${plan.hours} hours · ${apBioPerHour(plan)}/hour` : "Quoted on your call"}</p>
+              <p class="mt-1 text-xs text-zinc-400">${plan.rhythm}</p>
+            </div>
+            <div class="mt-auto">${renderApBioOneButton("Book a Consultation", `${darkBtn} bg-white hover:bg-zinc-100 text-navy-950`)}</div>
+          </article>`
+          ).join("")}
+        </div>
+        <div class="mt-10 rounded-3xl border border-white/10 bg-white/5 p-6 sm:p-8">
+          <p class="text-center text-xs font-extrabold uppercase tracking-widest text-zinc-400 font-display">Every plan includes</p>
+          <ul role="list" class="mt-5 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-6 gap-y-3 text-sm text-zinc-200">
+            ${included.map(item => `<li class="flex items-start gap-2.5"><span class="mt-0.5 text-success">${apBioIcon("check", "w-4 h-4")}</span><span>${item}</span></li>`).join("")}
+          </ul>
         </div>
       </div>
     </section>
 
-    <!-- Accessible Direct-Buy 5-Hour Starter Pack Dialog -->
-    <dialog id="starter-pack-dialog" closedby="any" aria-labelledby="starter-dialog-title" class="ap-enroll-dialog">
-      <div class="flex items-start justify-between gap-4 px-6 pt-6 pb-4 border-b border-slate-200/80 dark:border-white/10">
-        <div>
-          <span class="inline-block text-[11px] font-extrabold uppercase tracking-widest text-brand font-display mb-1">Fast-Track 1-on-1 Start</span>
-          <h1 id="starter-dialog-title" class="text-xl sm:text-2xl font-black font-display tracking-tight text-slate-950 dark:text-white">AP Biology ${starter.hours}-Hour Starter Pack (${fmtUsd(starter.price)})</h1>
-        </div>
-        <button type="button" id="starter-dialog-close" aria-label="Close starter pack dialog" class="shrink-0 w-10 h-10 rounded-full border border-slate-200 dark:border-white/15 flex items-center justify-center text-slate-500 hover:bg-slate-100 dark:hover:bg-navy-800 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand">
-          <svg aria-hidden="true" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
-        </button>
-      </div>
+    <!-- 6. Results -->
+    ${renderApBioSuccessGallery()}
 
-      <div class="p-6 overflow-y-auto space-y-5">
-        <div id="ap-enroll-step-1" class="space-y-4">
-          <p class="text-sm text-slate-600 dark:text-zinc-300 leading-relaxed">
-            Share your contact details and your student’s current AP Biology unit so our academic team can send your secure checkout link and match the right specialist mentor within 48 hours.
-          </p>
-          <form id="starter-pack-form" class="space-y-4" novalidate>
-            <div>
-              <label for="starter-parent-name" class="block text-xs font-bold uppercase tracking-wider text-slate-700 dark:text-zinc-300 mb-1">Parent or Guardian Full Name</label>
-              <input type="text" id="starter-parent-name" autocomplete="name" required placeholder="Alex Morgan" class="ap-enroll-control w-full rounded-xl border border-slate-300 dark:border-white/15 bg-white dark:bg-navy-950 px-4" />
-            </div>
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-              <div>
-                <label for="starter-parent-email" class="block text-xs font-bold uppercase tracking-wider text-slate-700 dark:text-zinc-300 mb-1">Parent Email</label>
-                <input type="email" id="starter-parent-email" inputmode="email" autocomplete="email" required placeholder="alex@example.com" class="ap-enroll-control w-full rounded-xl border border-slate-300 dark:border-white/15 bg-white dark:bg-navy-950 px-4" />
-              </div>
-              <div>
-                <label for="starter-parent-phone" class="block text-xs font-bold uppercase tracking-wider text-slate-700 dark:text-zinc-300 mb-1">Phone Number</label>
-                <input type="tel" id="starter-parent-phone" inputmode="tel" autocomplete="tel" required placeholder="+1 (555) 234-5678" class="ap-enroll-control w-full rounded-xl border border-slate-300 dark:border-white/15 bg-white dark:bg-navy-950 px-4" />
-              </div>
-            </div>
-            <div>
-              <label for="starter-focus-unit" class="block text-xs font-bold uppercase tracking-wider text-slate-700 dark:text-zinc-300 mb-1">Current School Unit or Upcoming Test Date (Optional)</label>
-              <input type="text" id="starter-focus-unit" placeholder="e.g., Unit 3 Cellular Energetics test next Friday" class="ap-enroll-control w-full rounded-xl border border-slate-300 dark:border-white/15 bg-white dark:bg-navy-950 px-4" />
-            </div>
-            <p id="ap-enroll-error" hidden role="alert" class="text-xs font-bold text-danger">Please enter your name, a valid email address, and phone number.</p>
-            <button type="submit" class="w-full min-h-[50px] rounded-full bg-brand hover:opacity-95 text-white dark:text-navy-950 font-black font-display text-base transition-opacity">
-              Continue to Starter Pack Checkout (${fmtUsd(starter.price)}) &rarr;
-            </button>
-          </form>
+    <!-- 7. FAQ -->
+    <section id="one-faq" tabindex="-1" aria-labelledby="one-faq-heading" class="surface-hero surface-full-bleed section-space-major ap-anchor">
+      <div class="max-w-3xl mx-auto px-6">
+        <div class="text-center mb-12">
+          <span class="ap-pill">Questions</span>
+          <h2 id="one-faq-heading" class="mt-3 text-3xl sm:text-5xl font-black font-display tracking-tight text-slate-950 dark:text-white">Frequently Asked Questions</h2>
+          <p class="mt-3 text-base text-slate-600 dark:text-zinc-300">Prefer weekly group classes? See our <a href="../programs/ap-biology-cohort.html" class="font-semibold text-brand hover:underline">Live Group Cohorts</a>.</p>
         </div>
-
-        <div id="ap-enroll-step-2" hidden class="space-y-4">
-          <div class="rounded-2xl border border-success/30 bg-success/10 p-5">
-            <p class="text-xs font-extrabold uppercase tracking-widest text-success font-display">Starter Pack Request Ready</p>
-            <p id="starter-confirm-summary" class="mt-2 text-sm text-slate-700 dark:text-zinc-200 leading-relaxed"></p>
-          </div>
-          <div class="flex flex-col sm:flex-row gap-3">
-            <a id="starter-mailto" href="mailto:${escapeHtml(CONTACT_DETAILS.email)}" class="flex-1 min-h-[46px] px-5 py-3 rounded-full bg-brand text-white dark:text-navy-950 font-black font-display text-sm inline-flex items-center justify-center">
-              Send &amp; Receive Stripe Link &rarr;
-            </a>
-            <button type="button" id="starter-back" class="min-h-[46px] px-5 py-3 rounded-full border border-slate-300 dark:border-white/15 text-sm font-bold">
-              &larr; Edit
-            </button>
-          </div>
+        <div class="space-y-3.5">${renderApBioFaqList(AP_BIO_ONE_ON_ONE_FAQS)}
+        </div>
+        ${renderApBioSiblingSwitcher("1-on-1")}
+        <div class="ap-dark-band mt-14 rounded-[2.5rem] border border-white/10 bg-navy-950 text-white px-7 py-10 sm:px-12 sm:py-12 text-center shadow-2xl">
+          <h2 class="text-2xl sm:text-4xl font-black font-display text-white">Get a Plan Made for Your Teen</h2>
+          <p class="mt-3 text-sm sm:text-base text-zinc-300 max-w-lg mx-auto">Book a 20-minute call. We’ll recommend the right hours and match your teen with a mentor within 48 to 72 hours.</p>
+          <div class="mt-8">${renderApBioOneButton("Book a Consultation", "min-h-[54px] px-9 py-3.5 rounded-2xl bg-brand hover:opacity-95 text-navy-950 font-black font-display text-base sm:text-lg inline-flex items-center justify-center gap-2 transition-opacity focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2 focus-visible:ring-offset-navy-950")}</div>
         </div>
       </div>
-    </dialog>
+    </section>
   `;
 
   const extraBodyScripts = `
   <script>
-    (function () {
-      document.querySelectorAll("[data-open-consultation]").forEach(btn => {
-        btn.addEventListener("click", () => {
-          if (typeof window.openConsultationModal === "function") window.openConsultationModal();
-        });
-      });
-      document.querySelectorAll("img[data-yt-fallback]").forEach(img => {
-        const swap = () => {
-          if (img.dataset.ytFallback && img.src !== img.dataset.ytFallback) img.src = img.dataset.ytFallback;
-        };
-        img.addEventListener("load", () => { if (img.naturalWidth <= 120) swap(); }, { once: true });
-        img.addEventListener("error", swap, { once: true });
-        if (img.complete && img.naturalWidth > 0 && img.naturalWidth <= 120) swap();
-      });
-
-      const dialog = document.getElementById("starter-pack-dialog");
-      const openBtn = document.getElementById("open-starter-pack-btn");
-      const closeBtn = document.getElementById("starter-dialog-close");
-      const step1 = document.getElementById("ap-enroll-step-1");
-      const step2 = document.getElementById("ap-enroll-step-2");
-      const form = document.getElementById("starter-pack-form");
-      const errEl = document.getElementById("ap-enroll-error");
-      const summaryEl = document.getElementById("starter-confirm-summary");
-      const mailtoEl = document.getElementById("starter-mailto");
-      const backBtn = document.getElementById("starter-back");
-
-      openBtn?.addEventListener("click", () => {
-        if (step1) step1.hidden = false;
-        if (step2) step2.hidden = true;
-        if (errEl) errEl.hidden = true;
-        dialog?.showModal();
-      });
-
-      closeBtn?.addEventListener("click", () => dialog?.close());
-      dialog?.addEventListener("close", () => { if (dialog) dialog.returnValue = ""; });
-
-      if (dialog && !("closedBy" in HTMLDialogElement.prototype)) {
-        const outside = e => {
-          const r = dialog.getBoundingClientRect();
-          return e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom;
-        };
-        let pressedOut = false;
-        dialog.addEventListener("pointerdown", e => { pressedOut = outside(e); });
-        dialog.addEventListener("pointerup", e => { if (pressedOut && outside(e)) dialog.close(); });
-      }
-
-      form?.addEventListener("submit", event => {
-        event.preventDefault();
-        const name = document.getElementById("starter-parent-name")?.value.trim() || "";
-        const email = document.getElementById("starter-parent-email")?.value.trim() || "";
-        const phone = document.getElementById("starter-parent-phone")?.value.trim() || "";
-        const focus = document.getElementById("starter-focus-unit")?.value.trim() || "General AP Biology Diagnostic";
-        if (name.length < 2 || !/^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(email) || phone.replace(/\\D/g, "").length < 7) {
-          if (errEl) errEl.hidden = false;
-          return;
-        }
-        if (errEl) errEl.hidden = true;
-        if (summaryEl) {
-          summaryEl.textContent = name + " (" + email + ", " + phone + ") • AP Biology ${starter.hours}-Hour Starter Pack (${fmtUsd(starter.price)}) • Focus: " + focus;
-        }
-        if (mailtoEl) {
-          const subject = encodeURIComponent("AP Biology ${starter.hours}-Hour 1-on-1 Starter Pack");
-          const body = encodeURIComponent(
-            "Parent Name: " + name + "\\nEmail: " + email + "\\nPhone: " + phone + "\\nPackage: AP Biology ${starter.hours}-Hour Starter Pack (${fmtUsd(starter.price)})\\nCurrent Unit / Focus: " + focus
-          );
-          mailtoEl.href = "mailto:${escapeHtml(CONTACT_DETAILS.email)}?subject=" + subject + "&body=" + body;
-        }
-        if (step1) step1.hidden = true;
-        if (step2) step2.hidden = false;
-      });
-
-      backBtn?.addEventListener("click", () => {
-        if (step2) step2.hidden = true;
-        if (step1) step1.hidden = false;
-      });
+    (function () {${renderApBioStickyTopScript()}${renderApBioMentorScript()}${renderApBioGalleryScript()}
     })();
   </script>`;
 
@@ -5692,7 +6444,7 @@ export function renderApBiologyOneOnOnePage() {
     canonicalPath: "programs/ap-biology-1-on-1.html",
     noindex: false,
     jsonLd,
-    extraHeadCss: renderSharedApBioStyles(),
+    extraHeadCss: renderSharedApBioStyles() + renderApBioCohortStyles(),
     bodyHtml,
     extraBodyScripts
   });
