@@ -13,6 +13,7 @@ import {
   renderApBiologyCohortPage,
   renderApBiologyOneOnOnePage,
   renderApBiologyProgramPage,
+  renderApBiologyPracticeCoursePage,
   isApBiologyProgramPage,
   AP_BIO_PROGRAM_ROUTES
 } from "./ap_biology_pages.mjs";
@@ -1683,6 +1684,8 @@ for (const page of SITEMAP_PAGES) {
                   ? renderApBiologyCohortPage()
                   : page.path === "programs/ap-biology-1-on-1.html"
                     ? renderApBiologyOneOnOnePage()
+                    : page.path === "programs/ap-biology-practice-course.html"
+                    ? renderApBiologyPracticeCoursePage()
                     : isApBiologyProgramPage(page.path)
                     ? renderApBiologyProgramPage(page.path)
                     : page.path === "login.html"

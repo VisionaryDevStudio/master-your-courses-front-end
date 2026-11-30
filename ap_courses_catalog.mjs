@@ -395,6 +395,7 @@ export function buildApHubAndDeliveryPages() {
 
   const practicePages = AP_COURSES_CATALOG.map(course => ({
     path: `programs/${course.slug}-practice-course.html`,
+    ...(course.slug === "ap-biology" ? { status: "live" } : {}),
     phase: getApPracticeCoursePhase(course.slug),
     group: "AP Prep — On-Demand Practice Courses",
     breadcrumb: ["Programs", "AP Prep", course.subject, "Practice Course"],
