@@ -1,4 +1,5 @@
 import { escapeHtml, renderSharedShell } from "./site_shell.mjs";
+import { phaseAttr } from "./release_phases.mjs";
 import { CONTACT_DETAILS, buildFaqPageGraph } from "./seo_schemas.mjs";
 
 /**
@@ -66,7 +67,7 @@ export const FAQ_CATEGORIES = Object.freeze([
           "Yes, our Live Webinars are free online events open to both students and parents. During each session, one of our mentors teaches a high-impact exam topic or strategy live, answers student and parent questions, and walks through how our 1-on-1 mentorship, live group cohorts, and on-demand courses work for families who want ongoing support. Joining a webinar is an easy way to experience our teaching style firsthand before enrolling.",
         answerHtml:
           `<p>Yes, our Live Webinars are <strong class="text-slate-900 dark:text-white">free online events</strong> open to both students and parents. During each session, one of our mentors teaches a high-impact topic or exam strategy live, answers questions, and introduces how our 1-on-1 mentorship, live group cohorts, and on-demand courses work for families looking for ongoing support.</p>
-          <p class="mt-2.5">It’s an easy, low-pressure way to see how we teach before enrolling. Check upcoming dates on our <a href="./workshops/index.html" class="font-semibold text-brand hover:underline">Free Live Workshops &amp; Webinars</a> page.</p>`
+          <p class="mt-2.5">It’s an easy, low-pressure way to see how we teach before enrolling.<span data-phase="3"> Check upcoming dates on our <a href="./workshops/index.html" class="font-semibold text-brand hover:underline">Free Live Workshops &amp; Webinars</a> page.</span></p>`
       },
       {
         id: "faq-textbooks-workbooks",
@@ -76,7 +77,7 @@ export const FAQ_CATEGORIES = Object.freeze([
         answerText:
           "Yes. Every live 1-on-1 and cohort student receives annotated whiteboard notes from each session along with structured unit summaries and graded problem sets on our platform. We also publish dedicated concept-first textbooks and exam workbooks across AP, SAT/ACT, Competition Math, and Pre-Health tracks.",
         answerHtml:
-          `<p>Yes. Students in live 1-on-1 mentorship and group cohorts receive organized unit notes, saved digital whiteboard walkthroughs from every class, and graded practice sets inside the portal. You can also explore our standalone <a href="./books/index.html" class="font-semibold text-brand hover:underline">Textbooks &amp; Exam Workbooks</a> and free <a href="./guides/index.html" class="font-semibold text-brand hover:underline">Study Guides &amp; Formula Sheets</a>.</p>`
+          `<p>Yes. Students in live 1-on-1 mentorship and group cohorts receive organized unit notes, saved digital whiteboard walkthroughs from every class, and graded practice sets inside the portal.<span data-phase="3"> You can also explore our standalone <a href="./books/index.html" class="font-semibold text-brand hover:underline">Textbooks &amp; Exam Workbooks</a> and free <a href="./guides/index.html" class="font-semibold text-brand hover:underline">Study Guides &amp; Formula Sheets</a>.</span></p>`
       }
     ]
   },
@@ -103,7 +104,7 @@ export const FAQ_CATEGORIES = Object.freeze([
             <li><strong class="text-slate-900 dark:text-white">College Entrance &amp; Merit Exams:</strong> Digital SAT, PSAT/NMSQT (National Merit), and ACT.</li>
             <li><strong class="text-slate-900 dark:text-white">12 Math, Science &amp; CS Olympiads:</strong> AMC 8/10/12, MATHCOUNTS, AIME, USA(J)MO, Waterloo CEMC/Euclid, F=ma, USAPhO, USNCO, USABO, and USACO.</li>
             <li><strong class="text-slate-900 dark:text-white">School, IB &amp; University STEM:</strong> High School Honors, IB Diploma (HL &amp; SL), Calculus I to III, Linear Algebra, General &amp; Organic Chemistry, and University Physics.</li>
-            <li><strong class="text-slate-900 dark:text-white">Pre-Health, Research &amp; Admissions:</strong> MCAT, DAT, independent research papers, Regeneron STS / ISEF science fairs, and selective U.S., Canadian, and BS/MD admissions.</li>
+            <li><strong class="text-slate-900 dark:text-white"><span data-phase="3">Pre-Health, </span>Research &amp; Admissions:</strong> <span data-phase="3">MCAT, DAT, </span>independent research papers, Regeneron STS / ISEF science fairs, and selective U.S., Canadian, and BS/MD admissions.</li>
           </ul>
           <p class="mt-3">Browse every subject on our <a href="./programs/index.html" class="font-semibold text-brand hover:underline">All Programs</a> page.</p>`
       },
@@ -163,15 +164,15 @@ export const FAQ_CATEGORIES = Object.freeze([
         id: "faq-research-and-prehealth",
         topics: ["timelines", "mentors"],
         keywords: "stem research paper publication isef regeneron sts mcat dat medical dental admissions",
-        question: "How do your STEM Research, Olympiad, and MCAT/DAT programs work?",
+        question: "How do your STEM Research and Olympiad programs work?",
         answerText:
-          "In our Competition tracks, former Olympiad medalists and researchers train students on proof writing, mechanics derivations, chemical mechanisms, and algorithms for AMC/AIME/USAMO, F=ma/USAPhO, USNCO, USABO, and USACO. In 1-on-1 Research Mentorship, PhD faculty guide students through literature review, quantitative or computational modeling, manuscript writing, or Regeneron STS / ISEF project defense. For pre-health students, MD, DMD, and science faculty lead structured MCAT and DAT preparation plus medical and dental admissions advising.",
+          "In our Competition tracks, former Olympiad medalists and researchers train students on proof writing, mechanics derivations, chemical mechanisms, and algorithms for AMC/AIME/USAMO, F=ma/USAPhO, USNCO, USABO, and USACO. In 1-on-1 Research Mentorship, PhD faculty guide students through literature review, quantitative or computational modeling, manuscript writing, or Regeneron STS / ISEF project defense.",
         answerHtml:
           `<p>Each advanced track pairs students directly with specialists who have competed, published, or practiced in that exact arena:</p>
           <ul role="list" class="mt-3 space-y-1.5 list-disc pl-5">
             <li><strong class="text-slate-900 dark:text-white">Olympiads:</strong> Proof discovery, multi-step problem sets, and past-contest walkthroughs for AMC/AIME/USAMO, Waterloo Euclid, F=ma/USAPhO, USNCO, USABO, and USACO.</li>
             <li><strong class="text-slate-900 dark:text-white">1-on-1 STEM Research:</strong> Topic scoping, modeling, formal paper drafting, and live judge Q&amp;A defense for Regeneron STS, ISEF, and research supplements with PhD researchers.</li>
-            <li><strong class="text-slate-900 dark:text-white">MCAT, DAT &amp; Pre-Health:</strong> Passage-based science review, CARS, and PAT spatial coaching led by MD, DMD, and academic science mentors.</li>
+            <li data-phase="3"><strong class="text-slate-900 dark:text-white">MCAT, DAT &amp; Pre-Health:</strong> Passage-based science review, CARS, and PAT spatial coaching led by MD, DMD, and academic science mentors.</li>
           </ul>`
       }
     ]
@@ -264,7 +265,7 @@ export const FAQ_CATEGORIES = Object.freeze([
             <li><strong class="text-slate-900 dark:text-white">Exam-Calibrated Question Banks</strong> featuring application-focused MCQs and rubric-scored FRQs modeled on tough teacher tests and official exams.</li>
             <li><strong class="text-slate-900 dark:text-white">Full-Length Timed Mock Exams</strong> to lock in test-day pacing well before exam week.</li>
           </ul>
-          <p class="mt-3">Students can also try sample quizzes, score calculators, and study guides anytime in our <a href="./resources/index.html" class="font-semibold text-brand hover:underline">Free Learning Hub</a>.</p>`
+          <p data-phase="3" class="mt-3">Students can also try sample quizzes, score calculators, and study guides anytime in our <a href="./resources/index.html" class="font-semibold text-brand hover:underline">Free Learning Hub</a>.</p>`
       },
       {
         id: "faq-between-class-help",
@@ -388,11 +389,11 @@ export const FAQ_CATEGORIES = Object.freeze([
         answerHtml:
           `<p>Plans are structured around how much live specialist instruction your student needs:</p>
           <ul role="list" class="mt-3 space-y-1.5 list-disc pl-5">
-            <li><strong class="text-slate-900 dark:text-white">On-Demand Practice Courses &amp; Textbooks:</strong> Direct self-serve access for independent study.</li>
+            <li><strong class="text-slate-900 dark:text-white">On-Demand Practice Courses<span data-phase="3"> &amp; Textbooks</span>:</strong> Direct self-serve access for independent study.</li>
             <li><strong class="text-slate-900 dark:text-white">Live Group Cohorts:</strong> Seasonal cohort tuition that includes weekly live classes, replays, and full practice-platform access.</li>
             <li><strong class="text-slate-900 dark:text-white">1-on-1 Mentorship:</strong> Custom plans mapped out during your Academic Consultation around subject level, weekly session frequency, and target exam date, with platform resources and portal chat included.</li>
           </ul>
-          <p class="mt-3">See our <a href="./pricing.html" class="font-semibold text-brand hover:underline">Plans &amp; Tuition Overview</a> or book an Academic Consultation for a tailored recommendation.</p>`
+          <p class="mt-3"><span data-phase="3">See our <a href="./pricing.html" class="font-semibold text-brand hover:underline">Plans &amp; Tuition Overview</a> or book</span><span class="phase-before-3">Book</span> an Academic Consultation for a tailored recommendation.</p>`
       },
       {
         id: "faq-how-fast-start",
@@ -412,7 +413,7 @@ export const FAQ_CATEGORIES = Object.freeze([
         answerText:
           "Yes. We work with high schools, academic departments, STEM clubs, and parent organizations to provide classroom textbook and workbook sets, section licensing for our AP, SAT/ACT, and Olympiad practice banks, and school-sponsored spring AP or SAT review clinics, with Purchase Order (PO) support available.",
         answerHtml:
-          `<p>Yes. We partner with schools, STEM departments, competition clubs, and parent groups across North America for classroom textbook sets, practice-platform licensing, and seasonal AP, SAT, or Olympiad review clinics, with full school Purchase Order (PO) support. Visit <a href="./schools.html" class="font-semibold text-brand hover:underline">For Schools &amp; Educators</a> or email <a href="mailto:${escapeHtml(CONTACT_DETAILS.email)}" class="font-semibold text-brand hover:underline">${escapeHtml(CONTACT_DETAILS.email)}</a>.</p>`
+          `<p>Yes. We partner with schools, STEM departments, competition clubs, and parent groups across North America for classroom textbook sets, practice-platform licensing, and seasonal AP, SAT, or Olympiad review clinics, with full school Purchase Order (PO) support. <span data-phase="3">Visit <a href="./schools.html" class="font-semibold text-brand hover:underline">For Schools &amp; Educators</a> or email</span><span class="phase-before-3">Email us at</span> <a href="mailto:${escapeHtml(CONTACT_DETAILS.email)}" class="font-semibold text-brand hover:underline">${escapeHtml(CONTACT_DETAILS.email)}</a>.</p>`
       }
     ]
   }
@@ -1059,7 +1060,7 @@ export function renderFaqPage() {
           </table>
         </div>
 
-        <div class="mt-5 rounded-2xl border border-slate-200/90 dark:border-white/10 bg-white/90 dark:bg-navy-900 px-5 py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div data-phase="3" class="mt-5 rounded-2xl border border-slate-200/90 dark:border-white/10 bg-white/90 dark:bg-navy-900 px-5 py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <p class="text-sm text-slate-600 dark:text-zinc-300 leading-relaxed">
             <strong class="font-bold text-slate-950 dark:text-white">Want to see our mentors teach before enrolling?</strong> Join one of our free live webinars for parents and students, where we teach an exam topic live, answer questions, and introduce our programs.
           </p>
@@ -1104,8 +1105,8 @@ export function renderFaqPage() {
             <div class="mt-8 pt-6 border-t border-white/10 flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-xs sm:text-sm font-bold text-zinc-300">
               <a href="./programs/index.html" class="hover:text-white transition-colors">Explore All Programs &rarr;</a>
               <a href="./results.html" class="hover:text-white transition-colors">See Student Results &rarr;</a>
-              <a href="./resources/index.html" class="hover:text-white transition-colors">Free Learning Hub &rarr;</a>
-              <a href="./pricing.html" class="hover:text-white transition-colors">Plans &amp; Tuition &rarr;</a>
+              <a href="./resources/index.html"${phaseAttr("resources/index.html")} class="hover:text-white transition-colors">Free Learning Hub &rarr;</a>
+              <a href="./pricing.html"${phaseAttr("pricing.html")} class="hover:text-white transition-colors">Plans &amp; Tuition &rarr;</a>
             </div>
           </div>
         </div>

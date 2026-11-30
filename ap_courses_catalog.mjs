@@ -316,22 +316,13 @@ export const AP_COURSES_CATALOG = Object.freeze([
   }
 ]);
 
-const PHASE_2_AP_SLUGS = new Set([
-  "ap-physics-2",
-  "ap-environmental-science",
-  "ap-precalculus",
-  "ap-computer-science-principles",
-  "ap-english-language",
-  "ap-english-literature",
-  "ap-human-geography"
-]);
-
+// Phase 1 is AP Biology (finished). Every other AP course is Phase 2. See getReleasePhase in build_sitemap_pages.mjs.
 export function getApCoursePhase(slug) {
-  return PHASE_2_AP_SLUGS.has(slug) ? 2 : 1;
+  return slug === "ap-biology" ? 1 : 2;
 }
 
 export function getApPracticeCoursePhase(slug) {
-  return slug === "ap-biology" ? 1 : 2;
+  return getApCoursePhase(slug);
 }
 
 export const AP_HUB_BY_SLUG = Object.freeze(

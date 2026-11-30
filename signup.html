@@ -309,18 +309,21 @@
     html[data-release-phase="1"]:not([data-phase-xray="true"]) :is([data-phase="2"], [data-phase="3"]),
     html[data-release-phase="2"]:not([data-phase-xray="true"]) [data-phase="3"],
     html:not([data-release-phase="1"]) .phase-only-1,
-    html[data-phase-xray="true"] .phase-only-1 {
+    html[data-phase-xray="true"] .phase-only-1,
+    html:not([data-release-phase="2"]) .phase-only-2,
+    html[data-phase-xray="true"] .phase-only-2,
+    html[data-release-phase="3"] .phase-before-3,
+    html[data-phase-xray="true"] .phase-before-3 {
       display: none !important;
     }
 
-    /* Phase 1 Programs Mega-Menu: cleanly expand AP Prep full-width when non-AP tracks are deferred */
-    html[data-release-phase="1"]:not([data-phase-xray="true"]) #programs-mega-menu .mega-rail-surface {
-      display: none !important;
+    /* Phases 1-2 footer: the Free Resources column waits for Phase 3, so the other link columns share its space */
+    @media (min-width: 1024px) {
+      html:not([data-release-phase="3"]):not([data-phase-xray="true"]) footer .footer-link-col {
+        grid-column: span 3 / span 3;
+      }
     }
-    html[data-release-phase="1"]:not([data-phase-xray="true"]) #programs-mega-menu .mega-stage {
-      grid-column: span 12 / span 12;
-    }
-    html[data-release-phase="1"]:not([data-phase-xray="true"]) #programs-mega-menu .programs-mega-panel,
+    /* Phase 1 Free Resources bento layout */
     html[data-release-phase="1"]:not([data-phase-xray="true"]) #resources-mega-menu .programs-mega-panel {
       width: min(94dvw, 54rem);
     }
@@ -889,7 +892,7 @@
         <div class="flex flex-wrap items-center justify-center gap-4 font-semibold">
           <a href="./privacy.html" class="hover:text-foreground transition-colors">Privacy</a>
           <a href="./terms.html" class="hover:text-foreground transition-colors">Terms</a>
-          <a href="./schools.html" class="hover:text-foreground transition-colors">Schools &amp; Educators</a>
+          <a href="./schools.html" data-phase="3" class="hover:text-foreground transition-colors">Schools &amp; Educators</a>
           <a href="./contact.html" class="hover:text-foreground transition-colors">Help</a>
         </div>
       </footer>
