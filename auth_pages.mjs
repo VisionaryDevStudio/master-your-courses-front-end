@@ -1,4 +1,5 @@
 import { COLOR_ROLE_CSS, COLOR_TOKENS_TAILWIND, escapeHtml, rawPhaseDock, rawPhaseHead } from "./site_shell.mjs";
+import { renderAccountHead } from "./account_menu.mjs";
 import {
   DEFAULT_SOCIAL_IMAGE,
   DEFAULT_SOCIAL_IMAGE_ALT,
@@ -271,6 +272,7 @@ function renderMinimalAuthShell({
     }
   </style>
   ${rawPhaseHead}
+  ${renderAccountHead()}
 </head>
 <body class="antialiased min-h-dvh flex flex-col font-sans text-foreground">
   <a href="#main-heading" class="skip-link visually-hidden">Skip to main content</a>
@@ -601,14 +603,21 @@ function renderMinimalAuthShell({
           return;
         }
         event.preventDefault();
-        if (!statusBanner) return;
         const mode = form.getAttribute("data-auth-form");
-        const selectedRole = form.elements.namedItem("account_role")?.value;
-        statusBanner.textContent = mode === "signup"
-          ? \`Account details verified! In production, this creates your free \${selectedRole === "parent" ? "Parent" : "Student"} account and opens your dashboard.\`
-          : "Credentials verified! In production, this signs you into your Student or linked Parent dashboard.";
-        statusBanner.hidden = false;
-        statusBanner.focus();
+        const selectedRole = form.querySelector('[name="account_role"]:checked')?.value || "";
+        // DEV: the real auth call goes here. The prototype keeps a local session so the header
+        // switches from "Sign In" to the account menu, then returns the visitor to where they were.
+        window.MYC_AUTH?.signIn({
+          email: form.elements.namedItem("email")?.value || "",
+          name: mode === "signup" ? (form.elements.namedItem("fullname")?.value || "") : "",
+          role: selectedRole
+        });
+        let back = "index.html";
+        try {
+          const ref = document.referrer ? new URL(document.referrer) : null;
+          if (ref && ref.origin === location.origin && !/\\/(login|signup)\\.html$/.test(ref.pathname)) back = ref.href;
+        } catch (_) {}
+        location.href = back;
       });
     })();
   </script>

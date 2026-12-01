@@ -586,6 +586,155 @@
     }
   </style>
   <!-- /Release Phase Head -->
+  <!-- account-head -->
+  <style id="account-menu-css">
+    html:not([data-auth="in"]) [data-auth-in], html[data-auth="in"] [data-auth-out] { display: none !important; }
+    .acct { position: relative; }
+    .acct-trigger {
+      display: inline-flex; align-items: center; gap: 0.45rem; min-height: 2.5rem; padding: 0.375rem 0.25rem;
+      border: 0; border-radius: 999px; background: none;
+      color: hsl(var(--muted-foreground)); font: inherit; font-size: 0.875rem; font-weight: 700; white-space: nowrap; cursor: pointer;
+      transition: color 150ms ease;
+    }
+    @media (hover: hover) { .acct-trigger:hover { color: hsl(var(--foreground)); } }
+    .acct-trigger[aria-expanded="true"] { color: hsl(var(--foreground)); }
+    .acct-trigger:focus-visible, .acct-item:focus-visible { outline: 2px solid rgb(var(--color-brand)); outline-offset: 2px; }
+    .acct-first { max-width: 7.5rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .acct-chev { width: 0.875rem; height: 0.875rem; margin-left: -0.1rem; transition: transform 150ms ease; }
+    .acct-trigger[aria-expanded="true"] .acct-chev { transform: rotate(180deg); }
+    .acct-avatar {
+      flex: none; display: grid; place-items: center; width: 2rem; height: 2rem; border-radius: 999px;
+      background: rgb(var(--color-brand) / 0.12); color: rgb(var(--color-brand));
+      font-size: 0.75rem; font-weight: 800; letter-spacing: 0.02em; line-height: 1;
+    }
+    .acct-trigger .acct-avatar { width: 1.75rem; height: 1.75rem; font-size: 0.6875rem; }
+    .acct-menu-btn { position: relative; display: block; width: 1.25rem; height: 1.25rem; }
+    .acct-menu-btn .acct-avatar { position: absolute; inset: -0.3rem; width: auto; height: auto; font-size: 0.6875rem; }
+    .acct-menu-badge {
+      position: absolute; right: -0.5rem; bottom: -0.5rem; display: grid; place-items: center; width: 1rem; height: 1rem; border-radius: 999px;
+      background: hsl(var(--background)); border: 1px solid hsl(var(--border)); color: hsl(var(--foreground));
+    }
+    .acct-menu-badge svg { width: 0.625rem; height: 0.625rem; stroke-width: 2.6; }
+    .acct-avatar-lg { width: 2.5rem; height: 2.5rem; font-size: 0.875rem; }
+    .acct-panel {
+      position: absolute; top: calc(100% + 0.6rem); right: 0; z-index: 60; width: 17.5rem; padding: 0.5rem;
+      border: 1px solid hsl(var(--border)); border-radius: 1.25rem; background: hsl(var(--background));
+      color: hsl(var(--foreground)); box-shadow: 0 24px 60px rgb(15 23 42 / 0.18); text-align: left;
+    }
+    .dark .acct-panel { box-shadow: 0 24px 60px rgb(0 0 0 / 0.5); }
+    .acct-panel[hidden] { display: none; }
+    .acct-who { display: flex; align-items: center; gap: 0.75rem; padding: 0.6rem 0.6rem 0.85rem; margin-bottom: 0.35rem; border-bottom: 1px solid hsl(var(--border)); }
+    .acct-who-text { min-width: 0; }
+    .acct-name { display: block; font-size: 0.9rem; font-weight: 800; line-height: 1.25; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .acct-email { display: block; margin-top: 0.1rem; font-size: 0.8rem; color: hsl(var(--muted-foreground)); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .acct-role { display: inline-block; margin-top: 0.35rem; padding: 0.1rem 0.5rem; border-radius: 999px; background: rgb(var(--color-brand) / 0.1); color: rgb(var(--color-brand)); font-size: 0.7rem; font-weight: 800; }
+    .acct-role:empty { display: none; }
+    .acct-list { list-style: none; margin: 0; padding: 0; }
+    .acct-item {
+      display: flex; align-items: center; gap: 0.75rem; width: 100%; min-height: 2.75rem; padding: 0 0.6rem; border: 0; border-radius: 0.75rem;
+      background: none; color: hsl(var(--foreground)); font: inherit; font-size: 0.875rem; font-weight: 700; text-align: left; text-decoration: none; cursor: pointer;
+    }
+    @media (hover: hover) { .acct-item:hover { background: hsl(var(--muted)); } }
+    .acct-item:focus-visible { outline-offset: -2px; }
+    .acct-ico { flex: none; width: 1.1rem; height: 1.1rem; color: hsl(var(--muted-foreground)); }
+    .acct-sep { height: 1px; margin: 0.35rem 0; background: hsl(var(--border)); }
+    .acct-out, .acct-out .acct-ico { color: hsl(var(--muted-foreground)); }
+    @media (hover: hover) { .acct-out:hover, .acct-out:hover .acct-ico { color: hsl(var(--foreground)); } }
+    .acct-m { margin-bottom: 0.25rem; padding: 0.35rem; border-radius: 1rem; background: hsl(var(--muted) / 0.5); }
+    .acct-m .acct-who { padding: 0.35rem 0.35rem 0.6rem; }
+    .acct-m .acct-item { min-height: 2.5rem; padding: 0 0.5rem; }
+  </style>
+  <script id="account-menu-script">
+(function () {
+  var KEY = "myc_account";
+  function read() {
+    try { var u = JSON.parse(localStorage.getItem(KEY) || "null"); return u && u.email ? u : null; } catch (_) { return null; }
+  }
+  function nameFromEmail(email) {
+    return String(email).split("@")[0].split(/[._-]+/).filter(Boolean).slice(0, 2)
+      .map(function (w) { return w.charAt(0).toUpperCase() + w.slice(1).toLowerCase(); }).join(" ");
+  }
+  function initials(name) {
+    var p = String(name).trim().split(/\s+/);
+    return ((p[0] || "").charAt(0) + (p.length > 1 ? p[p.length - 1].charAt(0) : "")).toUpperCase() || "?";
+  }
+  function paint() {
+    var u = read();
+    document.documentElement.dataset.auth = u ? "in" : "out";
+    window.MYC_USER = u;
+    if (!u || !document.body) return;
+    var name = u.name || nameFromEmail(u.email);
+    var role = u.role === "parent" ? "Parent account" : u.role === "student" ? "Student account" : "";
+    document.querySelectorAll("[data-acct-name]").forEach(function (el) { el.textContent = name; });
+    document.querySelectorAll("[data-acct-first]").forEach(function (el) { el.textContent = name.split(" ")[0]; });
+    document.querySelectorAll("[data-acct-email]").forEach(function (el) { el.textContent = u.email; });
+    document.querySelectorAll("[data-acct-initials]").forEach(function (el) { el.textContent = initials(name); });
+    document.querySelectorAll("[data-acct-role]").forEach(function (el) { el.textContent = role; });
+  }
+  window.MYC_AUTH = {
+    // DEV: replace with the real auth provider. Called by the login, signup and trial forms.
+    signIn: function (user) {
+      if (!user || !user.email) return;
+      var prev = read() || {};
+      var next = { email: String(user.email).trim(), name: String(user.name || (prev.email === user.email ? prev.name : "") || "").trim(), role: user.role || (prev.email === user.email ? prev.role : "") || "" };
+      try { localStorage.setItem(KEY, JSON.stringify(next)); } catch (_) {}
+      paint();
+    },
+    signOut: function () {
+      try { localStorage.removeItem(KEY); } catch (_) {}
+      paint();
+    },
+    user: read
+  };
+  paint();
+
+  function setup() {
+    paint();
+    document.querySelectorAll("[data-acct]").forEach(function (root) {
+      var btn = root.querySelector("[data-acct-trigger]");
+      var panel = root.querySelector("[data-acct-panel]");
+      if (!btn || !panel) return;
+      var items = function () { return Array.prototype.slice.call(panel.querySelectorAll(".acct-item")); };
+      function open(focusFirst) {
+        panel.hidden = false; btn.setAttribute("aria-expanded", "true");
+        if (focusFirst) items()[0].focus();
+      }
+      function close(returnFocus) {
+        if (panel.hidden) return;
+        panel.hidden = true; btn.setAttribute("aria-expanded", "false");
+        if (returnFocus) btn.focus();
+      }
+      btn.addEventListener("click", function () { panel.hidden ? open(false) : close(false); });
+      btn.addEventListener("keydown", function (e) {
+        if (e.key === "ArrowDown" || e.key === "ArrowUp") { e.preventDefault(); open(true); }
+      });
+      panel.addEventListener("keydown", function (e) {
+        var list = items(), i = list.indexOf(document.activeElement);
+        if (e.key === "ArrowDown") { e.preventDefault(); list[(i + 1) % list.length].focus(); }
+        else if (e.key === "ArrowUp") { e.preventDefault(); list[(i - 1 + list.length) % list.length].focus(); }
+        else if (e.key === "Home") { e.preventDefault(); list[0].focus(); }
+        else if (e.key === "End") { e.preventDefault(); list[list.length - 1].focus(); }
+        else if (e.key === "Tab") { close(false); }
+      });
+      document.addEventListener("click", function (e) { if (!root.contains(e.target)) close(false); });
+      document.addEventListener("keydown", function (e) { if (e.key === "Escape" && !panel.hidden) { e.preventDefault(); close(true); } });
+    });
+    document.addEventListener("click", function (e) {
+      var out = e.target.closest && e.target.closest("[data-acct-signout]");
+      if (!out) return;
+      e.preventDefault();
+      window.MYC_AUTH.signOut();
+      var menu = document.getElementById("mobile-nav-menu");
+      if (menu && menu.hidePopover) { try { menu.hidePopover(); } catch (_) {} }
+      document.querySelectorAll("[data-acct-panel]").forEach(function (p) { p.hidden = true; });
+      document.querySelectorAll("[data-acct-trigger]").forEach(function (b) { b.setAttribute("aria-expanded", "false"); });
+    });
+    window.addEventListener("storage", function (e) { if (e.key === KEY) paint(); });
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", setup); else setup();
+})();
+</script>
+  <!-- /account-head -->
 </head>
 <body class="antialiased min-h-dvh flex flex-col font-sans text-foreground">
   <a href="#main-heading" class="skip-link visually-hidden">Skip to main content</a>
@@ -1045,14 +1194,21 @@
           return;
         }
         event.preventDefault();
-        if (!statusBanner) return;
         const mode = form.getAttribute("data-auth-form");
-        const selectedRole = form.elements.namedItem("account_role")?.value;
-        statusBanner.textContent = mode === "signup"
-          ? `Account details verified! In production, this creates your free ${selectedRole === "parent" ? "Parent" : "Student"} account and opens your dashboard.`
-          : "Credentials verified! In production, this signs you into your Student or linked Parent dashboard.";
-        statusBanner.hidden = false;
-        statusBanner.focus();
+        const selectedRole = form.querySelector('[name="account_role"]:checked')?.value || "";
+        // DEV: the real auth call goes here. The prototype keeps a local session so the header
+        // switches from "Sign In" to the account menu, then returns the visitor to where they were.
+        window.MYC_AUTH?.signIn({
+          email: form.elements.namedItem("email")?.value || "",
+          name: mode === "signup" ? (form.elements.namedItem("fullname")?.value || "") : "",
+          role: selectedRole
+        });
+        let back = "index.html";
+        try {
+          const ref = document.referrer ? new URL(document.referrer) : null;
+          if (ref && ref.origin === location.origin && !/\/(login|signup)\.html$/.test(ref.pathname)) back = ref.href;
+        } catch (_) {}
+        location.href = back;
       });
     })();
   </script>

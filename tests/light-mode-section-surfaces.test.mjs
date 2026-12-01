@@ -4129,3 +4129,32 @@ test("booking flow takes brand, accent and success colors only from the locked s
   assert.match(css, /\.cf-primary[^{]*\{[^}]*background: rgb\(var\(--color-brand\)\)/);
   assert.match(css, /\.cf-done-icon \{[^}]*color: rgb\(var\(--color-success\)\)/);
 });
+
+test("header swaps Sign In for the account menu when signed in, on every page", () => {
+  const pages = ["index.html", "about.html", "programs/ap-biology.html", "faq.html", "terms.html"];
+  for (const p of pages) {
+    const src = readFileSync(new URL(`../${p}`, import.meta.url), "utf8");
+    const header = src.slice(src.indexOf("<header "), src.indexOf("</header>"));
+    assert.match(header, /<a href="[^"]*login\.html" data-auth-out/, `${p}: Sign In marked signed-out only`);
+    assert.match(header, /class="acct" data-acct data-auth-in/, `${p}: desktop account menu`);
+    assert.match(header, /class="acct-m" data-auth-in/, `${p}: mobile account card`);
+    assert.match(header, /class="acct-menu-btn" data-auth-in/, `${p}: initials on the phone menu button`);
+    for (const label of ["Dashboard", "My Courses", "Calendar", "Billing &amp; Subscription", "Settings", "Sign Out"]) {
+      assert.ok(header.includes(`<span>${label}</span>`), `${p}: ${label}`);
+    }
+    const head = src.slice(0, src.indexOf("</head>"));
+    assert.match(head, /id="account-menu-script"/, `${p}: session read in <head> (no Sign In flash)`);
+  }
+  for (const p of ["login.html", "signup.html"]) {
+    const src = readFileSync(new URL(`../${p}`, import.meta.url), "utf8");
+    assert.match(src, /id="account-menu-script"/);
+    assert.match(src, /window\.MYC_AUTH\?\.signIn\(/);
+  }
+});
+
+test("account menu uses the locked site tokens only", () => {
+  const src = readFileSync(new URL("../account_menu.mjs", import.meta.url), "utf8");
+  const css = src.slice(src.indexOf("const CSS"), src.indexOf("const HEAD_SCRIPT"));
+  assert.doesNotMatch(css, /#[0-9a-f]{3,6}\b|gradient\(/i);
+  assert.match(css, /\.acct-avatar \{[^}]*color: rgb\(var\(--color-brand\)\)/);
+});

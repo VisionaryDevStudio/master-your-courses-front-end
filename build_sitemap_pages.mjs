@@ -21,6 +21,7 @@ import { renderLoginPage, renderSignupPage } from "./auth_pages.mjs";
 import { AP_HUB_BY_SLUG, buildApHubAndDeliveryPages, getApPracticeCoursePhase } from "./ap_courses_catalog.mjs";
 import { releasePhaseForPath, phaseAttr } from "./release_phases.mjs";
 import { renderConsultationFlow } from "./consultation_flow.mjs";
+import { syncAccountBlocks } from "./account_menu.mjs";
 import { isLegalPath, renderLegalPage, REFUND_REDIRECT_PATH, renderRefundRedirectPage } from "./legal_pages.mjs";
 import { isAdvisorCoursePath, isTrackOverviewPath, isOneOnOneServicePath, coursePagePhase, renderAdvisorCoursePage, renderTrackOverviewPage, renderOneOnOneServicePage } from "./advisor_course_pages.mjs";
 import { buildSatActHubAndDeliveryPages } from "./sat_act_catalog.mjs";
@@ -1749,7 +1750,7 @@ writeFileSync(join(rootDir, "sitemap.html"), renderSitemapOverviewPage(), "utf8"
 {
   const indexPath = join(rootDir, "index.html");
   const indexSource = readFileSync(indexPath, "utf8");
-  const synced = indexSource.replace(/<!-- consultation-flow -->[\s\S]*?<!-- \/consultation-flow -->/, () => renderConsultationFlow(""));
+  const synced = syncAccountBlocks(indexSource).replace(/<!-- consultation-flow -->[\s\S]*?<!-- \/consultation-flow -->/, () => renderConsultationFlow(""));
   if (synced === indexSource && !indexSource.includes("<!-- consultation-flow -->")) throw new Error("index.html is missing the consultation-flow markers");
   if (synced !== indexSource) writeFileSync(indexPath, synced, "utf8");
 }

@@ -405,9 +405,8 @@
       overflow-y: auto;
       border: 1px solid hsl(var(--border));
       border-radius: 1.25rem;
-      background: hsl(var(--background) / 0.98);
+      background: hsl(var(--background));
       color: hsl(var(--foreground));
-      backdrop-filter: blur(18px);
       box-shadow: 0 24px 60px rgb(15 23 42 / 0.18);
     }
     .dark .mobile-nav-popover {
@@ -771,6 +770,155 @@
     }
   </style>
   <!-- /Release Phase Head -->
+  <!-- account-head -->
+  <style id="account-menu-css">
+    html:not([data-auth="in"]) [data-auth-in], html[data-auth="in"] [data-auth-out] { display: none !important; }
+    .acct { position: relative; }
+    .acct-trigger {
+      display: inline-flex; align-items: center; gap: 0.45rem; min-height: 2.5rem; padding: 0.375rem 0.25rem;
+      border: 0; border-radius: 999px; background: none;
+      color: hsl(var(--muted-foreground)); font: inherit; font-size: 0.875rem; font-weight: 700; white-space: nowrap; cursor: pointer;
+      transition: color 150ms ease;
+    }
+    @media (hover: hover) { .acct-trigger:hover { color: hsl(var(--foreground)); } }
+    .acct-trigger[aria-expanded="true"] { color: hsl(var(--foreground)); }
+    .acct-trigger:focus-visible, .acct-item:focus-visible { outline: 2px solid rgb(var(--color-brand)); outline-offset: 2px; }
+    .acct-first { max-width: 7.5rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .acct-chev { width: 0.875rem; height: 0.875rem; margin-left: -0.1rem; transition: transform 150ms ease; }
+    .acct-trigger[aria-expanded="true"] .acct-chev { transform: rotate(180deg); }
+    .acct-avatar {
+      flex: none; display: grid; place-items: center; width: 2rem; height: 2rem; border-radius: 999px;
+      background: rgb(var(--color-brand) / 0.12); color: rgb(var(--color-brand));
+      font-size: 0.75rem; font-weight: 800; letter-spacing: 0.02em; line-height: 1;
+    }
+    .acct-trigger .acct-avatar { width: 1.75rem; height: 1.75rem; font-size: 0.6875rem; }
+    .acct-menu-btn { position: relative; display: block; width: 1.25rem; height: 1.25rem; }
+    .acct-menu-btn .acct-avatar { position: absolute; inset: -0.3rem; width: auto; height: auto; font-size: 0.6875rem; }
+    .acct-menu-badge {
+      position: absolute; right: -0.5rem; bottom: -0.5rem; display: grid; place-items: center; width: 1rem; height: 1rem; border-radius: 999px;
+      background: hsl(var(--background)); border: 1px solid hsl(var(--border)); color: hsl(var(--foreground));
+    }
+    .acct-menu-badge svg { width: 0.625rem; height: 0.625rem; stroke-width: 2.6; }
+    .acct-avatar-lg { width: 2.5rem; height: 2.5rem; font-size: 0.875rem; }
+    .acct-panel {
+      position: absolute; top: calc(100% + 0.6rem); right: 0; z-index: 60; width: 17.5rem; padding: 0.5rem;
+      border: 1px solid hsl(var(--border)); border-radius: 1.25rem; background: hsl(var(--background));
+      color: hsl(var(--foreground)); box-shadow: 0 24px 60px rgb(15 23 42 / 0.18); text-align: left;
+    }
+    .dark .acct-panel { box-shadow: 0 24px 60px rgb(0 0 0 / 0.5); }
+    .acct-panel[hidden] { display: none; }
+    .acct-who { display: flex; align-items: center; gap: 0.75rem; padding: 0.6rem 0.6rem 0.85rem; margin-bottom: 0.35rem; border-bottom: 1px solid hsl(var(--border)); }
+    .acct-who-text { min-width: 0; }
+    .acct-name { display: block; font-size: 0.9rem; font-weight: 800; line-height: 1.25; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .acct-email { display: block; margin-top: 0.1rem; font-size: 0.8rem; color: hsl(var(--muted-foreground)); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .acct-role { display: inline-block; margin-top: 0.35rem; padding: 0.1rem 0.5rem; border-radius: 999px; background: rgb(var(--color-brand) / 0.1); color: rgb(var(--color-brand)); font-size: 0.7rem; font-weight: 800; }
+    .acct-role:empty { display: none; }
+    .acct-list { list-style: none; margin: 0; padding: 0; }
+    .acct-item {
+      display: flex; align-items: center; gap: 0.75rem; width: 100%; min-height: 2.75rem; padding: 0 0.6rem; border: 0; border-radius: 0.75rem;
+      background: none; color: hsl(var(--foreground)); font: inherit; font-size: 0.875rem; font-weight: 700; text-align: left; text-decoration: none; cursor: pointer;
+    }
+    @media (hover: hover) { .acct-item:hover { background: hsl(var(--muted)); } }
+    .acct-item:focus-visible { outline-offset: -2px; }
+    .acct-ico { flex: none; width: 1.1rem; height: 1.1rem; color: hsl(var(--muted-foreground)); }
+    .acct-sep { height: 1px; margin: 0.35rem 0; background: hsl(var(--border)); }
+    .acct-out, .acct-out .acct-ico { color: hsl(var(--muted-foreground)); }
+    @media (hover: hover) { .acct-out:hover, .acct-out:hover .acct-ico { color: hsl(var(--foreground)); } }
+    .acct-m { margin-bottom: 0.25rem; padding: 0.35rem; border-radius: 1rem; background: hsl(var(--muted) / 0.5); }
+    .acct-m .acct-who { padding: 0.35rem 0.35rem 0.6rem; }
+    .acct-m .acct-item { min-height: 2.5rem; padding: 0 0.5rem; }
+  </style>
+  <script id="account-menu-script">
+(function () {
+  var KEY = "myc_account";
+  function read() {
+    try { var u = JSON.parse(localStorage.getItem(KEY) || "null"); return u && u.email ? u : null; } catch (_) { return null; }
+  }
+  function nameFromEmail(email) {
+    return String(email).split("@")[0].split(/[._-]+/).filter(Boolean).slice(0, 2)
+      .map(function (w) { return w.charAt(0).toUpperCase() + w.slice(1).toLowerCase(); }).join(" ");
+  }
+  function initials(name) {
+    var p = String(name).trim().split(/\s+/);
+    return ((p[0] || "").charAt(0) + (p.length > 1 ? p[p.length - 1].charAt(0) : "")).toUpperCase() || "?";
+  }
+  function paint() {
+    var u = read();
+    document.documentElement.dataset.auth = u ? "in" : "out";
+    window.MYC_USER = u;
+    if (!u || !document.body) return;
+    var name = u.name || nameFromEmail(u.email);
+    var role = u.role === "parent" ? "Parent account" : u.role === "student" ? "Student account" : "";
+    document.querySelectorAll("[data-acct-name]").forEach(function (el) { el.textContent = name; });
+    document.querySelectorAll("[data-acct-first]").forEach(function (el) { el.textContent = name.split(" ")[0]; });
+    document.querySelectorAll("[data-acct-email]").forEach(function (el) { el.textContent = u.email; });
+    document.querySelectorAll("[data-acct-initials]").forEach(function (el) { el.textContent = initials(name); });
+    document.querySelectorAll("[data-acct-role]").forEach(function (el) { el.textContent = role; });
+  }
+  window.MYC_AUTH = {
+    // DEV: replace with the real auth provider. Called by the login, signup and trial forms.
+    signIn: function (user) {
+      if (!user || !user.email) return;
+      var prev = read() || {};
+      var next = { email: String(user.email).trim(), name: String(user.name || (prev.email === user.email ? prev.name : "") || "").trim(), role: user.role || (prev.email === user.email ? prev.role : "") || "" };
+      try { localStorage.setItem(KEY, JSON.stringify(next)); } catch (_) {}
+      paint();
+    },
+    signOut: function () {
+      try { localStorage.removeItem(KEY); } catch (_) {}
+      paint();
+    },
+    user: read
+  };
+  paint();
+
+  function setup() {
+    paint();
+    document.querySelectorAll("[data-acct]").forEach(function (root) {
+      var btn = root.querySelector("[data-acct-trigger]");
+      var panel = root.querySelector("[data-acct-panel]");
+      if (!btn || !panel) return;
+      var items = function () { return Array.prototype.slice.call(panel.querySelectorAll(".acct-item")); };
+      function open(focusFirst) {
+        panel.hidden = false; btn.setAttribute("aria-expanded", "true");
+        if (focusFirst) items()[0].focus();
+      }
+      function close(returnFocus) {
+        if (panel.hidden) return;
+        panel.hidden = true; btn.setAttribute("aria-expanded", "false");
+        if (returnFocus) btn.focus();
+      }
+      btn.addEventListener("click", function () { panel.hidden ? open(false) : close(false); });
+      btn.addEventListener("keydown", function (e) {
+        if (e.key === "ArrowDown" || e.key === "ArrowUp") { e.preventDefault(); open(true); }
+      });
+      panel.addEventListener("keydown", function (e) {
+        var list = items(), i = list.indexOf(document.activeElement);
+        if (e.key === "ArrowDown") { e.preventDefault(); list[(i + 1) % list.length].focus(); }
+        else if (e.key === "ArrowUp") { e.preventDefault(); list[(i - 1 + list.length) % list.length].focus(); }
+        else if (e.key === "Home") { e.preventDefault(); list[0].focus(); }
+        else if (e.key === "End") { e.preventDefault(); list[list.length - 1].focus(); }
+        else if (e.key === "Tab") { close(false); }
+      });
+      document.addEventListener("click", function (e) { if (!root.contains(e.target)) close(false); });
+      document.addEventListener("keydown", function (e) { if (e.key === "Escape" && !panel.hidden) { e.preventDefault(); close(true); } });
+    });
+    document.addEventListener("click", function (e) {
+      var out = e.target.closest && e.target.closest("[data-acct-signout]");
+      if (!out) return;
+      e.preventDefault();
+      window.MYC_AUTH.signOut();
+      var menu = document.getElementById("mobile-nav-menu");
+      if (menu && menu.hidePopover) { try { menu.hidePopover(); } catch (_) {} }
+      document.querySelectorAll("[data-acct-panel]").forEach(function (p) { p.hidden = true; });
+      document.querySelectorAll("[data-acct-trigger]").forEach(function (b) { b.setAttribute("aria-expanded", "false"); });
+    });
+    window.addEventListener("storage", function (e) { if (e.key === KEY) paint(); });
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", setup); else setup();
+})();
+</script>
+  <!-- /account-head -->
 </head>
 <body class="antialiased min-h-screen flex flex-col font-sans text-foreground overflow-x-clip">
   <a href="#main-heading" class="skip-link visually-hidden">Skip to main content</a>
@@ -1681,9 +1829,34 @@
           <svg aria-hidden="true" class="lucide w-5 h-5 dark:hidden" viewBox="0 0 24 24"><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/><circle cx="12" cy="12" r="4"/></svg>
           <svg aria-hidden="true" class="lucide w-5 h-5 hidden dark:block" viewBox="0 0 24 24"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
         </button>
-        <a href="../login.html" class="px-1 lg:px-1.5 py-1.5 text-sm font-bold text-muted-foreground hover:text-foreground transition-colors whitespace-nowrap">
+        <a href="../login.html" data-auth-out class="px-1 lg:px-1.5 py-1.5 text-sm font-bold text-muted-foreground hover:text-foreground transition-colors whitespace-nowrap">
           Sign In
         </a>
+        <!-- account-menu -->
+        <div class="acct" data-acct data-auth-in>
+          <button type="button" class="acct-trigger" data-acct-trigger aria-haspopup="true" aria-expanded="false" aria-controls="account-menu-panel">
+            <span class="acct-avatar" data-acct-initials aria-hidden="true"></span>
+            <span class="acct-first" data-acct-first></span>
+            <span class="sr-only">, account menu</span>
+            <svg aria-hidden="true" class="lucide acct-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+          </button>
+          <div class="acct-panel" id="account-menu-panel" data-acct-panel hidden>
+            <div class="acct-who">
+              <span class="acct-avatar acct-avatar-lg" data-acct-initials aria-hidden="true"></span>
+              <span class="acct-who-text"><span class="acct-name" data-acct-name></span><span class="acct-email" data-acct-email></span><span class="acct-role" data-acct-role></span></span>
+            </div>
+            <ul class="acct-list">
+              <li><a class="acct-item" href="https://app.masteryourcourses.com/dashboard" data-app-link="dashboard"><svg aria-hidden="true" class="lucide acct-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="7" height="9" x="3" y="3" rx="1"/><rect width="7" height="5" x="14" y="3" rx="1"/><rect width="7" height="9" x="14" y="12" rx="1"/><rect width="7" height="5" x="3" y="16" rx="1"/></svg><span>Dashboard</span></a></li>
+              <li><a class="acct-item" href="https://app.masteryourcourses.com/courses" data-app-link="courses"><svg aria-hidden="true" class="lucide acct-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 7v14"/><path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"/></svg><span>My Courses</span></a></li>
+              <li><a class="acct-item" href="https://app.masteryourcourses.com/calendar" data-app-link="calendar"><svg aria-hidden="true" class="lucide acct-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 2v4"/><path d="M16 2v4"/><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M3 10h18"/></svg><span>Calendar</span></a></li>
+              <li><a class="acct-item" href="https://app.masteryourcourses.com/billing" data-app-link="billing"><svg aria-hidden="true" class="lucide acct-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="14" x="2" y="5" rx="2"/><path d="M2 10h20"/></svg><span>Billing &amp; Subscription</span></a></li>
+              <li><a class="acct-item" href="https://app.masteryourcourses.com/settings" data-app-link="settings"><svg aria-hidden="true" class="lucide acct-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 7h-9"/><path d="M14 17H5"/><circle cx="17" cy="17" r="3"/><circle cx="7" cy="7" r="3"/></svg><span>Settings</span></a></li>
+            </ul>
+            <div class="acct-sep" aria-hidden="true"></div>
+            <button type="button" class="acct-item acct-out" data-acct-signout><svg aria-hidden="true" class="lucide acct-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m16 17 5-5-5-5"/><path d="M21 12H9"/><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/></svg><span>Sign Out</span></button>
+          </div>
+        </div>
+        <!-- /account-menu -->
         <button type="button" onclick="openConsultationModal()" class="px-3 lg:px-6 py-2.5 rounded-full bg-foreground text-background text-xs lg:text-sm font-bold hover:scale-105 active:scale-95 transition-all shadow-lg whitespace-nowrap">
           Book a Consultation
         </button>
@@ -1717,10 +1890,27 @@
             popovertargetaction="toggle"
             aria-controls="mobile-nav-menu"
           >
-            <svg aria-hidden="true" class="lucide w-5 h-5" viewBox="0 0 24 24"><line x1="4" x2="20" y1="6" y2="6"/><line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="18" y2="18"/></svg>
+            <svg aria-hidden="true" data-auth-out class="lucide w-5 h-5" viewBox="0 0 24 24"><line x1="4" x2="20" y1="6" y2="6"/><line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="18" y2="18"/></svg>
+            <span class="acct-menu-btn" data-auth-in aria-hidden="true"><span class="acct-avatar" data-acct-initials></span><span class="acct-menu-badge"><svg class="lucide" viewBox="0 0 24 24"><line x1="5" x2="19" y1="7" y2="7"/><line x1="5" x2="19" y1="12" y2="12"/><line x1="5" x2="19" y1="17" y2="17"/></svg></span></span>
             <span class="sr-only">Menu</span>
           </button>
           <ul id="mobile-nav-menu" class="mobile-nav-popover" popover="auto">
+            <!-- account-mobile -->
+            <li class="acct-m" data-auth-in>
+              <div class="acct-who">
+              <span class="acct-avatar " data-acct-initials aria-hidden="true"></span>
+              <span class="acct-who-text"><span class="acct-name" data-acct-name></span><span class="acct-email" data-acct-email></span><span class="acct-role" data-acct-role></span></span>
+            </div>
+              <ul class="acct-list">
+              <li><a class="acct-item" href="https://app.masteryourcourses.com/dashboard" data-app-link="dashboard"><svg aria-hidden="true" class="lucide acct-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="7" height="9" x="3" y="3" rx="1"/><rect width="7" height="5" x="14" y="3" rx="1"/><rect width="7" height="9" x="14" y="12" rx="1"/><rect width="7" height="5" x="3" y="16" rx="1"/></svg><span>Dashboard</span></a></li>
+              <li><a class="acct-item" href="https://app.masteryourcourses.com/courses" data-app-link="courses"><svg aria-hidden="true" class="lucide acct-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 7v14"/><path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"/></svg><span>My Courses</span></a></li>
+              <li><a class="acct-item" href="https://app.masteryourcourses.com/calendar" data-app-link="calendar"><svg aria-hidden="true" class="lucide acct-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 2v4"/><path d="M16 2v4"/><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M3 10h18"/></svg><span>Calendar</span></a></li>
+              <li><a class="acct-item" href="https://app.masteryourcourses.com/billing" data-app-link="billing"><svg aria-hidden="true" class="lucide acct-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="14" x="2" y="5" rx="2"/><path d="M2 10h20"/></svg><span>Billing &amp; Subscription</span></a></li>
+              <li><a class="acct-item" href="https://app.masteryourcourses.com/settings" data-app-link="settings"><svg aria-hidden="true" class="lucide acct-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 7h-9"/><path d="M14 17H5"/><circle cx="17" cy="17" r="3"/><circle cx="7" cy="7" r="3"/></svg><span>Settings</span></a></li>
+              <li><button type="button" class="acct-item acct-out" data-acct-signout><svg aria-hidden="true" class="lucide acct-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m16 17 5-5-5-5"/><path d="M21 12H9"/><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/></svg><span>Sign Out</span></button></li>
+              </ul>
+            </li>
+            <!-- /account-mobile -->
             <li class="px-3 pt-2 pb-1 flex items-center justify-between">
               <span class="text-[10px] font-extrabold uppercase tracking-widest text-muted-foreground font-display">Programs</span>
               <a href="../programs/index.html" class="text-[11px] font-bold text-brand">View All &rarr;</a>
@@ -1861,7 +2051,7 @@
             <li><a href="../faq.html" class="block px-3 py-2 rounded-xl text-sm font-bold text-foreground hover:bg-muted transition-colors">FAQ</a></li>
             <li><a href="../contact.html" class="block px-3 py-2 rounded-xl text-sm font-bold text-foreground hover:bg-muted transition-colors">Contact Us</a></li>
             <li aria-hidden="true" class="my-1 border-t border-border"></li>
-            <li class="flex items-center justify-between gap-2 px-3 py-2.5 rounded-xl bg-muted/50">
+            <li data-auth-out class="flex items-center justify-between gap-2 px-3 py-2.5 rounded-xl bg-muted/50">
               <a href="../login.html" class="text-sm font-bold text-brand hover:underline">Sign In &rarr;</a>
               <a href="../signup.html" class="text-xs font-bold text-muted-foreground hover:text-foreground transition-colors">New? Create Account</a>
             </li>
@@ -2037,8 +2227,9 @@
                  <li><a href="../faq.html" class="text-slate-400 hover:text-white transition-colors font-medium">FAQ</a></li>
                  <li><a href="../contact.html" class="text-slate-400 hover:text-white transition-colors font-medium">Contact Us</a></li>
                  <li><a href="../careers.html" class="text-slate-400 hover:text-white transition-colors font-medium">Become a Mentor</a></li>
-                 <li><a href="../login.html" class="text-slate-400 hover:text-white transition-colors font-medium">Sign In</a></li>
-                 <li><a href="../signup.html" class="text-slate-400 hover:text-white transition-colors font-medium">Create Free Account</a></li>
+                 <li data-auth-out><a href="../login.html" class="text-slate-400 hover:text-white transition-colors font-medium">Sign In</a></li>
+                 <li data-auth-out><a href="../signup.html" class="text-slate-400 hover:text-white transition-colors font-medium">Create Free Account</a></li>
+                 <li data-auth-in><a href="https://app.masteryourcourses.com/dashboard" class="text-slate-400 hover:text-white transition-colors font-medium">My Dashboard</a></li>
                  <li><button type="button" onclick="openConsultationModal()" class="text-indigo-400 hover:text-indigo-300 transition-colors font-bold text-left">Book a Consultation &rarr;</button></li>
               </ul>
            </div>

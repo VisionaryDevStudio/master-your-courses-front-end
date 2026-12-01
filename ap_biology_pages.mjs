@@ -5747,6 +5747,7 @@ function renderApBioTrialScript() {
       const focusTop = () => { $(".ap-trial-body").scrollTop = 0; $("#ap-cohort-dialog-title").focus({ preventScroll: true }); };
       const toPayment = email => {
         user = email;
+        window.MYC_AUTH?.signIn({ email });
         $("[data-trial-user]").textContent = email;
         $$("[data-trial-end]").forEach(el => { el.textContent = trialEnd(); });
         syncPlan(); setPayer(false); show(2); focusTop();
@@ -5824,7 +5825,7 @@ function renderApBioTrialScript() {
       });
 
       // Step 2
-      $("[data-trial-not-you]").addEventListener("click", () => { user = ""; if (!flow.includes(1)) flow.splice(flow.indexOf(2), 0, 1); show(1); focusTop(); });
+      $("[data-trial-not-you]").addEventListener("click", () => { user = ""; window.MYC_AUTH?.signOut(); if (!flow.includes(1)) flow.splice(flow.indexOf(2), 0, 1); show(1); focusTop(); });
       const started = () => done("Your Free Trial Has Started", "Full access until " + trialEnd() + ". Cancel before then and you won’t be charged. We’ve sent the details to " + user + ".", "card");
       $("#ap-enroll-pay").addEventListener("click", () => {
         // DEV: Stripe SetupIntent / subscription with a ${AP_BIO_COURSE_PRICING.trialHours}-hour trial. Continue only once the card is saved.
