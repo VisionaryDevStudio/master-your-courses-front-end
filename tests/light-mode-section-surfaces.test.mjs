@@ -2879,22 +2879,41 @@ test("exposes a two-level Programs mega-menu with all 22 AP courses, SAT formats
   assert.doesNotMatch(header, /href="sitemap\.html"/);
 });
 
-test("opens a native accessible qualifying consultation dialog with structured form controls", () => {
+test("opens one site-wide booking flow: native dialog, one question per step, course-aware", async () => {
   const dialogMatch = html.match(/<dialog id="consultation-modal"[^>]*>([\s\S]*?)<\/dialog>/);
   assert.ok(dialogMatch, "consultation-modal <dialog> is missing");
-  const [fullDialog, innerDialog] = dialogMatch;
-
+  const [fullDialog] = dialogMatch;
   assert.match(fullDialog, /closedby="any"/);
   assert.match(fullDialog, /aria-labelledby="consultation-modal-title"/);
   assert.doesNotMatch(fullDialog.slice(0, fullDialog.indexOf(">") + 1), /role="dialog"|aria-modal/);
-  assert.match(innerDialog, /<form id="consultation-qualifier-form" action="book-consultation\.html" method="GET"/);
-  assert.equal((innerDialog.match(/<fieldset\b/g) ?? []).length, 3);
-  assert.equal((innerDialog.match(/<legend\b/g) ?? []).length, 3);
-  assert.match(innerDialog, /<select id="qual-grade" name="grade" required/);
-  assert.match(innerDialog, /<select id="qual-goal" name="goal" required/);
-  assert.match(innerDialog, /<input type="email" id="qual-email" name="email"[^>]*autocomplete="email"[^>]*required/);
+  assert.match(fullDialog, /Book a Call With Our Team/);
+  assert.match(html, /<script type="application\/json" id="consultation-flow-data">/);
+  assert.match(html, /window\.openConsultationModal = open;/);
   assert.match(html, /dialog:modal\s*\{\s*overscroll-behavior:\s*contain;\s*\}/);
   assert.match(html, /dialog::backdrop\s*\{[\s\S]*overflow:\s*hidden;[\s\S]*overscroll-behavior:\s*contain;/);
+  assert.doesNotMatch(fullDialog, /free consultation|no-obligation|—/i);
+
+  // The homepage copy is generated: it must match what the build produces
+  const { renderConsultationFlow } = await import("../consultation_flow.mjs");
+  assert.ok(html.includes(renderConsultationFlow("")), "index.html booking flow must be in sync with consultation_flow.mjs");
+
+  // Course list: Phase 1 courses only, AP 1-on-1 price shown only for AP
+  const data = JSON.parse(html.match(/<script type="application\/json" id="consultation-flow-data">([\s\S]*?)<\/script>/)[1]);
+  assert.deepEqual(data.tracks.map(t => t.id), ["ap", "sat-act", "competition", "tutoring", "research-admissions"]);
+  assert.equal(data.tracks[0].courses.length, 22);
+  assert.ok(!("mcat" in data.courses) && !("medical-dental-admissions" in data.courses), "Phase 3 programs stay out of the booking flow");
+  assert.equal(data.apFrom, "$1,490");
+  assert.equal(data.courses["ap-biology"].trial, "programs/ap-biology-practice-course.html#course-pricing");
+  assert.equal(data.courses["ib-diploma-prep"].oneOnOneOnly, true);
+
+  // Pages preset their course
+  const chem = readFileSync(new URL("../programs/ap-chemistry.html", import.meta.url), "utf8");
+  assert.match(chem, /window\.MYC_CONSULT_DEFAULT = \{"course":"ap-chemistry"\}/);
+  const one = readFileSync(new URL("../programs/ap-biology-1-on-1.html", import.meta.url), "utf8");
+  assert.match(one, /window\.MYC_CONSULT_DEFAULT = \{"course":"ap-biology","format":"1-on-1 Mentorship"\}/);
+  const booking = readFileSync(new URL("../book-consultation.html", import.meta.url), "utf8");
+  assert.doesNotMatch(booking, /Coming Soon/i);
+  assert.match(booking, /openConsultationModal\(\)/);
 });
 
 test("wires every homepage navigation and Coming Soon link to an existing file on disk", () => {
@@ -3105,9 +3124,9 @@ function assertCourseHub(hubHtml, hubFile, subFile, sitemapXml, isFull, phase = 
     assert.match(hubHtml, /<meta name="robots" content="noindex, follow"/, `Phase ${phase} ${hubFile} must stay out of search`);
     assert.doesNotMatch(sitemapXml, new RegExp(`/programs/${hubFile.replace(".", "\\.")}<`), `Phase ${phase} ${hubFile} must stay out of sitemap.xml`);
   }
-  assert.match(hubHtml, /<dialog id="advisor-request-dialog"/, `${hubFile} must include the course request pop-up`);
-  assert.match(hubHtml, /<select id="adv-format" name="format"/, `${hubFile} pop-up must ask which format interests them`);
-  assert.equal((hubHtml.match(/data-open-advisor data-format=/g) ?? []).length, 3, `${hubFile} must offer one request button per format`);
+  assert.match(hubHtml, /<dialog id="consultation-modal"/, `${hubFile} must include the booking flow`);
+  assert.match(hubHtml, /window\.MYC_CONSULT_DEFAULT = \{"course":"[a-z0-9-]+"\}/, `${hubFile} must preset its course in the booking flow`);
+  assert.equal((hubHtml.match(/data-open-consultation data-format=/g) ?? []).length, 3, `${hubFile} must offer one booking button per format`);
   assert.ok(!hubHtml.includes(`href="../programs/${subFile}"`), `${hubFile} must not link to unbuilt ${subFile}`);
   const main = hubHtml.slice(hubHtml.indexOf("<main"), hubHtml.indexOf("</main>"));
   assert.doesNotMatch(main, /—|free consultation|no-obligation|self[- ]paced/i, `${hubFile} copy rules`);
@@ -3342,9 +3361,8 @@ test("Phase 1 shows every course and 1-on-1 program page except MCAT/DAT and med
     const expected = svc.key === "medical-dental-admissions" ? 3 : 1;
     assert.equal(releasePhaseForPath(svc.path), expected, `${svc.path} must be Phase ${expected}`);
     const html = readFileSync(new URL(`../${svc.path}`, import.meta.url), "utf8");
-    assert.match(html, /<dialog id="advisor-request-dialog"/, `${svc.path} must include the request pop-up`);
-    assert.doesNotMatch(html, /id="adv-format"/, `${svc.path} is 1-on-1 only: no format question`);
-    assert.match(html, /<input type="hidden" name="format" value="1-on-1 Mentorship"/);
+    assert.match(html, new RegExp(`window\\.MYC_CONSULT_DEFAULT = \\{"course":"${svc.key}"\\}`), `${svc.path} must preset its program in the booking flow`);
+    assert.doesNotMatch(html, /data-open-consultation data-format=/, `${svc.path} is 1-on-1 only: no format buttons`);
     assert.match(html, expected === 1 ? /content="index, follow/ : /content="noindex, follow"/);
   }
   for (const p of ["programs/mcat-dat-prep.html", "programs/medical-dental-admissions.html"]) assert.equal(releasePhaseForPath(p), 3);
@@ -3422,7 +3440,7 @@ test("Phase 1 shows every course and 1-on-1 program page except MCAT/DAT and med
   }
 
   const apChemHubHtml = readFileSync(new URL("../programs/ap-chemistry.html", import.meta.url), "utf8");
-  assert.match(apChemHubHtml, /<dialog id="advisor-request-dialog"/, "AP Chemistry is an advisor course page");
+  assert.match(apChemHubHtml, /window\.MYC_CONSULT_DEFAULT = \{"course":"ap-chemistry"\}/, "AP Chemistry is an advisor course page");
   assert.doesNotMatch(apChemHubHtml, /ap-chemistry-practice-course\.html/, "AP Chemistry page must not link to its unbuilt format pages");
 });
 
@@ -4099,4 +4117,15 @@ test("renders live AP Biology Hub, Live Group Cohort overview with 4 program pag
   assert.match(oneMain, /\$1,490/);
   assert.match(oneMain, /\$3,290/);
   assert.doesNotMatch(oneMain, /\$495|Starter Pack|starter-pack-dialog/, "1-on-1 must not sell a starter pack");
+});
+
+test("booking flow takes brand, accent and success colors only from the locked site tokens", () => {
+  const src = readFileSync(new URL("../consultation_flow.mjs", import.meta.url), "utf8");
+  const css = src.slice(src.indexOf("const CSS"), src.indexOf("const SCRIPT"));
+  // Hand-typed indigo/violet/purple/emerald values would drift from --color-brand / --color-accent / --color-success.
+  const banned = /#(4f46e5|4338ca|6366f1|818cf8|7c3aed|6d28d9|5b21b6|8b5cf6|a78bfa|10b981|047857|34d399|6ee7b7)\b|rgb\((79 70 229|67 56 202|124 58 237|109 40 217|4 120 87|52 211 153|110 231 183|209 250 229)\b|gradient\(/i;
+  assert.doesNotMatch(css, banned);
+  assert.match(css, /\.cf-head \{[^}]*background: rgb\(var\(--color-brand\)\)/);
+  assert.match(css, /\.cf-primary[^{]*\{[^}]*background: rgb\(var\(--color-brand\)\)/);
+  assert.match(css, /\.cf-done-icon \{[^}]*color: rgb\(var\(--color-success\)\)/);
 });

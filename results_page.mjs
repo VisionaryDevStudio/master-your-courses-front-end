@@ -1708,7 +1708,7 @@ export function renderResultsPage() {
           </a>
         </div>
         <p class="mt-5 text-[13px] sm:text-sm text-zinc-400">
-          A calm 15–20 minute conversation with an academic advisor &bull; Straightforward advice on courses, timelines, and next steps.
+          A calm 30-minute conversation with an academic advisor &bull; Straightforward advice on courses, timelines, and next steps.
         </p>
       </div>
     </section>

@@ -1101,7 +1101,7 @@ function getApBioHubPaths(featuredKey) {
       summary: "One dedicated AP Biology specialist works privately with your student around their upcoming unit exams, lab reports, and target May score.",
       price: fmtUsd(AP_BIOLOGY_PRICING.oneOnOne.focused.price),
       priceUnit: `for ${AP_BIOLOGY_PRICING.oneOnOne.focused.hours} hours`,
-      priceNote: `Or ${AP_BIOLOGY_PRICING.oneOnOne.semester.hours} hours for ${fmtUsd(AP_BIOLOGY_PRICING.oneOnOne.semester.price)}. Plans set on a 20-minute call.`,
+      priceNote: `Or ${AP_BIOLOGY_PRICING.oneOnOne.semester.hours} hours for ${fmtUsd(AP_BIOLOGY_PRICING.oneOnOne.semester.price)}. Plans set on a 30-minute call.`,
       bullets: [
         "Dedicated AP Biology specialist (&lt;3% mentor acceptance rate)",
         "Matched 100% to your school teacher’s unit order &amp; test dates",
@@ -1682,6 +1682,7 @@ export function renderApBiologyHubPage() {
   </script>`;
 
   return renderSharedShell({
+    consult: { course: "ap-biology" },
     prefix: "../",
     title,
     description,
@@ -4194,6 +4195,7 @@ ${renderApBioHelpTabsScript()}
   </script>`;
 
   return renderSharedShell({
+    consult: { course: "ap-biology", format: "Live Group Cohort" },
     prefix: "../",
     title,
     description,
@@ -5176,6 +5178,7 @@ export function renderApBiologyProgramPage(path) {
   </script>`;
 
   return renderSharedShell({
+    consult: { course: "ap-biology", format: "Live Group Cohort" },
     prefix: "../",
     title: p.title,
     description: p.metaDescription,
@@ -6074,6 +6077,7 @@ ${renderApBioTrialScript()}
   </script>`;
 
   return renderSharedShell({
+    consult: { course: "ap-biology" },
     prefix: "../",
     title,
     description,
@@ -6123,7 +6127,7 @@ export const AP_BIO_ONE_ON_ONE_FAQS = Object.freeze([
   {
     question: "Why do we start with a call?",
     answer:
-      "Every student starts in a different place. A teen trying to raise a C in October needs a different plan from one polishing FRQs in March. On a 20-minute call we look at your teen’s current grade, their school’s unit order and test dates, and their goal for May, then recommend the number of hours and a weekly rhythm so you never buy more than you need."
+      "Every student starts in a different place. A teen trying to raise a C in October needs a different plan from one polishing FRQs in March. On a 30-minute call we look at your teen’s current grade, their school’s unit order and test dates, and their goal for May, then recommend the number of hours and a weekly rhythm so you never buy more than you need."
   },
   {
     question: "How much does 1-on-1 cost?",
@@ -6233,7 +6237,7 @@ export function renderApBiologyOneOnOnePage() {
     ["award", "Aiming for a 5", "Targeted FRQ and lab-data work on exactly the skills your teen is missing."]
   ];
   const steps = [
-    ["Book a 20-minute call", "Tell us about your teen’s class, recent tests and goal for May."],
+    ["Book a 30-minute call", "Tell us about your teen’s class, recent tests and goal for May."],
     ["Get a personal plan", "We recommend the hours and weekly rhythm that fit, so you never overbuy."],
     ["Meet your mentor", "Your teen is matched with an AP Biology mentor within 48 to 72 hours."],
     ["Start sessions", "Live 1-on-1 sessions plus the full course, with regular updates for you."]
@@ -6266,7 +6270,7 @@ export function renderApBiologyOneOnOnePage() {
               ${renderApBioOneButton("Book a Consultation", "min-h-[52px] px-7 py-3.5 rounded-full bg-brand hover:opacity-95 text-navy-950 font-black font-display text-base inline-flex items-center justify-center gap-2 transition-opacity focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2 focus-visible:ring-offset-navy-950")}
               <a href="#one-plans" class="min-h-[52px] px-6 py-3.5 rounded-full border border-white/15 bg-white/5 hover:bg-white/10 text-white font-bold text-sm sm:text-base inline-flex items-center justify-center gap-2 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand">See Plans</a>
             </div>
-            <p class="mt-4 flex items-center gap-2 text-sm text-zinc-300"><span class="text-success">${apBioIcon("check", "w-4 h-4")}</span>A 20-minute call to plan the right hours for your teen.</p>
+            <p class="mt-4 flex items-center gap-2 text-sm text-zinc-300"><span class="text-success">${apBioIcon("check", "w-4 h-4")}</span>A 30-minute call to plan the right hours for your teen.</p>
             <dl class="mt-10 grid grid-cols-3 max-w-xl divide-x divide-white/10">
               <div class="pr-4">
                 <dt class="visually-hidden">Students scoring a 4 or 5</dt>
@@ -6371,7 +6375,7 @@ export function renderApBiologyOneOnOnePage() {
         <div class="max-w-3xl mx-auto text-center mb-12">
           <span class="inline-block text-xs font-extrabold uppercase tracking-widest text-brand font-display">Plans &amp; Pricing</span>
           <h2 id="one-plans-heading" class="mt-2 text-3xl sm:text-5xl font-black font-display tracking-tight text-white">Choose the Hours That Fit Your Teen</h2>
-          <p class="mt-3 text-base sm:text-lg text-zinc-300 leading-relaxed">We confirm the right plan with you on a 20-minute call before you pay anything.</p>
+          <p class="mt-3 text-base sm:text-lg text-zinc-300 leading-relaxed">We confirm the right plan with you on a 30-minute call before you pay anything.</p>
         </div>
         <div class="grid grid-cols-1 md:grid-cols-3 gap-6 items-stretch">
           ${AP_BIO_ONE_PLANS.map(plan =>
@@ -6424,7 +6428,7 @@ export function renderApBiologyOneOnOnePage() {
         ${renderApBioSiblingSwitcher("1-on-1")}
         <div class="ap-dark-band mt-14 rounded-[2.5rem] border border-white/10 bg-navy-950 text-white px-7 py-10 sm:px-12 sm:py-12 text-center shadow-2xl">
           <h2 class="text-2xl sm:text-4xl font-black font-display text-white">Get a Plan Made for Your Teen</h2>
-          <p class="mt-3 text-sm sm:text-base text-zinc-300 max-w-lg mx-auto">Book a 20-minute call. We’ll recommend the right hours and match your teen with a mentor within 48 to 72 hours.</p>
+          <p class="mt-3 text-sm sm:text-base text-zinc-300 max-w-lg mx-auto">Book a 30-minute call. We’ll recommend the right hours and match your teen with a mentor within 48 to 72 hours.</p>
           <div class="mt-8">${renderApBioOneButton("Book a Consultation", "min-h-[54px] px-9 py-3.5 rounded-2xl bg-brand hover:opacity-95 text-navy-950 font-black font-display text-base sm:text-lg inline-flex items-center justify-center gap-2 transition-opacity focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2 focus-visible:ring-offset-navy-950")}</div>
         </div>
       </div>
@@ -6438,6 +6442,7 @@ export function renderApBiologyOneOnOnePage() {
   </script>`;
 
   return renderSharedShell({
+    consult: { course: "ap-biology", format: "1-on-1 Mentorship" },
     prefix: "../",
     title,
     description,

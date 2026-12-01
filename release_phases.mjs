@@ -8,7 +8,7 @@
  *           competitions and MCAT/DAT, tutoring, research, books, pricing, ...).
  * The phase switcher hides anything tagged data-phase="N" while a lower phase is selected.
  */
-import { FULL_COURSES, coursePagePhase } from "./advisor_course_pages.mjs";
+import { FULL_COURSES, coursePagePhase } from "./courses.mjs";
 
 const PHASE_1_PATHS = new Set([
   "index.html",

@@ -1,4 +1,4 @@
-import { mkdirSync, rmSync, writeFileSync } from "node:fs";
+import { mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { escapeHtml, renderSharedShell } from "./site_shell.mjs";
@@ -20,6 +20,7 @@ import {
 import { renderLoginPage, renderSignupPage } from "./auth_pages.mjs";
 import { AP_HUB_BY_SLUG, buildApHubAndDeliveryPages, getApPracticeCoursePhase } from "./ap_courses_catalog.mjs";
 import { releasePhaseForPath, phaseAttr } from "./release_phases.mjs";
+import { renderConsultationFlow } from "./consultation_flow.mjs";
 import { isLegalPath, renderLegalPage, REFUND_REDIRECT_PATH, renderRefundRedirectPage } from "./legal_pages.mjs";
 import { isAdvisorCoursePath, isTrackOverviewPath, isOneOnOneServicePath, coursePagePhase, renderAdvisorCoursePage, renderTrackOverviewPage, renderOneOnOneServicePage } from "./advisor_course_pages.mjs";
 import { buildSatActHubAndDeliveryPages } from "./sat_act_catalog.mjs";
@@ -1211,6 +1212,28 @@ function renderSectionChildren(page, prefix) {
         </div>`;
 }
 
+/** Fallback page for "Book a Consultation" links: opens the booking flow straight away. */
+function renderBookingPage() {
+  const bodyHtml = `
+    <section class="surface-hero surface-full-bleed section-space-major">
+      <div class="max-w-2xl mx-auto px-6 text-center">
+        <span class="inline-flex items-center px-3.5 py-1.5 rounded-full bg-indigo-500/10 border border-indigo-500/20 text-indigo-700 dark:text-indigo-300 text-xs font-extrabold uppercase tracking-widest font-display">Speak With Our Team</span>
+        <h1 id="main-heading" tabindex="-1" class="mt-5 text-4xl sm:text-5xl font-black font-display tracking-tight text-slate-950 dark:text-white">Book a Call With Our Team</h1>
+        <p class="mt-4 text-lg text-slate-600 dark:text-zinc-300">Answer a few quick questions about your student, then pick a time for a 30-minute call. We’ll talk through goals and recommend the option that fits.</p>
+        <button type="button" data-open-consultation class="mt-8 min-h-[52px] px-8 py-3.5 rounded-full bg-brand hover:opacity-95 text-white dark:text-navy-950 font-black font-display text-base inline-flex items-center justify-center">Get Started</button>
+      </div>
+    </section>`;
+  return renderSharedShell({
+    prefix: "./",
+    title: "Book a Call With Our Team",
+    description: "Answer a few questions about your student and book a 30-minute call with the Master Your Courses team.",
+    canonicalPath: "book-consultation.html",
+    noindex: true,
+    bodyHtml,
+    extraBodyScripts: `<script>addEventListener("load", function () { if (typeof openConsultationModal === "function") openConsultationModal(); });</script>`
+  });
+}
+
 function renderNotFoundPage() {
   // Served for any missing URL at any depth, so links are root-absolute ("/").
   const prefix = "/";
@@ -1687,6 +1710,8 @@ for (const page of SITEMAP_PAGES) {
           ? renderContactPage()
           : page.path === "careers.html"
             ? renderCareersPage()
+            : page.path === "book-consultation.html"
+              ? renderBookingPage()
             : isLegalPath(page.path)
               ? renderLegalPage(page.path)
             : page.path === REFUND_REDIRECT_PATH
@@ -1719,6 +1744,15 @@ for (const page of SITEMAP_PAGES) {
 
 const liveCount = SITEMAP_PAGES.filter(p => p.status === "live").length + 1;
 writeFileSync(join(rootDir, "sitemap.html"), renderSitemapOverviewPage(), "utf8");
+
+// The homepage is hand-written: keep its booking flow in sync with the generated one.
+{
+  const indexPath = join(rootDir, "index.html");
+  const indexSource = readFileSync(indexPath, "utf8");
+  const synced = indexSource.replace(/<!-- consultation-flow -->[\s\S]*?<!-- \/consultation-flow -->/, () => renderConsultationFlow(""));
+  if (synced === indexSource && !indexSource.includes("<!-- consultation-flow -->")) throw new Error("index.html is missing the consultation-flow markers");
+  if (synced !== indexSource) writeFileSync(indexPath, synced, "utf8");
+}
 writeFileSync(join(rootDir, "sitemap.xml"), renderSitemapXml(), "utf8");
 writeFileSync(join(rootDir, "404.html"), renderNotFoundPage(), "utf8");
 console.log(`Generated ${SITEMAP_PAGES.length} routes (${liveCount} live pages total) + sitemap.html + sitemap.xml + 404.html.`);

@@ -8,6 +8,7 @@ import {
   DEFAULT_SOCIAL_IMAGE_HEIGHT,
   toCanonicalUrl
 } from "./seo_schemas.mjs";
+import { renderConsultationFlow, renderConsultDefault } from "./consultation_flow.mjs";
 
 const rootDir = dirname(fileURLToPath(import.meta.url));
 const indexHtml = readFileSync(join(rootDir, "index.html"), "utf8");
@@ -22,7 +23,6 @@ function extractBetween(source, startToken, endToken) {
 
 const rawHeader = extractBetween(indexHtml, "<header ", "</header>");
 const rawFooter = extractBetween(indexHtml, "<footer ", "</footer>");
-const rawDialog = extractBetween(indexHtml, '<dialog id="consultation-modal"', "</dialog>");
 export const rawPhaseHead = extractBetween(indexHtml, "<!-- Release Phase Head -->", "<!-- /Release Phase Head -->");
 export const rawPhaseDock = extractBetween(indexHtml, "<!-- Release Phase Switcher -->", "<!-- /Release Phase Switcher -->");
 
@@ -89,7 +89,8 @@ export function renderSharedShell({
   jsonLd = null,
   extraHeadCss = "",
   bodyHtml,
-  extraBodyScripts = ""
+  extraBodyScripts = "",
+  consult = null
 }) {
   const fullTitle = `${title} — Master Your Courses`;
   const robotsDirective = noindex
@@ -138,7 +139,7 @@ export function renderSharedShell({
   const footerHtml = currentLinkRe
     ? rewriteRelativePaths(rawFooter, prefix).replace(currentLinkRe, '$1 aria-current="page"')
     : rewriteRelativePaths(rawFooter, prefix);
-  const dialogHtml = rewriteRelativePaths(rawDialog, prefix);
+  const dialogHtml = renderConsultDefault(consult) + renderConsultationFlow(prefix);
 
   return `<!DOCTYPE html>
 <html lang="en" class="dark overflow-x-hidden">
@@ -547,7 +548,6 @@ export function renderSharedShell({
       text-decoration-color: #818cf8;
     }
 
-    /* Native Qualifying Consultation Dialog */
     dialog:modal {
       overscroll-behavior: contain;
     }
@@ -556,41 +556,6 @@ export function renderSharedShell({
       overscroll-behavior: contain;
       background: rgb(2 6 23 / 0.68);
       backdrop-filter: blur(8px);
-    }
-    #consultation-modal {
-      padding: 0;
-      border: 1px solid hsl(var(--border));
-      border-radius: 1.75rem;
-      background: hsl(var(--background));
-      color: hsl(var(--foreground));
-      width: min(94vw, 38rem);
-      max-height: min(90dvh, 48rem);
-      box-shadow: 0 32px 90px rgb(15 23 42 / 0.35);
-    }
-    #consultation-modal[open] {
-      display: flex;
-      flex-direction: column;
-    }
-    #consultation-modal input:not([type="radio"]),
-    #consultation-modal select {
-      font: inherit;
-      font-size: max(1rem, 1em);
-      min-height: 48px;
-      box-sizing: border-box;
-    }
-    @media (pointer: coarse) {
-      #consultation-modal input:not([type="radio"]),
-      #consultation-modal select {
-        min-height: 52px;
-      }
-    }
-    #consultation-modal input[type="radio"] {
-      accent-color: #4f46e5;
-    }
-    #consultation-modal input:user-invalid,
-    #consultation-modal select:user-invalid {
-      border-color: #ef4444;
-      box-shadow: 0 0 0 2px rgb(239 68 68 / 0.2);
     }
 ${extraHeadCss}
   </style>
@@ -785,68 +750,6 @@ ${bodyHtml}
       }
     });
 
-    const consultationDialog = document.getElementById("consultation-modal");
-    const consultationForm = document.getElementById("consultation-qualifier-form");
-    const consultationStatus = document.getElementById("consultation-form-status");
-
-    function openConsultationModal() {
-      closeAllMegaMenus();
-      if (consultationDialog && !consultationDialog.open) {
-        consultationDialog.showModal();
-      }
-    }
-
-    document.getElementById("consultation-modal-close")?.addEventListener("click", () => consultationDialog?.close());
-    document.getElementById("consultation-modal-cancel")?.addEventListener("click", () => consultationDialog?.close());
-    consultationDialog?.addEventListener("close", () => {
-      consultationDialog.returnValue = "";
-    });
-
-    if (typeof HTMLDialogElement !== "undefined" && !("closedBy" in HTMLDialogElement.prototype) && consultationDialog) {
-      let pressedOutside = false;
-      const isOutsideDialog = (event, dialog) => {
-        const rect = dialog.getBoundingClientRect();
-        return event.clientX < rect.left || event.clientX > rect.right || event.clientY < rect.top || event.clientY > rect.bottom;
-      };
-      consultationDialog.addEventListener("pointerdown", event => {
-        pressedOutside = isOutsideDialog(event, consultationDialog);
-      });
-      consultationDialog.addEventListener("pointerup", event => {
-        if (pressedOutside && isOutsideDialog(event, consultationDialog)) consultationDialog.close();
-      });
-    }
-
-    if (consultationForm) {
-      const validatedControls = [...consultationForm.querySelectorAll('select, input[type="email"]')];
-      validatedControls.forEach(control => {
-        control.addEventListener("blur", () => {
-          if (control.value && !control.checkValidity()) control.setAttribute("aria-invalid", "true");
-        });
-        control.addEventListener("input", () => {
-          if (control.checkValidity()) {
-            control.removeAttribute("aria-invalid");
-            if (consultationStatus) {
-              consultationStatus.hidden = true;
-              consultationStatus.textContent = "";
-            }
-          }
-        });
-      });
-      consultationForm.addEventListener("submit", event => {
-        if (!consultationForm.checkValidity()) {
-          event.preventDefault();
-          const firstInvalid = validatedControls.find(ctrl => !ctrl.checkValidity());
-          if (firstInvalid) {
-            firstInvalid.setAttribute("aria-invalid", "true");
-            firstInvalid.focus();
-          }
-          if (consultationStatus) {
-            consultationStatus.textContent = "Please complete all required fields to continue to scheduling.";
-            consultationStatus.hidden = false;
-          }
-        }
-      });
-    }
   </script>
   <script type="module">
     if (!Object.hasOwn(HTMLElement.prototype, "popover")) {
