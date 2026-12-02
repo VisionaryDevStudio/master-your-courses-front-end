@@ -1,0 +1,155 @@
+{
+  "$comment": "Student dashboard color code. This file is the single source of truth: colors.css, tailwind-preset.cjs and ../color-palette.html are generated from it by build-tokens.mjs. Edit here, then run: node student-dashboard/design-tokens/build-tokens.mjs",
+  "version": "1.0.0",
+  "roles": {
+    "brand": {
+      "label": "Brand",
+      "light": "#4F46E5",
+      "dark": "#818CF8",
+      "text": "#4F46E5",
+      "tint": "#EEF2FF",
+      "tailwind": "indigo-600",
+      "use": "Everything clickable: primary buttons, links, the selected sidebar item, focus rings, the logo text, the avatar circle",
+      "avoid": "Labeling a course or subject; decoration with no meaning"
+    },
+    "success": {
+      "label": "Success",
+      "light": "#047857",
+      "dark": "#34D399",
+      "text": "#047857",
+      "tint": "#ECFDF5",
+      "tailwind": "emerald-700",
+      "use": "Completed lessons, correct answers, paid invoices, attended sessions",
+      "avoid": "Buttons; labeling a subject"
+    },
+    "warning": {
+      "label": "Warning",
+      "light": "#F59E0B",
+      "dark": "#FBBF24",
+      "text": "#B45309",
+      "tint": "#FFFBEB",
+      "tailwind": "amber-500 (fills) / amber-700 (text)",
+      "use": "Due soon, payment due, trial ending, review stars",
+      "avoid": "Errors (that's danger); buttons"
+    },
+    "danger": {
+      "label": "Danger",
+      "light": "#E11D48",
+      "dark": "#FB7185",
+      "text": "#BE123C",
+      "tint": "#FFF1F2",
+      "tailwind": "rose-600 (fills) / rose-700 (text)",
+      "use": "Errors, failed payments, wrong answers, destructive actions (cancel subscription), the small dot on a 'Live now' badge",
+      "avoid": "Normal buttons such as Join Live or Logout"
+    }
+  },
+  "neutrals": {
+    "heading": { "label": "Headings", "light": "#0F172A", "dark": "#FFFFFF", "tailwind": "slate-900" },
+    "body": { "label": "Body text", "light": "#475569", "dark": "#D4D4D8", "tailwind": "slate-600" },
+    "caption": { "label": "Captions, hints", "light": "#64748B", "dark": "#A1A1AA", "tailwind": "slate-500" },
+    "border": { "label": "Borders, dividers", "light": "#E2E8F0", "dark": "#1E293B", "tailwind": "slate-200" },
+    "hover": { "label": "Hover background", "light": "#F1F5F9", "dark": "#121B30", "tailwind": "slate-100" },
+    "page": { "label": "Page background", "light": "#F8FAFC", "dark": "#060B17", "tailwind": "slate-50" },
+    "card": { "label": "Cards, sidebar, header", "light": "#FFFFFF", "dark": "#0B1222", "tailwind": "white" }
+  },
+  "subjects": {
+    "math": {
+      "label": "Math",
+      "example": "AP Calculus AB",
+      "color": "#0284C7",
+      "text": "#0369A1",
+      "tint": "#F0F9FF",
+      "dark": "#38BDF8",
+      "tailwind": "sky",
+      "courses": ["ap-calculus-ab", "ap-calculus-bc", "ap-precalculus", "ap-statistics", "amc-8", "amc-10", "amc-12", "aime", "usamo", "mathcounts", "waterloo-cemc-contests"]
+    },
+    "physics": {
+      "label": "Physics",
+      "example": "AP Physics 1",
+      "color": "#7C3AED",
+      "text": "#6D28D9",
+      "tint": "#F5F3FF",
+      "dark": "#A78BFA",
+      "tailwind": "violet",
+      "courses": ["ap-physics-1", "ap-physics-2", "ap-physics-c-mechanics", "ap-physics-c-em", "fma-physics", "usapho-physics-olympiad"]
+    },
+    "chemistry": {
+      "label": "Chemistry",
+      "example": "AP Chemistry",
+      "color": "#EA580C",
+      "text": "#C2410C",
+      "tint": "#FFF7ED",
+      "dark": "#FB923C",
+      "tailwind": "orange",
+      "courses": ["ap-chemistry", "usnco-chemistry-olympiad"]
+    },
+    "biology": {
+      "label": "Biology & Pre-health",
+      "example": "AP Biology",
+      "color": "#65A30D",
+      "text": "#4D7C0F",
+      "tint": "#F7FEE7",
+      "dark": "#A3E635",
+      "tailwind": "lime",
+      "courses": ["ap-biology", "ap-environmental-science", "usabo-biology-olympiad", "mcat-prep", "dat-prep"]
+    },
+    "computer-science": {
+      "label": "Computer Science",
+      "example": "AP Computer Science A",
+      "color": "#0D9488",
+      "text": "#0F766E",
+      "tint": "#F0FDFA",
+      "dark": "#2DD4BF",
+      "tailwind": "teal",
+      "courses": ["ap-computer-science-a", "ap-computer-science-principles", "usaco-computing-olympiad"]
+    },
+    "humanities": {
+      "label": "Humanities & Social Sciences",
+      "example": "AP U.S. History",
+      "color": "#C026D3",
+      "text": "#A21CAF",
+      "tint": "#FDF4FF",
+      "dark": "#E879F9",
+      "tailwind": "fuchsia",
+      "courses": ["ap-english-language", "ap-english-literature", "ap-us-history", "ap-world-history", "ap-us-government", "ap-human-geography", "ap-macroeconomics", "ap-microeconomics", "ap-psychology"]
+    },
+    "test-prep": {
+      "label": "Test Prep",
+      "example": "Digital SAT",
+      "color": "#DB2777",
+      "text": "#BE185D",
+      "tint": "#FDF2F8",
+      "dark": "#F472B6",
+      "tailwind": "pink",
+      "courses": ["sat-prep", "act-prep", "psat-national-merit"]
+    },
+    "general": {
+      "label": "Tutoring, Mentorship & Admissions",
+      "example": "College Admissions Counseling",
+      "color": "#475569",
+      "text": "#334155",
+      "tint": "#F1F5F9",
+      "dark": "#94A3B8",
+      "tailwind": "slate",
+      "courses": ["high-school-tutoring", "university-tutoring", "course-tutoring", "1-on-1-mentorship", "ib-diploma-prep", "college-admissions-counseling", "early-admissions-summer-programs", "research-admissions", "stem-research-mentorship", "science-fair-isef-mentorship", "medical-dental-admissions"]
+    }
+  },
+  "notCourses": ["ap-prep", "competition-prep", "sat-act-prep", "mcat-dat-prep", "live-cohorts", "on-demand-courses"],
+  "migration": {
+    "$comment": "What the phase 1 platform uses today -> what replaces it. Read by tools/check-colors.mjs.",
+    "blue": "brand",
+    "indigo": "brand",
+    "purple": "brand",
+    "ap-purple": "brand",
+    "ap-teal": "subject",
+    "teal": "subject",
+    "cyan": "subject",
+    "green": "success",
+    "emerald": "success",
+    "red": "danger (errors only; Join Live and Logout become brand / slate)",
+    "yellow": "warning",
+    "amber": "warning",
+    "orange": "warning or subject",
+    "gray": "slate (same step: gray-600 -> slate-600)"
+  }
+}

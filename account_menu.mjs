@@ -16,21 +16,22 @@
  * (e.g. a /me call or the auth provider's SDK), and point APP_LINKS at the dashboard app.
  */
 
-/* DEV: stand-in address for the dashboard app (masteryourcoursesdashboard-react). Swap at launch. */
-export const APP_URL = "https://app.masteryourcourses.com";
+/* Phase 1: the menu opens the student dashboard pages built into this site (student-dashboard/).
+ * Paths are page IDs from the site root; the build turns them into clean folder links.
+ * DEV: at launch, point these at the platform (e.g. https://app.masteryourcourses.com/student/dashboard/). */
 
 export const APP_LINKS = [
-  { key: "dashboard", label: "Dashboard", path: "/dashboard", icon: '<rect width="7" height="9" x="3" y="3" rx="1"/><rect width="7" height="5" x="14" y="3" rx="1"/><rect width="7" height="9" x="14" y="12" rx="1"/><rect width="7" height="5" x="3" y="16" rx="1"/>' },
-  { key: "courses", label: "My Courses", path: "/courses", icon: '<path d="M12 7v14"/><path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"/>' },
-  { key: "calendar", label: "Calendar", path: "/calendar", icon: '<path d="M8 2v4"/><path d="M16 2v4"/><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M3 10h18"/>' },
-  { key: "billing", label: "Billing & Subscription", path: "/billing", icon: '<rect width="20" height="14" x="2" y="5" rx="2"/><path d="M2 10h20"/>' },
-  { key: "settings", label: "Settings", path: "/settings", icon: '<path d="M20 7h-9"/><path d="M14 17H5"/><circle cx="17" cy="17" r="3"/><circle cx="7" cy="7" r="3"/>' }
+  { key: "dashboard", label: "Dashboard", path: "dashboard/index.html", icon: '<rect width="7" height="9" x="3" y="3" rx="1"/><rect width="7" height="5" x="14" y="3" rx="1"/><rect width="7" height="9" x="14" y="12" rx="1"/><rect width="7" height="5" x="3" y="16" rx="1"/>' },
+  { key: "courses", label: "My Courses", path: "dashboard/courses.html", icon: '<path d="M12 7v14"/><path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"/>' },
+  { key: "calendar", label: "Calendar", path: "dashboard/calendar.html", icon: '<path d="M8 2v4"/><path d="M16 2v4"/><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M3 10h18"/>' },
+  { key: "billing", label: "Billing & Subscription", path: "dashboard/billing.html", icon: '<rect width="20" height="14" x="2" y="5" rx="2"/><path d="M2 10h20"/>' },
+  { key: "settings", label: "Settings", path: "dashboard/settings.html", icon: '<path d="M20 7h-9"/><path d="M14 17H5"/><circle cx="17" cy="17" r="3"/><circle cx="7" cy="7" r="3"/>' }
 ];
 
 const ICON_OUT = '<path d="m16 17 5-5-5-5"/><path d="M21 12H9"/><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/>';
 const svg = (paths, cls = "acct-ico") => `<svg aria-hidden="true" class="lucide ${cls}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${paths}</svg>`;
 const esc = s => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/"/g, "&quot;");
-const appHref = l => `${APP_URL}${l.path}`;
+const appHref = l => l.path;
 
 const CSS = `
     html:not([data-auth="in"]) [data-auth-in], html[data-auth="in"] [data-auth-out] { display: none !important; }

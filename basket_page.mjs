@@ -4,7 +4,6 @@
  * See basket.mjs for the basket store and the Stripe notes.
  */
 import { renderSharedShell } from "./site_shell.mjs";
-import { APP_URL } from "./account_menu.mjs";
 import { ICON_BAG, GOOGLE_G, svg } from "./basket.mjs";
 
 const FIELD = "bk-input w-full rounded-xl border border-border bg-background px-4 text-foreground";
@@ -142,7 +141,7 @@ export function renderBasketPage() {
         <p data-bk-done-line class="mt-3 text-sm text-muted-foreground leading-relaxed"></p>
         <ul data-bk-done-list role="list" class="mt-6 bk-card text-left text-sm divide-y divide-border"></ul>
         <div class="mt-6 flex flex-col sm:flex-row gap-3 justify-center">
-          <a data-bk-done-primary href="${APP_URL}/dashboard" class="inline-flex items-center justify-center min-h-[50px] px-6 rounded-full bg-brand hover:opacity-95 text-white dark:text-navy-950 font-black font-display text-base">Go to My Dashboard</a>
+          <a data-bk-done-primary href="dashboard/index.html" class="inline-flex items-center justify-center min-h-[50px] px-6 rounded-full bg-brand hover:opacity-95 text-white dark:text-navy-950 font-black font-display text-base">Go to My Dashboard</a>
           <a href="programs/index.html" class="inline-flex items-center justify-center min-h-[50px] px-6 rounded-full border border-border text-foreground font-bold text-base hover:bg-muted">Keep Browsing</a>
         </div>
       </div>

@@ -24,6 +24,8 @@ import { renderConsultationFlow } from "./consultation_flow.mjs";
 import { syncAccountBlocks } from "./account_menu.mjs";
 import { syncBasketBlocks } from "./basket.mjs";
 import { renderBasketPage } from "./basket_page.mjs";
+import { DASHBOARD_PAGES, buildDashboard } from "./student-dashboard/phase-1/build.mjs";
+import { writeTokens as writeDashboardColorTokens } from "./student-dashboard/design-tokens/build-tokens.mjs";
 import { outputFile, publicPath, rewriteForCleanUrls } from "./clean_urls.mjs";
 import { isLegalPath, renderLegalPage, REFUND_REDIRECT_PATH, renderRefundRedirectPage } from "./legal_pages.mjs";
 import { isAdvisorCoursePath, isTrackOverviewPath, isOneOnOneServicePath, coursePagePhase, renderAdvisorCoursePage, renderTrackOverviewPage, renderOneOnOneServicePage } from "./advisor_course_pages.mjs";
@@ -1714,7 +1716,7 @@ for (const retiredRel of [
 
 // Clean URLs: every page is written to its public folder (about.html -> about/index.html) and all
 // links are rewritten to match. See clean_urls.mjs and docs/clean-urls-developer-guide.md.
-const PAGE_IDS = new Set(["index.html", "sitemap.html", ...SITEMAP_PAGES.map(p => p.path)]);
+const PAGE_IDS = new Set(["index.html", "sitemap.html", ...SITEMAP_PAGES.map(p => p.path), ...Object.keys(DASHBOARD_PAGES)]);
 const writePage = (pagePath, html, options = {}) => {
   const target = join(rootDir, outputFile(pagePath));
   mkdirSync(dirname(target), { recursive: true });
@@ -1770,6 +1772,10 @@ for (const page of SITEMAP_PAGES) {
 
 const liveCount = SITEMAP_PAGES.filter(p => p.status === "live").length + 1;
 writePage("sitemap.html", renderSitemapOverviewPage());
+
+// Phase 1 student dashboard (signed-in area, noindex, not in the sitemap). See student-dashboard/README.md.
+writeDashboardColorTokens();
+buildDashboard(rootDir, writePage);
 
 // The homepage is hand-written: keep its booking flow in sync with the generated one.
 {

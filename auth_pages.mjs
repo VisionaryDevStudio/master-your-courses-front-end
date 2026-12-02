@@ -614,10 +614,12 @@ function renderMinimalAuthShell({
           name: mode === "signup" ? (form.elements.namedItem("fullname")?.value || "") : "",
           role: selectedRole
         });
-        let back = "index.html";
+        // Signed in, the student lands on their dashboard, or on the dashboard page that sent them here.
+        let back = "dashboard/index.html";
         try {
-          const ref = document.referrer ? new URL(document.referrer) : null;
-          if (ref && ref.origin === location.origin && !/\\/(login|signup)(\\.html|\\/)?$/.test(ref.pathname)) back = ref.href;
+          const next = new URLSearchParams(location.search).get("next");
+          const url = next ? new URL(next, location.href) : null;
+          if (url && url.origin === location.origin && !/\\/(login|signup)(\\.html|\\/)?$/.test(url.pathname)) back = url.href;
         } catch (_) {}
         location.href = window.MYC_LOCAL_URL ? window.MYC_LOCAL_URL(back) : back;
       });
