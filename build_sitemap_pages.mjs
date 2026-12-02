@@ -1,4 +1,4 @@
-import { mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { escapeHtml, renderSharedShell } from "./site_shell.mjs";
@@ -21,6 +21,10 @@ import { renderLoginPage, renderSignupPage } from "./auth_pages.mjs";
 import { AP_HUB_BY_SLUG, buildApHubAndDeliveryPages, getApPracticeCoursePhase } from "./ap_courses_catalog.mjs";
 import { releasePhaseForPath, phaseAttr } from "./release_phases.mjs";
 import { renderConsultationFlow } from "./consultation_flow.mjs";
+import { syncAccountBlocks } from "./account_menu.mjs";
+import { syncBasketBlocks } from "./basket.mjs";
+import { renderBasketPage } from "./basket_page.mjs";
+import { outputFile, publicPath, rewriteForCleanUrls } from "./clean_urls.mjs";
 import { isLegalPath, renderLegalPage, REFUND_REDIRECT_PATH, renderRefundRedirectPage } from "./legal_pages.mjs";
 import { isAdvisorCoursePath, isTrackOverviewPath, isOneOnOneServicePath, coursePagePhase, renderAdvisorCoursePage, renderTrackOverviewPage, renderOneOnOneServicePage } from "./advisor_course_pages.mjs";
 import { buildSatActHubAndDeliveryPages } from "./sat_act_catalog.mjs";
@@ -1072,6 +1076,17 @@ export const SITEMAP_PAGES = [
     ]
   },
   {
+    path: "basket.html",
+    status: "live",
+    noindex: true,
+    group: "Conversion & Portal",
+    breadcrumb: ["Basket"],
+    title: "Your Basket",
+    subtitle: "Courses, live cohorts and digital study guides, checked out together in one payment.",
+    formats: [],
+    planned: []
+  },
+  {
     path: "signup.html",
     status: "live",
     noindex: true,
@@ -1606,7 +1621,7 @@ function renderSitemapOverviewPage() {
                 </div>
                 <p class="text-xs text-slate-500 dark:text-zinc-400 line-clamp-2 leading-relaxed">${escapeHtml(p.subtitle)}</p>
               </div>
-              <span class="mt-3 text-[11px] font-mono text-slate-400 dark:text-zinc-500">/${escapeHtml(p.path)} &rarr;</span>
+              <span class="mt-3 text-[11px] font-mono text-slate-400 dark:text-zinc-500">/${escapeHtml(publicPath(p.path))} &rarr;</span>
             </a>
           </li>`;
         }).join("")}
@@ -1635,7 +1650,7 @@ function renderSitemapOverviewPage() {
             <div>
               <div class="flex items-center gap-2.5 mb-1">
                 <span class="text-xs font-extrabold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-emerald-500/20 text-emerald-700 dark:text-emerald-300">Live &bull; Completed</span>
-                <span class="text-xs font-mono text-slate-500 dark:text-zinc-400">/index.html</span>
+                <span class="text-xs font-mono text-slate-500 dark:text-zinc-400">/</span>
               </div>
               <h2 class="text-xl sm:text-2xl font-black font-display">Homepage — Master Your Courses</h2>
               <p class="text-sm text-slate-600 dark:text-zinc-300 mt-1">Hero, By The Numbers, University Ribbon, 4-Track Interactive Programs, 6-Step Methodology, Mentors, Video Track Record, Facebook Reviews, FAQ, Qualifying Consultation Modal &amp; Footer.</p>
@@ -1697,9 +1712,18 @@ for (const retiredRel of [
   rmSync(join(rootDir, retiredRel), { force: true });
 }
 
+// Clean URLs: every page is written to its public folder (about.html -> about/index.html) and all
+// links are rewritten to match. See clean_urls.mjs and docs/clean-urls-developer-guide.md.
+const PAGE_IDS = new Set(["index.html", "sitemap.html", ...SITEMAP_PAGES.map(p => p.path)]);
+const writePage = (pagePath, html, options = {}) => {
+  const target = join(rootDir, outputFile(pagePath));
+  mkdirSync(dirname(target), { recursive: true });
+  writeFileSync(target, rewriteForCleanUrls(html, pagePath, { pages: PAGE_IDS, rootDir, ...options }), "utf8");
+  // Remove the page's old .html file once it lives in its folder.
+  if (outputFile(pagePath) !== pagePath) rmSync(join(rootDir, pagePath), { force: true });
+};
+
 for (const page of SITEMAP_PAGES) {
-  const fullPath = join(rootDir, page.path);
-  mkdirSync(dirname(fullPath), { recursive: true });
   const htmlOutput = page.path === "programs/index.html"
     ? renderProgramsDirectoryPage()
     : page.path === "results.html"
@@ -1734,25 +1758,39 @@ for (const page of SITEMAP_PAGES) {
                     ? renderApBiologyPracticeCoursePage()
                     : isApBiologyProgramPage(page.path)
                     ? renderApBiologyProgramPage(page.path)
-                    : page.path === "login.html"
+                    : page.path === "basket.html"
+                ? renderBasketPage()
+              : page.path === "login.html"
                 ? renderLoginPage()
                 : page.path === "signup.html"
                   ? renderSignupPage()
                   : renderComingSoonPage(page);
-  writeFileSync(fullPath, htmlOutput, "utf8");
+  writePage(page.path, htmlOutput);
 }
 
 const liveCount = SITEMAP_PAGES.filter(p => p.status === "live").length + 1;
-writeFileSync(join(rootDir, "sitemap.html"), renderSitemapOverviewPage(), "utf8");
+writePage("sitemap.html", renderSitemapOverviewPage());
 
 // The homepage is hand-written: keep its booking flow in sync with the generated one.
 {
   const indexPath = join(rootDir, "index.html");
   const indexSource = readFileSync(indexPath, "utf8");
-  const synced = indexSource.replace(/<!-- consultation-flow -->[\s\S]*?<!-- \/consultation-flow -->/, () => renderConsultationFlow(""));
+  const synced = syncBasketBlocks(syncAccountBlocks(indexSource)).replace(/<!-- consultation-flow -->[\s\S]*?<!-- \/consultation-flow -->/, () => renderConsultationFlow(""));
   if (synced === indexSource && !indexSource.includes("<!-- consultation-flow -->")) throw new Error("index.html is missing the consultation-flow markers");
-  if (synced !== indexSource) writeFileSync(indexPath, synced, "utf8");
+  const cleaned = rewriteForCleanUrls(synced, "index.html", { pages: PAGE_IDS, rootDir });
+  if (cleaned !== indexSource) writeFileSync(indexPath, cleaned, "utf8");
+}
+// Standalone campaign pages keep their own URLs; only their links to the site are updated.
+for (const name of readdirSync(join(rootDir, "Webinar sales pages")).filter(f => f.endsWith(".html"))) {
+  const rel = `Webinar sales pages/${name}`;
+  const source = readFileSync(join(rootDir, rel), "utf8");
+  const cleaned = rewriteForCleanUrls(source, rel, { pages: PAGE_IDS, rootDir });
+  if (cleaned !== source) writeFileSync(join(rootDir, rel), cleaned, "utf8");
 }
 writeFileSync(join(rootDir, "sitemap.xml"), renderSitemapXml(), "utf8");
-writeFileSync(join(rootDir, "404.html"), renderNotFoundPage(), "utf8");
+// Old file name -> new public URL for every page: the developer's redirect list and the tests' page map.
+mkdirSync(join(rootDir, "docs"), { recursive: true });
+writeFileSync(join(rootDir, "docs/url-map.json"), `${JSON.stringify(Object.fromEntries([...PAGE_IDS].sort().map(id => [id, `/${publicPath(id)}`])), null, 2)}\n`, "utf8");
+// The server shows 404.html at whatever URL was requested, so its links are root-absolute.
+writePage("404.html", renderNotFoundPage(), { absolute: true });
 console.log(`Generated ${SITEMAP_PAGES.length} routes (${liveCount} live pages total) + sitemap.html + sitemap.xml + 404.html.`);

@@ -15,6 +15,7 @@
  *   saving the lead after each step, the real calendar (Calendly / Cal.com / HubSpot), and emails.
  */
 import { ALL_COURSES, ONE_ON_ONE_SERVICES, COURSE_TRACKS, FULL_COURSES, coursePagePhase } from "./courses.mjs";
+import { publicPath } from "./clean_urls.mjs";
 
 const AP_ONE_ON_ONE_FROM = "$1,490";
 
@@ -32,7 +33,7 @@ function consultCatalog() {
     name: c.name,
     track: c.track,
     oneOnOneOnly: c.oneOnOneOnly,
-    trial: FULL_COURSES.has(c.key) && c.key === "ap-biology" ? "programs/ap-biology-practice-course.html#course-pricing" : ""
+    trial: FULL_COURSES.has(c.key) && c.key === "ap-biology" ? `${publicPath("programs/ap-biology-practice-course.html")}#course-pricing` : ""
   }]));
   return { tracks, courses };
 }

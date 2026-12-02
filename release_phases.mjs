@@ -21,6 +21,7 @@ const PHASE_1_PATHS = new Set([
   "careers.html",
   "login.html",
   "signup.html",
+  "basket.html",
   "privacy.html",
   "terms.html",
   "cookies.html",

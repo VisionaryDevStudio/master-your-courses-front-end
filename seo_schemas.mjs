@@ -2,6 +2,7 @@ import { AP_BREADCRUMB_HUB_URLS } from "./ap_courses_catalog.mjs";
 import { SAT_ACT_BREADCRUMB_HUB_URLS } from "./sat_act_catalog.mjs";
 import { COMPETITION_BREADCRUMB_HUB_URLS } from "./competition_catalog.mjs";
 import { MCAT_DAT_BREADCRUMB_HUB_URLS } from "./mcat_dat_catalog.mjs";
+import { publicPath } from "./clean_urls.mjs";
 
 export const SITE_ORIGIN = "https://masteryourcourses.com";
 export const ORG_ID = `${SITE_ORIGIN}/#organization`;
@@ -17,13 +18,7 @@ export function toCanonicalUrl(routePath = "") {
     .replace(/^\.?\//, "")
     .split("?")[0]
     .split("#")[0];
-  if (!clean || clean === "index.html") {
-    return `${SITE_ORIGIN}/`;
-  }
-  if (clean.endsWith("/index.html")) {
-    return `${SITE_ORIGIN}/${clean.slice(0, -"index.html".length)}`;
-  }
-  return `${SITE_ORIGIN}/${clean}`;
+  return `${SITE_ORIGIN}/${publicPath(clean)}`;
 }
 
 export const CONTACT_DETAILS = Object.freeze({

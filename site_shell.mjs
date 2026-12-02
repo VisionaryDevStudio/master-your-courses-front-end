@@ -9,6 +9,9 @@ import {
   toCanonicalUrl
 } from "./seo_schemas.mjs";
 import { renderConsultationFlow, renderConsultDefault } from "./consultation_flow.mjs";
+import { renderAccountHead, syncAccountBlocks } from "./account_menu.mjs";
+import { renderBasketHead, syncBasketBlocks } from "./basket.mjs";
+import { publicPath } from "./clean_urls.mjs";
 
 const rootDir = dirname(fileURLToPath(import.meta.url));
 const indexHtml = readFileSync(join(rootDir, "index.html"), "utf8");
@@ -21,7 +24,7 @@ function extractBetween(source, startToken, endToken) {
   return source.slice(start, end + endToken.length);
 }
 
-const rawHeader = extractBetween(indexHtml, "<header ", "</header>");
+const rawHeader = syncBasketBlocks(syncAccountBlocks(extractBetween(indexHtml, "<header ", "</header>"), { strict: false }), { strict: false });
 const rawFooter = extractBetween(indexHtml, "<footer ", "</footer>");
 export const rawPhaseHead = extractBetween(indexHtml, "<!-- Release Phase Head -->", "<!-- /Release Phase Head -->");
 export const rawPhaseDock = extractBetween(indexHtml, "<!-- Release Phase Switcher -->", "<!-- /Release Phase Switcher -->");
@@ -129,9 +132,10 @@ export function renderSharedShell({
     ? `\n  <script type="application/ld+json">${JSON.stringify(jsonLd)}</script>`
     : "";
 
-  const targetCurrentHref = canonicalPath ? `${prefix}${canonicalPath}` : "";
-  const currentLinkRe = targetCurrentHref
-    ? new RegExp(`(<a\\s+href="${targetCurrentHref.replace(/[.*+?^${}()|[\\]\\\\]/g, "\\\\$&")}")(?![^>]*aria-current=)`, "g")
+  const escRe = s => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+  const currentHrefs = canonicalPath ? [`${prefix}${canonicalPath}`, `${prefix}${publicPath(canonicalPath)}` || "./"] : [];
+  const currentLinkRe = currentHrefs.length
+    ? new RegExp(`(<a\\s+href="(?:${currentHrefs.map(escRe).join("|")})")(?![^>]*aria-current=)`, "g")
     : null;
   const headerHtml = currentLinkRe
     ? rewriteRelativePaths(rawHeader, prefix).replace(currentLinkRe, '$1 aria-current="page"')
@@ -503,9 +507,8 @@ export function renderSharedShell({
       overflow-y: auto;
       border: 1px solid hsl(var(--border));
       border-radius: 1.25rem;
-      background: hsl(var(--background) / 0.98);
+      background: hsl(var(--background));
       color: hsl(var(--foreground));
-      backdrop-filter: blur(18px);
       box-shadow: 0 24px 60px rgb(15 23 42 / 0.18);
     }
     .dark .mobile-nav-popover {
@@ -560,6 +563,8 @@ export function renderSharedShell({
 ${extraHeadCss}
   </style>
   ${rawPhaseHead}
+  ${renderBasketHead()}
+  ${renderAccountHead()}
 </head>
 <body class="antialiased min-h-screen flex flex-col font-sans text-foreground overflow-x-clip">
   <a href="#main-heading" class="skip-link visually-hidden">Skip to main content</a>
