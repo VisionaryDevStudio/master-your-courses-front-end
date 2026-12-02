@@ -4147,7 +4147,11 @@
         <!-- Step 2: card on file (or a student sends a parent the link) -->
         <div id="ap-enroll-step-2" hidden class="space-y-4">
           <p data-step-label="Start your trial" class="text-xs font-extrabold uppercase tracking-widest text-brand font-display">Start your trial</p>
-          <p class="text-sm text-slate-600 dark:text-zinc-300">Signed in as <strong data-trial-user class="text-slate-950 dark:text-white"></strong> · <button type="button" data-trial-not-you class="font-bold text-brand hover:underline">Not you?</button></p>
+          <div class="flex items-center gap-3 rounded-2xl border border-slate-200/90 dark:border-white/10 px-4 py-3">
+            <span class="w-9 h-9 shrink-0 rounded-full bg-brand/10 text-brand flex items-center justify-center"><svg aria-hidden="true" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span>
+            <span class="min-w-0 flex-1 text-sm leading-snug"><span class="block text-slate-500 dark:text-zinc-400">Signed in as</span><strong data-trial-user class="block truncate text-slate-950 dark:text-white"></strong></span>
+            <button type="button" data-trial-not-you class="shrink-0 text-xs font-bold text-brand hover:underline">Switch account</button>
+          </div>
           <div class="rounded-2xl border border-slate-200/90 dark:border-white/10 divide-y divide-slate-200/90 dark:divide-white/10 text-sm">
             <div class="px-4 py-3 flex items-center justify-between gap-3"><span class="text-slate-600 dark:text-zinc-300">Free trial ends</span><strong data-trial-end class="text-right text-slate-950 dark:text-white"></strong></div>
             <div class="px-4 py-3 flex items-center justify-between gap-3"><span class="text-slate-600 dark:text-zinc-300">Then</span><strong data-trial-then class="text-right text-slate-950 dark:text-white tabular-nums"></strong></div>
@@ -5358,6 +5362,8 @@
 
       document.querySelectorAll("[data-open-trial]").forEach(btn => {
         btn.addEventListener("click", () => {
+          // Check the session when the window opens, not when the page loaded (they may have signed in or out since).
+          user = window.MYC_AUTH?.user()?.email || "";
           const preset = PLANS[btn.dataset.plan] ? btn.dataset.plan : "";
           const radio = $('input[name="dialog_course_plan"][value="' + (preset || "yearly") + '"]');
           if (radio) radio.checked = true;
