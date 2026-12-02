@@ -1,5 +1,6 @@
 import { COLOR_ROLE_CSS, COLOR_TOKENS_TAILWIND, escapeHtml, rawPhaseDock, rawPhaseHead } from "./site_shell.mjs";
 import { renderAccountHead } from "./account_menu.mjs";
+import { renderBasketHead } from "./basket.mjs";
 import {
   DEFAULT_SOCIAL_IMAGE,
   DEFAULT_SOCIAL_IMAGE_ALT,
@@ -272,6 +273,7 @@ function renderMinimalAuthShell({
     }
   </style>
   ${rawPhaseHead}
+  ${renderBasketHead()}
   ${renderAccountHead()}
 </head>
 <body class="antialiased min-h-dvh flex flex-col font-sans text-foreground">

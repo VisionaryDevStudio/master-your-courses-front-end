@@ -1,6 +1,7 @@
 import { escapeHtml, renderSharedShell } from "./site_shell.mjs";
 import { CONTACT_DETAILS, buildCoursePageGraph } from "./seo_schemas.mjs";
 import { VIDEO_STORIES } from "./results_page.mjs";
+import { basketItemCohort, basketItemCourse, renderAddToBasketButton } from "./basket.mjs";
 
 /**
  * Single source of truth for AP Biology public website pricing, cohort schedules,
@@ -4268,6 +4269,29 @@ function renderApBioCohortCard(p, cohort) {
           </article>`;
 }
 
+// Basket item for a cohort session; payment options match the enrollment pop-up.
+function apBioCohortBasketItem(p, option) {
+  const c = p.cohorts[0];
+  const i = AP_BIOLOGY_PRICING.cohort34;
+  const CHOICES = {
+    yearlong: { key: "yearlong", label: "Prepay", today: i.fullPrePay },
+    "3pay": { key: "3pay", label: "3 monthly payments", today: i.threePayInstallment, then: `${fmtUsd(i.threePayInstallment)} in each of the next 2 months` },
+    "3month": { key: "3month", label: "3-month block (12 classes)", today: i.threeMonth },
+    monthly: { key: "monthly", label: "Month to month", today: i.monthly, then: `${fmtUsd(i.monthly)} each month after, cancel anytime` }
+  };
+  const options = p.priceKind === "single" ? [{ key: "full", label: "One payment", today: p.price }] : p.plans.map(k => CHOICES[k]);
+  return basketItemCohort({
+    key: `ap-biology-${p.key}`,
+    title: `AP Biology ${p.name}`,
+    href: `./${p.path.split("/").pop()}`,
+    session: c.id,
+    sessionLabel: c.label,
+    dates: c.dates.replace(/&amp;/g, "&"),
+    options,
+    option
+  });
+}
+
 // Tuition sits inside the dark enroll section: rich cards on navy, matching the webinar sales page close
 function renderApBioProgramTuition(p) {
   const cardBase = "ap-plan-card relative rounded-3xl p-6 sm:p-8 flex flex-col bg-white text-slate-950 dark:bg-navy-900 dark:text-white border border-white/10";
@@ -4281,6 +4305,7 @@ function renderApBioProgramTuition(p) {
               <button type="button" data-open-cohort-enroll="${p.key}" data-cohort="${p.cohorts[0].id}" class="mt-6 sm:mt-auto w-full min-h-[48px] px-6 py-3 rounded-full bg-brand hover:opacity-95 text-navy-950 font-black font-display text-sm inline-flex items-center justify-center gap-2 transition-opacity focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2">
                 <span>${p.cta}</span>${ICON_ARROW}
               </button>
+              ${renderAddToBasketButton(apBioCohortBasketItem(p), BASKET_BTN_AUTO)}
             </div>
             <ul role="list" class="space-y-2.5 text-sm text-slate-700 dark:text-zinc-200 sm:border-l sm:border-slate-200/90 sm:dark:border-white/10 sm:pl-8">
               ${p.included.map(([, head]) => `<li class="flex items-start gap-2.5">${ICON_CHECK}<span>${head}</span></li>`).join("")}
@@ -4316,6 +4341,7 @@ function renderApBioProgramTuition(p) {
               <button type="button" data-open-cohort-enroll="${p.key}" data-cohort="${p.cohorts[0].id}" data-selected-plan="${p.plans[0]}" class="mt-auto w-full min-h-[52px] px-6 py-3.5 rounded-2xl bg-brand hover:opacity-95 text-navy-950 font-black font-display text-base inline-flex items-center justify-center gap-2 transition-opacity focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand">
                 <span>Enroll: Prepay</span>${ICON_ARROW}
               </button>
+              ${renderAddToBasketButton(apBioCohortBasketItem(p, p.plans[0]), BASKET_BTN_LIGHT)}
             </article>
 
             <article class="ap-plan-card relative rounded-3xl p-7 sm:p-8 flex flex-col bg-navy-900 text-white border border-white/15">
@@ -4331,6 +4357,7 @@ function renderApBioProgramTuition(p) {
               <button type="button" data-open-cohort-enroll="${p.key}" data-cohort="${p.cohorts[0].id}" data-selected-plan="${p.plans[1]}" class="mt-auto w-full min-h-[52px] px-6 py-3.5 rounded-2xl bg-white hover:bg-zinc-100 text-navy-950 font-black font-display text-base inline-flex items-center justify-center gap-2 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand">
                 <span>Enroll with 3-Pay Plan</span>${ICON_ARROW}
               </button>
+              ${renderAddToBasketButton(apBioCohortBasketItem(p, p.plans[1]), BASKET_BTN_DARK)}
             </article>
           </div>`;
   }
@@ -4346,6 +4373,7 @@ function renderApBioProgramTuition(p) {
               <button type="button" data-open-cohort-enroll="${p.key}" data-cohort="${p.cohorts[0].id}" data-selected-plan="${key}" class="mt-auto w-full min-h-[48px] px-6 py-3 rounded-full ${best ? "bg-brand hover:opacity-95 text-navy-950" : "bg-slate-950 text-white dark:bg-white dark:text-navy-950 hover:opacity-90"} font-black font-display text-sm inline-flex items-center justify-center gap-2 transition-opacity focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2">
                 <span>Select</span>${ICON_ARROW}
               </button>
+              ${renderAddToBasketButton(apBioCohortBasketItem(p, key), BASKET_BTN_AUTO)}
             </article>`;
   });
   return `
@@ -5966,6 +5994,25 @@ function renderApBioTrialScript() {
       }`;
 }
 
+// Basket: the same course as one item, with the plan switchable in the basket.
+function apBioCourseBasketItem(plan) {
+  return basketItemCourse({
+    key: "ap-biology",
+    title: "AP Biology On-Demand Course",
+    href: "./ap-biology-practice-course.html",
+    trialDays: AP_BIO_COURSE_PRICING.trialHours / 24,
+    plan,
+    plans: {
+      yearly: { label: AP_BIO_COURSE_PLANS.yearly.label, price: String(AP_BIO_COURSE_PRICING.yearly), per: "year" },
+      monthly: { label: AP_BIO_COURSE_PLANS.monthly.label, price: String(AP_BIO_COURSE_PRICING.monthly), per: "month" }
+    }
+  });
+}
+const BASKET_BTN = "mt-3 w-full min-h-[46px] px-5 rounded-2xl border text-sm font-bold inline-flex items-center justify-center gap-2 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand";
+const BASKET_BTN_LIGHT = `${BASKET_BTN} border-slate-300 text-slate-900 hover:bg-slate-50`;
+const BASKET_BTN_DARK = `${BASKET_BTN} border-white/20 text-white hover:bg-white/10`;
+const BASKET_BTN_AUTO = `${BASKET_BTN} border-slate-300 text-slate-900 hover:bg-slate-50 dark:border-white/20 dark:text-white dark:hover:bg-white/10`;
+
 function renderApBioTrialButton(plan, label, cls) {
   return `<button type="button" data-open-trial${plan ? ` data-plan="${plan}"` : ""} class="${cls}"><span>${label}</span>${ICON_ARROW}</button>`;
 }
@@ -6121,6 +6168,7 @@ export function renderApBiologyPracticeCoursePage() {
               ${planBullets.map(item => `<li class="flex items-start gap-2.5"><span class="mt-0.5 text-emerald-600">${apBioIcon("check", "w-4 h-4")}</span><span>${item}</span></li>`).join("")}
             </ul>
             ${renderApBioTrialButton("yearly", "Start Free Trial", "mt-auto w-full min-h-[52px] px-6 py-3.5 rounded-2xl bg-brand hover:opacity-95 text-navy-950 font-black font-display text-base inline-flex items-center justify-center gap-2 transition-opacity focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand")}
+            ${renderAddToBasketButton(apBioCourseBasketItem("yearly"), BASKET_BTN_LIGHT)}
             <p class="mt-3 text-center text-xs text-slate-500">Free for 3 days, ${yearly.after}</p>
           </article>
 
@@ -6135,6 +6183,7 @@ export function renderApBiologyPracticeCoursePage() {
               ${planBullets.map(item => `<li class="flex items-start gap-2.5"><span class="mt-0.5 text-brand">${apBioIcon("check", "w-4 h-4")}</span><span>${item}</span></li>`).join("")}
             </ul>
             ${renderApBioTrialButton("monthly", "Start Free Trial", "mt-auto w-full min-h-[52px] px-6 py-3.5 rounded-2xl bg-white hover:bg-zinc-100 text-navy-950 font-black font-display text-base inline-flex items-center justify-center gap-2 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand")}
+            ${renderAddToBasketButton(apBioCourseBasketItem("monthly"), BASKET_BTN_DARK)}
             <p class="mt-3 text-center text-xs text-zinc-400">Free for 3 days, ${monthly.after}</p>
           </article>
         </div>

@@ -10,6 +10,7 @@ import {
 } from "./seo_schemas.mjs";
 import { renderConsultationFlow, renderConsultDefault } from "./consultation_flow.mjs";
 import { renderAccountHead, syncAccountBlocks } from "./account_menu.mjs";
+import { renderBasketHead, syncBasketBlocks } from "./basket.mjs";
 import { publicPath } from "./clean_urls.mjs";
 
 const rootDir = dirname(fileURLToPath(import.meta.url));
@@ -23,7 +24,7 @@ function extractBetween(source, startToken, endToken) {
   return source.slice(start, end + endToken.length);
 }
 
-const rawHeader = syncAccountBlocks(extractBetween(indexHtml, "<header ", "</header>"), { strict: false });
+const rawHeader = syncBasketBlocks(syncAccountBlocks(extractBetween(indexHtml, "<header ", "</header>"), { strict: false }), { strict: false });
 const rawFooter = extractBetween(indexHtml, "<footer ", "</footer>");
 export const rawPhaseHead = extractBetween(indexHtml, "<!-- Release Phase Head -->", "<!-- /Release Phase Head -->");
 export const rawPhaseDock = extractBetween(indexHtml, "<!-- Release Phase Switcher -->", "<!-- /Release Phase Switcher -->");
@@ -562,6 +563,7 @@ export function renderSharedShell({
 ${extraHeadCss}
   </style>
   ${rawPhaseHead}
+  ${renderBasketHead()}
   ${renderAccountHead()}
 </head>
 <body class="antialiased min-h-screen flex flex-col font-sans text-foreground overflow-x-clip">

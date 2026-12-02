@@ -4174,3 +4174,31 @@ test("AP Biology free-trial pop-up uses the locked color tokens and has sign-in 
   assert.match(page, /user = window\.MYC_AUTH\?\.user\(\)\?\.email \|\| "";\s*const preset/, "session is checked when the trial window opens, so nobody reaches payment signed out");
   assert.match(page, /dialog\.ap-enroll-dialog\.ap-trial-dialog \{\s*width: 100vw;[\s\S]*?inset: auto 0 0 0;/, "phones get a bottom sheet sized to its content");
 });
+
+test("basket: header icon on every page, add buttons on AP Biology pricing, and a noindex /basket/ checkout", () => {
+  for (const p of ["index.html", "about.html", "programs/ap-biology.html", "faq.html", "basket.html"]) {
+    const html = readFileSync(new URL(`../${p}`, import.meta.url), "utf8");
+    const header = html.slice(html.indexOf("<header"), html.indexOf("</header>"));
+    assert.match(html, /id="basket-script"/, `${p}: basket script in <head>`);
+    assert.match(header, /class="hdr-basket" data-basket-link/, `${p}: desktop basket icon`);
+    assert.match(header, /class="hdr-basket hdr-basket-m" data-basket-link/, `${p}: phone basket icon`);
+    assert.match(header, /data-basket-hide-m[^>]*aria-label="Toggle theme"/, `${p}: phone basket takes the theme toggle's spot`);
+  }
+  const course = readFileSync(new URL("../programs/ap-biology-practice-course.html", import.meta.url), "utf8");
+  const pricing = course.slice(course.indexOf('id="course-pricing"'));
+  assert.equal((pricing.match(/data-basket-add=/g) || []).length, 2, "both course plans can go in the basket");
+  assert.match(pricing, /&quot;id&quot;:&quot;course:ap-biology&quot;/);
+  for (const file of ["ap-biology-summer-head-start", "ap-biology-september-yearlong", "ap-biology-january-cohort", "ap-biology-spring-crash-course"]) {
+    const html = readFileSync(new URL(`../programs/${file}.html`, import.meta.url), "utf8");
+    assert.match(html, /data-basket-add="\{&quot;id&quot;:&quot;cohort:ap-biology-[a-z]+:[a-z]+-\d{4}&quot;/, `${file}: cohort session can go in the basket`);
+  }
+  const basket = readFileSync(new URL("../basket.html", import.meta.url), "utf8");
+  assert.match(basket, /<meta name="robots" content="noindex/);
+  assert.doesNotMatch(readFileSync(new URL("../sitemap.xml", import.meta.url), "utf8"), /\/basket\//, "basket stays out of sitemap.xml");
+  for (const hook of ["data-bk-checkout", 'data-bk-step="account"', 'data-bk-step="payment"', "data-bk-to-parent", "data-bk-bar", "data-bk-done"]) assert.ok(basket.includes(hook), `basket page has ${hook}`);
+  assert.match(basket, /window\.MYC_AUTH\?\.user\(\) \? "payment" : "account"/, "nobody reaches payment signed out");
+  const css = readFileSync(new URL("../basket.mjs", import.meta.url), "utf8") + readFileSync(new URL("../basket_page.mjs", import.meta.url), "utf8");
+  const styles = css.replace(/GOOGLE_G = `[^`]*`/, "");
+  assert.doesNotMatch(styles, /emerald-|violet-|#4f46e5|linear-gradient/i, "basket uses the locked color tokens");
+  assert.doesNotMatch(css, /—|free consultation|no-obligation|self[- ]paced/i, "basket copy rules");
+});

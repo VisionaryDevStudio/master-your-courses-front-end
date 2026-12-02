@@ -22,6 +22,8 @@ import { AP_HUB_BY_SLUG, buildApHubAndDeliveryPages, getApPracticeCoursePhase } 
 import { releasePhaseForPath, phaseAttr } from "./release_phases.mjs";
 import { renderConsultationFlow } from "./consultation_flow.mjs";
 import { syncAccountBlocks } from "./account_menu.mjs";
+import { syncBasketBlocks } from "./basket.mjs";
+import { renderBasketPage } from "./basket_page.mjs";
 import { outputFile, publicPath, rewriteForCleanUrls } from "./clean_urls.mjs";
 import { isLegalPath, renderLegalPage, REFUND_REDIRECT_PATH, renderRefundRedirectPage } from "./legal_pages.mjs";
 import { isAdvisorCoursePath, isTrackOverviewPath, isOneOnOneServicePath, coursePagePhase, renderAdvisorCoursePage, renderTrackOverviewPage, renderOneOnOneServicePage } from "./advisor_course_pages.mjs";
@@ -1074,6 +1076,17 @@ export const SITEMAP_PAGES = [
     ]
   },
   {
+    path: "basket.html",
+    status: "live",
+    noindex: true,
+    group: "Conversion & Portal",
+    breadcrumb: ["Basket"],
+    title: "Your Basket",
+    subtitle: "Courses, live cohorts and digital study guides, checked out together in one payment.",
+    formats: [],
+    planned: []
+  },
+  {
     path: "signup.html",
     status: "live",
     noindex: true,
@@ -1745,7 +1758,9 @@ for (const page of SITEMAP_PAGES) {
                     ? renderApBiologyPracticeCoursePage()
                     : isApBiologyProgramPage(page.path)
                     ? renderApBiologyProgramPage(page.path)
-                    : page.path === "login.html"
+                    : page.path === "basket.html"
+                ? renderBasketPage()
+              : page.path === "login.html"
                 ? renderLoginPage()
                 : page.path === "signup.html"
                   ? renderSignupPage()
@@ -1760,7 +1775,7 @@ writePage("sitemap.html", renderSitemapOverviewPage());
 {
   const indexPath = join(rootDir, "index.html");
   const indexSource = readFileSync(indexPath, "utf8");
-  const synced = syncAccountBlocks(indexSource).replace(/<!-- consultation-flow -->[\s\S]*?<!-- \/consultation-flow -->/, () => renderConsultationFlow(""));
+  const synced = syncBasketBlocks(syncAccountBlocks(indexSource)).replace(/<!-- consultation-flow -->[\s\S]*?<!-- \/consultation-flow -->/, () => renderConsultationFlow(""));
   if (synced === indexSource && !indexSource.includes("<!-- consultation-flow -->")) throw new Error("index.html is missing the consultation-flow markers");
   const cleaned = rewriteForCleanUrls(synced, "index.html", { pages: PAGE_IDS, rootDir });
   if (cleaned !== indexSource) writeFileSync(indexPath, cleaned, "utf8");

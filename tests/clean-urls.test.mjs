@@ -55,7 +55,8 @@ test("every link, image and script on every page points to a file that exists", 
     const refs = [...html.matchAll(/\b(?:href|src)="([^"]+)"/g)].map(m => m[1])
       .concat([...html.matchAll(/\bsrcset="([^"]+)"/g)].flatMap(m => m[1].split(",").map(s => s.trim().split(/\s+/)[0])));
     for (const ref of refs) {
-      if (/^([a-z][a-z0-9+.-]*:|#|\/\/|data:)/i.test(ref) || ref.includes("${")) continue;
+      // Skip external URLs and links that scripts assemble at runtime ("${...}" or "' + x + '").
+      if (/^([a-z][a-z0-9+.-]*:|#|\/\/|data:)/i.test(ref) || ref.includes("${") || /' \+ /.test(ref)) continue;
       const path = ref.split(/[?#]/)[0];
       const target = path.startsWith("/") ? path.slice(1) : posix.normalize(posix.join(dir, path));
       const onDisk = target === "" || target === "." || path.endsWith("/") ? posix.join(target, "index.html") : target;

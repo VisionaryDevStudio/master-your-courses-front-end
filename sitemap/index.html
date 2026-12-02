@@ -5,13 +5,13 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Complete Visual Site Map — Master Your Courses</title>
   <meta name="robots" content="noindex, follow" />
-  <meta name="description" content="Visual site map of all 244 routes across Master Your Courses." />
+  <meta name="description" content="Visual site map of all 245 routes across Master Your Courses." />
   <link rel="canonical" href="https://masteryourcourses.com/sitemap/" />
   <meta property="og:site_name" content="Master Your Courses" />
   <meta property="og:locale" content="en_US" />
   <meta property="og:type" content="website" />
   <meta property="og:title" content="Complete Visual Site Map — Master Your Courses" />
-  <meta property="og:description" content="Visual site map of all 244 routes across Master Your Courses." />
+  <meta property="og:description" content="Visual site map of all 245 routes across Master Your Courses." />
   <meta property="og:url" content="https://masteryourcourses.com/sitemap/" />
   <meta property="og:image" content="https://masteryourcourses.com/assets/og/social-card.jpg" />
   <meta property="og:image:alt" content="Master Your Courses: personalized mentorship for AP, SAT, Olympiad and MCAT success" />
@@ -20,7 +20,7 @@
   <meta property="og:image:type" content="image/jpeg" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Complete Visual Site Map — Master Your Courses" />
-  <meta name="twitter:description" content="Visual site map of all 244 routes across Master Your Courses." />
+  <meta name="twitter:description" content="Visual site map of all 245 routes across Master Your Courses." />
   <meta name="twitter:image" content="https://masteryourcourses.com/assets/og/social-card.jpg" />
   <meta name="twitter:image:alt" content="Master Your Courses: personalized mentorship for AP, SAT, Olympiad and MCAT success" />
   <link rel="icon" href="../logo/logo.svg" type="image/svg+xml" />
@@ -769,6 +769,102 @@
     }
   </style>
   <!-- /Release Phase Head -->
+  <!-- basket-head -->
+  <style id="basket-css">
+    .hdr-basket { position: relative; display: inline-flex; align-items: center; justify-content: center; width: 2.25rem; height: 2.25rem; border-radius: 999px; color: hsl(var(--muted-foreground)); transition: color 150ms ease, background-color 150ms ease; }
+    @media (hover: hover) { .hdr-basket:hover { color: hsl(var(--foreground)); background: hsl(var(--muted)); } }
+    .hdr-basket:focus-visible { outline: 2px solid rgb(var(--color-brand)); outline-offset: 2px; }
+    .hdr-basket[aria-current="page"] { color: hsl(var(--foreground)); }
+    .hdr-basket svg { width: 1.25rem; height: 1.25rem; }
+    .hdr-basket-count {
+      position: absolute; top: -0.1rem; right: -0.2rem; min-width: 1.1rem; height: 1.1rem; padding: 0 0.3rem; border-radius: 999px;
+      display: grid; place-items: center; background: rgb(var(--color-brand)); color: hsl(var(--background));
+      font-size: 0.6875rem; font-weight: 800; line-height: 1; font-variant-numeric: tabular-nums; box-shadow: 0 0 0 2px hsl(var(--background));
+    }
+    html:not([data-basket="has"]) .hdr-basket-count,
+    html:not([data-basket="has"]) .hdr-basket-m,
+    html[data-basket="has"] [data-basket-hide-m] { display: none !important; }
+    @media (min-width: 768px) { html[data-basket="has"] [data-basket-hide-m] { display: inline-flex !important; } }
+    [data-basket-add][data-in-basket="true"] { opacity: 0.92; }
+    .bk-toast {
+      position: fixed; left: 50%; bottom: max(1rem, env(safe-area-inset-bottom)); z-index: 80; width: min(26rem, calc(100vw - 2rem));
+      transform: translateX(-50%); display: flex; align-items: center; gap: 0.75rem; padding: 0.75rem 0.75rem 0.75rem 1rem; border-radius: 1rem;
+      background: hsl(var(--foreground)); color: hsl(var(--background)); box-shadow: 0 18px 40px rgb(15 23 42 / 0.28); font-size: 0.875rem;
+    }
+    .bk-toast[hidden] { display: none; }
+    .bk-toast p { flex: 1; min-width: 0; margin: 0; line-height: 1.35; }
+    .bk-toast strong { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .bk-toast a { flex: none; padding: 0.55rem 0.9rem; border-radius: 999px; background: hsl(var(--background)); color: hsl(var(--foreground)); font-weight: 800; text-decoration: none; }
+    .bk-toast button { flex: none; width: 2rem; height: 2rem; border-radius: 999px; color: inherit; opacity: 0.7; }
+    @media (prefers-reduced-motion: no-preference) { .bk-toast:not([hidden]) { animation: bk-toast-in 0.22s ease-out; } @keyframes bk-toast-in { from { opacity: 0; transform: translate(-50%, 0.5rem); } } }
+  </style>
+  <script id="basket-script">
+(function () {
+  var KEY = "myc_basket";
+  function read() { try { var v = JSON.parse(localStorage.getItem(KEY) || "[]"); return Array.isArray(v) ? v : []; } catch (_) { return []; } }
+  function write(items) { try { localStorage.setItem(KEY, JSON.stringify(items)); } catch (_) {} paint(); }
+  function paint() {
+    var items = read(), n = items.length;
+    document.documentElement.dataset.basket = n ? "has" : "empty";
+    if (!document.body) return;
+    document.querySelectorAll("[data-basket-count]").forEach(function (el) { el.textContent = String(n); });
+    document.querySelectorAll("[data-basket-link]").forEach(function (a) { a.setAttribute("aria-label", n ? "Basket, " + n + (n === 1 ? " item" : " items") : "Basket, empty"); });
+    document.querySelectorAll("[data-basket-add]").forEach(function (btn) {
+      var item; try { item = JSON.parse(btn.getAttribute("data-basket-add")); } catch (_) { return; }
+      var found = items.filter(function (i) { return i.id === item.id && i.option === item.option; }).length > 0;
+      btn.dataset.inBasket = String(found);
+      var label = btn.querySelector("[data-basket-label]");
+      if (label) label.textContent = found ? "In Basket · View" : "Add to Basket";
+    });
+  }
+  function basketHref() { var a = document.querySelector("[data-basket-link]"); return a ? a.href : "../basket/"; }
+  var toastTimer;
+  function toast(title, note) {
+    var t = document.getElementById("bk-toast");
+    if (!t) {
+      t = document.createElement("div"); t.id = "bk-toast"; t.className = "bk-toast"; t.setAttribute("role", "status"); t.hidden = true;
+      t.innerHTML = '<p><span data-t-note></span><strong data-t-title></strong></p><a data-t-link>View Basket</a><button type="button" aria-label="Dismiss">&times;</button>';
+      t.querySelector("button").addEventListener("click", function () { t.hidden = true; });
+      document.body.appendChild(t);
+    }
+    t.querySelector("[data-t-note]").textContent = note;
+    t.querySelector("[data-t-title]").textContent = title;
+    t.querySelector("[data-t-link]").href = basketHref();
+    t.hidden = false;
+    clearTimeout(toastTimer); toastTimer = setTimeout(function () { t.hidden = true; }, 6000);
+  }
+  window.MYC_BASKET = {
+    items: read,
+    add: function (item) {
+      if (!item || !item.id) return;
+      var items = read(), i = items.findIndex(function (x) { return x.id === item.id; });
+      if (i >= 0) items[i] = item; else items.push(item);
+      write(items);
+    },
+    remove: function (id) { write(read().filter(function (x) { return x.id !== id; })); },
+    setOption: function (id, key) { write(read().map(function (x) { return x.id === id ? Object.assign({}, x, { option: key }) : x; })); },
+    clear: function () { write([]); }
+  };
+  paint();
+  function setup() {
+    paint();
+    document.addEventListener("click", function (e) {
+      var btn = e.target.closest && e.target.closest("[data-basket-add]");
+      if (!btn) return;
+      var item; try { item = JSON.parse(btn.getAttribute("data-basket-add")); } catch (_) { return; }
+      if (btn.dataset.inBasket === "true") { location.href = basketHref(); return; }
+      item.href = new URL(item.href || location.href, location.href).href;
+      var had = read().some(function (x) { return x.id === item.id; });
+      window.MYC_BASKET.add(item);
+      var opt = (item.options || []).filter(function (o) { return o.key === item.option; })[0];
+      toast(item.title + (opt && item.options.length > 1 ? " · " + opt.label : ""), had ? "Updated in your basket" : "Added to your basket");
+    });
+    window.addEventListener("storage", function (e) { if (e.key === KEY) paint(); });
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", setup); else setup();
+})();
+</script>
+  <!-- /basket-head -->
   <!-- account-head -->
   <style id="account-menu-css">
     html:not([data-auth="in"]) [data-auth-in], html[data-auth="in"] [data-auth-out] { display: none !important; }
@@ -1819,6 +1915,9 @@
           <svg aria-hidden="true" class="lucide w-5 h-5 dark:hidden" viewBox="0 0 24 24"><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/><circle cx="12" cy="12" r="4"/></svg>
           <svg aria-hidden="true" class="lucide w-5 h-5 hidden dark:block" viewBox="0 0 24 24"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
         </button>
+        <!-- basket-link -->
+        <a href="../basket/" class="hdr-basket" data-basket-link aria-label="Basket"><svg aria-hidden="true" class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></svg><span class="hdr-basket-count" data-basket-count aria-hidden="true">0</span></a>
+        <!-- /basket-link -->
         <a href="../login/" data-auth-out class="px-1 lg:px-1.5 py-1.5 text-sm font-bold text-muted-foreground hover:text-foreground transition-colors whitespace-nowrap">
           Sign In
         </a>
@@ -1863,7 +1962,10 @@
       </a>
       
       <div class="flex items-center gap-1.5 shrink-0">
-        <button type="button" class="p-1.5 rounded-full hover:bg-muted transition-colors text-muted-foreground" aria-label="Toggle theme" onclick="toggleTheme()">
+        <!-- basket-link-mobile -->
+        <a href="../basket/" class="hdr-basket hdr-basket-m" data-basket-link aria-label="Basket"><svg aria-hidden="true" class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></svg><span class="hdr-basket-count" data-basket-count aria-hidden="true">0</span></a>
+        <!-- /basket-link-mobile -->
+        <button type="button" data-basket-hide-m class="p-1.5 rounded-full hover:bg-muted transition-colors text-muted-foreground" aria-label="Toggle theme" onclick="toggleTheme()">
           <svg aria-hidden="true" class="lucide w-4 h-4 dark:hidden" viewBox="0 0 24 24"><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/><circle cx="12" cy="12" r="4"/></svg>
           <svg aria-hidden="true" class="lucide w-4 h-4 hidden dark:block" viewBox="0 0 24 24"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
         </button>
@@ -2066,7 +2168,7 @@
           Master Your Courses — Complete Site Map
         </h1>
         <p class="text-base sm:text-lg text-slate-600 dark:text-zinc-300 leading-relaxed">
-          Every page in the Master Your Courses platform (244 routes total: 68 live pages and 176 Coming Soon routes). Click any card below to inspect live pages or planned page structures.
+          Every page in the Master Your Courses platform (245 routes total: 69 live pages and 176 Coming Soon routes). Click any card below to inspect live pages or planned page structures.
         </p>
       </div>
 
@@ -5215,7 +5317,7 @@
     <section class="rounded-3xl border border-slate-200/90 dark:border-white/10 bg-white dark:bg-zinc-900/90 p-6 sm:p-8 shadow-sm">
       <div class="flex items-center justify-between gap-4 border-b border-slate-200/80 dark:border-white/10 pb-4 mb-5">
         <h2 class="text-xl sm:text-2xl font-black font-display tracking-tight">Conversion &amp; Portal</h2>
-        <span class="text-xs font-bold px-3 py-1 rounded-full bg-indigo-500/10 text-indigo-600 dark:text-indigo-300">5 pages</span>
+        <span class="text-xs font-bold px-3 py-1 rounded-full bg-indigo-500/10 text-indigo-600 dark:text-indigo-300">6 pages</span>
       </div>
       <ul role="list" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3">
         
@@ -5265,6 +5367,18 @@
                 <p class="text-xs text-slate-500 dark:text-zinc-400 line-clamp-2 leading-relaxed">Sign in as a student or parent to access your On-Demand Practice Courses, saved quiz &amp; diagnostic scores, cohort replays, and 1-on-1 session schedule.</p>
               </div>
               <span class="mt-3 text-[11px] font-mono text-slate-400 dark:text-zinc-500">/login/ &rarr;</span>
+            </a>
+          </li>
+          <li>
+            <a href="../basket/" class="group flex flex-col justify-between h-full rounded-2xl border border-slate-200/80 dark:border-white/10 bg-slate-50/70 dark:bg-zinc-950/60 p-4 hover:border-indigo-500/50 hover:bg-indigo-500/[0.04] transition-all">
+              <div>
+                <div class="flex items-center justify-between gap-2 mb-1.5">
+                  <span class="font-bold text-sm text-slate-900 dark:text-white group-hover:text-brand transition-colors">Your Basket</span>
+                  <span class="flex items-center gap-1 shrink-0"><span class="shrink-0 text-[10px] font-extrabold uppercase tracking-wider px-2 py-0.5 rounded-full bg-indigo-500/15 text-indigo-700 dark:text-indigo-300">P1</span><span class="shrink-0 text-[10px] font-extrabold uppercase tracking-wider px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-700 dark:text-emerald-300">Live</span></span>
+                </div>
+                <p class="text-xs text-slate-500 dark:text-zinc-400 line-clamp-2 leading-relaxed">Courses, live cohorts and digital study guides, checked out together in one payment.</p>
+              </div>
+              <span class="mt-3 text-[11px] font-mono text-slate-400 dark:text-zinc-500">/basket/ &rarr;</span>
             </a>
           </li>
           <li>
