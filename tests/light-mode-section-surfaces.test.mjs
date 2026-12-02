@@ -4159,3 +4159,14 @@ test("account menu uses the locked site tokens only", () => {
   assert.doesNotMatch(css, /#[0-9a-f]{3,6}\b|gradient\(/i);
   assert.match(css, /\.acct-avatar \{[^}]*color: rgb\(var\(--color-brand\)\)/);
 });
+
+test("AP Biology free-trial pop-up uses the locked color tokens and has sign-in mode", () => {
+  const page = readFileSync(new URL("../programs/ap-biology-practice-course.html", import.meta.url), "utf8");
+  const start = page.indexOf('<dialog id="ap-cohort-enroll-dialog"');
+  const dialog = page.slice(start, page.indexOf("</dialog>", start));
+  assert.ok(start > 0, "trial dialog present");
+  assert.doesNotMatch(dialog, /emerald-|violet-|accent-\[#/, "no hand-typed greens, violets or hex accents");
+  assert.match(dialog, /data-trial-mode="signup"[\s\S]*data-trial-mode="signin"/, "create account / sign in tabs");
+  assert.match(dialog, /data-trial-forgot/, "forgot password in sign-in mode");
+  assert.match(page, /dialog\.ap-enroll-dialog\.ap-trial-dialog \{\s*width: 100vw;[\s\S]*?inset: auto 0 0 0;/, "phones get a bottom sheet sized to its content");
+});

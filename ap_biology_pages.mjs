@@ -5521,7 +5521,7 @@ function apBioCourseFeatureRows() {
  *  - No trial starts without a card on file. A student can send a parent a link to add it.
  * -------------------------------------------------------------------------- */
 const AP_BIO_TRIAL_FIELD = "ap-enroll-control w-full rounded-xl border border-slate-300 dark:border-white/15 bg-white dark:bg-navy-950 px-4";
-const AP_BIO_TRIAL_LABEL = "block text-xs font-bold uppercase tracking-wider text-slate-700 dark:text-zinc-300 mb-1";
+const AP_BIO_TRIAL_LABEL = "block text-sm font-semibold text-slate-800 dark:text-zinc-200 mb-1.5";
 const AP_BIO_TRIAL_PRIMARY = "w-full min-h-[50px] rounded-full bg-brand hover:opacity-95 text-white dark:text-navy-950 font-black font-display text-base transition-opacity focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand";
 const ICON_GOOGLE = `<svg aria-hidden="true" class="w-5 h-5" viewBox="0 0 24 24"><path fill="#4285F4" d="M23.5 12.3c0-.8-.1-1.6-.2-2.3H12v4.4h6.5a5.6 5.6 0 0 1-2.4 3.6v3h3.9c2.2-2.1 3.5-5.1 3.5-8.7Z"/><path fill="#34A853" d="M12 24c3.2 0 6-1.1 8-2.9l-3.9-3c-1.1.7-2.5 1.2-4.1 1.2-3.1 0-5.8-2.1-6.7-5H1.3v3.1A12 12 0 0 0 12 24Z"/><path fill="#FBBC05" d="M5.3 14.3a7.2 7.2 0 0 1 0-4.6V6.6h-4a12 12 0 0 0 0 10.8l4-3.1Z"/><path fill="#EA4335" d="M12 4.8c1.8 0 3.3.6 4.6 1.8l3.4-3.4A12 12 0 0 0 1.3 6.6l4 3.1c.9-2.9 3.6-4.9 6.7-4.9Z"/></svg>`;
 
@@ -5536,7 +5536,7 @@ function renderApBioCourseDialog() {
           <svg aria-hidden="true" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
         </button>
       </div>
-      <div class="ap-trial-body p-6 overflow-y-auto space-y-5">
+      <div class="ap-trial-body p-6 overflow-y-auto">
 
         <!-- Plan: shown as a summary, changeable in place -->
         <div data-trial-plan-box class="ap-trial-plan rounded-2xl border border-slate-200/90 dark:border-white/10 bg-slate-50 dark:bg-navy-950 px-4 py-3">
@@ -5550,7 +5550,7 @@ function renderApBioCourseDialog() {
               ${Object.entries(AP_BIO_COURSE_PLANS)
                 .map(
                   ([key, d]) => `<label class="ap-plan-choice rounded-xl p-3 cursor-pointer flex items-start gap-2.5">
-                <input type="radio" name="dialog_course_plan" value="${key}"${key === "yearly" ? " checked" : ""} class="mt-1 accent-[#4f46e5]" />
+                <input type="radio" name="dialog_course_plan" value="${key}"${key === "yearly" ? " checked" : ""} class="mt-1 accent-brand" />
                 <span class="text-xs sm:text-sm"><strong class="block font-bold text-slate-950 dark:text-white">${d.label} &bull; ${d.price}${d.per}</strong><span class="text-slate-500 dark:text-zinc-400">${key === "yearly" ? `Save ${fmtUsd(AP_BIO_COURSE_SAVINGS)} vs. monthly` : "Cancel anytime"}</span></span>
               </label>`
                 )
@@ -5566,15 +5566,15 @@ function renderApBioCourseDialog() {
             <legend class="visually-hidden">Choose your plan</legend>
             <div class="space-y-3">
               <label class="ap-plan-choice rounded-2xl p-4 cursor-pointer flex items-start gap-3">
-                <input type="radio" name="trial_pick_plan" value="yearly" checked class="mt-1.5 accent-[#4f46e5]" />
+                <input type="radio" name="trial_pick_plan" value="yearly" checked class="mt-1.5 accent-brand" />
                 <span class="flex-1 min-w-0">
                   <span class="flex items-center justify-between gap-2"><strong class="font-bold text-slate-950 dark:text-white">${AP_BIO_COURSE_PLANS.yearly.label}</strong><span class="px-2.5 py-0.5 rounded-full bg-brand text-white dark:text-navy-950 text-[10px] font-extrabold uppercase tracking-wider font-display">Best Value</span></span>
                   <span class="block mt-1 text-2xl font-black font-display tabular-nums text-slate-950 dark:text-white">${AP_BIO_COURSE_PLANS.yearly.price}<span class="text-sm font-normal text-slate-500 dark:text-zinc-400">/year</span></span>
-                  <span class="block mt-0.5 text-xs sm:text-sm text-slate-600 dark:text-zinc-300">Works out to $${AP_BIO_COURSE_PER_MONTH} a month · <strong class="font-bold text-emerald-700 dark:text-emerald-300">Save ${fmtUsd(AP_BIO_COURSE_SAVINGS)}</strong></span>
+                  <span class="block mt-0.5 text-xs sm:text-sm text-slate-600 dark:text-zinc-300">Works out to $${AP_BIO_COURSE_PER_MONTH} a month · <strong class="font-bold text-success">Save ${fmtUsd(AP_BIO_COURSE_SAVINGS)}</strong></span>
                 </span>
               </label>
               <label class="ap-plan-choice rounded-2xl p-4 cursor-pointer flex items-start gap-3">
-                <input type="radio" name="trial_pick_plan" value="monthly" class="mt-1.5 accent-[#4f46e5]" />
+                <input type="radio" name="trial_pick_plan" value="monthly" class="mt-1.5 accent-brand" />
                 <span class="flex-1 min-w-0">
                   <strong class="block font-bold text-slate-950 dark:text-white">${AP_BIO_COURSE_PLANS.monthly.label}</strong>
                   <span class="block mt-1 text-2xl font-black font-display tabular-nums text-slate-950 dark:text-white">${AP_BIO_COURSE_PLANS.monthly.price}<span class="text-sm font-normal text-slate-500 dark:text-zinc-400">/month</span></span>
@@ -5587,27 +5587,34 @@ function renderApBioCourseDialog() {
           <div class="ap-trial-cta"><button type="button" data-trial-plan-continue class="${AP_BIO_TRIAL_PRIMARY}">Continue</button></div>
         </div>
 
-        <!-- Step 1: account -->
+        <!-- Step 1: account (create one, or sign in) -->
         <div id="ap-enroll-step-1" class="space-y-4">
-          <p data-step-label="Create your account" class="text-xs font-extrabold uppercase tracking-widest text-brand font-display">Create your account</p>
+          <p data-step-label="Your account" class="text-xs font-extrabold uppercase tracking-widest text-brand font-display">Your account</p>
+          <div class="ap-trial-tabs" role="group" aria-label="Account">
+            <button type="button" data-trial-mode="signup" aria-pressed="true">Create account</button>
+            <button type="button" data-trial-mode="signin" aria-pressed="false">Sign in</button>
+          </div>
           <button type="button" data-trial-google class="w-full min-h-[50px] rounded-full border border-slate-300 dark:border-white/15 bg-white dark:bg-navy-950 hover:bg-slate-50 dark:hover:bg-navy-800 text-slate-900 dark:text-white font-bold text-base inline-flex items-center justify-center gap-3 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand">${ICON_GOOGLE}Continue with Google</button>
-          <p class="flex items-center gap-3 text-xs font-semibold text-slate-400 dark:text-zinc-500" aria-hidden="true"><span class="h-px flex-1 bg-slate-200 dark:bg-white/10"></span>or<span class="h-px flex-1 bg-slate-200 dark:bg-white/10"></span></p>
+          <p class="flex items-center gap-3 text-xs font-semibold text-slate-400 dark:text-zinc-500" aria-hidden="true"><span class="h-px flex-1 bg-slate-200 dark:bg-white/10"></span>or use your email<span class="h-px flex-1 bg-slate-200 dark:bg-white/10"></span></p>
           <form id="ap-trial-account-form" class="space-y-4" novalidate>
             <div>
               <label for="trial-email" class="${AP_BIO_TRIAL_LABEL}">Email</label>
               <input type="email" id="trial-email" name="email" inputmode="email" autocomplete="email" required placeholder="you@example.com" class="${AP_BIO_TRIAL_FIELD}" />
             </div>
             <div>
-              <label for="trial-password" class="${AP_BIO_TRIAL_LABEL}">Password</label>
+              <div class="flex items-baseline justify-between gap-3">
+                <label for="trial-password" class="${AP_BIO_TRIAL_LABEL}">Password</label>
+                <button type="button" data-trial-forgot hidden class="text-xs font-bold text-brand hover:underline">Forgot password?</button>
+              </div>
               <div class="relative">
                 <input type="password" id="trial-password" name="password" autocomplete="new-password" required minlength="8" placeholder="At least 8 characters" class="${AP_BIO_TRIAL_FIELD} pr-20" />
                 <button type="button" data-trial-show-pass aria-controls="trial-password" aria-pressed="false" class="absolute inset-y-0 right-1 my-auto h-10 px-3 rounded-lg text-xs font-bold text-brand hover:bg-slate-100 dark:hover:bg-navy-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand">Show</button>
               </div>
             </div>
-            <p id="ap-trial-account-error" hidden role="alert" class="text-xs font-bold text-danger">Please enter a valid email and a password of at least 8 characters.</p>
+            <p data-trial-forgot-note hidden role="status" class="text-xs font-semibold text-slate-600 dark:text-zinc-300"></p>
+            <p id="ap-trial-account-error" hidden role="alert" class="text-xs font-bold text-danger"></p>
             <div class="ap-trial-cta"><button type="submit" data-trial-account-submit class="${AP_BIO_TRIAL_PRIMARY}">Create Account &amp; Continue</button></div>
           </form>
-          <p class="text-center text-sm text-slate-600 dark:text-zinc-300"><span data-trial-mode-text>Already have an account?</span> <button type="button" data-trial-mode class="font-bold text-brand hover:underline">Sign in</button></p>
         </div>
 
         <!-- Step 2: card on file (or a student sends a parent the link) -->
@@ -5617,7 +5624,7 @@ function renderApBioCourseDialog() {
           <div class="rounded-2xl border border-slate-200/90 dark:border-white/10 divide-y divide-slate-200/90 dark:divide-white/10 text-sm">
             <div class="px-4 py-3 flex items-center justify-between gap-3"><span class="text-slate-600 dark:text-zinc-300">Free trial ends</span><strong data-trial-end class="text-right text-slate-950 dark:text-white"></strong></div>
             <div class="px-4 py-3 flex items-center justify-between gap-3"><span class="text-slate-600 dark:text-zinc-300">Then</span><strong data-trial-then class="text-right text-slate-950 dark:text-white tabular-nums"></strong></div>
-            <div class="px-4 py-3 flex items-center justify-between gap-3 bg-slate-50 dark:bg-white/5 rounded-b-2xl"><span class="font-bold text-slate-950 dark:text-white">Due today</span><strong class="text-xl font-black font-display tabular-nums text-emerald-700 dark:text-emerald-300">$0.00</strong></div>
+            <div class="px-4 py-3 flex items-center justify-between gap-3 bg-slate-50 dark:bg-white/5 rounded-b-2xl"><span class="font-bold text-slate-950 dark:text-white">Due today</span><strong class="text-xl font-black font-display tabular-nums text-success">$0.00</strong></div>
           </div>
           <div data-trial-card class="space-y-4">
             <!-- DEV: Stripe Express Checkout Element. Stripe only shows the wallets the device supports. -->
@@ -5650,7 +5657,7 @@ function renderApBioCourseDialog() {
 
         <!-- Step 3: done -->
         <div id="ap-enroll-step-3" hidden class="space-y-5 text-center py-2">
-          <span class="mx-auto w-14 h-14 rounded-full bg-emerald-100 text-emerald-700 dark:bg-emerald-400/15 dark:text-emerald-300 flex items-center justify-center">${apBioIcon("check", "w-7 h-7")}</span>
+          <span class="mx-auto w-14 h-14 rounded-full bg-success/10 text-success flex items-center justify-center">${apBioIcon("check", "w-7 h-7")}</span>
           <div>
             <h2 data-done-title class="text-2xl font-black font-display text-slate-950 dark:text-white">Your Free Trial Has Started</h2>
             <p data-done-line class="mt-2 text-sm text-slate-600 dark:text-zinc-300 leading-relaxed"></p>
@@ -5660,9 +5667,9 @@ function renderApBioCourseDialog() {
             <label for="trial-teen-email" class="block text-sm font-bold text-slate-900 dark:text-white">Setting this up for your teen? Send them their login.</label>
             <div class="flex flex-col sm:flex-row gap-2.5">
               <input type="email" id="trial-teen-email" inputmode="email" autocomplete="off" placeholder="Your teen’s email" class="${AP_BIO_TRIAL_FIELD} flex-1" />
-              <button type="submit" class="min-h-[48px] px-5 rounded-full bg-brand hover:opacity-95 text-white dark:text-navy-950 font-black font-display text-sm">Send Invite</button>
+              <button type="submit" class="min-h-[48px] px-5 rounded-full border border-brand/40 text-brand hover:bg-brand/5 font-bold text-sm transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand">Send Invite</button>
             </div>
-            <p data-teen-sent hidden role="status" class="text-xs font-bold text-emerald-700 dark:text-emerald-300"></p>
+            <p data-teen-sent hidden role="status" class="text-xs font-bold text-success"></p>
           </form>
           <button type="button" id="ap-enroll-done" class="w-full min-h-[50px] rounded-full border border-slate-300 dark:border-white/15 text-slate-900 dark:text-white font-bold text-base">Done</button>
         </div>
@@ -5673,41 +5680,84 @@ function renderApBioCourseDialog() {
 function renderApBioTrialStyles() {
   return `
     .ap-trial-dialog [hidden] { display: none !important; }
-    .ap-trial-dialog .ap-trial-body { padding-bottom: 0; }
-    .ap-trial-dialog .ap-trial-body > :last-child { padding-bottom: 1.5rem; }
+    .ap-trial-dialog { --trial-surface: 255 255 255; }
+    .dark .ap-trial-dialog { --trial-surface: 11 18 34; }
+    dialog.ap-enroll-dialog.ap-trial-dialog { width: min(94vw, 30rem); }
+    .ap-trial-dialog .ap-trial-body { flex: 1 1 auto; min-height: 0; padding-bottom: 0; }
+    .ap-trial-dialog .ap-trial-plan { margin-bottom: 1.25rem; }
+    .ap-trial-dialog [id^="ap-enroll-step-"] { padding-bottom: 1.5rem; }
+    .ap-trial-dialog [id^="ap-enroll-step-"]:has(> .ap-trial-cta:last-child, > form:last-child > .ap-trial-cta:last-child) { padding-bottom: 0.75rem; }
     .ap-trial-dialog .ap-trial-cta {
       position: sticky;
       bottom: 0;
       z-index: 1;
       margin-inline: -1.5rem;
       padding: 0.75rem 1.5rem;
-      background: #ffffff;
+      background: rgb(var(--trial-surface));
     }
-    .dark .ap-trial-dialog .ap-trial-cta { background: #0b1222; }
+    /* Soft fade above the button, only visible when the form scrolls under it */
+    .ap-trial-dialog .ap-trial-cta::before {
+      content: "";
+      position: absolute;
+      inset-inline: 0;
+      bottom: 100%;
+      height: 1.25rem;
+      background: linear-gradient(to top, rgb(var(--trial-surface)), rgb(var(--trial-surface) / 0));
+      pointer-events: none;
+    }
+    .ap-trial-tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.25rem;
+      padding: 0.25rem;
+      border-radius: 999px;
+      background: rgb(241 245 249);
+    }
+    .dark .ap-trial-tabs { background: rgb(255 255 255 / 0.06); }
+    .ap-trial-tabs button {
+      min-height: 2.5rem;
+      border-radius: 999px;
+      font-size: 0.875rem;
+      font-weight: 700;
+      color: rgb(100 116 139);
+      transition: background-color 150ms ease, color 150ms ease;
+    }
+    .dark .ap-trial-tabs button { color: rgb(161 161 170); }
+    .ap-trial-tabs button[aria-pressed="true"] {
+      background: rgb(255 255 255);
+      color: rgb(15 23 42);
+      box-shadow: 0 1px 3px rgb(15 23 42 / 0.14);
+    }
+    .dark .ap-trial-tabs button[aria-pressed="true"] { background: rgb(255 255 255 / 0.12); color: rgb(248 250 252); box-shadow: none; }
+    .ap-trial-tabs button:focus-visible { outline: 2px solid rgb(var(--color-brand)); outline-offset: 2px; }
     @media (max-width: 639px) {
-      dialog.ap-trial-dialog {
+      /* Phones: a bottom sheet that grows with its content instead of a full-screen page */
+      dialog.ap-enroll-dialog.ap-trial-dialog {
         width: 100vw;
         max-width: 100vw;
-        height: 100dvh;
-        max-height: 100dvh;
+        height: auto;
+        max-height: calc(100dvh - 0.75rem);
+        inset: auto 0 0 0;
         margin: 0;
         border: 0;
-        border-radius: 0;
+        border-radius: 1.5rem 1.5rem 0 0;
       }
-      .ap-trial-dialog .ap-trial-head { padding: 1rem 1rem 0.75rem; }
-      .ap-trial-dialog .ap-trial-body { flex: 1; padding: 1rem 1rem 0; }
-      .ap-trial-dialog .ap-trial-body > * + * { margin-top: 1rem; }
-      .ap-trial-dialog .ap-trial-body > :last-child { padding-bottom: 1.25rem; }
-      .ap-trial-dialog .ap-trial-plan { padding: 0.6rem 0.9rem; }
+      .ap-trial-dialog .ap-trial-head { padding: 1.25rem 1rem 0.875rem; }
+      .ap-trial-dialog .ap-trial-body { padding: 1rem 1rem 0; }
+      .ap-trial-dialog [id^="ap-enroll-step-"] { padding-bottom: calc(1.25rem + env(safe-area-inset-bottom)); }
+      .ap-trial-dialog [id^="ap-enroll-step-"]:has(> .ap-trial-cta:last-child, > form:last-child > .ap-trial-cta:last-child) { padding-bottom: 0; }
+      .ap-trial-dialog .ap-trial-plan { padding: 0.6rem 0.9rem; margin-bottom: 1rem; }
       .ap-trial-dialog [id^="ap-enroll-step-"] > * + *,
       .ap-trial-dialog form > * + *,
       .ap-trial-dialog [data-trial-card] > * + * { margin-top: 0.8rem; }
       .ap-trial-dialog .ap-trial-cta {
         margin-inline: -1rem;
         padding: 0.75rem 1rem calc(0.75rem + env(safe-area-inset-bottom));
-        box-shadow: 0 -10px 18px -12px rgb(15 23 42 / 0.25);
       }
-      .dark .ap-trial-dialog .ap-trial-cta { box-shadow: 0 -10px 18px -12px rgb(0 0 0 / 0.7); }
+      @media (prefers-reduced-motion: no-preference) {
+        dialog.ap-enroll-dialog.ap-trial-dialog[open] { animation: ap-trial-sheet-up 0.28s cubic-bezier(0.22, 1, 0.36, 1); }
+        @keyframes ap-trial-sheet-up { from { transform: translateY(100%); } }
+      }
     }`;
 }
 
@@ -5772,6 +5822,7 @@ function renderApBioTrialScript() {
           $("[data-trial-plan-options]").hidden = true;
           $("[data-trial-plan-toggle]").setAttribute("aria-expanded", "false");
           $$("[role=alert]").forEach(el => { el.hidden = true; });
+          setMode("signup");
           syncPlan();
           if (!preset) show(0); else if (user) toPayment(user); else show(1);
           dialog.showModal();
@@ -5795,12 +5846,30 @@ function renderApBioTrialScript() {
       $("[data-trial-to-card]").addEventListener("click", () => setPayer(false));
 
       // Step 1
-      $("[data-trial-mode]").addEventListener("click", e => {
-        signIn = !signIn;
-        e.currentTarget.textContent = signIn ? "Create one" : "Sign in";
-        $("[data-trial-mode-text]").textContent = signIn ? "New here?" : "Already have an account?";
+      const setMode = mode => {
+        signIn = mode === "signin";
+        $$("[data-trial-mode]").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.trialMode === mode)));
         $("[data-trial-account-submit]").textContent = signIn ? "Sign In & Continue" : "Create Account & Continue";
-        $("#trial-password").autocomplete = signIn ? "current-password" : "new-password";
+        const pass = $("#trial-password");
+        pass.autocomplete = signIn ? "current-password" : "new-password";
+        pass.placeholder = signIn ? "Your password" : "At least 8 characters";
+        $("[data-trial-forgot]").hidden = !signIn;
+        $("[data-trial-forgot-note]").hidden = true;
+        $("#ap-trial-account-error").hidden = true;
+      };
+      $$("[data-trial-mode]").forEach(b => b.addEventListener("click", () => setMode(b.dataset.trialMode)));
+      $("[data-trial-forgot]").addEventListener("click", () => {
+        const email = $("#trial-email").value.trim();
+        const note = $("[data-trial-forgot-note]");
+        $("#ap-trial-account-error").hidden = true;
+        if (validEmail(email)) {
+          // DEV: send a password-reset email.
+          note.textContent = "If there’s an account for " + email + ", we’ve emailed it a link to reset your password.";
+        } else {
+          note.textContent = "Enter your email above and we’ll send you a reset link.";
+          $("#trial-email").focus();
+        }
+        note.hidden = false;
       });
       $("[data-trial-show-pass]").addEventListener("click", e => {
         const field = $("#trial-password");
@@ -5816,8 +5885,12 @@ function renderApBioTrialScript() {
       $("#ap-trial-account-form").addEventListener("submit", e => {
         e.preventDefault();
         const email = $("#trial-email").value.trim();
-        const ok = validEmail(email) && $("#trial-password").value.length >= 8;
-        $("#ap-trial-account-error").hidden = ok;
+        const pass = $("#trial-password").value;
+        const ok = validEmail(email) && (signIn ? pass.length > 0 : pass.length >= 8);
+        const err = $("#ap-trial-account-error");
+        err.textContent = signIn ? "Please enter your email and password." : "Please enter a valid email and a password of at least 8 characters.";
+        err.hidden = ok;
+        $("[data-trial-forgot-note]").hidden = true;
         if (!ok) return;
         // DEV: create the account (or sign in). Save the email
         // now so a visitor who leaves at the card step can get a reminder email.
