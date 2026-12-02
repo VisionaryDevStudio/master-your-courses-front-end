@@ -1,0 +1,487 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tutoring & Coaching - Master Your Courses</title>
+    <link rel="stylesheet" href="https://myc.nyc3.cdn.digitaloceanspaces.com/static/css/tailwind.css" type="text/css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: Inter, system-ui, -apple-system, sans-serif; }
+        .icon { width: 1.25rem; height: 1.25rem; stroke: currentColor; fill: none; stroke-width: 2; }
+        .icon-lg { width: 1.125rem; height: 1.125rem; stroke: currentColor; fill: none; stroke-width: 2; }
+    </style>
+</head>
+<body class="min-h-screen bg-slate-50">
+
+    <!-- Top Navigation Header -->
+    <header class="sticky top-0 z-50 bg-white border-b border-slate-200 shadow-sm">
+        <div class="container mx-auto px-4 h-16 flex items-center justify-between">
+            <div class="flex items-center gap-2">
+                <div onclick="navigateHome()" class="cursor-pointer">
+                    <span class="text-lg sm:text-xl md:text-2xl font-bold text-blue-800">
+                        Master Your Courses
+                    </span>
+                </div>
+            </div>
+
+            <div class="flex items-center gap-3">
+                <a href="#" class="relative p-2 rounded-full hover:bg-slate-100 transition-colors" aria-label="Messages">
+                    <svg class="icon text-slate-700" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <polyline points="22,12 16,12 14,15 10,15 8,12 2,12"/>
+                        <path d="M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z"/>
+                    </svg>
+                </a>
+
+                <div class="relative">
+                    <a href="#" class="flex items-center gap-2 rounded-full bg-slate-100 hover:bg-slate-200/90 px-3 py-2 transition-colors">
+                        <div class="h-8 w-8 rounded-full bg-gradient-to-br from-ap-teal-500 to-ap-purple-600 flex items-center justify-center text-white font-medium">S</div>
+                        <span class="hidden md:block text-sm font-medium">Sarah</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <div class="flex">
+        <!-- Sidebar overlay (mobile) -->
+        <div id="sidebar-overlay" class="fixed inset-0 bg-black/20 backdrop-blur-sm z-30 md:hidden hidden" onclick="toggleSidebar()"></div>
+
+        <!-- Mobile menu button -->
+        <button
+            type="button"
+            onclick="toggleSidebar()"
+            class="fixed bottom-4 right-4 md:hidden z-50 bg-ap-purple-600 text-white p-3 rounded-full shadow-lg"
+            id="mobile-menu-btn-profile"
+            aria-label="Toggle menu"
+        >
+            <span class="sr-only">Toggle Menu</span>
+            <div class="w-5 h-5 flex flex-col justify-center items-center gap-1.5">
+                <span class="block h-0.5 w-5 bg-current transform transition" id="hamburger-line-1"></span>
+                <span class="block h-0.5 w-5 bg-current transition" id="hamburger-line-2"></span>
+                <span class="block h-0.5 w-5 bg-current transform transition" id="hamburger-line-3"></span>
+            </div>
+        </button>
+
+        <!-- Sidebar -->
+        <aside id="sidebar" class="fixed md:sticky md:top-16 h-screen md:h-[calc(100vh-4rem)] bg-white border-r border-slate-200 transition-all duration-300 ease-in-out z-40 -translate-x-full w-64 md:translate-x-0">
+            <nav class="px-3 py-4 h-full flex flex-col">
+                <div class="space-y-1 flex-1">
+                    <a href="#" class="flex items-center p-2 rounded-md transition-colors text-slate-700 hover:bg-slate-100">
+                        <span class="h-8 w-8 flex items-center justify-center">
+                            <svg class="icon-lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
+                                <circle cx="12" cy="7" r="4"/>
+                            </svg>
+                        </span>
+                        <span class="ml-2 text-sm">Dashboard</span>
+                    </a>
+
+                    <a href="#" class="flex items-center p-2 rounded-md transition-colors text-slate-700 hover:bg-slate-100">
+                        <span class="h-8 w-8 flex items-center justify-center">
+                            <svg class="icon-lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <rect x="3" y="4" width="18" height="18" rx="2" ry="2"/>
+                                <line x1="16" y1="2" x2="16" y2="6"/>
+                                <line x1="8" y1="2" x2="8" y2="6"/>
+                                <line x1="3" y1="10" x2="21" y2="10"/>
+                            </svg>
+                        </span>
+                        <span class="ml-2 text-sm">Calendar</span>
+                    </a>
+
+                    <div class="pt-2">
+                        <button
+                            type="button"
+                            onclick="togglePrograms()"
+                            class="w-full flex items-center justify-between p-2 rounded-md bg-ap-purple-50 text-ap-purple-700 font-medium transition-colors"
+                            id="programs-toggle"
+                        >
+                            <div class="flex items-center">
+                                <span class="h-8 w-8 flex items-center justify-center text-ap-purple-700">
+                                    <svg class="icon-lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/>
+                                        <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/>
+                                    </svg>
+                                </span>
+                                <span class="ml-2 text-sm font-medium">My Programs</span>
+                            </div>
+                            <svg class="w-4 h-4 transform transition-transform rotate-180" id="programs-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <polyline points="6,9 12,15 18,9"/>
+                            </svg>
+                        </button>
+
+                        <div class="mt-1 ml-9 space-y-1" id="programs-submenu">
+                            <a href="#" class="block rounded-md py-2 px-3 text-sm transition-colors text-slate-600 hover:bg-slate-100">Bootcamp Courses</a>
+                            <a href="#" class="block rounded-md py-2 px-3 text-sm transition-colors bg-ap-purple-50 text-ap-purple-700 font-medium">One-on-One Tutoring</a>
+                        </div>
+                    </div>
+
+                    <a href="#" class="flex items-center p-2 rounded-md transition-colors text-slate-700 hover:bg-slate-100">
+                        <span class="h-8 w-8 flex items-center justify-center">
+                            <svg class="icon-lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
+                            </svg>
+                        </span>
+                        <span class="ml-2 text-sm">Messages</span>
+                    </a>
+
+                    <a href="#" class="flex items-center p-2 rounded-md transition-colors text-slate-700 hover:bg-slate-100">
+                        <span class="h-8 w-8 flex items-center justify-center">
+                            <svg class="icon-lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <rect x="1" y="4" width="22" height="16" rx="2" ry="2"/>
+                                <line x1="1" y1="10" x2="23" y2="10"/>
+                            </svg>
+                        </span>
+                        <span class="ml-2 text-sm">Billing &amp; Subscriptions</span>
+                    </a>
+
+                    <a href="#" class="flex items-center p-2 rounded-md transition-colors text-slate-700 hover:bg-slate-100">
+                        <span class="h-8 w-8 flex items-center justify-center">
+                            <svg class="icon-lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/>
+                                <circle cx="12" cy="12" r="3"/>
+                            </svg>
+                        </span>
+                        <span class="ml-2 text-sm">Settings</span>
+                    </a>
+
+                    <a href="#" class="flex items-center p-2 rounded-md transition-colors text-red-500 hover:bg-red-50">
+                        <span class="h-8 w-8 flex items-center justify-center">
+                            <svg class="icon-lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 0 1-3 3H6a3 3 0 0 1-3-3V7a3 3 0 0 1 3-3h4a3 3 0 0 1 3 3v1"/>
+                            </svg>
+                        </span>
+                        <span class="ml-2 text-sm">Logout</span>
+                    </a>
+                </div>
+            </nav>
+        </aside>
+
+        
+    <main class="flex-1 p-4 md:p-6 pb-20">
+        <div class="max-w-7xl mx-auto">
+            <div class="mb-8">
+                <h1 class="text-3xl font-heading font-bold text-slate-800 mb-2">Tutoring & Coaching Sessions</h1>
+                <p class="text-slate-600">Manage and join your tutoring and coaching sessions</p>
+            </div>
+            <div class="mb-6">
+                <div class="border-b border-gray-200">
+                    <nav class="-mb-px flex space-x-8">
+                        <a href="?filter=upcoming"
+                           class="session-filter-tab border-ap-purple-500 text-ap-purple-600 whitespace-nowrap py-2 px-1 border-b-2 font-medium text-sm">
+                            Upcoming (2)
+                        </a>
+                        <a href="?filter=live"
+                           class="session-filter-tab border-transparent text-gray-500 hover:text-gray-700 hover:border-gray-300 whitespace-nowrap py-2 px-1 border-b-2 font-medium text-sm">
+                            Live (1)
+                        </a>
+                        <a href="?filter=passed"
+                           class="session-filter-tab border-transparent text-gray-500 hover:text-gray-700 hover:border-gray-300 whitespace-nowrap py-2 px-1 border-b-2 font-medium text-sm">
+                            Passed (2)
+                        </a>
+                    </nav>
+                </div>
+            </div>
+            <div class="space-y-6">
+                <div class="space-y-4" id="panel-upcoming">
+                            <div class="border-0 bg-white shadow-lg hover:shadow-xl transition-all duration-300 rounded-lg">
+                                <div class="p-6">
+                                    <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between space-y-4 lg:space-y-0">
+                                        <div class="flex-1 space-y-4">
+                                            <div class="flex items-start justify-between">
+                                                <div class="space-y-2">
+                                                    <div class="flex items-center flex-wrap gap-2">
+                                                        <h3 class="text-xl font-semibold text-gray-900">Tutoring Session</h3>
+                                                        
+                                                        <span class="inline-flex items-center px-2 py-1 text-xs border border-yellow-300 text-yellow-700 rounded-md bg-yellow-100">Upcoming</span>
+                                                    </div>
+                                                    <div class="flex items-center space-x-3">
+                                                        <div class="h-12 w-12 bg-gradient-to-r from-blue-500 to-purple-500 text-white text-sm rounded-full flex items-center justify-center font-medium ring-2 ring-ap-purple-100">AK</div>
+                                                        <div>
+                                                            <p class="font-semibold text-gray-900">Alex Kim</p>
+                                                            <p class="text-sm text-gray-500">Instructor</p>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="flex flex-wrap items-center gap-4 text-sm text-gray-600">
+                                                <span>Oct 10, 2026, 3:00 PM PDT</span>
+                                                <span>Duration: 0:45:00</span>
+                                            </div>
+                                        </div>
+                                        <div class="lg:ml-6">
+                                                    <button class="w-full lg:w-auto flex items-center justify-center space-x-2 px-4 py-1 bg-yellow-100 text-yellow-700 rounded-lg cursor-not-allowed font-medium text-sm border border-yellow-200">
+                                                        <span>Not Started Yet</span>
+                                                    </button>
+                                                </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="border-0 bg-white shadow-lg hover:shadow-xl transition-all duration-300 rounded-lg">
+                                <div class="p-6">
+                                    <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between space-y-4 lg:space-y-0">
+                                        <div class="flex-1 space-y-4">
+                                            <div class="flex items-start justify-between">
+                                                <div class="space-y-2">
+                                                    <div class="flex items-center flex-wrap gap-2">
+                                                        <h3 class="text-xl font-semibold text-gray-900">Coaching Session</h3>
+                                                        <span class="inline-flex items-center px-2 py-1 text-xs font-medium rounded-md bg-teal-100 text-teal-800 border border-teal-200">Coaching</span>
+                                                        <span class="inline-flex items-center px-2 py-1 text-xs border border-yellow-300 text-yellow-700 rounded-md bg-yellow-100">Upcoming</span>
+                                                    </div>
+                                                    <div class="flex items-center space-x-3">
+                                                        <div class="h-12 w-12 bg-gradient-to-r from-blue-500 to-purple-500 text-white text-sm rounded-full flex items-center justify-center font-medium ring-2 ring-ap-purple-100">MJ</div>
+                                                        <div>
+                                                            <p class="font-semibold text-gray-900">Maria Johnson</p>
+                                                            <p class="text-sm text-gray-500">Coach</p>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="flex flex-wrap items-center gap-4 text-sm text-gray-600">
+                                                <span>Oct 12, 2026, 5:00 PM PDT</span>
+                                                <span>Duration: 1:00:00</span>
+                                            </div>
+                                        </div>
+                                        <div class="lg:ml-6">
+                                                    <button class="w-full lg:w-auto flex items-center justify-center space-x-2 px-4 py-1 bg-yellow-100 text-yellow-700 rounded-lg cursor-not-allowed font-medium text-sm border border-yellow-200">
+                                                        <span>Not Started Yet</span>
+                                                    </button>
+                                                </div>
+                                    </div>
+                                </div>
+                            </div></div>
+                <div class="space-y-4 hidden" id="panel-live">
+                            <div class="border-0 bg-white shadow-lg hover:shadow-xl transition-all duration-300 rounded-lg">
+                                <div class="p-6">
+                                    <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between space-y-4 lg:space-y-0">
+                                        <div class="flex-1 space-y-4">
+                                            <div class="flex items-start justify-between">
+                                                <div class="space-y-2">
+                                                    <div class="flex items-center flex-wrap gap-2">
+                                                        <h3 class="text-xl font-semibold text-gray-900">Tutoring Session</h3>
+                                                        
+                                                        <span class="inline-flex items-center px-2 py-1 text-xs bg-red-500 text-white rounded-md animate-pulse"><div class="w-2 h-2 bg-white rounded-full mr-1"></div>LIVE</span>
+                                                    </div>
+                                                    <div class="flex items-center space-x-3">
+                                                        <div class="h-12 w-12 bg-gradient-to-r from-blue-500 to-purple-500 text-white text-sm rounded-full flex items-center justify-center font-medium ring-2 ring-ap-purple-100">AK</div>
+                                                        <div>
+                                                            <p class="font-semibold text-gray-900">Alex Kim</p>
+                                                            <p class="text-sm text-gray-500">Instructor</p>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="flex flex-wrap items-center gap-4 text-sm text-gray-600">
+                                                <span>Oct 1, 2026, 3:00 PM PDT</span>
+                                                <span>Duration: 0:45:00</span>
+                                            </div>
+                                        </div>
+                                        <div class="lg:ml-6">
+                                                    <a href="#" class="w-full lg:w-40 flex items-center justify-center space-x-2 px-4 py-1 bg-red-600 text-white rounded-lg hover:bg-red-700 transition-all duration-300 font-medium animate-pulse">
+                                                        <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
+                                                            <path d="M8 5v14l11-7z"/>
+                                                        </svg>
+                                                        <span>Join Live</span>
+                                                    </a>
+                                                </div>
+                                    </div>
+                                </div>
+                            </div></div>
+                <div class="space-y-4 hidden" id="panel-passed">
+                            <div class="border-0 bg-white shadow-lg hover:shadow-xl transition-all duration-300 rounded-lg">
+                                <div class="p-6">
+                                    <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between space-y-4 lg:space-y-0">
+                                        <div class="flex-1 space-y-4">
+                                            <div class="flex items-start justify-between">
+                                                <div class="space-y-2">
+                                                    <div class="flex items-center flex-wrap gap-2">
+                                                        <h3 class="text-xl font-semibold text-gray-900">Tutoring Session</h3>
+                                                        
+                                                        <span class="inline-flex items-center px-2 py-1 text-xs border border-blue-300 text-blue-700 rounded-md bg-blue-100">Completed</span>
+                                                    </div>
+                                                    <div class="flex items-center space-x-3">
+                                                        <div class="h-12 w-12 bg-gradient-to-r from-blue-500 to-purple-500 text-white text-sm rounded-full flex items-center justify-center font-medium ring-2 ring-ap-purple-100">AK</div>
+                                                        <div>
+                                                            <p class="font-semibold text-gray-900">Alex Kim</p>
+                                                            <p class="text-sm text-gray-500">Instructor</p>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="flex flex-wrap items-center gap-4 text-sm text-gray-600">
+                                                <span>Sep 20, 2026, 3:00 PM PDT</span>
+                                                <span>Duration: 0:45:00</span>
+                                            </div>
+                                        </div>
+                                        <div class="lg:ml-6">
+                                                        <a href="#"
+                                                           class="w-full lg:w-auto flex items-center justify-center space-x-2 px-4 py-1 bg-gradient-to-r from-purple-600 to-blue-600 text-white rounded-lg hover:from-purple-700 hover:to-blue-700 transition-all duration-300 font-medium text-sm">
+                                                            <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
+                                                                <path d="M8 5v14l11-7z"/>
+                                                            </svg>
+                                                            <span>Watch Recording</span>
+                                                        </a>
+                                                </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="border-0 bg-white shadow-lg hover:shadow-xl transition-all duration-300 rounded-lg">
+                                <div class="p-6">
+                                    <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between space-y-4 lg:space-y-0">
+                                        <div class="flex-1 space-y-4">
+                                            <div class="flex items-start justify-between">
+                                                <div class="space-y-2">
+                                                    <div class="flex items-center flex-wrap gap-2">
+                                                        <h3 class="text-xl font-semibold text-gray-900">Coaching Session</h3>
+                                                        <span class="inline-flex items-center px-2 py-1 text-xs font-medium rounded-md bg-teal-100 text-teal-800 border border-teal-200">Coaching</span>
+                                                        <span class="inline-flex items-center px-2 py-1 text-xs border border-blue-300 text-blue-700 rounded-md bg-blue-100">Completed</span>
+                                                    </div>
+                                                    <div class="flex items-center space-x-3">
+                                                        <div class="h-12 w-12 bg-gradient-to-r from-blue-500 to-purple-500 text-white text-sm rounded-full flex items-center justify-center font-medium ring-2 ring-ap-purple-100">MJ</div>
+                                                        <div>
+                                                            <p class="font-semibold text-gray-900">Maria Johnson</p>
+                                                            <p class="text-sm text-gray-500">Coach</p>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="flex flex-wrap items-center gap-4 text-sm text-gray-600">
+                                                <span>Sep 15, 2026, 5:00 PM PDT</span>
+                                                <span>Duration: 1:00:00</span>
+                                            </div>
+                                        </div>
+                                        <div class="lg:ml-6">
+                                                        <a href="#"
+                                                           class="w-full lg:w-auto flex items-center justify-center space-x-2 px-4 py-1 bg-gradient-to-r from-teal-600 to-cyan-600 text-white rounded-lg hover:from-teal-700 hover:to-cyan-700 transition-all duration-300 font-medium text-sm">
+                                                            <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
+                                                                <path d="M8 5v14l11-7z"/>
+                                                            </svg>
+                                                            <span>Watch Recording</span>
+                                                        </a>
+                                                </div>
+                                    </div>
+                                </div>
+                            </div></div>
+            </div>
+        </div>
+    </main>
+
+    </div>
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    var params = new URLSearchParams(window.location.search);
+    var filter = params.get('filter') || 'upcoming';
+    if (filter !== 'upcoming' && filter !== 'live' && filter !== 'passed') {
+        filter = 'upcoming';
+    }
+    var panels = {
+        upcoming: document.getElementById('panel-upcoming'),
+        live: document.getElementById('panel-live'),
+        passed: document.getElementById('panel-passed')
+    };
+    Object.keys(panels).forEach(function(key) {
+        if (panels[key]) {
+            panels[key].classList.toggle('hidden', key !== filter);
+        }
+    });
+    document.querySelectorAll('.session-filter-tab').forEach(function(tab) {
+        var href = tab.getAttribute('href') || '';
+        var tabFilter = href.indexOf('filter=') >= 0 ? href.split('filter=')[1] : 'upcoming';
+        var active = tabFilter === filter;
+        tab.classList.toggle('border-ap-purple-500', active);
+        tab.classList.toggle('text-ap-purple-600', active);
+        tab.classList.toggle('border-transparent', !active);
+        tab.classList.toggle('text-gray-500', !active);
+        tab.classList.toggle('hover:text-gray-700', !active);
+        tab.classList.toggle('hover:border-gray-300', !active);
+    });
+});
+</script>
+<script>
+        function updateCurrentDate() {
+            var dateElement = document.getElementById('current-date');
+            if (!dateElement) return;
+            var now = new Date();
+            var options = { weekday: 'short', month: 'short', day: 'numeric' };
+            dateElement.textContent = now.toLocaleDateString('en-US', options);
+        }
+
+        function navigateHome() {
+            /* standalone mockup — no navigation */
+        }
+
+        var sidebarOpen = false;
+        var programsExpanded = true;
+
+        function toggleSidebar() {
+            var sidebar = document.getElementById('sidebar');
+            var overlay = document.getElementById('sidebar-overlay');
+            var line1 = document.getElementById('hamburger-line-1');
+            var line2 = document.getElementById('hamburger-line-2');
+            var line3 = document.getElementById('hamburger-line-3');
+            if (!sidebar || !overlay) return;
+
+            sidebarOpen = !sidebarOpen;
+
+            if (sidebarOpen) {
+                sidebar.classList.remove('-translate-x-full');
+                sidebar.classList.add('translate-x-0');
+                overlay.classList.remove('hidden');
+                if (line1) line1.style.transform = 'rotate(45deg) translateY(4px)';
+                if (line2) line2.style.opacity = '0';
+                if (line3) line3.style.transform = 'rotate(-45deg) translateY(-4px)';
+            } else {
+                sidebar.classList.add('-translate-x-full');
+                sidebar.classList.remove('translate-x-0');
+                overlay.classList.add('hidden');
+                if (line1) line1.style.transform = 'rotate(0) translateY(0)';
+                if (line2) line2.style.opacity = '1';
+                if (line3) line3.style.transform = 'rotate(0) translateY(0)';
+            }
+        }
+
+        function togglePrograms() {
+            var submenu = document.getElementById('programs-submenu');
+            var chevron = document.getElementById('programs-chevron');
+            if (!submenu || !chevron) return;
+
+            programsExpanded = !programsExpanded;
+
+            if (programsExpanded) {
+                submenu.style.display = 'block';
+                chevron.classList.add('rotate-180');
+            } else {
+                submenu.style.display = 'none';
+                chevron.classList.remove('rotate-180');
+            }
+        }
+
+        document.addEventListener('DOMContentLoaded', function () {
+            updateCurrentDate();
+
+            document.addEventListener('click', function (event) {
+                var sidebar = document.getElementById('sidebar');
+                var menuBtn = document.getElementById('mobile-menu-btn-profile');
+                if (sidebarOpen && sidebar && menuBtn &&
+                    !sidebar.contains(event.target) &&
+                    !menuBtn.contains(event.target)) {
+                    toggleSidebar();
+                }
+            });
+
+            window.addEventListener('resize', function () {
+                if (window.innerWidth >= 768) {
+                    var overlay = document.getElementById('sidebar-overlay');
+                    if (overlay) {
+                        overlay.classList.add('hidden');
+                        sidebarOpen = false;
+                    }
+                }
+            });
+        });
+    </script>
+</body>
+</html>

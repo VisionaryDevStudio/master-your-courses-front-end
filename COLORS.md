@@ -50,6 +50,10 @@ Text and borders use Tailwind `slate` (light) and `zinc` (dark):
 
 Google, Facebook, Trustpilot and similar logo colors keep their official hex values. They are logos, not part of this system.
 
+## Student dashboard
+
+The signed-in dashboard shares `brand`, `success` and `danger` with the site and adds a `warning` role and eight subject-family colors for labeling courses. See [student-dashboard/COLOR-CODE.md](student-dashboard/COLOR-CODE.md); a test keeps the shared values identical.
+
 ## Adding a color
 
 Don't. If a new job really needs one, add it here with its role, its light and dark values and its contrast check, then add it to both configs.

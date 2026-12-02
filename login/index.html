@@ -1307,10 +1307,14 @@
           name: mode === "signup" ? (form.elements.namedItem("fullname")?.value || "") : "",
           role: selectedRole
         });
-        let back = "../";
+        // The student lands on their dashboard (phases 1-2: the one built into this site; phase 3: the
+        // Phase 3 React dashboard in dashboard-phase-3/), or on the dashboard page that sent them here.
+        const phase3 = document.documentElement.dataset.releasePhase === "3";
+        let back = phase3 ? "../dashboard-phase-3/dashboard/" : "../dashboard/";
         try {
-          const ref = document.referrer ? new URL(document.referrer) : null;
-          if (ref && ref.origin === location.origin && !/\/(login|signup)(\.html|\/)?$/.test(ref.pathname)) back = ref.href;
+          const next = new URLSearchParams(location.search).get("next");
+          const url = next ? new URL(next, location.href) : null;
+          if (url && url.origin === location.origin && !/\/(login|signup)(\.html|\/)?$/.test(url.pathname)) back = url.href;
         } catch (_) {}
         location.href = window.MYC_LOCAL_URL ? window.MYC_LOCAL_URL(back) : back;
       });

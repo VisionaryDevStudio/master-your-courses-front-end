@@ -1,0 +1,100 @@
+/* Student dashboard color code v1.0.0. Generated from colors.json by build-tokens.mjs. Do not edit by hand.
+ * Values are RGB channels so opacity works: rgb(var(--color-brand) / 0.1).
+ * Usage rules: ../COLOR-CODE.md
+ */
+:root {
+  --color-brand: 79 70 229; /* #4F46E5 */
+  --color-brand-text: 79 70 229; /* #4F46E5 */
+  --color-brand-tint: 238 242 255; /* #EEF2FF */
+  --color-success: 4 120 87; /* #047857 */
+  --color-success-text: 4 120 87; /* #047857 */
+  --color-success-tint: 236 253 245; /* #ECFDF5 */
+  --color-warning: 245 158 11; /* #F59E0B */
+  --color-warning-text: 180 83 9; /* #B45309 */
+  --color-warning-tint: 255 251 235; /* #FFFBEB */
+  --color-danger: 225 29 72; /* #E11D48 */
+  --color-danger-text: 190 18 60; /* #BE123C */
+  --color-danger-tint: 255 241 242; /* #FFF1F2 */
+  --neutral-heading: 15 23 42; /* #0F172A */
+  --neutral-body: 71 85 105; /* #475569 */
+  --neutral-caption: 100 116 139; /* #64748B */
+  --neutral-border: 226 232 240; /* #E2E8F0 */
+  --neutral-hover: 241 245 249; /* #F1F5F9 */
+  --neutral-page: 248 250 252; /* #F8FAFC */
+  --neutral-card: 255 255 255; /* #FFFFFF */
+  --subject-math: 2 132 199; /* #0284C7 */
+  --subject-math-text: 3 105 161; /* #0369A1 */
+  --subject-math-tint: 240 249 255; /* #F0F9FF */
+  --subject-physics: 124 58 237; /* #7C3AED */
+  --subject-physics-text: 109 40 217; /* #6D28D9 */
+  --subject-physics-tint: 245 243 255; /* #F5F3FF */
+  --subject-chemistry: 234 88 12; /* #EA580C */
+  --subject-chemistry-text: 194 65 12; /* #C2410C */
+  --subject-chemistry-tint: 255 247 237; /* #FFF7ED */
+  --subject-biology: 101 163 13; /* #65A30D */
+  --subject-biology-text: 77 124 15; /* #4D7C0F */
+  --subject-biology-tint: 247 254 231; /* #F7FEE7 */
+  --subject-computer-science: 13 148 136; /* #0D9488 */
+  --subject-computer-science-text: 15 118 110; /* #0F766E */
+  --subject-computer-science-tint: 240 253 250; /* #F0FDFA */
+  --subject-humanities: 192 38 211; /* #C026D3 */
+  --subject-humanities-text: 162 28 175; /* #A21CAF */
+  --subject-humanities-tint: 253 244 255; /* #FDF4FF */
+  --subject-test-prep: 219 39 119; /* #DB2777 */
+  --subject-test-prep-text: 190 24 93; /* #BE185D */
+  --subject-test-prep-tint: 253 242 248; /* #FDF2F8 */
+  --subject-general: 71 85 105; /* #475569 */
+  --subject-general-text: 51 65 85; /* #334155 */
+  --subject-general-tint: 241 245 249; /* #F1F5F9 */
+}
+
+.dark {
+  --color-brand: 129 140 248; /* #818CF8 */
+  --color-brand-text: 129 140 248;
+  --color-success: 52 211 153; /* #34D399 */
+  --color-success-text: 52 211 153;
+  --color-warning: 251 191 36; /* #FBBF24 */
+  --color-warning-text: 251 191 36;
+  --color-danger: 251 113 133; /* #FB7185 */
+  --color-danger-text: 251 113 133;
+  --neutral-heading: 255 255 255; /* #FFFFFF */
+  --neutral-body: 212 212 216; /* #D4D4D8 */
+  --neutral-caption: 161 161 170; /* #A1A1AA */
+  --neutral-border: 30 41 59; /* #1E293B */
+  --neutral-hover: 18 27 48; /* #121B30 */
+  --neutral-page: 6 11 23; /* #060B17 */
+  --neutral-card: 11 18 34; /* #0B1222 */
+  --subject-math: 56 189 248; /* #38BDF8 */
+  --subject-math-text: 56 189 248;
+  --subject-physics: 167 139 250; /* #A78BFA */
+  --subject-physics-text: 167 139 250;
+  --subject-chemistry: 251 146 60; /* #FB923C */
+  --subject-chemistry-text: 251 146 60;
+  --subject-biology: 163 230 53; /* #A3E635 */
+  --subject-biology-text: 163 230 53;
+  --subject-computer-science: 45 212 191; /* #2DD4BF */
+  --subject-computer-science-text: 45 212 191;
+  --subject-humanities: 232 121 249; /* #E879F9 */
+  --subject-humanities-text: 232 121 249;
+  --subject-test-prep: 244 114 182; /* #F472B6 */
+  --subject-test-prep-text: 244 114 182;
+  --subject-general: 148 163 184; /* #94A3B8 */
+  --subject-general-text: 148 163 184;
+}
+
+/* Subject families. Put .subject-<family> on a course card, course header or calendar event;
+   the helpers below then pick up that subject's color. */
+.subject-math { --subject: var(--subject-math); --subject-text: var(--subject-math-text); --subject-tint: var(--subject-math-tint); }
+.subject-physics { --subject: var(--subject-physics); --subject-text: var(--subject-physics-text); --subject-tint: var(--subject-physics-tint); }
+.subject-chemistry { --subject: var(--subject-chemistry); --subject-text: var(--subject-chemistry-text); --subject-tint: var(--subject-chemistry-tint); }
+.subject-biology { --subject: var(--subject-biology); --subject-text: var(--subject-biology-text); --subject-tint: var(--subject-biology-tint); }
+.subject-computer-science { --subject: var(--subject-computer-science); --subject-text: var(--subject-computer-science-text); --subject-tint: var(--subject-computer-science-tint); }
+.subject-humanities { --subject: var(--subject-humanities); --subject-text: var(--subject-humanities-text); --subject-tint: var(--subject-humanities-tint); }
+.subject-test-prep { --subject: var(--subject-test-prep); --subject-text: var(--subject-test-prep-text); --subject-tint: var(--subject-test-prep-tint); }
+.subject-general { --subject: var(--subject-general); --subject-text: var(--subject-general-text); --subject-tint: var(--subject-general-tint); }
+.dark [class*="subject-"] { --subject-tint: var(--subject) / 0.16; }
+
+.subject-stripe { background-color: rgb(var(--subject)); }
+.subject-chip { background-color: rgb(var(--subject-tint)); color: rgb(var(--subject-text)); }
+.subject-dot { background-color: rgb(var(--subject)); }
+.subject-progress { background-color: rgb(var(--subject)); }

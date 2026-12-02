@@ -1,0 +1,583 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bootcamp Courses - Master Your Courses</title>
+    <link rel="stylesheet" href="https://myc.nyc3.cdn.digitaloceanspaces.com/static/css/tailwind.css" type="text/css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: Inter, system-ui, -apple-system, sans-serif; }
+        .icon { width: 1.25rem; height: 1.25rem; stroke: currentColor; fill: none; stroke-width: 2; }
+        .icon-lg { width: 1.125rem; height: 1.125rem; stroke: currentColor; fill: none; stroke-width: 2; }
+        
+    </style>
+  <meta name="robots" content="noindex, nofollow">
+  <!-- account-head -->
+  <style id="account-menu-css">
+    html:not([data-auth="in"]) [data-auth-in], html[data-auth="in"] [data-auth-out] { display: none !important; }
+    .acct { position: relative; }
+    .acct-trigger {
+      display: inline-flex; align-items: center; gap: 0.45rem; min-height: 2.5rem; padding: 0.375rem 0.25rem;
+      border: 0; border-radius: 999px; background: none;
+      color: hsl(var(--muted-foreground)); font: inherit; font-size: 0.875rem; font-weight: 700; white-space: nowrap; cursor: pointer;
+      transition: color 150ms ease;
+    }
+    @media (hover: hover) { .acct-trigger:hover { color: hsl(var(--foreground)); } }
+    .acct-trigger[aria-expanded="true"] { color: hsl(var(--foreground)); }
+    .acct-trigger:focus-visible, .acct-item:focus-visible { outline: 2px solid rgb(var(--color-brand)); outline-offset: 2px; }
+    .acct-first { max-width: 7.5rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .acct-chev { width: 0.875rem; height: 0.875rem; margin-left: -0.1rem; transition: transform 150ms ease; }
+    .acct-trigger[aria-expanded="true"] .acct-chev { transform: rotate(180deg); }
+    .acct-avatar {
+      flex: none; display: grid; place-items: center; width: 2rem; height: 2rem; border-radius: 999px;
+      background: rgb(var(--color-brand) / 0.12); color: rgb(var(--color-brand));
+      font-size: 0.75rem; font-weight: 800; letter-spacing: 0.02em; line-height: 1;
+    }
+    .acct-trigger .acct-avatar { width: 1.75rem; height: 1.75rem; font-size: 0.6875rem; }
+    .acct-avatar-lg { width: 2.5rem; height: 2.5rem; font-size: 0.875rem; }
+    .acct-panel {
+      position: absolute; top: calc(100% + 0.6rem); right: 0; z-index: 60; width: 17.5rem; padding: 0.5rem;
+      border: 1px solid hsl(var(--border)); border-radius: 1.25rem; background: hsl(var(--background));
+      color: hsl(var(--foreground)); box-shadow: 0 24px 60px rgb(15 23 42 / 0.18); text-align: left;
+    }
+    .dark .acct-panel { box-shadow: 0 24px 60px rgb(0 0 0 / 0.5); }
+    .acct-panel[hidden] { display: none; }
+    .acct-who { display: flex; align-items: center; gap: 0.75rem; padding: 0.6rem 0.6rem 0.85rem; margin-bottom: 0.35rem; border-bottom: 1px solid hsl(var(--border)); }
+    .acct-who-text { min-width: 0; }
+    .acct-name { display: block; font-size: 0.9rem; font-weight: 800; line-height: 1.25; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .acct-email { display: block; margin-top: 0.1rem; font-size: 0.8rem; color: hsl(var(--muted-foreground)); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .acct-role { display: inline-block; margin-top: 0.35rem; padding: 0.1rem 0.5rem; border-radius: 999px; background: rgb(var(--color-brand) / 0.1); color: rgb(var(--color-brand)); font-size: 0.7rem; font-weight: 800; }
+    .acct-role:empty { display: none; }
+    .acct-list { list-style: none; margin: 0; padding: 0; }
+    .acct-item {
+      display: flex; align-items: center; gap: 0.75rem; width: 100%; min-height: 2.75rem; padding: 0 0.6rem; border: 0; border-radius: 0.75rem;
+      background: none; color: hsl(var(--foreground)); font: inherit; font-size: 0.875rem; font-weight: 700; text-align: left; text-decoration: none; cursor: pointer;
+    }
+    @media (hover: hover) { .acct-item:hover { background: hsl(var(--muted)); } }
+    .acct-item:focus-visible { outline-offset: -2px; }
+    .acct-ico { flex: none; width: 1.1rem; height: 1.1rem; color: hsl(var(--muted-foreground)); }
+    .acct-sep { height: 1px; margin: 0.35rem 0; background: hsl(var(--border)); }
+    .acct-out, .acct-out .acct-ico { color: hsl(var(--muted-foreground)); }
+    @media (hover: hover) { .acct-out:hover, .acct-out:hover .acct-ico { color: hsl(var(--foreground)); } }
+    .acct-m-trigger .acct-avatar { width: 2.25rem; height: 2.25rem; }
+  </style>
+  <script id="account-menu-script">
+(function () {
+  var KEY = "myc_account";
+  function read() {
+    try { var u = JSON.parse(localStorage.getItem(KEY) || "null"); return u && u.email ? u : null; } catch (_) { return null; }
+  }
+  function nameFromEmail(email) {
+    return String(email).split("@")[0].split(/[._-]+/).filter(Boolean).slice(0, 2)
+      .map(function (w) { return w.charAt(0).toUpperCase() + w.slice(1).toLowerCase(); }).join(" ");
+  }
+  function initials(name) {
+    var p = String(name).trim().split(/\s+/);
+    return ((p[0] || "").charAt(0) + (p.length > 1 ? p[p.length - 1].charAt(0) : "")).toUpperCase() || "?";
+  }
+  function paint() {
+    var u = read();
+    document.documentElement.dataset.auth = u ? "in" : "out";
+    window.MYC_USER = u;
+    if (!u || !document.body) return;
+    var name = u.name || nameFromEmail(u.email);
+    var role = u.role === "parent" ? "Parent account" : u.role === "student" ? "Student account" : "";
+    document.querySelectorAll("[data-acct-name]").forEach(function (el) { el.textContent = name; });
+    document.querySelectorAll("[data-acct-first]").forEach(function (el) { el.textContent = name.split(" ")[0]; });
+    document.querySelectorAll("[data-acct-email]").forEach(function (el) { el.textContent = u.email; });
+    document.querySelectorAll("[data-acct-initials]").forEach(function (el) { el.textContent = initials(name); });
+    document.querySelectorAll("[data-acct-role]").forEach(function (el) { el.textContent = role; });
+  }
+  window.MYC_AUTH = {
+    // DEV: replace with the real auth provider. Called by the login, signup and trial forms.
+    signIn: function (user) {
+      if (!user || !user.email) return;
+      var prev = read() || {};
+      var next = { email: String(user.email).trim(), name: String(user.name || (prev.email === user.email ? prev.name : "") || "").trim(), role: user.role || (prev.email === user.email ? prev.role : "") || "" };
+      try { localStorage.setItem(KEY, JSON.stringify(next)); } catch (_) {}
+      paint();
+    },
+    signOut: function () {
+      try { localStorage.removeItem(KEY); } catch (_) {}
+      paint();
+    },
+    user: read
+  };
+  paint();
+
+  function setup() {
+    paint();
+    document.querySelectorAll("[data-acct]").forEach(function (root) {
+      var btn = root.querySelector("[data-acct-trigger]");
+      var panel = root.querySelector("[data-acct-panel]");
+      if (!btn || !panel) return;
+      var items = function () { return Array.prototype.slice.call(panel.querySelectorAll(".acct-item")); };
+      function open(focusFirst) {
+        panel.hidden = false; btn.setAttribute("aria-expanded", "true");
+        if (focusFirst) items()[0].focus();
+      }
+      function close(returnFocus) {
+        if (panel.hidden) return;
+        panel.hidden = true; btn.setAttribute("aria-expanded", "false");
+        if (returnFocus) btn.focus();
+      }
+      btn.addEventListener("click", function () { panel.hidden ? open(false) : close(false); });
+      btn.addEventListener("keydown", function (e) {
+        if (e.key === "ArrowDown" || e.key === "ArrowUp") { e.preventDefault(); open(true); }
+      });
+      panel.addEventListener("keydown", function (e) {
+        var list = items(), i = list.indexOf(document.activeElement);
+        if (e.key === "ArrowDown") { e.preventDefault(); list[(i + 1) % list.length].focus(); }
+        else if (e.key === "ArrowUp") { e.preventDefault(); list[(i - 1 + list.length) % list.length].focus(); }
+        else if (e.key === "Home") { e.preventDefault(); list[0].focus(); }
+        else if (e.key === "End") { e.preventDefault(); list[list.length - 1].focus(); }
+        else if (e.key === "Tab") { close(false); }
+      });
+      document.addEventListener("click", function (e) { if (!root.contains(e.target)) close(false); });
+      document.addEventListener("keydown", function (e) { if (e.key === "Escape" && !panel.hidden) { e.preventDefault(); close(true); } });
+    });
+    document.addEventListener("click", function (e) {
+      var out = e.target.closest && e.target.closest("[data-acct-signout]");
+      if (!out) return;
+      e.preventDefault();
+      window.MYC_AUTH.signOut();
+      var menu = document.getElementById("mobile-nav-menu");
+      if (menu && menu.hidePopover) { try { menu.hidePopover(); } catch (_) {} }
+      document.querySelectorAll("[data-acct-panel]").forEach(function (p) { p.hidden = true; });
+      document.querySelectorAll("[data-acct-trigger]").forEach(function (b) { b.setAttribute("aria-expanded", "false"); });
+    });
+    window.addEventListener("storage", function (e) { if (e.key === KEY) paint(); });
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", setup); else setup();
+})();
+</script>
+  <!-- /account-head -->
+  <script id="dashboard-guard">
+    // Prototype sign-in gate. DEV: the platform's own session check replaces this.
+    if (!window.MYC_USER) {
+      location.replace("../../login/?next=" + encodeURIComponent(location.href));
+    }
+  </script>
+  <script id="local-preview-links">
+    if (location.protocol === "file:") {
+      window.MYC_LOCAL_URL = function (href) {
+        var url = new URL(href, location.href);
+        if (url.protocol === "file:" && url.pathname.slice(-1) === "/") url.pathname += "index.html";
+        return url.href;
+      };
+      document.addEventListener("click", function (e) {
+        var a = e.target.closest && e.target.closest("a[href]");
+        if (!a || e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+        var href = window.MYC_LOCAL_URL(a.getAttribute("href"));
+        if (href === a.href) return;
+        e.preventDefault();
+        if (a.target === "_blank") window.open(href, "_blank", "noopener"); else location.href = href;
+      });
+    }
+  </script>
+</head>
+<body class="min-h-screen bg-slate-50">
+
+    <!-- Top Navigation Header -->
+    <header class="sticky top-0 z-50 bg-white border-b border-slate-200 shadow-sm">
+        <div class="container mx-auto px-4 h-16 flex items-center justify-between">
+            <div class="flex items-center gap-2">
+                <div onclick="navigateHome()" class="cursor-pointer">
+                    <span class="text-lg sm:text-xl md:text-2xl font-bold text-blue-800">
+                        Master Your Courses
+                    </span>
+                </div>
+            </div>
+
+            <div class="flex items-center gap-3">
+                <a href="#" class="relative p-2 rounded-full hover:bg-slate-100 transition-colors" aria-label="Messages">
+                    <svg class="icon text-slate-700" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <polyline points="22,12 16,12 14,15 10,15 8,12 2,12"/>
+                        <path d="M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z"/>
+                    </svg>
+                </a>
+
+                <div class="relative">
+                    <a href="#" class="flex items-center gap-2 rounded-full bg-slate-100 hover:bg-slate-200/90 px-3 py-2 transition-colors">
+                        <div class="h-8 w-8 rounded-full bg-gradient-to-br from-ap-teal-500 to-ap-purple-600 flex items-center justify-center text-white font-medium"><span data-acct-initials>S</span></div>
+                        <span class="hidden md:block text-sm font-medium"><span data-acct-first>Sarah</span></span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <div class="flex">
+        <!-- Sidebar overlay (mobile) -->
+        <div id="sidebar-overlay" class="fixed inset-0 bg-black/20 backdrop-blur-sm z-30 md:hidden hidden" onclick="toggleSidebar()"></div>
+
+        <!-- Mobile menu button -->
+        <button
+            type="button"
+            onclick="toggleSidebar()"
+            class="fixed bottom-4 right-4 md:hidden z-50 bg-ap-purple-600 text-white p-3 rounded-full shadow-lg"
+            id="mobile-menu-btn-profile"
+            aria-label="Toggle menu"
+        >
+            <span class="sr-only">Toggle Menu</span>
+            <div class="w-5 h-5 flex flex-col justify-center items-center gap-1.5">
+                <span class="block h-0.5 w-5 bg-current transform transition" id="hamburger-line-1"></span>
+                <span class="block h-0.5 w-5 bg-current transition" id="hamburger-line-2"></span>
+                <span class="block h-0.5 w-5 bg-current transform transition" id="hamburger-line-3"></span>
+            </div>
+        </button>
+
+        <!-- Sidebar -->
+        <aside id="sidebar" class="fixed md:sticky md:top-16 h-screen md:h-[calc(100vh-4rem)] bg-white border-r border-slate-200 transition-all duration-300 ease-in-out z-40 -translate-x-full w-64 md:translate-x-0">
+            <nav class="px-3 py-4 h-full flex flex-col">
+                <div class="space-y-1 flex-1">
+                    <a href="../" class="flex items-center p-2 rounded-md transition-colors text-slate-700 hover:bg-slate-100">
+                        <span class="h-8 w-8 flex items-center justify-center">
+                            <svg class="icon-lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
+                                <circle cx="12" cy="7" r="4"/>
+                            </svg>
+                        </span>
+                        <span class="ml-2 text-sm">Dashboard</span>
+                    </a>
+
+                    <a href="../calendar/" class="flex items-center p-2 rounded-md transition-colors text-slate-700 hover:bg-slate-100">
+                        <span class="h-8 w-8 flex items-center justify-center">
+                            <svg class="icon-lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <rect x="3" y="4" width="18" height="18" rx="2" ry="2"/>
+                                <line x1="16" y1="2" x2="16" y2="6"/>
+                                <line x1="8" y1="2" x2="8" y2="6"/>
+                                <line x1="3" y1="10" x2="21" y2="10"/>
+                            </svg>
+                        </span>
+                        <span class="ml-2 text-sm">Calendar</span>
+                    </a>
+
+                    <div class="pt-2">
+                        <button
+                            type="button"
+                            onclick="togglePrograms()"
+                            class="w-full flex items-center justify-between p-2 rounded-md bg-ap-purple-50 text-ap-purple-700 font-medium transition-colors"
+                            id="programs-toggle"
+                        >
+                            <div class="flex items-center">
+                                <span class="h-8 w-8 flex items-center justify-center text-ap-purple-700">
+                                    <svg class="icon-lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/>
+                                        <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/>
+                                    </svg>
+                                </span>
+                                <span class="ml-2 text-sm font-medium">My Programs</span>
+                            </div>
+                            <svg class="w-4 h-4 transform transition-transform rotate-180" id="programs-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <polyline points="6,9 12,15 18,9"/>
+                            </svg>
+                        </button>
+
+                        <div class="mt-1 ml-9 space-y-1" id="programs-submenu">
+                            <a href="./" class="block rounded-md py-2 px-3 text-sm transition-colors bg-ap-purple-50 text-ap-purple-700 font-medium">Bootcamp Courses</a>
+                            <a href="../one-on-one/" class="block rounded-md py-2 px-3 text-sm transition-colors text-slate-600 hover:bg-slate-100">One-on-One Tutoring</a>
+                        </div>
+                    </div>
+
+                    <a href="#" class="flex items-center p-2 rounded-md transition-colors text-slate-700 hover:bg-slate-100">
+                        <span class="h-8 w-8 flex items-center justify-center">
+                            <svg class="icon-lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
+                            </svg>
+                        </span>
+                        <span class="ml-2 text-sm">Messages</span>
+                    </a>
+
+                    <a href="../billing/" class="flex items-center p-2 rounded-md transition-colors text-slate-700 hover:bg-slate-100">
+                        <span class="h-8 w-8 flex items-center justify-center">
+                            <svg class="icon-lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <rect x="1" y="4" width="22" height="16" rx="2" ry="2"/>
+                                <line x1="1" y1="10" x2="23" y2="10"/>
+                            </svg>
+                        </span>
+                        <span class="ml-2 text-sm">Billing &amp; Subscriptions</span>
+                    </a>
+
+                    <a href="../settings/" class="flex items-center p-2 rounded-md transition-colors text-slate-700 hover:bg-slate-100">
+                        <span class="h-8 w-8 flex items-center justify-center">
+                            <svg class="icon-lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/>
+                                <circle cx="12" cy="12" r="3"/>
+                            </svg>
+                        </span>
+                        <span class="ml-2 text-sm">Settings</span>
+                    </a>
+
+                    <a href="../../" data-dash-signout class="flex items-center p-2 rounded-md transition-colors text-red-500 hover:bg-red-50">
+                        <span class="h-8 w-8 flex items-center justify-center">
+                            <svg class="icon-lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 0 1-3 3H6a3 3 0 0 1-3-3V7a3 3 0 0 1 3-3h4a3 3 0 0 1 3 3v1"/>
+                            </svg>
+                        </span>
+                        <span class="ml-2 text-sm">Logout</span>
+                    </a>
+                </div>
+            </nav>
+        </aside>
+
+        
+    <main class="flex-1 p-4 md:p-6 pb-20">
+        <div class="max-w-7xl mx-auto">
+            <div class="mb-8">
+                <h1 class="text-3xl font-heading font-bold text-slate-800 mb-2">Bootcamp Courses</h1>
+                <p class="text-slate-600">Learn at your own pace with our comprehensive AP course library</p>
+            </div>
+            <div class="mb-8">
+                <div class="flex flex-wrap gap-2">
+                    <button type="button" class="px-4 py-2 bg-ap-purple-600 text-white rounded-lg font-medium transition-colors filter-btn" data-category="all">All Subjects</button>
+                    <button type="button" class="px-4 py-2 bg-slate-100 text-slate-700 rounded-lg font-medium hover:bg-ap-purple-600 hover:text-white transition-colors filter-btn" data-category="ap-biology">AP Biology</button>
+                    <button type="button" class="px-4 py-2 bg-slate-100 text-slate-700 rounded-lg font-medium hover:bg-ap-purple-600 hover:text-white transition-colors filter-btn" data-category="ap-chemistry">AP Chemistry</button>
+                    <button type="button" class="px-4 py-2 bg-slate-100 text-slate-700 rounded-lg font-medium hover:bg-ap-purple-600 hover:text-white transition-colors filter-btn" data-category="ap-physics">AP Physics</button>
+                </div>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6" id="courses-grid">
+                <div class="bg-white rounded-lg border border-slate-200 shadow-sm hover:shadow-md transition-all duration-300 overflow-hidden course-card" data-category="ap-biology">
+                    <div class="relative h-48 bg-gradient-to-br from-slate-100 to-slate-200 flex items-center justify-center">
+                        <div class="text-slate-400">
+                            <svg class="w-16 h-16" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/>
+                                <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/>
+                            </svg>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-semibold text-slate-800 mb-2">AP Biology Bootcamp</h3>
+                        <div class="flex items-center gap-4 mb-3">
+                            <div class="flex items-center gap-1">
+                                <svg class="w-4 h-4 text-yellow-400" fill="currentColor" viewBox="0 0 20 20">
+                                    <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/>
+                                </svg>
+                                <span class="text-sm font-medium text-slate-700">4.8</span>
+                            </div>
+                            <div class="flex items-center gap-1">
+                                <svg class="w-4 h-4 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197m13.5-9a2.5 2.5 0 11-5 0 2.5 2.5 0 015 0z"/>
+                                </svg>
+                                <span class="text-sm text-slate-600">1,234 students</span>
+                            </div>
+                        </div>
+                        <p class="text-slate-600 text-sm mb-4 line-clamp-3">Comprehensive course covering all essential topics with video lessons, practice questions, and interactive content.</p>
+                        <div class="pt-2 space-y-2">
+                            <a href="ap-biology/" class="block w-full bg-ap-purple-600 hover:bg-ap-purple-700 text-white py-2 px-4 rounded-lg font-medium text-center transition-colors">Continue Learning</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="bg-white rounded-lg border border-slate-200 shadow-sm hover:shadow-md transition-all duration-300 overflow-hidden course-card" data-category="ap-chemistry">
+                    <div class="relative h-48 bg-gradient-to-br from-slate-100 to-slate-200 flex items-center justify-center">
+                        <div class="text-slate-400">
+                            <svg class="w-16 h-16" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/>
+                                <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/>
+                            </svg>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-semibold text-slate-800 mb-2">AP Chemistry Intensive</h3>
+                        <div class="flex items-center gap-4 mb-3">
+                            <div class="flex items-center gap-1">
+                                <svg class="w-4 h-4 text-yellow-400" fill="currentColor" viewBox="0 0 20 20">
+                                    <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/>
+                                </svg>
+                                <span class="text-sm font-medium text-slate-700">4.8</span>
+                            </div>
+                            <div class="flex items-center gap-1">
+                                <svg class="w-4 h-4 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197m13.5-9a2.5 2.5 0 11-5 0 2.5 2.5 0 015 0z"/>
+                                </svg>
+                                <span class="text-sm text-slate-600">1,234 students</span>
+                            </div>
+                        </div>
+                        <p class="text-slate-600 text-sm mb-4 line-clamp-3">Comprehensive course covering all essential topics with video lessons, practice questions, and interactive content.</p>
+                        <div class="pt-2 space-y-2">
+                            <a href="ap-chemistry/" class="block w-full bg-ap-purple-600 hover:bg-ap-purple-700 text-white py-2 px-4 rounded-lg font-medium text-center transition-colors">Continue Learning</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="bg-white rounded-lg border border-slate-200 shadow-sm hover:shadow-md transition-all duration-300 overflow-hidden course-card" data-category="ap-physics">
+                    <div class="relative h-48 bg-gradient-to-br from-slate-100 to-slate-200 flex items-center justify-center">
+                        <div class="text-slate-400">
+                            <svg class="w-16 h-16" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/>
+                                <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/>
+                            </svg>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-semibold text-slate-800 mb-2">AP Physics 1 Bootcamp</h3>
+                        <div class="flex items-center gap-4 mb-3">
+                            <div class="flex items-center gap-1">
+                                <svg class="w-4 h-4 text-yellow-400" fill="currentColor" viewBox="0 0 20 20">
+                                    <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/>
+                                </svg>
+                                <span class="text-sm font-medium text-slate-700">4.8</span>
+                            </div>
+                            <div class="flex items-center gap-1">
+                                <svg class="w-4 h-4 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197m13.5-9a2.5 2.5 0 11-5 0 2.5 2.5 0 015 0z"/>
+                                </svg>
+                                <span class="text-sm text-slate-600">1,234 students</span>
+                            </div>
+                        </div>
+                        <p class="text-slate-600 text-sm mb-4 line-clamp-3">Comprehensive course covering all essential topics with video lessons, practice questions, and interactive content.</p>
+                        <div class="pt-2 space-y-2">
+                            <a href="ap-physics-1/" class="block w-full bg-ap-purple-600 hover:bg-ap-purple-700 text-white py-2 px-4 rounded-lg font-medium text-center transition-colors">Continue Learning</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div id="filtered-empty-state" class="hidden text-center py-12">
+                <div class="text-slate-400 mb-4">
+                    <svg class="w-16 h-16 mx-auto" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+                </div>
+                <h3 class="text-lg font-semibold text-slate-800 mb-2">No courses in this category</h3>
+                <p class="text-slate-600 text-center">You don't have any course subscriptions in this subject yet.</p>
+            </div>
+        </div>
+    </main>
+
+    </div>
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    const filterButtons = document.querySelectorAll('.filter-btn');
+    const courseCards = document.querySelectorAll('.course-card');
+    const coursesGrid = document.getElementById('courses-grid');
+    const emptyState = document.getElementById('filtered-empty-state');
+    filterButtons.forEach(button => {
+        button.addEventListener('click', function() {
+            const selectedCategory = this.getAttribute('data-category');
+            filterButtons.forEach(btn => {
+                btn.classList.remove('bg-ap-purple-600', 'text-white');
+                btn.classList.add('bg-slate-100', 'text-slate-700');
+            });
+            this.classList.remove('bg-slate-100', 'text-slate-700');
+            this.classList.add('bg-ap-purple-600', 'text-white');
+            let visibleCards = 0;
+            courseCards.forEach(card => {
+                const cardCategory = card.getAttribute('data-category');
+                if (selectedCategory === 'all' || cardCategory === selectedCategory) {
+                    card.style.display = 'block';
+                    visibleCards++;
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+            if (visibleCards === 0) {
+                coursesGrid.style.display = 'none';
+                emptyState.classList.remove('hidden');
+            } else {
+                coursesGrid.style.display = 'grid';
+                emptyState.classList.add('hidden');
+            }
+        });
+    });
+});
+</script>
+<style>@keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }</style>
+<script>
+        function updateCurrentDate() {
+            var dateElement = document.getElementById('current-date');
+            if (!dateElement) return;
+            var now = new Date();
+            var options = { weekday: 'short', month: 'short', day: 'numeric' };
+            dateElement.textContent = now.toLocaleDateString('en-US', options);
+        }
+
+        function navigateHome() {
+            /* standalone mockup — no navigation */
+        }
+
+        var sidebarOpen = false;
+        var programsExpanded = true;
+
+        function toggleSidebar() {
+            var sidebar = document.getElementById('sidebar');
+            var overlay = document.getElementById('sidebar-overlay');
+            var line1 = document.getElementById('hamburger-line-1');
+            var line2 = document.getElementById('hamburger-line-2');
+            var line3 = document.getElementById('hamburger-line-3');
+            if (!sidebar || !overlay) return;
+
+            sidebarOpen = !sidebarOpen;
+
+            if (sidebarOpen) {
+                sidebar.classList.remove('-translate-x-full');
+                sidebar.classList.add('translate-x-0');
+                overlay.classList.remove('hidden');
+                if (line1) line1.style.transform = 'rotate(45deg) translateY(4px)';
+                if (line2) line2.style.opacity = '0';
+                if (line3) line3.style.transform = 'rotate(-45deg) translateY(-4px)';
+            } else {
+                sidebar.classList.add('-translate-x-full');
+                sidebar.classList.remove('translate-x-0');
+                overlay.classList.add('hidden');
+                if (line1) line1.style.transform = 'rotate(0) translateY(0)';
+                if (line2) line2.style.opacity = '1';
+                if (line3) line3.style.transform = 'rotate(0) translateY(0)';
+            }
+        }
+
+        function togglePrograms() {
+            var submenu = document.getElementById('programs-submenu');
+            var chevron = document.getElementById('programs-chevron');
+            if (!submenu || !chevron) return;
+
+            programsExpanded = !programsExpanded;
+
+            if (programsExpanded) {
+                submenu.style.display = 'block';
+                chevron.classList.add('rotate-180');
+            } else {
+                submenu.style.display = 'none';
+                chevron.classList.remove('rotate-180');
+            }
+        }
+
+        document.addEventListener('DOMContentLoaded', function () {
+            updateCurrentDate();
+
+            document.addEventListener('click', function (event) {
+                var sidebar = document.getElementById('sidebar');
+                var menuBtn = document.getElementById('mobile-menu-btn-profile');
+                if (sidebarOpen && sidebar && menuBtn &&
+                    !sidebar.contains(event.target) &&
+                    !menuBtn.contains(event.target)) {
+                    toggleSidebar();
+                }
+            });
+
+            window.addEventListener('resize', function () {
+                if (window.innerWidth >= 768) {
+                    var overlay = document.getElementById('sidebar-overlay');
+                    if (overlay) {
+                        overlay.classList.add('hidden');
+                        sidebarOpen = false;
+                    }
+                }
+            });
+        });
+    </script>
+</body>
+</html>
+
+<script id="dashboard-wiring">
+    window.navigateHome = function () { location.href = window.MYC_LOCAL_URL ? window.MYC_LOCAL_URL("../../") : "../../"; };
+    document.addEventListener("click", function (e) {
+      var out = e.target.closest && e.target.closest("[data-dash-signout]");
+      if (!out) return;
+      e.preventDefault();
+      window.MYC_AUTH && window.MYC_AUTH.signOut();
+      location.href = window.MYC_LOCAL_URL ? window.MYC_LOCAL_URL(out.href) : out.href;
+    });
+  </script>
+</body>
+</html>

@@ -132,7 +132,8 @@ export function rewriteForCleanUrls(html, oldPath, { pages, rootDir, absolute = 
   let out = html.replace(DIR_TOKEN, (whole, quote, token) => {
     const target = resolve(token, oldDir).replace(/\/$/, "");
     const asDir = target === "" ? "" : `${target}/`;
-    if (target.startsWith("..") || !isFolderPage(asDir)) return whole;
+    // A site page, or a folder built outside the page list (such as the Phase 3 dashboard).
+    if (target.startsWith("..") || !(isFolderPage(asDir) || (asDir && fileExists(`${asDir}index.html`)))) return whole;
     return quote + link(asDir);
   });
 

@@ -36,7 +36,8 @@ export function legacyView(html, id) {
     const resolved = posix.normalize(posix.join(newDir || ".", path)).replace(/^\.(\/|$)/, "");
     if (resolved.startsWith("..")) return whole;
     const folder = resolved === "" || path.endsWith("/") || path === "." ? (resolved ? `${resolved.replace(/\/$/, "")}/` : "") : null;
-    const target = folder !== null ? ID_BY_FOLDER.get(folder) : resolved;
+    // A page ID, or a real folder that is not a site page (the Phase 3 dashboard build).
+    const target = folder !== null ? ID_BY_FOLDER.get(folder) ?? (fsExists(`${ROOT}${folder}index.html`) ? folder : null) : resolved;
     if (!target) return whole;
     // Generated pages linked up to the site root and back down ("../programs/x.html").
     // Shell pages at the root used "./x.html"; the hand-written homepage used "x.html".
