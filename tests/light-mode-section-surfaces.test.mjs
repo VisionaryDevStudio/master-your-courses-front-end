@@ -4168,6 +4168,8 @@ test("AP Biology free-trial pop-up uses the locked color tokens and has sign-in 
   assert.doesNotMatch(dialog, /emerald-|violet-|accent-\[#/, "no hand-typed greens, violets or hex accents");
   assert.match(dialog, /data-trial-mode="signup"[\s\S]*data-trial-mode="signin"/, "create account / sign in tabs");
   assert.match(dialog, /data-trial-forgot/, "forgot password in sign-in mode");
+  assert.match(dialog, /class="ap-trial-pay-info[\s\S]*class="ap-trial-pay-form"/, "payment step has summary and payment columns");
+  assert.match(page, /:has\(#ap-enroll-step-2:not\(\[hidden\]\)\) \{ width: min\(94vw, 56rem\); \}/, "payment step widens on desktop");
   assert.match(page, /user = window\.MYC_AUTH\?\.user\(\)\?\.email \|\| "";\s*const preset/, "session is checked when the trial window opens, so nobody reaches payment signed out");
   assert.match(page, /dialog\.ap-enroll-dialog\.ap-trial-dialog \{\s*width: 100vw;[\s\S]*?inset: auto 0 0 0;/, "phones get a bottom sheet sized to its content");
 });

@@ -5620,43 +5620,49 @@ function renderApBioCourseDialog() {
         <!-- Step 2: card on file (or a student sends a parent the link) -->
         <div id="ap-enroll-step-2" hidden class="space-y-4">
           <p data-step-label="Start your trial" class="text-xs font-extrabold uppercase tracking-widest text-brand font-display">Start your trial</p>
-          <div class="flex items-center gap-3 rounded-2xl border border-slate-200/90 dark:border-white/10 px-4 py-3">
-            <span class="w-9 h-9 shrink-0 rounded-full bg-brand/10 text-brand flex items-center justify-center">${apBioIcon("check", "w-4 h-4")}</span>
-            <span class="min-w-0 flex-1 text-sm leading-snug"><span class="block text-slate-500 dark:text-zinc-400">Signed in as</span><strong data-trial-user class="block truncate text-slate-950 dark:text-white"></strong></span>
-            <button type="button" data-trial-not-you class="shrink-0 text-xs font-bold text-brand hover:underline">Switch account</button>
-          </div>
-          <div class="rounded-2xl border border-slate-200/90 dark:border-white/10 divide-y divide-slate-200/90 dark:divide-white/10 text-sm">
-            <div class="px-4 py-3 flex items-center justify-between gap-3"><span class="text-slate-600 dark:text-zinc-300">Free trial ends</span><strong data-trial-end class="text-right text-slate-950 dark:text-white"></strong></div>
-            <div class="px-4 py-3 flex items-center justify-between gap-3"><span class="text-slate-600 dark:text-zinc-300">Then</span><strong data-trial-then class="text-right text-slate-950 dark:text-white tabular-nums"></strong></div>
-            <div class="px-4 py-3 flex items-center justify-between gap-3 bg-slate-50 dark:bg-white/5 rounded-b-2xl"><span class="font-bold text-slate-950 dark:text-white">Due today</span><strong class="text-xl font-black font-display tabular-nums text-success">$0.00</strong></div>
-          </div>
-          <div data-trial-card class="space-y-4">
-            <!-- DEV: Stripe Express Checkout Element. Stripe only shows the wallets the device supports. -->
-            <div data-stripe-express class="grid grid-cols-2 gap-2.5">
-              <button type="button" data-trial-express="apple" aria-label="Apple Pay" class="min-h-[48px] rounded-xl bg-black text-white inline-flex items-center justify-center gap-1 font-semibold text-lg dark:ring-1 dark:ring-white/20"><svg aria-hidden="true" class="w-[18px] h-[18px] -mt-0.5" viewBox="0 0 24 24" fill="currentColor"><path d="M16.4 12.6c0-2.5 2-3.6 2.1-3.7-1.2-1.7-3-1.9-3.6-2-1.5-.2-3 .9-3.8.9-.8 0-2-.9-3.3-.8a4.9 4.9 0 0 0-4.1 2.5c-1.8 3-.5 7.5 1.2 10 .8 1.2 1.8 2.6 3.1 2.5 1.2 0 1.7-.8 3.2-.8s1.9.8 3.2.8c1.3 0 2.2-1.2 3-2.4a10 10 0 0 0 1.4-2.8 4.3 4.3 0 0 1-2.4-4.2ZM14 5.2c.7-.8 1.1-1.9 1-3-1 0-2.1.7-2.8 1.5-.6.7-1.2 1.8-1 2.9 1 .1 2.1-.6 2.8-1.4Z"/></svg>Pay</button>
-              <button type="button" data-trial-express="google" aria-label="Google Pay" class="min-h-[48px] rounded-xl bg-black text-white inline-flex items-center justify-center gap-1.5 font-semibold text-lg dark:ring-1 dark:ring-white/20"><span class="w-5 h-5 rounded-full bg-white flex items-center justify-center">${ICON_GOOGLE.replace('class="w-5 h-5"', 'class="w-3.5 h-3.5"')}</span>Pay</button>
+          <div class="ap-trial-pay-grid">
+            <div class="ap-trial-pay-info space-y-4">
+              <div class="flex items-center gap-3 rounded-2xl border border-slate-200/90 dark:border-white/10 px-4 py-3">
+                <span class="w-9 h-9 shrink-0 rounded-full bg-brand/10 text-brand flex items-center justify-center">${apBioIcon("check", "w-4 h-4")}</span>
+                <span class="min-w-0 flex-1 text-sm leading-snug"><span class="block text-slate-500 dark:text-zinc-400">Signed in as</span><strong data-trial-user class="block truncate text-slate-950 dark:text-white"></strong></span>
+                <button type="button" data-trial-not-you class="shrink-0 text-xs font-bold text-brand hover:underline">Switch account</button>
+              </div>
+              <div class="rounded-2xl border border-slate-200/90 dark:border-white/10 divide-y divide-slate-200/90 dark:divide-white/10 text-sm">
+                <div class="px-4 py-3 flex items-center justify-between gap-3"><span class="text-slate-600 dark:text-zinc-300">Free trial ends</span><strong data-trial-end class="text-right text-slate-950 dark:text-white"></strong></div>
+                <div class="px-4 py-3 flex items-center justify-between gap-3"><span class="text-slate-600 dark:text-zinc-300">Then</span><strong data-trial-then class="text-right text-slate-950 dark:text-white tabular-nums"></strong></div>
+                <div class="px-4 py-3 flex items-center justify-between gap-3 bg-slate-50 dark:bg-white/5 rounded-b-2xl"><span class="font-bold text-slate-950 dark:text-white">Due today</span><strong class="text-xl font-black font-display tabular-nums text-success">$0.00</strong></div>
+              </div>
+              <p class="text-xs text-slate-600 dark:text-zinc-300 leading-relaxed">You won’t be charged today. Cancel in Billing &amp; Subscription before <strong data-trial-end class="text-slate-950 dark:text-white"></strong> and you won’t pay anything. Charges after the trial are non-refundable. <a href="../terms.html#refunds-and-cancellations" target="_blank" rel="noopener" class="font-semibold text-brand hover:underline">Terms</a></p>
             </div>
-            <p class="flex items-center gap-3 text-xs font-semibold text-slate-400 dark:text-zinc-500" aria-hidden="true"><span class="h-px flex-1 bg-slate-200 dark:bg-white/10"></span>or pay with card<span class="h-px flex-1 bg-slate-200 dark:bg-white/10"></span></p>
-            <div data-stripe-mount class="rounded-2xl border border-slate-200/90 dark:border-white/10 p-4 space-y-3" aria-label="Card details">
-              <p class="text-xs font-bold uppercase tracking-wider text-slate-700 dark:text-zinc-300">Card details</p>
-              <div class="ap-pay-field">Card number<span>1234 1234 1234 1234</span></div>
-              <div class="grid grid-cols-2 gap-3"><div class="ap-pay-field">Expiry<span>MM / YY</span></div><div class="ap-pay-field">CVC<span>123</span></div></div>
-              <p class="flex items-center gap-1.5 text-[11px] text-slate-500 dark:text-zinc-400"><svg aria-hidden="true" class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect width="18" height="11" x="3" y="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>Payments are processed securely by Stripe.</p>
+            <div class="ap-trial-pay-form">
+              <div data-trial-card class="space-y-4">
+                <!-- DEV: Stripe Express Checkout Element. Stripe only shows the wallets the device supports. -->
+                <div data-stripe-express class="grid grid-cols-2 gap-2.5">
+                  <button type="button" data-trial-express="apple" aria-label="Apple Pay" class="min-h-[48px] rounded-xl bg-black text-white inline-flex items-center justify-center gap-1 font-semibold text-lg dark:ring-1 dark:ring-white/20"><svg aria-hidden="true" class="w-[18px] h-[18px] -mt-0.5" viewBox="0 0 24 24" fill="currentColor"><path d="M16.4 12.6c0-2.5 2-3.6 2.1-3.7-1.2-1.7-3-1.9-3.6-2-1.5-.2-3 .9-3.8.9-.8 0-2-.9-3.3-.8a4.9 4.9 0 0 0-4.1 2.5c-1.8 3-.5 7.5 1.2 10 .8 1.2 1.8 2.6 3.1 2.5 1.2 0 1.7-.8 3.2-.8s1.9.8 3.2.8c1.3 0 2.2-1.2 3-2.4a10 10 0 0 0 1.4-2.8 4.3 4.3 0 0 1-2.4-4.2ZM14 5.2c.7-.8 1.1-1.9 1-3-1 0-2.1.7-2.8 1.5-.6.7-1.2 1.8-1 2.9 1 .1 2.1-.6 2.8-1.4Z"/></svg>Pay</button>
+                  <button type="button" data-trial-express="google" aria-label="Google Pay" class="min-h-[48px] rounded-xl bg-black text-white inline-flex items-center justify-center gap-1.5 font-semibold text-lg dark:ring-1 dark:ring-white/20"><span class="w-5 h-5 rounded-full bg-white flex items-center justify-center">${ICON_GOOGLE.replace('class="w-5 h-5"', 'class="w-3.5 h-3.5"')}</span>Pay</button>
+                </div>
+                <p class="flex items-center gap-3 text-xs font-semibold text-slate-400 dark:text-zinc-500" aria-hidden="true"><span class="h-px flex-1 bg-slate-200 dark:bg-white/10"></span>or pay with card<span class="h-px flex-1 bg-slate-200 dark:bg-white/10"></span></p>
+                <div data-stripe-mount class="rounded-2xl border border-slate-200/90 dark:border-white/10 p-4 space-y-3" aria-label="Card details">
+                  <p class="text-xs font-bold uppercase tracking-wider text-slate-700 dark:text-zinc-300">Card details</p>
+                  <div class="ap-pay-field">Card number<span>1234 1234 1234 1234</span></div>
+                  <div class="grid grid-cols-2 gap-3"><div class="ap-pay-field">Expiry<span>MM / YY</span></div><div class="ap-pay-field">CVC<span>123</span></div></div>
+                  <p class="flex items-center gap-1.5 text-[11px] text-slate-500 dark:text-zinc-400"><svg aria-hidden="true" class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect width="18" height="11" x="3" y="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>Payments are processed securely by Stripe.</p>
+                </div>
+                <div class="ap-trial-cta"><button type="button" id="ap-enroll-pay" class="${AP_BIO_TRIAL_PRIMARY}">Start My Free Trial</button></div>
+                <p class="text-center text-sm text-slate-600 dark:text-zinc-300">Is a parent paying? <button type="button" data-trial-to-parent class="font-bold text-brand hover:underline">Send them a link instead</button></p>
+              </div>
+              <form data-trial-parent-form hidden class="space-y-4" novalidate>
+                <div>
+                  <label for="trial-parent-email" class="${AP_BIO_TRIAL_LABEL}">Parent’s email</label>
+                  <input type="email" id="trial-parent-email" inputmode="email" autocomplete="off" required placeholder="parent@example.com" class="${AP_BIO_TRIAL_FIELD}" />
+                </div>
+                <p class="text-xs text-slate-600 dark:text-zinc-300 leading-relaxed">We’ll email your parent a secure link to add a card. Your free trial starts as soon as they do.</p>
+                <p data-trial-parent-error hidden role="alert" class="text-xs font-bold text-danger">Please enter a valid email address.</p>
+                <div class="ap-trial-cta"><button type="submit" class="${AP_BIO_TRIAL_PRIMARY}">Send Link to My Parent</button></div>
+                <p class="text-center text-sm text-slate-600 dark:text-zinc-300"><button type="button" data-trial-to-card class="font-bold text-brand hover:underline">I’ll add a card myself</button></p>
+              </form>
             </div>
-            <p class="text-xs text-slate-600 dark:text-zinc-300 leading-relaxed">You won’t be charged today. Cancel in Billing &amp; Subscription before <strong data-trial-end class="text-slate-950 dark:text-white"></strong> and you won’t pay anything. Charges after the trial are non-refundable. <a href="../terms.html#refunds-and-cancellations" target="_blank" rel="noopener" class="font-semibold text-brand hover:underline">Terms</a></p>
-            <div class="ap-trial-cta"><button type="button" id="ap-enroll-pay" class="${AP_BIO_TRIAL_PRIMARY}">Start My Free Trial</button></div>
-            <p class="text-center text-sm text-slate-600 dark:text-zinc-300">Is a parent paying? <button type="button" data-trial-to-parent class="font-bold text-brand hover:underline">Send them a link instead</button></p>
           </div>
-          <form data-trial-parent-form hidden class="space-y-4" novalidate>
-            <div>
-              <label for="trial-parent-email" class="${AP_BIO_TRIAL_LABEL}">Parent’s email</label>
-              <input type="email" id="trial-parent-email" inputmode="email" autocomplete="off" required placeholder="parent@example.com" class="${AP_BIO_TRIAL_FIELD}" />
-            </div>
-            <p class="text-xs text-slate-600 dark:text-zinc-300 leading-relaxed">We’ll email your parent a secure link to add a card. Your free trial starts as soon as they do.</p>
-            <p data-trial-parent-error hidden role="alert" class="text-xs font-bold text-danger">Please enter a valid email address.</p>
-            <div class="ap-trial-cta"><button type="submit" class="${AP_BIO_TRIAL_PRIMARY}">Send Link to My Parent</button></div>
-            <p class="text-center text-sm text-slate-600 dark:text-zinc-300"><button type="button" data-trial-to-card class="font-bold text-brand hover:underline">I’ll add a card myself</button></p>
-          </form>
         </div>
 
         <!-- Step 3: done -->
@@ -5709,6 +5715,17 @@ function renderApBioTrialStyles() {
       background: linear-gradient(to top, rgb(var(--trial-surface)), rgb(var(--trial-surface) / 0));
       pointer-events: none;
     }
+    .ap-trial-pay-grid { display: grid; gap: 1rem; }
+    @media (min-width: 768px) {
+      /* Desktop payment: summary on the left, payment on the right, so nothing needs scrolling */
+      dialog.ap-enroll-dialog.ap-trial-dialog:has(#ap-enroll-step-2:not([hidden])) { width: min(94vw, 56rem); }
+      .ap-trial-pay-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: 0; align-items: start; }
+      .ap-trial-pay-info { padding-right: 1.75rem; }
+      .ap-trial-pay-form { padding-left: 1.75rem; border-left: 1px solid rgb(226 232 240); }
+      .dark .ap-trial-pay-form { border-left-color: rgb(255 255 255 / 0.1); }
+      .ap-trial-pay-grid .ap-trial-cta { position: static; margin-inline: 0; padding: 0; background: none; }
+      .ap-trial-pay-grid .ap-trial-cta::before { display: none; }
+    }
     .ap-trial-tabs {
       display: grid;
       grid-template-columns: 1fr 1fr;
@@ -5753,7 +5770,8 @@ function renderApBioTrialStyles() {
       .ap-trial-dialog .ap-trial-plan { padding: 0.6rem 0.9rem; margin-bottom: 1rem; }
       .ap-trial-dialog [id^="ap-enroll-step-"] > * + *,
       .ap-trial-dialog form > * + *,
-      .ap-trial-dialog [data-trial-card] > * + * { margin-top: 0.8rem; }
+      .ap-trial-dialog [data-trial-card] > * + *,
+      .ap-trial-dialog .ap-trial-pay-info > * + * { margin-top: 0.8rem; }
       .ap-trial-dialog .ap-trial-cta {
         margin-inline: -1rem;
         padding: 0.75rem 1rem calc(0.75rem + env(safe-area-inset-bottom));
