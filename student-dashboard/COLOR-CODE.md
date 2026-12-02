@@ -1,5 +1,7 @@
 # Student Dashboard Color Code (v1.0.0)
 
+> **Status (2026-12-02): not applied.** The dashboard currently shows the platform's original colors. This code is kept for later; to apply it, set `DASHBOARD_THEME = "code"` in `phase-1/build.mjs` and rebuild.
+
 The dashboard uses the website's brand, so a student moving from the site to their dashboard sees one product. Every color has one job.
 
 - **See it:** open [color-palette.html](color-palette.html) in a browser to view the color plates.

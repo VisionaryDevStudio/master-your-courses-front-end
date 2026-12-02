@@ -14,7 +14,6 @@
         .icon-lg { width: 1.125rem; height: 1.125rem; stroke: currentColor; fill: none; stroke-width: 2; }
     </style>
   <meta name="robots" content="noindex, nofollow">
-  <link rel="stylesheet" href="../assets/color-code.css" type="text/css">
   <!-- account-head -->
   <style id="account-menu-css">
     html:not([data-auth="in"]) [data-auth-in], html[data-auth="in"] [data-auth-out] { display: none !important; }
@@ -186,7 +185,7 @@
         <div class="container mx-auto px-4 h-16 flex items-center justify-between">
             <div class="flex items-center gap-2">
                 <div onclick="navigateHome()" class="cursor-pointer">
-                    <span class="text-lg sm:text-xl md:text-2xl font-bold text-indigo-600">
+                    <span class="text-lg sm:text-xl md:text-2xl font-bold text-blue-800">
                         Master Your Courses
                     </span>
                 </div>
@@ -202,7 +201,7 @@
 
                 <div class="relative">
                     <a href="#" class="flex items-center gap-2 rounded-full bg-slate-100 hover:bg-slate-200/90 px-3 py-2 transition-colors">
-                        <div class="h-8 w-8 rounded-full bg-indigo-50 flex items-center justify-center text-indigo-700 font-medium"><span data-acct-initials>S</span></div>
+                        <div class="h-8 w-8 rounded-full bg-gradient-to-br from-ap-teal-500 to-ap-purple-600 flex items-center justify-center text-white font-medium"><span data-acct-initials>S</span></div>
                         <span class="hidden md:block text-sm font-medium"><span data-acct-first>Sarah</span></span>
                     </a>
                 </div>
@@ -218,7 +217,7 @@
         <button
             type="button"
             onclick="toggleSidebar()"
-            class="fixed bottom-4 right-4 md:hidden z-50 bg-indigo-600 text-white p-3 rounded-full shadow-lg"
+            class="fixed bottom-4 right-4 md:hidden z-50 bg-ap-purple-600 text-white p-3 rounded-full shadow-lg"
             id="mobile-menu-btn-profile"
             aria-label="Toggle menu"
         >
@@ -260,11 +259,11 @@
                         <button
                             type="button"
                             onclick="togglePrograms()"
-                            class="w-full flex items-center justify-between p-2 rounded-md bg-indigo-50 text-indigo-700 font-medium transition-colors"
+                            class="w-full flex items-center justify-between p-2 rounded-md bg-ap-purple-50 text-ap-purple-700 font-medium transition-colors"
                             id="programs-toggle"
                         >
                             <div class="flex items-center">
-                                <span class="h-8 w-8 flex items-center justify-center text-indigo-700">
+                                <span class="h-8 w-8 flex items-center justify-center text-ap-purple-700">
                                     <svg class="icon-lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                                         <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/>
                                         <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/>
@@ -279,7 +278,7 @@
 
                         <div class="mt-1 ml-9 space-y-1" id="programs-submenu">
                             <a href="../courses/" class="block rounded-md py-2 px-3 text-sm transition-colors text-slate-600 hover:bg-slate-100">Bootcamp Courses</a>
-                            <a href="./" class="block rounded-md py-2 px-3 text-sm transition-colors bg-indigo-50 text-indigo-700 font-medium">One-on-One Tutoring</a>
+                            <a href="./" class="block rounded-md py-2 px-3 text-sm transition-colors bg-ap-purple-50 text-ap-purple-700 font-medium">One-on-One Tutoring</a>
                         </div>
                     </div>
 
@@ -312,7 +311,7 @@
                         <span class="ml-2 text-sm">Settings</span>
                     </a>
 
-                    <a href="../../" data-dash-signout class="flex items-center p-2 rounded-md transition-colors text-slate-700 hover:bg-slate-100">
+                    <a href="../../" data-dash-signout class="flex items-center p-2 rounded-md transition-colors text-red-500 hover:bg-red-50">
                         <span class="h-8 w-8 flex items-center justify-center">
                             <svg class="icon-lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                                 <path d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 0 1-3 3H6a3 3 0 0 1-3-3V7a3 3 0 0 1 3-3h4a3 3 0 0 1 3 3v1"/>
@@ -332,18 +331,18 @@
                 <p class="text-slate-600">Manage and join your tutoring and coaching sessions</p>
             </div>
             <div class="mb-6">
-                <div class="border-b border-slate-200">
+                <div class="border-b border-gray-200">
                     <nav class="-mb-px flex space-x-8">
                         <a href="?filter=upcoming"
-                           class="session-filter-tab border-indigo-500 text-indigo-600 whitespace-nowrap py-2 px-1 border-b-2 font-medium text-sm">
+                           class="session-filter-tab border-ap-purple-500 text-ap-purple-600 whitespace-nowrap py-2 px-1 border-b-2 font-medium text-sm">
                             Upcoming (2)
                         </a>
                         <a href="?filter=live"
-                           class="session-filter-tab border-transparent text-slate-500 hover:text-slate-700 hover:border-slate-300 whitespace-nowrap py-2 px-1 border-b-2 font-medium text-sm">
+                           class="session-filter-tab border-transparent text-gray-500 hover:text-gray-700 hover:border-gray-300 whitespace-nowrap py-2 px-1 border-b-2 font-medium text-sm">
                             Live (1)
                         </a>
                         <a href="?filter=passed"
-                           class="session-filter-tab border-transparent text-slate-500 hover:text-slate-700 hover:border-slate-300 whitespace-nowrap py-2 px-1 border-b-2 font-medium text-sm">
+                           class="session-filter-tab border-transparent text-gray-500 hover:text-gray-700 hover:border-gray-300 whitespace-nowrap py-2 px-1 border-b-2 font-medium text-sm">
                             Passed (2)
                         </a>
                     </nav>
@@ -358,26 +357,26 @@
                                             <div class="flex items-start justify-between">
                                                 <div class="space-y-2">
                                                     <div class="flex items-center flex-wrap gap-2">
-                                                        <h3 class="text-xl font-semibold text-slate-900">Tutoring Session</h3>
+                                                        <h3 class="text-xl font-semibold text-gray-900">Tutoring Session</h3>
                                                         
-                                                        <span class="inline-flex items-center px-2 py-1 text-xs border border-amber-300 text-amber-700 rounded-md bg-amber-100">Upcoming</span>
+                                                        <span class="inline-flex items-center px-2 py-1 text-xs border border-yellow-300 text-yellow-700 rounded-md bg-yellow-100">Upcoming</span>
                                                     </div>
                                                     <div class="flex items-center space-x-3">
-                                                        <div class="h-12 w-12 bg-gradient-to-r from-indigo-500 to-indigo-500 text-white text-sm rounded-full flex items-center justify-center font-medium ring-2 ring-indigo-100">AK</div>
+                                                        <div class="h-12 w-12 bg-gradient-to-r from-blue-500 to-purple-500 text-white text-sm rounded-full flex items-center justify-center font-medium ring-2 ring-ap-purple-100">AK</div>
                                                         <div>
-                                                            <p class="font-semibold text-slate-900">Alex Kim</p>
-                                                            <p class="text-sm text-slate-500">Instructor</p>
+                                                            <p class="font-semibold text-gray-900">Alex Kim</p>
+                                                            <p class="text-sm text-gray-500">Instructor</p>
                                                         </div>
                                                     </div>
                                                 </div>
                                             </div>
-                                            <div class="flex flex-wrap items-center gap-4 text-sm text-slate-600">
+                                            <div class="flex flex-wrap items-center gap-4 text-sm text-gray-600">
                                                 <span>Oct 10, 2026, 3:00 PM PDT</span>
                                                 <span>Duration: 0:45:00</span>
                                             </div>
                                         </div>
                                         <div class="lg:ml-6">
-                                                    <button class="w-full lg:w-auto flex items-center justify-center space-x-2 px-4 py-1 bg-amber-100 text-amber-700 rounded-lg cursor-not-allowed font-medium text-sm border border-amber-200">
+                                                    <button class="w-full lg:w-auto flex items-center justify-center space-x-2 px-4 py-1 bg-yellow-100 text-yellow-700 rounded-lg cursor-not-allowed font-medium text-sm border border-yellow-200">
                                                         <span>Not Started Yet</span>
                                                     </button>
                                                 </div>
@@ -391,26 +390,26 @@
                                             <div class="flex items-start justify-between">
                                                 <div class="space-y-2">
                                                     <div class="flex items-center flex-wrap gap-2">
-                                                        <h3 class="text-xl font-semibold text-slate-900">Coaching Session</h3>
-                                                        <span class="inline-flex items-center px-2 py-1 text-xs font-medium rounded-md bg-indigo-100 text-indigo-800 border border-indigo-200">Coaching</span>
-                                                        <span class="inline-flex items-center px-2 py-1 text-xs border border-amber-300 text-amber-700 rounded-md bg-amber-100">Upcoming</span>
+                                                        <h3 class="text-xl font-semibold text-gray-900">Coaching Session</h3>
+                                                        <span class="inline-flex items-center px-2 py-1 text-xs font-medium rounded-md bg-teal-100 text-teal-800 border border-teal-200">Coaching</span>
+                                                        <span class="inline-flex items-center px-2 py-1 text-xs border border-yellow-300 text-yellow-700 rounded-md bg-yellow-100">Upcoming</span>
                                                     </div>
                                                     <div class="flex items-center space-x-3">
-                                                        <div class="h-12 w-12 bg-gradient-to-r from-indigo-500 to-indigo-500 text-white text-sm rounded-full flex items-center justify-center font-medium ring-2 ring-indigo-100">MJ</div>
+                                                        <div class="h-12 w-12 bg-gradient-to-r from-blue-500 to-purple-500 text-white text-sm rounded-full flex items-center justify-center font-medium ring-2 ring-ap-purple-100">MJ</div>
                                                         <div>
-                                                            <p class="font-semibold text-slate-900">Maria Johnson</p>
-                                                            <p class="text-sm text-slate-500">Coach</p>
+                                                            <p class="font-semibold text-gray-900">Maria Johnson</p>
+                                                            <p class="text-sm text-gray-500">Coach</p>
                                                         </div>
                                                     </div>
                                                 </div>
                                             </div>
-                                            <div class="flex flex-wrap items-center gap-4 text-sm text-slate-600">
+                                            <div class="flex flex-wrap items-center gap-4 text-sm text-gray-600">
                                                 <span>Oct 12, 2026, 5:00 PM PDT</span>
                                                 <span>Duration: 1:00:00</span>
                                             </div>
                                         </div>
                                         <div class="lg:ml-6">
-                                                    <button class="w-full lg:w-auto flex items-center justify-center space-x-2 px-4 py-1 bg-amber-100 text-amber-700 rounded-lg cursor-not-allowed font-medium text-sm border border-amber-200">
+                                                    <button class="w-full lg:w-auto flex items-center justify-center space-x-2 px-4 py-1 bg-yellow-100 text-yellow-700 rounded-lg cursor-not-allowed font-medium text-sm border border-yellow-200">
                                                         <span>Not Started Yet</span>
                                                     </button>
                                                 </div>
@@ -425,26 +424,26 @@
                                             <div class="flex items-start justify-between">
                                                 <div class="space-y-2">
                                                     <div class="flex items-center flex-wrap gap-2">
-                                                        <h3 class="text-xl font-semibold text-slate-900">Tutoring Session</h3>
+                                                        <h3 class="text-xl font-semibold text-gray-900">Tutoring Session</h3>
                                                         
-                                                        <span class="inline-flex items-center px-2 py-1 text-xs bg-rose-500 text-white rounded-md animate-pulse"><div class="w-2 h-2 bg-white rounded-full mr-1"></div>LIVE</span>
+                                                        <span class="inline-flex items-center px-2 py-1 text-xs bg-red-500 text-white rounded-md animate-pulse"><div class="w-2 h-2 bg-white rounded-full mr-1"></div>LIVE</span>
                                                     </div>
                                                     <div class="flex items-center space-x-3">
-                                                        <div class="h-12 w-12 bg-gradient-to-r from-indigo-500 to-indigo-500 text-white text-sm rounded-full flex items-center justify-center font-medium ring-2 ring-indigo-100">AK</div>
+                                                        <div class="h-12 w-12 bg-gradient-to-r from-blue-500 to-purple-500 text-white text-sm rounded-full flex items-center justify-center font-medium ring-2 ring-ap-purple-100">AK</div>
                                                         <div>
-                                                            <p class="font-semibold text-slate-900">Alex Kim</p>
-                                                            <p class="text-sm text-slate-500">Instructor</p>
+                                                            <p class="font-semibold text-gray-900">Alex Kim</p>
+                                                            <p class="text-sm text-gray-500">Instructor</p>
                                                         </div>
                                                     </div>
                                                 </div>
                                             </div>
-                                            <div class="flex flex-wrap items-center gap-4 text-sm text-slate-600">
+                                            <div class="flex flex-wrap items-center gap-4 text-sm text-gray-600">
                                                 <span>Oct 1, 2026, 3:00 PM PDT</span>
                                                 <span>Duration: 0:45:00</span>
                                             </div>
                                         </div>
                                         <div class="lg:ml-6">
-                                                    <a href="#" class="w-full lg:w-40 flex items-center justify-center space-x-2 px-4 py-1 bg-indigo-600 text-white rounded-lg hover:bg-indigo-700 transition-all duration-300 font-medium animate-pulse">
+                                                    <a href="#" class="w-full lg:w-40 flex items-center justify-center space-x-2 px-4 py-1 bg-red-600 text-white rounded-lg hover:bg-red-700 transition-all duration-300 font-medium animate-pulse">
                                                         <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
                                                             <path d="M8 5v14l11-7z"/>
                                                         </svg>
@@ -462,27 +461,27 @@
                                             <div class="flex items-start justify-between">
                                                 <div class="space-y-2">
                                                     <div class="flex items-center flex-wrap gap-2">
-                                                        <h3 class="text-xl font-semibold text-slate-900">Tutoring Session</h3>
+                                                        <h3 class="text-xl font-semibold text-gray-900">Tutoring Session</h3>
                                                         
-                                                        <span class="inline-flex items-center px-2 py-1 text-xs border border-indigo-300 text-indigo-700 rounded-md bg-indigo-100">Completed</span>
+                                                        <span class="inline-flex items-center px-2 py-1 text-xs border border-blue-300 text-blue-700 rounded-md bg-blue-100">Completed</span>
                                                     </div>
                                                     <div class="flex items-center space-x-3">
-                                                        <div class="h-12 w-12 bg-gradient-to-r from-indigo-500 to-indigo-500 text-white text-sm rounded-full flex items-center justify-center font-medium ring-2 ring-indigo-100">AK</div>
+                                                        <div class="h-12 w-12 bg-gradient-to-r from-blue-500 to-purple-500 text-white text-sm rounded-full flex items-center justify-center font-medium ring-2 ring-ap-purple-100">AK</div>
                                                         <div>
-                                                            <p class="font-semibold text-slate-900">Alex Kim</p>
-                                                            <p class="text-sm text-slate-500">Instructor</p>
+                                                            <p class="font-semibold text-gray-900">Alex Kim</p>
+                                                            <p class="text-sm text-gray-500">Instructor</p>
                                                         </div>
                                                     </div>
                                                 </div>
                                             </div>
-                                            <div class="flex flex-wrap items-center gap-4 text-sm text-slate-600">
+                                            <div class="flex flex-wrap items-center gap-4 text-sm text-gray-600">
                                                 <span>Sep 20, 2026, 3:00 PM PDT</span>
                                                 <span>Duration: 0:45:00</span>
                                             </div>
                                         </div>
                                         <div class="lg:ml-6">
                                                         <a href="#"
-                                                           class="w-full lg:w-auto flex items-center justify-center space-x-2 px-4 py-1 bg-gradient-to-r from-indigo-600 to-indigo-600 text-white rounded-lg hover:from-indigo-700 hover:to-indigo-700 transition-all duration-300 font-medium text-sm">
+                                                           class="w-full lg:w-auto flex items-center justify-center space-x-2 px-4 py-1 bg-gradient-to-r from-purple-600 to-blue-600 text-white rounded-lg hover:from-purple-700 hover:to-blue-700 transition-all duration-300 font-medium text-sm">
                                                             <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
                                                                 <path d="M8 5v14l11-7z"/>
                                                             </svg>
@@ -499,27 +498,27 @@
                                             <div class="flex items-start justify-between">
                                                 <div class="space-y-2">
                                                     <div class="flex items-center flex-wrap gap-2">
-                                                        <h3 class="text-xl font-semibold text-slate-900">Coaching Session</h3>
-                                                        <span class="inline-flex items-center px-2 py-1 text-xs font-medium rounded-md bg-indigo-100 text-indigo-800 border border-indigo-200">Coaching</span>
-                                                        <span class="inline-flex items-center px-2 py-1 text-xs border border-indigo-300 text-indigo-700 rounded-md bg-indigo-100">Completed</span>
+                                                        <h3 class="text-xl font-semibold text-gray-900">Coaching Session</h3>
+                                                        <span class="inline-flex items-center px-2 py-1 text-xs font-medium rounded-md bg-teal-100 text-teal-800 border border-teal-200">Coaching</span>
+                                                        <span class="inline-flex items-center px-2 py-1 text-xs border border-blue-300 text-blue-700 rounded-md bg-blue-100">Completed</span>
                                                     </div>
                                                     <div class="flex items-center space-x-3">
-                                                        <div class="h-12 w-12 bg-gradient-to-r from-indigo-500 to-indigo-500 text-white text-sm rounded-full flex items-center justify-center font-medium ring-2 ring-indigo-100">MJ</div>
+                                                        <div class="h-12 w-12 bg-gradient-to-r from-blue-500 to-purple-500 text-white text-sm rounded-full flex items-center justify-center font-medium ring-2 ring-ap-purple-100">MJ</div>
                                                         <div>
-                                                            <p class="font-semibold text-slate-900">Maria Johnson</p>
-                                                            <p class="text-sm text-slate-500">Coach</p>
+                                                            <p class="font-semibold text-gray-900">Maria Johnson</p>
+                                                            <p class="text-sm text-gray-500">Coach</p>
                                                         </div>
                                                     </div>
                                                 </div>
                                             </div>
-                                            <div class="flex flex-wrap items-center gap-4 text-sm text-slate-600">
+                                            <div class="flex flex-wrap items-center gap-4 text-sm text-gray-600">
                                                 <span>Sep 15, 2026, 5:00 PM PDT</span>
                                                 <span>Duration: 1:00:00</span>
                                             </div>
                                         </div>
                                         <div class="lg:ml-6">
                                                         <a href="#"
-                                                           class="w-full lg:w-auto flex items-center justify-center space-x-2 px-4 py-1 bg-gradient-to-r from-indigo-600 to-indigo-600 text-white rounded-lg hover:from-indigo-700 hover:to-indigo-700 transition-all duration-300 font-medium text-sm">
+                                                           class="w-full lg:w-auto flex items-center justify-center space-x-2 px-4 py-1 bg-gradient-to-r from-teal-600 to-cyan-600 text-white rounded-lg hover:from-teal-700 hover:to-cyan-700 transition-all duration-300 font-medium text-sm">
                                                             <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
                                                                 <path d="M8 5v14l11-7z"/>
                                                             </svg>
@@ -556,12 +555,12 @@ document.addEventListener('DOMContentLoaded', function() {
         var href = tab.getAttribute('href') || '';
         var tabFilter = href.indexOf('filter=') >= 0 ? href.split('filter=')[1] : 'upcoming';
         var active = tabFilter === filter;
-        tab.classList.toggle('border-indigo-500', active);
-        tab.classList.toggle('text-indigo-600', active);
+        tab.classList.toggle('border-ap-purple-500', active);
+        tab.classList.toggle('text-ap-purple-600', active);
         tab.classList.toggle('border-transparent', !active);
-        tab.classList.toggle('text-slate-500', !active);
-        tab.classList.toggle('hover:text-slate-700', !active);
-        tab.classList.toggle('hover:border-slate-300', !active);
+        tab.classList.toggle('text-gray-500', !active);
+        tab.classList.toggle('hover:text-gray-700', !active);
+        tab.classList.toggle('hover:border-gray-300', !active);
     });
 });
 </script>
@@ -648,6 +647,7 @@ document.addEventListener('DOMContentLoaded', function() {
             });
         });
     </script>
+
 <script id="dashboard-wiring">
     window.navigateHome = function () { location.href = window.MYC_LOCAL_URL ? window.MYC_LOCAL_URL("../../") : "../../"; };
     document.addEventListener("click", function (e) {

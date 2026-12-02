@@ -8,16 +8,17 @@
  * - the header shows the signed-in visitor's name instead of the sample student "Sarah"
  * - visitors who are not signed in are sent to the login page, then back
  * - Logout signs out and returns to the homepage; the logo goes to the homepage
- * - colors follow the dashboard color code (recolor.mjs + the generated dashboard/assets/color-code.css)
+ * - colors: the platform's original colors (DASHBOARD_THEME = null). recolor.mjs can switch them to
+ *   the dashboard color code or the Phase 3 colors, and PREVIEWS can build a comparison copy.
  *
  * Front-end prototype. DEV: when the real platform is connected, point the account menu
  * (APP_LINKS in account_menu.mjs) at the platform and retire these copies.
  * See ../README.md for the folder map and ../COLOR-CODE.md for colors.
  */
-import { readFileSync, copyFileSync, mkdirSync, writeFileSync } from "node:fs";
+import { readFileSync, copyFileSync, mkdirSync, rmSync, writeFileSync } from "node:fs";
 import { dirname, join, posix } from "node:path";
 import { renderAccountHead } from "../../account_menu.mjs";
-import { colorCodeCss, recolor } from "./recolor.mjs";
+import { THEMES, colorCodeCss, recolor } from "./recolor.mjs";
 import { COURSE_VARIANTS, applyCourseVariant } from "./course-variants.mjs";
 
 const SOURCE_DIR = "student-dashboard/phase-1/platform-snapshots";
@@ -37,6 +38,26 @@ export const DASHBOARD_PAGES = {
 
 export const DASHBOARD_HOME = "dashboard/index.html";
 export const COLOR_CSS = "dashboard/assets/color-code.css";
+
+/**
+ * Which colors the dashboard is built in:
+ *   null     the platform's original colors, exactly as saved (current choice, 2026-12-02)
+ *   "code"   the dashboard color code (../COLOR-CODE.md)
+ *   "phase3" the Phase 3 dashboard colors with indigo as the main color
+ */
+export const DASHBOARD_THEME = null;
+
+/**
+ * Color previews: full copies of the dashboard in another color system, so it can be compared
+ * with the current one before deciding. Each page gets a small switch to flip between the two.
+ * To drop a preview, delete its entry here and rebuild.
+ */
+export const PREVIEWS = {
+  // Switched off for now. To compare again, add for example:
+  // "phase-3-colors": { theme: "phase3", css: "dashboard/assets/color-preview-phase-3.css", label: "Phase 3 colors (indigo main)" }
+};
+const previewPageId = (pageId, slug) => pageId.replace(/^dashboard\//, `dashboard/${slug}/`);
+export const PREVIEW_PAGES = Object.keys(PREVIEWS).flatMap(slug => Object.keys(DASHBOARD_PAGES).map(id => previewPageId(id, slug)));
 /** Image name as the snapshots reference it -> [file in images/, where the built site serves it]. */
 const IMAGE_ASSETS = { "unit1img1.png": ["ap-chemistry-unit-1-mole-concept.png", "dashboard/assets/ap-chemistry-unit-1-mole-concept.png"] };
 
@@ -90,10 +111,10 @@ function showSignedInName(html) {
     .replace(/(<div class="h-8 w-8 rounded-full[^"]*flex items-center justify-center[^"]*">)S(<\/div>)/g, "$1<span data-acct-initials>S</span>$2");
 }
 
-function headBlock(rel) {
+function headBlock(rel, css) {
   const login = rel("login.html");
-  return `<meta name="robots" content="noindex, nofollow">
-  <link rel="stylesheet" href="${rel(COLOR_CSS)}" type="text/css">
+  return `<meta name="robots" content="noindex, nofollow">${css ? `
+  <link rel="stylesheet" href="${rel(css)}" type="text/css">` : ""}
   ${renderAccountHead()}
   <script id="dashboard-guard">
     // Prototype sign-in gate. DEV: the platform's own session check replaces this.
@@ -125,23 +146,39 @@ export function copyDashboardAssets(rootDir) {
   }
 }
 
-/** HTML for one dashboard page, with links written relative to its page ID (clean_urls fixes them up). */
-export function renderDashboardPage(pageId, rootDir) {
+/** The small switch between the current colors and a preview (fixed, bottom left; inline styles so no theme recolors it). */
+function compareSwitch(label, href) {
+  return `<a id="color-preview-switch" href="${href}" style="position:fixed;left:16px;bottom:16px;z-index:9999;display:inline-flex;align-items:center;gap:8px;padding:8px 14px;border-radius:999px;background:#0F172A;color:#fff;font:600 13px/1.2 Inter,system-ui,sans-serif;text-decoration:none;box-shadow:0 8px 24px rgb(15 23 42/.25)">${label} &rarr;</a>`;
+}
+
+/**
+ * HTML for one dashboard page, with links written relative to its page ID (clean_urls fixes them up).
+ * With a preview slug, the page is built in that preview's colors and its links stay inside the preview.
+ */
+export function renderDashboardPage(pageId, rootDir, previewSlug = null) {
   const entry = DASHBOARD_PAGES[pageId];
   const variant = entry.variant && COURSE_VARIANTS[entry.variant];
   const source = variant
     ? applyCourseVariant(readFileSync(join(rootDir, SOURCE_DIR, variant.template), "utf8"), variant)
     : readFileSync(join(rootDir, SOURCE_DIR, entry), "utf8");
-  const fromDir = posix.dirname(pageId);
-  const rel = target => posix.relative(fromDir, target);
+  const preview = previewSlug && PREVIEWS[previewSlug];
+  const outId = preview ? previewPageId(pageId, previewSlug) : pageId;
+  const fromDir = posix.dirname(outId);
+  // Links to other dashboard pages stay inside the preview; assets and site pages are shared.
+  const inTree = target => (preview && /^dashboard\/(?!assets\/)/.test(target) ? previewPageId(target, previewSlug) : target);
+  const rel = target => posix.relative(fromDir, inTree(target));
+  const relShared = target => posix.relative(fromDir, target);
 
-  let html = recolor(source);
+  const theme = preview ? THEMES[preview.theme] : DASHBOARD_THEME && THEMES[DASHBOARD_THEME];
+  let html = theme ? recolor(source, theme) : source;
   for (const [pattern, target] of PLATFORM_ROUTES) html = html.replace(pattern, `href="${target === "#" ? "#" : rel(target)}"`);
   for (const [name, [, target]] of Object.entries(IMAGE_ASSETS)) html = html.split(name).join(rel(target));
   html = wireCourseCards(wireLinks(html, rel), rel);
   html = showSignedInName(html);
-  html = html.replace("</head>", `  ${headBlock(rel)}\n</head>`);
-  html = html.replace(/<\/body>(?![\s\S]*<\/body>)/, `${footScript(rel)}\n</body>`);
+  html = html.replace("</head>", `  ${headBlock(rel, theme ? (preview ? preview.css : COLOR_CSS) : null)}\n</head>`);
+  const [slug, other] = Object.entries(PREVIEWS)[0] || [];
+  const toggle = preview ? compareSwitch("Show current colors", relShared(pageId)) : slug ? compareSwitch(`Preview: ${other.label}`, relShared(previewPageId(pageId, slug))) : "";
+  html = html.replace(/<\/body>(?![\s\S]*<\/body>)/, `${toggle}\n${footScript(rel)}\n</body>`);
   return html;
 }
 
@@ -150,9 +187,15 @@ export function renderDashboardPage(pageId, rootDir) {
  * need, then hands each page to writePage (the site's clean-URL writer).
  */
 export function buildDashboard(rootDir, writePage) {
+  rmSync(join(rootDir, "dashboard"), { recursive: true, force: true }); // generated: start clean so switched-off previews disappear
   copyDashboardAssets(rootDir);
-  const pages = Object.keys(DASHBOARD_PAGES).map(id => [id, renderDashboardPage(id, rootDir)]);
-  mkdirSync(join(rootDir, dirname(COLOR_CSS)), { recursive: true });
-  writeFileSync(join(rootDir, COLOR_CSS), colorCodeCss(pages.map(([, html]) => html)), "utf8");
-  for (const [id, html] of pages) writePage(id, html);
+  const builds = [[null, DASHBOARD_THEME ? COLOR_CSS : null], ...Object.entries(PREVIEWS).map(([slug, p]) => [slug, p.css])];
+  for (const [slug, css] of builds) {
+    const pages = Object.keys(DASHBOARD_PAGES).map(id => [slug ? previewPageId(id, slug) : id, renderDashboardPage(id, rootDir, slug)]);
+    if (css) {
+      mkdirSync(join(rootDir, dirname(css)), { recursive: true });
+      writeFileSync(join(rootDir, css), colorCodeCss(pages.map(([, html]) => html)), "utf8");
+    }
+    for (const [id, html] of pages) writePage(id, html);
+  }
 }

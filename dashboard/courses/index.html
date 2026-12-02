@@ -15,7 +15,6 @@
         
     </style>
   <meta name="robots" content="noindex, nofollow">
-  <link rel="stylesheet" href="../assets/color-code.css" type="text/css">
   <!-- account-head -->
   <style id="account-menu-css">
     html:not([data-auth="in"]) [data-auth-in], html[data-auth="in"] [data-auth-out] { display: none !important; }
@@ -187,7 +186,7 @@
         <div class="container mx-auto px-4 h-16 flex items-center justify-between">
             <div class="flex items-center gap-2">
                 <div onclick="navigateHome()" class="cursor-pointer">
-                    <span class="text-lg sm:text-xl md:text-2xl font-bold text-indigo-600">
+                    <span class="text-lg sm:text-xl md:text-2xl font-bold text-blue-800">
                         Master Your Courses
                     </span>
                 </div>
@@ -203,7 +202,7 @@
 
                 <div class="relative">
                     <a href="#" class="flex items-center gap-2 rounded-full bg-slate-100 hover:bg-slate-200/90 px-3 py-2 transition-colors">
-                        <div class="h-8 w-8 rounded-full bg-indigo-50 flex items-center justify-center text-indigo-700 font-medium"><span data-acct-initials>S</span></div>
+                        <div class="h-8 w-8 rounded-full bg-gradient-to-br from-ap-teal-500 to-ap-purple-600 flex items-center justify-center text-white font-medium"><span data-acct-initials>S</span></div>
                         <span class="hidden md:block text-sm font-medium"><span data-acct-first>Sarah</span></span>
                     </a>
                 </div>
@@ -219,7 +218,7 @@
         <button
             type="button"
             onclick="toggleSidebar()"
-            class="fixed bottom-4 right-4 md:hidden z-50 bg-indigo-600 text-white p-3 rounded-full shadow-lg"
+            class="fixed bottom-4 right-4 md:hidden z-50 bg-ap-purple-600 text-white p-3 rounded-full shadow-lg"
             id="mobile-menu-btn-profile"
             aria-label="Toggle menu"
         >
@@ -261,11 +260,11 @@
                         <button
                             type="button"
                             onclick="togglePrograms()"
-                            class="w-full flex items-center justify-between p-2 rounded-md bg-indigo-50 text-indigo-700 font-medium transition-colors"
+                            class="w-full flex items-center justify-between p-2 rounded-md bg-ap-purple-50 text-ap-purple-700 font-medium transition-colors"
                             id="programs-toggle"
                         >
                             <div class="flex items-center">
-                                <span class="h-8 w-8 flex items-center justify-center text-indigo-700">
+                                <span class="h-8 w-8 flex items-center justify-center text-ap-purple-700">
                                     <svg class="icon-lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                                         <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/>
                                         <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/>
@@ -279,7 +278,7 @@
                         </button>
 
                         <div class="mt-1 ml-9 space-y-1" id="programs-submenu">
-                            <a href="./" class="block rounded-md py-2 px-3 text-sm transition-colors bg-indigo-50 text-indigo-700 font-medium">Bootcamp Courses</a>
+                            <a href="./" class="block rounded-md py-2 px-3 text-sm transition-colors bg-ap-purple-50 text-ap-purple-700 font-medium">Bootcamp Courses</a>
                             <a href="../one-on-one/" class="block rounded-md py-2 px-3 text-sm transition-colors text-slate-600 hover:bg-slate-100">One-on-One Tutoring</a>
                         </div>
                     </div>
@@ -313,7 +312,7 @@
                         <span class="ml-2 text-sm">Settings</span>
                     </a>
 
-                    <a href="../../" data-dash-signout class="flex items-center p-2 rounded-md transition-colors text-slate-700 hover:bg-slate-100">
+                    <a href="../../" data-dash-signout class="flex items-center p-2 rounded-md transition-colors text-red-500 hover:bg-red-50">
                         <span class="h-8 w-8 flex items-center justify-center">
                             <svg class="icon-lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                                 <path d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 0 1-3 3H6a3 3 0 0 1-3-3V7a3 3 0 0 1 3-3h4a3 3 0 0 1 3 3v1"/>
@@ -334,16 +333,16 @@
             </div>
             <div class="mb-8">
                 <div class="flex flex-wrap gap-2">
-                    <button type="button" class="px-4 py-2 bg-indigo-600 text-white rounded-lg font-medium transition-colors filter-btn" data-category="all">All Subjects</button>
-                    <button type="button" class="px-4 py-2 bg-slate-100 text-slate-700 rounded-lg font-medium hover:bg-indigo-600 hover:text-white transition-colors filter-btn" data-category="ap-biology">AP Biology</button>
-                    <button type="button" class="px-4 py-2 bg-slate-100 text-slate-700 rounded-lg font-medium hover:bg-indigo-600 hover:text-white transition-colors filter-btn" data-category="ap-chemistry">AP Chemistry</button>
-                    <button type="button" class="px-4 py-2 bg-slate-100 text-slate-700 rounded-lg font-medium hover:bg-indigo-600 hover:text-white transition-colors filter-btn" data-category="ap-physics">AP Physics</button>
+                    <button type="button" class="px-4 py-2 bg-ap-purple-600 text-white rounded-lg font-medium transition-colors filter-btn" data-category="all">All Subjects</button>
+                    <button type="button" class="px-4 py-2 bg-slate-100 text-slate-700 rounded-lg font-medium hover:bg-ap-purple-600 hover:text-white transition-colors filter-btn" data-category="ap-biology">AP Biology</button>
+                    <button type="button" class="px-4 py-2 bg-slate-100 text-slate-700 rounded-lg font-medium hover:bg-ap-purple-600 hover:text-white transition-colors filter-btn" data-category="ap-chemistry">AP Chemistry</button>
+                    <button type="button" class="px-4 py-2 bg-slate-100 text-slate-700 rounded-lg font-medium hover:bg-ap-purple-600 hover:text-white transition-colors filter-btn" data-category="ap-physics">AP Physics</button>
                 </div>
             </div>
             <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6" id="courses-grid">
                 <div class="bg-white rounded-lg border border-slate-200 shadow-sm hover:shadow-md transition-all duration-300 overflow-hidden course-card" data-category="ap-biology">
-                    <div class="relative h-48 bg-gradient-to-br from-lime-50 to-lime-100 flex items-center justify-center">
-                        <div class="text-lime-600">
+                    <div class="relative h-48 bg-gradient-to-br from-slate-100 to-slate-200 flex items-center justify-center">
+                        <div class="text-slate-400">
                             <svg class="w-16 h-16" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/>
                                 <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/>
@@ -354,7 +353,7 @@
                         <h3 class="text-xl font-semibold text-slate-800 mb-2">AP Biology Bootcamp</h3>
                         <div class="flex items-center gap-4 mb-3">
                             <div class="flex items-center gap-1">
-                                <svg class="w-4 h-4 text-amber-500" fill="currentColor" viewBox="0 0 20 20">
+                                <svg class="w-4 h-4 text-yellow-400" fill="currentColor" viewBox="0 0 20 20">
                                     <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/>
                                 </svg>
                                 <span class="text-sm font-medium text-slate-700">4.8</span>
@@ -368,13 +367,13 @@
                         </div>
                         <p class="text-slate-600 text-sm mb-4 line-clamp-3">Comprehensive course covering all essential topics with video lessons, practice questions, and interactive content.</p>
                         <div class="pt-2 space-y-2">
-                            <a href="ap-biology/" class="block w-full bg-indigo-600 hover:bg-indigo-700 text-white py-2 px-4 rounded-lg font-medium text-center transition-colors">Continue Learning</a>
+                            <a href="ap-biology/" class="block w-full bg-ap-purple-600 hover:bg-ap-purple-700 text-white py-2 px-4 rounded-lg font-medium text-center transition-colors">Continue Learning</a>
                         </div>
                     </div>
                 </div>
                 <div class="bg-white rounded-lg border border-slate-200 shadow-sm hover:shadow-md transition-all duration-300 overflow-hidden course-card" data-category="ap-chemistry">
-                    <div class="relative h-48 bg-gradient-to-br from-orange-50 to-orange-100 flex items-center justify-center">
-                        <div class="text-orange-600">
+                    <div class="relative h-48 bg-gradient-to-br from-slate-100 to-slate-200 flex items-center justify-center">
+                        <div class="text-slate-400">
                             <svg class="w-16 h-16" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/>
                                 <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/>
@@ -385,7 +384,7 @@
                         <h3 class="text-xl font-semibold text-slate-800 mb-2">AP Chemistry Intensive</h3>
                         <div class="flex items-center gap-4 mb-3">
                             <div class="flex items-center gap-1">
-                                <svg class="w-4 h-4 text-amber-500" fill="currentColor" viewBox="0 0 20 20">
+                                <svg class="w-4 h-4 text-yellow-400" fill="currentColor" viewBox="0 0 20 20">
                                     <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/>
                                 </svg>
                                 <span class="text-sm font-medium text-slate-700">4.8</span>
@@ -399,13 +398,13 @@
                         </div>
                         <p class="text-slate-600 text-sm mb-4 line-clamp-3">Comprehensive course covering all essential topics with video lessons, practice questions, and interactive content.</p>
                         <div class="pt-2 space-y-2">
-                            <a href="ap-chemistry/" class="block w-full bg-indigo-600 hover:bg-indigo-700 text-white py-2 px-4 rounded-lg font-medium text-center transition-colors">Continue Learning</a>
+                            <a href="ap-chemistry/" class="block w-full bg-ap-purple-600 hover:bg-ap-purple-700 text-white py-2 px-4 rounded-lg font-medium text-center transition-colors">Continue Learning</a>
                         </div>
                     </div>
                 </div>
                 <div class="bg-white rounded-lg border border-slate-200 shadow-sm hover:shadow-md transition-all duration-300 overflow-hidden course-card" data-category="ap-physics">
-                    <div class="relative h-48 bg-gradient-to-br from-violet-50 to-violet-100 flex items-center justify-center">
-                        <div class="text-violet-600">
+                    <div class="relative h-48 bg-gradient-to-br from-slate-100 to-slate-200 flex items-center justify-center">
+                        <div class="text-slate-400">
                             <svg class="w-16 h-16" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/>
                                 <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/>
@@ -416,7 +415,7 @@
                         <h3 class="text-xl font-semibold text-slate-800 mb-2">AP Physics 1 Bootcamp</h3>
                         <div class="flex items-center gap-4 mb-3">
                             <div class="flex items-center gap-1">
-                                <svg class="w-4 h-4 text-amber-500" fill="currentColor" viewBox="0 0 20 20">
+                                <svg class="w-4 h-4 text-yellow-400" fill="currentColor" viewBox="0 0 20 20">
                                     <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/>
                                 </svg>
                                 <span class="text-sm font-medium text-slate-700">4.8</span>
@@ -430,7 +429,7 @@
                         </div>
                         <p class="text-slate-600 text-sm mb-4 line-clamp-3">Comprehensive course covering all essential topics with video lessons, practice questions, and interactive content.</p>
                         <div class="pt-2 space-y-2">
-                            <a href="ap-physics-1/" class="block w-full bg-indigo-600 hover:bg-indigo-700 text-white py-2 px-4 rounded-lg font-medium text-center transition-colors">Continue Learning</a>
+                            <a href="ap-physics-1/" class="block w-full bg-ap-purple-600 hover:bg-ap-purple-700 text-white py-2 px-4 rounded-lg font-medium text-center transition-colors">Continue Learning</a>
                         </div>
                     </div>
                 </div>
@@ -457,11 +456,11 @@ document.addEventListener('DOMContentLoaded', function() {
         button.addEventListener('click', function() {
             const selectedCategory = this.getAttribute('data-category');
             filterButtons.forEach(btn => {
-                btn.classList.remove('bg-indigo-600', 'text-white');
+                btn.classList.remove('bg-ap-purple-600', 'text-white');
                 btn.classList.add('bg-slate-100', 'text-slate-700');
             });
             this.classList.remove('bg-slate-100', 'text-slate-700');
-            this.classList.add('bg-indigo-600', 'text-white');
+            this.classList.add('bg-ap-purple-600', 'text-white');
             let visibleCards = 0;
             courseCards.forEach(card => {
                 const cardCategory = card.getAttribute('data-category');
@@ -569,6 +568,7 @@ document.addEventListener('DOMContentLoaded', function() {
     </script>
 </body>
 </html>
+
 <script id="dashboard-wiring">
     window.navigateHome = function () { location.href = window.MYC_LOCAL_URL ? window.MYC_LOCAL_URL("../../") : "../../"; };
     document.addEventListener("click", function (e) {

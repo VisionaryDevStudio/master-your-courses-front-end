@@ -24,7 +24,7 @@ import { renderConsultationFlow } from "./consultation_flow.mjs";
 import { syncAccountBlocks } from "./account_menu.mjs";
 import { syncBasketBlocks } from "./basket.mjs";
 import { renderBasketPage } from "./basket_page.mjs";
-import { DASHBOARD_PAGES, buildDashboard } from "./student-dashboard/phase-1/build.mjs";
+import { DASHBOARD_PAGES, PREVIEW_PAGES, buildDashboard } from "./student-dashboard/phase-1/build.mjs";
 import { writeTokens as writeDashboardColorTokens } from "./student-dashboard/design-tokens/build-tokens.mjs";
 import { outputFile, publicPath, rewriteForCleanUrls } from "./clean_urls.mjs";
 import { isLegalPath, renderLegalPage, REFUND_REDIRECT_PATH, renderRefundRedirectPage } from "./legal_pages.mjs";
@@ -1716,7 +1716,7 @@ for (const retiredRel of [
 
 // Clean URLs: every page is written to its public folder (about.html -> about/index.html) and all
 // links are rewritten to match. See clean_urls.mjs and docs/clean-urls-developer-guide.md.
-const PAGE_IDS = new Set(["index.html", "sitemap.html", ...SITEMAP_PAGES.map(p => p.path), ...Object.keys(DASHBOARD_PAGES)]);
+const PAGE_IDS = new Set(["index.html", "sitemap.html", ...SITEMAP_PAGES.map(p => p.path), ...Object.keys(DASHBOARD_PAGES), ...PREVIEW_PAGES]);
 const writePage = (pagePath, html, options = {}) => {
   const target = join(rootDir, outputFile(pagePath));
   mkdirSync(dirname(target), { recursive: true });

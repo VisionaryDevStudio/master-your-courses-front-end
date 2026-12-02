@@ -91,7 +91,6 @@
     }
     </style>
   <meta name="robots" content="noindex, nofollow">
-  <link rel="stylesheet" href="../assets/color-code.css" type="text/css">
   <!-- account-head -->
   <style id="account-menu-css">
     html:not([data-auth="in"]) [data-auth-in], html[data-auth="in"] [data-auth-out] { display: none !important; }
@@ -263,7 +262,7 @@
         <div class="container mx-auto px-4 h-16 flex items-center justify-between">
             <div class="flex items-center gap-2">
                 <div onclick="navigateHome()" class="cursor-pointer">
-                    <span class="text-lg sm:text-xl md:text-2xl font-bold text-indigo-600">
+                    <span class="text-lg sm:text-xl md:text-2xl font-bold text-blue-800">
                         Master Your Courses
                     </span>
                 </div>
@@ -279,7 +278,7 @@
 
                 <div class="relative">
                     <a href="#" class="flex items-center gap-2 rounded-full bg-slate-100 hover:bg-slate-200/90 px-3 py-2 transition-colors">
-                        <div class="h-8 w-8 rounded-full bg-indigo-50 flex items-center justify-center text-indigo-700 font-medium"><span data-acct-initials>S</span></div>
+                        <div class="h-8 w-8 rounded-full bg-gradient-to-br from-ap-teal-500 to-ap-purple-600 flex items-center justify-center text-white font-medium"><span data-acct-initials>S</span></div>
                         <span class="hidden md:block text-sm font-medium"><span data-acct-first>Sarah</span></span>
                     </a>
                 </div>
@@ -296,7 +295,7 @@
         <button
             type="button"
             onclick="toggleSidebar()"
-            class="fixed bottom-4 right-4 md:hidden z-50 bg-indigo-600 text-white p-3 rounded-full shadow-lg"
+            class="fixed bottom-4 right-4 md:hidden z-50 bg-ap-purple-600 text-white p-3 rounded-full shadow-lg"
             id="mobile-menu-btn-profile"
             aria-label="Toggle menu"
         >
@@ -322,7 +321,7 @@
                         <span class="ml-2 text-sm">Dashboard</span>
                     </a>
 
-                    <a href="./" class="flex items-center p-2 rounded-md transition-colors bg-indigo-50 text-indigo-700 font-medium">
+                    <a href="./" class="flex items-center p-2 rounded-md transition-colors bg-ap-purple-50 text-ap-purple-700 font-medium">
                         <span class="h-8 w-8 flex items-center justify-center">
                             <svg class="icon-lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                                 <rect x="3" y="4" width="18" height="18" rx="2" ry="2"/>
@@ -342,7 +341,7 @@
                             id="programs-toggle"
                         >
                             <div class="flex items-center">
-                                <span class="h-8 w-8 flex items-center justify-center text-indigo-700">
+                                <span class="h-8 w-8 flex items-center justify-center text-ap-purple-700">
                                     <svg class="icon-lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                                         <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/>
                                         <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/>
@@ -390,7 +389,7 @@
                         <span class="ml-2 text-sm">Settings</span>
                     </a>
 
-                    <a href="../../" data-dash-signout class="flex items-center p-2 rounded-md transition-colors text-slate-700 hover:bg-slate-100">
+                    <a href="../../" data-dash-signout class="flex items-center p-2 rounded-md transition-colors text-red-500 hover:bg-red-50">
                         <span class="h-8 w-8 flex items-center justify-center">
                             <svg class="icon-lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                                 <path d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 0 1-3 3H6a3 3 0 0 1-3-3V7a3 3 0 0 1 3-3h4a3 3 0 0 1 3 3v1"/>
@@ -442,7 +441,7 @@
                                 <strong class="text-amber-950">Change time zone</strong> and choose the closest city.
                             </span>
                         </p>
-                        <p id="calendar-tz-banner-error" class="hidden text-xs font-medium text-rose-700" role="alert"></p>
+                        <p id="calendar-tz-banner-error" class="hidden text-xs font-medium text-red-600" role="alert"></p>
                     </div>
                 </div>
                 <div class="flex shrink-0 flex-col gap-2 sm:flex-row sm:items-center">
@@ -476,7 +475,7 @@
                     <div class="flex items-center gap-2">
                         <button 
                             onclick="goToToday()"
-                            class="px-3 py-2 text-sm border border-slate-300 rounded-md hover:bg-slate-50 transition-colors"
+                            class="px-3 py-2 text-sm border border-gray-300 rounded-md hover:bg-gray-50 transition-colors"
                         >
                             Today
                         </button>
@@ -485,7 +484,7 @@
                             <button 
                                 id="month-view-btn"
                                 onclick="setViewType('month')"
-                                class="px-3 py-2 text-sm bg-indigo-600 text-white hover:bg-indigo-700 transition-colors flex items-center gap-1"
+                                class="px-3 py-2 text-sm bg-ap-purple-600 text-white hover:bg-ap-purple-700 transition-colors flex items-center gap-1"
                             >
                                 <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                                     <rect x="3" y="4" width="18" height="18" rx="2" ry="2"/>
@@ -498,7 +497,7 @@
                             <button 
                                 id="week-view-btn"
                                 onclick="setViewType('week')"
-                                class="px-3 py-2 text-sm text-slate-700 hover:bg-slate-50 transition-colors flex items-center gap-1"
+                                class="px-3 py-2 text-sm text-gray-700 hover:bg-gray-50 transition-colors flex items-center gap-1"
                             >
                                 <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                                     <rect x="3" y="4" width="18" height="18" rx="2" ry="2"/>
@@ -512,7 +511,7 @@
                             <button 
                                 id="agenda-view-btn"
                                 onclick="setViewType('agenda')"
-                                class="px-3 py-2 text-sm text-slate-700 hover:bg-slate-50 transition-colors flex items-center gap-1"
+                                class="px-3 py-2 text-sm text-gray-700 hover:bg-gray-50 transition-colors flex items-center gap-1"
                             >
                                 <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                                     <circle cx="12" cy="12" r="10"/>
@@ -524,7 +523,7 @@
                         
                         <button 
                             onclick="toggleFilters()"
-                            class="p-2 border border-slate-300 rounded-md hover:bg-slate-50 transition-colors"
+                            class="p-2 border border-gray-300 rounded-md hover:bg-gray-50 transition-colors"
                         >
                             <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                                 <path d="M9.5 2A2.5 2.5 0 0 1 12 4.5v15a2.5 2.5 0 0 1-5 0V4.5A2.5 2.5 0 0 1 9.5 2Z"/>
@@ -539,7 +538,7 @@
                     <!-- Filters Panel -->
                     <div id="filters-panel" class="md:col-span-1">
                         <div class="bg-white rounded-lg shadow-sm">
-                            <div class="p-4 border-b border-slate-200">
+                            <div class="p-4 border-b border-gray-200">
                                 <h3 class="text-xl font-medium">Filters</h3>
                             </div>
                             <div class="p-4 space-y-6">
@@ -549,23 +548,23 @@
                                     <h4 class="font-medium text-sm text-slate-700">Product Type</h4>
                                     <div class="space-y-2">
                                         <label class="flex items-center space-x-2 cursor-pointer">
-                                            <input type="checkbox" id="selfPaced" checked class="rounded border-slate-300 text-indigo-600 focus:ring-indigo-500" onchange="applyFilters()">
+                                            <input type="checkbox" id="selfPaced" checked class="rounded border-gray-300 text-ap-purple-600 focus:ring-ap-purple-500" onchange="applyFilters()">
                                             <div class="flex items-center gap-2">
-                                                <div class="w-3 h-3 rounded-full bg-emerald-400"></div>
+                                                <div class="w-3 h-3 rounded-full bg-green-400"></div>
                                                 <span class="text-sm font-normal">Bootcamp Courses</span>
                                             </div>
                                         </label>
                                         <label class="flex items-center space-x-2 cursor-pointer">
-                                            <input type="checkbox" id="tutoring" checked class="rounded border-slate-300 text-indigo-600 focus:ring-indigo-500" onchange="applyFilters()">
+                                            <input type="checkbox" id="tutoring" checked class="rounded border-gray-300 text-ap-purple-600 focus:ring-ap-purple-500" onchange="applyFilters()">
                                             <div class="flex items-center gap-2">
-                                                <div class="w-3 h-3 rounded-full bg-indigo-500"></div>
+                                                <div class="w-3 h-3 rounded-full bg-purple-500"></div>
                                                 <span class="text-sm font-normal">One-on-One Tutoring</span>
                                             </div>
                                         </label>
                                         <label class="flex items-center space-x-2 cursor-pointer">
-                                            <input type="checkbox" id="coaching" checked class="rounded border-slate-300 text-indigo-600 focus:ring-indigo-500" onchange="applyFilters()">
+                                            <input type="checkbox" id="coaching" checked class="rounded border-gray-300 text-teal-600 focus:ring-teal-500" onchange="applyFilters()">
                                             <div class="flex items-center gap-2">
-                                                <div class="w-3 h-3 rounded-full bg-indigo-500"></div>
+                                                <div class="w-3 h-3 rounded-full bg-teal-500"></div>
                                                 <span class="text-sm font-normal">Coaching Sessions</span>
                                             </div>
                                         </label>
@@ -584,26 +583,26 @@
                                     </div>
                                 </div>
                                 
-                                <hr class="border-slate-200">
+                                <hr class="border-gray-200">
                                 
                                 <!-- Completion Status -->
                                         <div class="space-y-3">
                                             <label class="flex items-center space-x-2 cursor-pointer">
-                                                <input type="checkbox" id="showCompleted" checked class="rounded border-slate-300 text-indigo-600 focus:ring-indigo-500" onchange="applyFilters()">
+                                                <input type="checkbox" id="showCompleted" checked class="rounded border-gray-300 text-ap-purple-600 focus:ring-ap-purple-500" onchange="applyFilters()">
                                                 <span class="text-sm font-normal">Show completed events</span>
                                             </label>
                                         </div>
                                 
-                                <!-- <hr class="border-slate-200"> -->
+                                <!-- <hr class="border-gray-200"> -->
                                 
                                 <!-- Calendar Integration -->
                                <!--  <div class="space-y-3">
                                     <h4 class="font-medium text-sm text-slate-700">Calendar Integration</h4>
                                     <div class="space-y-2">
-                                        <button class="w-full px-3 py-2 text-sm border border-slate-300 rounded-md hover:bg-slate-50 transition-colors">
+                                        <button class="w-full px-3 py-2 text-sm border border-gray-300 rounded-md hover:bg-gray-50 transition-colors">
                                             Sync to Google Calendar
                                         </button>
-                                        <button class="w-full px-3 py-2 text-sm border border-slate-300 rounded-md hover:bg-slate-50 transition-colors">
+                                        <button class="w-full px-3 py-2 text-sm border border-gray-300 rounded-md hover:bg-gray-50 transition-colors">
                                             Export .ics File
                                         </button>
                                     </div>
@@ -615,7 +614,7 @@
                     <!-- Calendar View -->
                     <div id="calendar-view" class="md:col-span-3">
                         <div class="bg-white rounded-lg shadow-sm">
-                            <div class="p-4 border-b border-slate-200">
+                            <div class="p-4 border-b border-gray-200">
                                 <h3 id="calendar-title" class="text-xl font-medium">December 2024</h3>
                             </div>
                             <div class="p-4">
@@ -623,13 +622,13 @@
                                 <div id="month-view">
                                     <!-- Month Navigation -->
                                     <div class="flex items-center justify-between mb-4">
-                                        <button onclick="prevMonth()" class="p-2 border border-slate-300 rounded-md hover:bg-slate-50 transition-colors">
+                                        <button onclick="prevMonth()" class="p-2 border border-gray-300 rounded-md hover:bg-gray-50 transition-colors">
                                             <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                                                 <polyline points="15,18 9,12 15,6"/>
                                             </svg>
                                         </button>
                                         <h2 id="month-title" class="text-lg font-medium">December 2024</h2>
-                                        <button onclick="nextMonth()" class="p-2 border border-slate-300 rounded-md hover:bg-slate-50 transition-colors">
+                                        <button onclick="nextMonth()" class="p-2 border border-gray-300 rounded-md hover:bg-gray-50 transition-colors">
                                             <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                                                 <polyline points="9,18 15,12 9,6"/>
                                             </svg>
@@ -656,13 +655,13 @@
                                 <div id="week-view" class="hidden">
                                     <!-- Week Navigation -->
                                     <div class="flex items-center justify-between mb-4">
-                                        <button onclick="prevWeek()" class="p-2 border border-slate-300 rounded-md hover:bg-slate-50 transition-colors">
+                                        <button onclick="prevWeek()" class="p-2 border border-gray-300 rounded-md hover:bg-gray-50 transition-colors">
                                             <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                                                 <polyline points="15,18 9,12 15,6"/>
                                             </svg>
                                         </button>
                                         <h2 id="week-title" class="text-lg font-medium">Sep 28 - Oct 4, 2025</h2>
-                                        <button onclick="nextWeek()" class="p-2 border border-slate-300 rounded-md hover:bg-slate-50 transition-colors">
+                                        <button onclick="nextWeek()" class="p-2 border border-gray-300 rounded-md hover:bg-gray-50 transition-colors">
                                             <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                                                 <polyline points="9,18 15,12 9,6"/>
                                             </svg>
@@ -670,35 +669,35 @@
                                     </div>
                                     
                                     <!-- Week Grid -->
-                                    <div class="border border-slate-200 rounded-lg overflow-hidden">
+                                    <div class="border border-gray-200 rounded-lg overflow-hidden">
                                         <!-- Header Row -->
-                                        <div class="grid grid-cols-8 bg-slate-50">
-                                            <div class="p-3 text-sm font-medium text-slate-600 border-r border-slate-200">Time</div>
-                                            <div class="p-3 text-sm font-medium text-slate-600 text-center border-r border-slate-200">
+                                        <div class="grid grid-cols-8 bg-gray-50">
+                                            <div class="p-3 text-sm font-medium text-gray-600 border-r border-gray-200">Time</div>
+                                            <div class="p-3 text-sm font-medium text-gray-600 text-center border-r border-gray-200">
                                                 <div>Sun</div>
-                                                <div id="week-sun-date" class="text-indigo-600 font-bold">28</div>
+                                                <div id="week-sun-date" class="text-blue-600 font-bold">28</div>
                                             </div>
-                                            <div class="p-3 text-sm font-medium text-slate-600 text-center border-r border-slate-200">
+                                            <div class="p-3 text-sm font-medium text-gray-600 text-center border-r border-gray-200">
                                                 <div>Mon</div>
                                                 <div id="week-mon-date" class="font-bold">29</div>
                                             </div>
-                                            <div class="p-3 text-sm font-medium text-slate-600 text-center border-r border-slate-200">
+                                            <div class="p-3 text-sm font-medium text-gray-600 text-center border-r border-gray-200">
                                                 <div>Tue</div>
                                                 <div id="week-tue-date" class="font-bold">30</div>
                                             </div>
-                                            <div class="p-3 text-sm font-medium text-slate-600 text-center border-r border-slate-200">
+                                            <div class="p-3 text-sm font-medium text-gray-600 text-center border-r border-gray-200">
                                                 <div>Wed</div>
                                                 <div id="week-wed-date" class="font-bold">1</div>
                                             </div>
-                                            <div class="p-3 text-sm font-medium text-slate-600 text-center border-r border-slate-200">
+                                            <div class="p-3 text-sm font-medium text-gray-600 text-center border-r border-gray-200">
                                                 <div>Thu</div>
                                                 <div id="week-thu-date" class="font-bold">2</div>
                                             </div>
-                                            <div class="p-3 text-sm font-medium text-slate-600 text-center border-r border-slate-200">
+                                            <div class="p-3 text-sm font-medium text-gray-600 text-center border-r border-gray-200">
                                                 <div>Fri</div>
                                                 <div id="week-fri-date" class="font-bold">3</div>
                                             </div>
-                                            <div class="p-3 text-sm font-medium text-slate-600 text-center">
+                                            <div class="p-3 text-sm font-medium text-gray-600 text-center">
                                                 <div>Sat</div>
                                                 <div id="week-sat-date" class="font-bold">4</div>
                                             </div>
@@ -749,7 +748,7 @@
                             </div>
                         </div>
                     </div>
-                    <button type="button" onclick="closeEventModal()" class="shrink-0 text-white hover:text-slate-200 transition-colors p-1 rounded-lg hover:bg-white hover:bg-opacity-10" aria-label="Close">
+                    <button type="button" onclick="closeEventModal()" class="shrink-0 text-white hover:text-gray-200 transition-colors p-1 rounded-lg hover:bg-white hover:bg-opacity-10" aria-label="Close">
                         <svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                             <line x1="18" y1="6" x2="6" y2="18"/>
                             <line x1="6" y1="6" x2="18" y2="18"/>
@@ -826,37 +825,37 @@
             <!-- Step 2: register form (same modal, no second overlay) -->
             <div id="modal-step-register" class="hidden">
                 <form id="calendar-oh-register-form" class="px-6 py-5 space-y-4 max-h-[calc(90vh-12rem)] overflow-y-auto">
-                    <div class="rounded-lg border border-indigo-100 bg-indigo-50 px-4 py-3 text-sm text-indigo-900">
+                    <div class="rounded-lg border border-purple-100 bg-purple-50 px-4 py-3 text-sm text-purple-900">
                         <p id="calendar-oh-register-session-title" class="font-semibold"></p>
-                        <p id="calendar-oh-register-session-meta" class="mt-1 text-indigo-800"></p>
-                        <p id="calendar-oh-register-session-quota" class="mt-2 text-xs text-indigo-700"></p>
+                        <p id="calendar-oh-register-session-meta" class="mt-1 text-purple-800"></p>
+                        <p id="calendar-oh-register-session-quota" class="mt-2 text-xs text-purple-700"></p>
                     </div>
                     <div>
-                        <label for="calendar-oh-register-questions" class="block text-sm font-medium text-slate-700 mb-1">
-                            What would you like help with? <span class="text-rose-700">*</span>
+                        <label for="calendar-oh-register-questions" class="block text-sm font-medium text-gray-700 mb-1">
+                            What would you like help with? <span class="text-red-500">*</span>
                         </label>
                         <textarea id="calendar-oh-register-questions"
                                   name="questions"
                                   rows="5"
                                   required
-                                  class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:border-indigo-500 focus:ring-2 focus:ring-indigo-200"
+                                  class="w-full rounded-lg border border-gray-300 px-3 py-2 text-sm focus:border-purple-500 focus:ring-2 focus:ring-purple-200"
                                   placeholder="Share the topics or questions you'd like your instructor to address…"></textarea>
                     </div>
                     <div>
                         
                     </div>
                     <div id="calendar-oh-register-error"
-                         class="hidden rounded-lg border border-rose-200 bg-rose-50 px-3 py-2 text-sm text-rose-700"
+                         class="hidden rounded-lg border border-red-200 bg-red-50 px-3 py-2 text-sm text-red-700"
                          role="alert"></div>
-                    <div class="flex justify-between gap-2 border-t border-slate-100 pt-4">
+                    <div class="flex justify-between gap-2 border-t border-gray-100 pt-4">
                         <button type="button"
-                                class="rounded-lg border border-slate-300 px-4 py-2 text-sm font-medium text-slate-700 hover:bg-slate-50"
+                                class="rounded-lg border border-gray-300 px-4 py-2 text-sm font-medium text-gray-700 hover:bg-gray-50"
                                 onclick="backEventModalToDetails()">
                             ← Back
                         </button>
                         <button type="submit"
                                 id="calendar-oh-register-submit"
-                                class="rounded-lg bg-indigo-600 px-4 py-2 text-sm font-semibold text-white hover:bg-indigo-700 disabled:opacity-60">
+                                class="rounded-lg bg-purple-600 px-4 py-2 text-sm font-semibold text-white hover:bg-purple-700 disabled:opacity-60">
                             Confirm booking
                         </button>
                     </div>
@@ -895,7 +894,7 @@
                     <label for="calendar-tz-select" class="mb-1.5 block text-sm font-medium text-slate-700">Time zone</label>
                     <select
                         id="calendar-tz-select"
-                        class="w-full rounded-lg border border-slate-300 px-3 py-2.5 text-sm font-mono text-slate-900 focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-500"
+                        class="w-full rounded-lg border border-slate-300 px-3 py-2.5 text-sm font-mono text-slate-900 focus:border-ap-purple-500 focus:outline-none focus:ring-2 focus:ring-ap-purple-500"
                     >
                         
                         <option value="America/Los_Angeles" selected>America/Los_Angeles</option>
@@ -911,16 +910,16 @@
                     </button>
                 </div>
                 <p class="text-xs text-slate-500">
-                    <a href="" class="font-medium text-indigo-600 hover:underline">Open full profile settings</a>
+                    <a href="" class="font-medium text-ap-purple-600 hover:underline">Open full profile settings</a>
                     for photo, skills, and other fields.
                 </p>
-                <div id="calendar-tz-save-error" class="hidden text-sm text-rose-700" role="alert"></div>
+                <div id="calendar-tz-save-error" class="hidden text-sm text-red-600" role="alert"></div>
             </div>
             <div class="flex justify-end gap-2 border-t border-slate-200 px-5 py-4">
                 <button type="button" onclick="closeCalendarTimezoneModal()" class="rounded-lg border border-slate-300 px-4 py-2 text-sm font-medium text-slate-700 hover:bg-slate-50">
                     Cancel
                 </button>
-                <button type="button" id="calendar-tz-save-btn" onclick="saveCalendarTimezone()" class="rounded-lg bg-indigo-600 px-4 py-2 text-sm font-semibold text-white hover:bg-indigo-700">
+                <button type="button" id="calendar-tz-save-btn" onclick="saveCalendarTimezone()" class="rounded-lg bg-ap-purple-600 px-4 py-2 text-sm font-semibold text-white hover:bg-ap-purple-700">
                     Save
                 </button>
             </div>
@@ -1276,9 +1275,9 @@
             buttons.forEach(btnId => {
                 const btn = document.getElementById(btnId);
                 if (btnId === `${type}-view-btn`) {
-                    btn.className = btn.className.replace('text-slate-700 hover:bg-slate-50', 'bg-indigo-600 text-white hover:bg-indigo-700');
+                    btn.className = btn.className.replace('text-gray-700 hover:bg-gray-50', 'bg-ap-purple-600 text-white hover:bg-ap-purple-700');
                 } else {
-                    btn.className = btn.className.replace('bg-indigo-600 text-white hover:bg-indigo-700', 'text-slate-700 hover:bg-slate-50');
+                    btn.className = btn.className.replace('bg-ap-purple-600 text-white hover:bg-ap-purple-700', 'text-gray-700 hover:bg-gray-50');
                 }
             });
             
@@ -1305,14 +1304,14 @@
         function updateTodayButtonState() {
             const todayBtn = document.querySelector('button[onclick="goToToday()"]');
             if (todayBtn) {
-                todayBtn.className = 'px-3 py-2 text-sm bg-indigo-600 text-white rounded-md hover:bg-indigo-700 transition-colors';
+                todayBtn.className = 'px-3 py-2 text-sm bg-ap-purple-600 text-white rounded-md hover:bg-ap-purple-700 transition-colors';
             }
         }
         
         function resetTodayButtonState() {
             const todayBtn = document.querySelector('button[onclick="goToToday()"]');
             if (todayBtn) {
-                todayBtn.className = 'px-3 py-2 text-sm border border-slate-300 rounded-md hover:bg-slate-50 transition-colors';
+                todayBtn.className = 'px-3 py-2 text-sm border border-gray-300 rounded-md hover:bg-gray-50 transition-colors';
             }
         }
         
@@ -1361,7 +1360,7 @@
             const buttons = ['month-view-btn', 'week-view-btn', 'agenda-view-btn'];
             buttons.forEach(btnId => {
                 const btn = document.getElementById(btnId);
-                btn.className = btn.className.replace('bg-indigo-600 text-white hover:bg-indigo-700', 'text-slate-700 hover:bg-slate-50');
+                btn.className = btn.className.replace('bg-ap-purple-600 text-white hover:bg-ap-purple-700', 'text-gray-700 hover:bg-gray-50');
             });
             
             // Activate Today button
@@ -1420,8 +1419,8 @@
             return `
                 <button type="button" disabled aria-disabled="true"
                         title="${safeTitle}"
-                        class="w-full cursor-not-allowed select-none flex items-center justify-center gap-2 whitespace-nowrap rounded-lg border border-slate-200/90 bg-gradient-to-r from-indigo-50 to-indigo-50 py-3 px-4 font-medium text-slate-500">
-                    <svg class="h-4 w-4 shrink-0 text-slate-400" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                        class="w-full cursor-not-allowed select-none flex items-center justify-center gap-2 whitespace-nowrap rounded-lg border border-gray-200/90 bg-gradient-to-r from-purple-50 to-blue-50 py-3 px-4 font-medium text-gray-500">
+                    <svg class="h-4 w-4 shrink-0 text-gray-400" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
                         <path d="M8 5v14l11-7z"/>
                     </svg>
                     <span>Join Session</span>
@@ -1448,7 +1447,7 @@
             return `
                 <a href="${url}"
                    onclick="event.stopPropagation()"
-                   class="${calendarCardActionBtnClass('bg-indigo-600 hover:bg-indigo-700 text-white join-live-pulse shadow-sm hover:shadow-md')}">
+                   class="${calendarCardActionBtnClass('bg-red-600 hover:bg-red-700 text-white join-live-pulse shadow-sm hover:shadow-md')}">
                     <svg class="h-3 w-3 shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
                         <path d="M8 5v14l11-7z"/>
                     </svg>
@@ -1461,8 +1460,8 @@
             return `
                 <button type="button" disabled aria-disabled="true"
                         title="${safeTitle}"
-                        class="${calendarCardActionBtnClass('cursor-not-allowed border border-slate-200/90 bg-gradient-to-r from-indigo-50 to-indigo-50 text-slate-500')}">
-                    <svg class="h-3 w-3 shrink-0 text-slate-400" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                        class="${calendarCardActionBtnClass('cursor-not-allowed border border-gray-200/90 bg-gradient-to-r from-purple-50 to-blue-50 text-gray-500')}">
+                    <svg class="h-3 w-3 shrink-0 text-gray-400" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
                         <path d="M8 5v14l11-7z"/>
                     </svg>
                     Join Session
@@ -1509,7 +1508,7 @@
                     return {
                         cellClass: 'cal-oh-open',
                         typeLabel: 'No spots available',
-                        typeBadgeColor: 'bg-slate-100 text-slate-700 border border-slate-200',
+                        typeBadgeColor: 'bg-gray-100 text-gray-700 border border-gray-200',
                         headerBg: 'cal-oh-modal-header-open',
                         compactPrefix: 'OH ',
                     };
@@ -1525,38 +1524,38 @@
             switch (event.type) {
                 case 'assignment':
                     return {
-                        cellClass: 'border-l-2 border-l-emerald-400 bg-emerald-50',
+                        cellClass: 'border-l-2 border-l-green-400 bg-green-50',
                         typeLabel: 'Bootcamp Course',
-                        typeBadgeColor: 'bg-emerald-100 text-emerald-800',
-                        headerBg: 'bg-emerald-600',
-                        recordBtnClass: 'bg-emerald-600 hover:bg-emerald-700 text-white',
+                        typeBadgeColor: 'bg-green-100 text-green-800',
+                        headerBg: 'bg-green-600',
+                        recordBtnClass: 'bg-green-600 hover:bg-green-700 text-white',
                         compactPrefix: '',
                     };
                 case 'tutoring':
                     return {
-                        cellClass: 'border-l-2 border-l-indigo-400 bg-indigo-50',
+                        cellClass: 'border-l-2 border-l-purple-400 bg-purple-50',
                         typeLabel: 'One-on-One Tutoring',
-                        typeBadgeColor: 'bg-indigo-100 text-indigo-800',
-                        headerBg: 'bg-indigo-600',
-                        recordBtnClass: 'bg-indigo-600 hover:bg-indigo-700 text-white',
+                        typeBadgeColor: 'bg-purple-100 text-purple-800',
+                        headerBg: 'bg-purple-600',
+                        recordBtnClass: 'bg-purple-600 hover:bg-purple-700 text-white',
                         compactPrefix: '',
                     };
                 case 'coaching':
                     return {
-                        cellClass: 'border-l-2 border-l-indigo-400 bg-indigo-50',
+                        cellClass: 'border-l-2 border-l-teal-400 bg-teal-50',
                         typeLabel: 'Coaching Session',
-                        typeBadgeColor: 'bg-indigo-100 text-indigo-800',
-                        headerBg: 'bg-indigo-600',
-                        recordBtnClass: 'bg-indigo-600 hover:bg-indigo-700 text-white',
+                        typeBadgeColor: 'bg-teal-100 text-teal-800',
+                        headerBg: 'bg-teal-600',
+                        recordBtnClass: 'bg-teal-600 hover:bg-teal-700 text-white',
                         compactPrefix: '',
                     };
                 default:
                     return {
-                        cellClass: 'border-l-2 border-l-slate-400 bg-slate-50',
+                        cellClass: 'border-l-2 border-l-gray-400 bg-gray-50',
                         typeLabel: 'Event',
-                        typeBadgeColor: 'bg-slate-100 text-slate-800',
-                        headerBg: 'bg-slate-600',
-                        recordBtnClass: 'bg-indigo-600 hover:bg-indigo-700 text-white',
+                        typeBadgeColor: 'bg-gray-100 text-gray-800',
+                        headerBg: 'bg-gray-600',
+                        recordBtnClass: 'bg-purple-600 hover:bg-purple-700 text-white',
                         compactPrefix: '',
                     };
             }
@@ -1747,8 +1746,8 @@
                 const isCurrentDay = isCurrentMonth && isTodayCell(cellYear, cellMonth, dayNumber);
                 
                 html += `
-                    <div class="aspect-square border rounded-md p-1 overflow-hidden ${isCurrentDay ? 'bg-indigo-50 border-indigo-200' : 'bg-white'} ${!isCurrentMonth ? 'opacity-30' : ''}">
-                        <div class="text-right text-sm p-1 font-medium ${isCurrentDay ? 'text-indigo-600' : isCurrentMonth ? 'text-slate-700' : 'text-slate-400'}">
+                    <div class="aspect-square border rounded-md p-1 overflow-hidden ${isCurrentDay ? 'bg-blue-50 border-blue-200' : 'bg-white'} ${!isCurrentMonth ? 'opacity-30' : ''}">
+                        <div class="text-right text-sm p-1 font-medium ${isCurrentDay ? 'text-blue-600' : isCurrentMonth ? 'text-slate-700' : 'text-slate-400'}">
                             ${dayNumber}
                         </div>
                         <div class="space-y-1 overflow-hidden">
@@ -1804,7 +1803,7 @@
                             currentDay.getDate(),
                         )
                     ) {
-                        dayElement.className = 'text-indigo-600 font-bold';
+                        dayElement.className = 'text-blue-600 font-bold';
                     } else {
                         dayElement.className = 'font-bold';
                     }
@@ -1822,8 +1821,8 @@
             ];
             
             timeSlots.forEach((time, timeIndex) => {
-                html += '<div class="grid grid-cols-8 border-b border-slate-100">';
-                html += `<div class="p-3 text-sm text-slate-600 border-r border-slate-200 bg-slate-50">${time}</div>`;
+                html += '<div class="grid grid-cols-8 border-b border-gray-100">';
+                html += `<div class="p-3 text-sm text-gray-600 border-r border-gray-200 bg-gray-50">${time}</div>`;
                 
                 // Generate 7 day columns
                 for (let dayIndex = 0; dayIndex < 7; dayIndex++) {
@@ -1847,7 +1846,7 @@
                             return eventHour === slotHour;
                         });
                     
-                    html += `<div class="p-2 min-h-[60px] border-r border-slate-200 relative">`;
+                    html += `<div class="p-2 min-h-[60px] border-r border-gray-200 relative">`;
                     
                     // Add events to this time slot
                     dayEvents.forEach(event => {
@@ -1977,37 +1976,37 @@
             let actionHtml = '';
             if (hasJoinButton) {
                 actionHtml = `
-                    <div class="mt-2 pt-2 border-t border-slate-200/80">
+                    <div class="mt-2 pt-2 border-t border-gray-200/80">
                         ${calendarCardJoinLiveHtml(event.join_url)}
                     </div>`;
             } else if (event.completed && event.record_url) {
                 actionHtml = `
-                    <div class="mt-2 pt-2 border-t border-slate-200/80">
+                    <div class="mt-2 pt-2 border-t border-gray-200/80">
                         ${calendarCardWatchRecordingHtml(event.record_url, appearance.recordBtnClass)}
                     </div>`;
             } else if (ohCanRegister) {
                 actionHtml = `
-                    <div class="mt-2 pt-2 border-t border-slate-200/80">
+                    <div class="mt-2 pt-2 border-t border-gray-200/80">
                         <button type="button"
                                 onclick="event.stopPropagation(); openCalendarOfficeHourRegister('${event.id}');"
-                                class="${calendarCardActionBtnClass('bg-indigo-600 hover:bg-indigo-700 text-white')}">
+                                class="${calendarCardActionBtnClass('bg-purple-600 hover:bg-purple-700 text-white')}">
                             Book session
                         </button>
                     </div>`;
             } else if (ohRegisteredPending) {
                 if (event.registration_summary) {
                     actionHtml = `
-                        <div class="mt-2 pt-2 border-t border-slate-200/80">
+                        <div class="mt-2 pt-2 border-t border-gray-200/80">
                             <button type="button"
                                     onclick="event.stopPropagation(); openCalendarOfficeHourSubmission('${event.id}');"
-                                    class="${calendarCardActionBtnClass('shrink-0 border border-emerald-300 bg-white text-emerald-800 hover:bg-emerald-50')}">
+                                    class="${calendarCardActionBtnClass('shrink-0 border border-green-300 bg-white text-green-800 hover:bg-green-50')}">
                                 View submission
                             </button>
                         </div>`;
                 }
             } else if (regularUpcoming) {
                 actionHtml = `
-                    <div class="mt-2 pt-2 border-t border-slate-200/80">
+                    <div class="mt-2 pt-2 border-t border-gray-200/80">
                         ${calendarCardUpcomingHintHtml()}
                     </div>`;
             }
@@ -2142,13 +2141,13 @@
                         if (event.registration_summary) {
                             liveHtml += `
                                 <button type="button" id="oh-calendar-view-submission-btn"
-                                        class="mb-3 w-full rounded-lg border border-emerald-300 bg-white py-3 px-4 text-sm font-medium text-emerald-800 transition-colors hover:bg-emerald-50">
+                                        class="mb-3 w-full rounded-lg border border-green-300 bg-white py-3 px-4 text-sm font-medium text-green-800 transition-colors hover:bg-green-50">
                                     View submission
                                 </button>`;
                         }
                         liveHtml += `
                             <a href="${event.join_url}"
-                               class="w-full bg-indigo-600 hover:bg-indigo-700 text-white font-medium py-3 px-4 rounded-lg transition-colors flex items-center justify-center gap-2 join-live-pulse">
+                               class="w-full bg-red-600 hover:bg-red-700 text-white font-medium py-3 px-4 rounded-lg transition-colors flex items-center justify-center gap-2 join-live-pulse">
                                 <svg class="h-4 w-4" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
                                     <path d="M8 5v14l11-7z"/>
                                 </svg>
@@ -2167,7 +2166,7 @@
                         if (event.registration_summary) {
                             registeredHtml += `
                                 <button type="button" id="oh-calendar-view-submission-btn"
-                                        class="mb-3 w-full rounded-lg border border-emerald-300 bg-white py-3 px-4 text-sm font-medium text-emerald-800 transition-colors hover:bg-emerald-50">
+                                        class="mb-3 w-full rounded-lg border border-green-300 bg-white py-3 px-4 text-sm font-medium text-green-800 transition-colors hover:bg-green-50">
                                     View submission
                                 </button>`;
                         }
@@ -2175,7 +2174,7 @@
                             joinInner.innerHTML = registeredHtml;
                             joinSection.classList.remove('hidden');
                         } else if (notEnded && !event.is_class_hour) {
-                            joinInner.innerHTML = `<p class="text-center text-xs text-slate-500">${calendarCardUpcomingHintHtml()}</p>`;
+                            joinInner.innerHTML = `<p class="text-center text-xs text-gray-500">${calendarCardUpcomingHintHtml()}</p>`;
                             joinSection.classList.remove('hidden');
                         } else {
                             joinSection.classList.add('hidden');
@@ -2194,10 +2193,10 @@
                     ) {
                         joinInner.innerHTML = `
                             <button type="button" id="oh-calendar-register-btn"
-                                    class="w-full bg-indigo-600 hover:bg-indigo-700 text-white font-medium py-3 px-4 rounded-lg transition-colors flex items-center justify-center gap-2">
+                                    class="w-full bg-purple-600 hover:bg-purple-700 text-white font-medium py-3 px-4 rounded-lg transition-colors flex items-center justify-center gap-2">
                                 <span>Book office hour</span>
                             </button>
-                            <p class="mt-2 text-center text-xs text-slate-500">${event.spots_remaining != null ? event.spots_remaining + ' spot' + (event.spots_remaining === 1 ? '' : 's') + ' remaining' : ''}</p>`;
+                            <p class="mt-2 text-center text-xs text-gray-500">${event.spots_remaining != null ? event.spots_remaining + ' spot' + (event.spots_remaining === 1 ? '' : 's') + ' remaining' : ''}</p>`;
                         joinSection.classList.remove('hidden');
                         const regBtn = document.getElementById('oh-calendar-register-btn');
                         if (regBtn && window.OfficeHourRegister) {
@@ -2211,7 +2210,7 @@
                 } else if (event.is_class_hour && event.join_url) {
                     joinInner.innerHTML = `
                         <a href="${event.join_url}"
-                           class="w-full bg-indigo-600 hover:bg-indigo-700 text-white font-medium py-3 px-4 rounded-lg transition-colors flex items-center justify-center gap-2 join-live-pulse">
+                           class="w-full bg-red-600 hover:bg-red-700 text-white font-medium py-3 px-4 rounded-lg transition-colors flex items-center justify-center gap-2 join-live-pulse">
                             <svg class="h-4 w-4" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
                                 <path d="M8 5v14l11-7z"/>
                             </svg>
@@ -2229,7 +2228,7 @@
                         </a>`;
                     joinSection.classList.remove('hidden');
                 } else if (isOnlineClass && notEnded && !event.is_class_hour) {
-                    joinInner.innerHTML = `<p class="text-center text-xs text-slate-500">${calendarCardUpcomingHintHtml()}</p>`;
+                    joinInner.innerHTML = `<p class="text-center text-xs text-gray-500">${calendarCardUpcomingHintHtml()}</p>`;
                     joinSection.classList.remove('hidden');
                 } else {
                     joinSection.classList.add('hidden');
@@ -2605,6 +2604,7 @@
             });
         });
     </script>
+
 <script id="dashboard-wiring">
     window.navigateHome = function () { location.href = window.MYC_LOCAL_URL ? window.MYC_LOCAL_URL("../../") : "../../"; };
     document.addEventListener("click", function (e) {

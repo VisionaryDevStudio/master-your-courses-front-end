@@ -8,7 +8,7 @@ import { outputFile, publicPath, toPublicUrl } from "../clean_urls.mjs";
 const ROOT = fileURLToPath(new URL("../", import.meta.url));
 const URL_MAP = JSON.parse(readFileSync(join(ROOT, "docs/url-map.json"), "utf8"));
 const IDS = Object.keys(URL_MAP);
-const SKIP_DIRS = /^(\.|node_modules$|tests$|docs$|student-dashboard$|Webinar sales pages$)/;
+const SKIP_DIRS = /^(\.|node_modules$|tests$|docs$|student-dashboard$|dashboard-phase-3$|Webinar sales pages$)/;
 const walk = dir => readdirSync(join(ROOT, dir)).flatMap(name => {
   if (SKIP_DIRS.test(name)) return [];
   const rel = dir ? `${dir}/${name}` : name;

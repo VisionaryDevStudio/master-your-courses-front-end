@@ -1,10 +1,10 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { existsSync, readFileSync } from "node:fs";
+import { existsSync, readFileSync, readdirSync } from "node:fs";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { OUTPUTS, TOKENS, contrast } from "../student-dashboard/design-tokens/build-tokens.mjs";
-import { DASHBOARD_PAGES } from "../student-dashboard/phase-1/build.mjs";
+import { DASHBOARD_PAGES, DASHBOARD_THEME, PREVIEWS, PREVIEW_PAGES } from "../student-dashboard/phase-1/build.mjs";
 import { PALETTE } from "../student-dashboard/design-tokens/tailwind-palette.mjs";
 import { COURSE_VARIANTS } from "../student-dashboard/phase-1/course-variants.mjs";
 import { outputFile } from "../clean_urls.mjs";
@@ -74,12 +74,35 @@ test("dashboard pages are built, private and wired to the site", () => {
   }
 });
 
-test("signing in opens the dashboard and the account menu links to it", () => {
-  assert.match(read("login/index.html"), /let back = "\.\.\/dashboard\/";/, "login should land on the dashboard");
-  assert.match(read("signup/index.html"), /let back = "\.\.\/dashboard\/";/, "signup should land on the dashboard");
+test("phases 1-2 open this site's dashboard; phase 3 opens the Phase 3 React dashboard", () => {
+  for (const page of ["login/index.html", "signup/index.html"]) {
+    const html = read(page);
+    assert.match(html, /const phase3 = document\.documentElement\.dataset\.releasePhase === "3";/, `${page} should check the release phase`);
+    assert.match(html, /let back = phase3 \? "\.\.\/dashboard-phase-3\/dashboard\/" : "\.\.\/dashboard\/";/, `${page}: P1-2 land on this dashboard, P3 on the Phase 3 one`);
+  }
   const home = read("index.html");
   for (const [key, path] of [["dashboard", "dashboard/"], ["courses", "dashboard/courses/"], ["calendar", "dashboard/calendar/"], ["billing", "dashboard/billing/"], ["settings", "dashboard/settings/"]]) {
-    assert.ok(home.includes(`href="${path}" data-app-link="${key}"`), `account menu ${key} should open ${path}`);
+    assert.ok(home.includes(`<li class="phase-before-3"><a class="acct-item" href="${path}" data-app-link="${key}"`), `account menu ${key} should open ${path} in P1-2 only`);
+  }
+  for (const [key, path] of [["dashboard", "dashboard-phase-3/dashboard/"], ["calendar", "dashboard-phase-3/calendar/"]]) {
+    assert.ok(home.includes(`<li data-phase="3"><a class="acct-item" href="${path}" data-app-link="${key}"`), `account menu ${key} should open ${path} in P3 only`);
+  }
+  assert.ok(!/<li><a[^>]*data-app-link=/.test(home), "every dashboard link in the menus belongs to a phase");
+  assert.match(read("about/index.html"), /href="\.\.\/dashboard-phase-3\/dashboard\/"/, "links to the Phase 3 dashboard follow the page's folder depth");
+  const basket = read("basket/index.html");
+  assert.match(basket, /data-bk-done-primary href="\.\.\/dashboard\/" class="phase-before-3 /, "basket's Go to My Dashboard: P1-2");
+  assert.match(basket, /data-bk-done-primary href="\.\.\/dashboard-phase-3\/dashboard\/" data-phase="3"/, "basket's Go to My Dashboard: P3");
+  assert.match(home, /html\[data-release-phase="3"\] \.phase-before-3/, "the release-phase styles must hide phase-before-3 in P3");
+});
+
+test("the Phase 3 dashboard build works from its sub-folder", { skip: !existsSync(join(ROOT, "dashboard-phase-3/index.html")) && "not built (node student-dashboard/phase-3/build.mjs)" }, () => {
+  const info = JSON.parse(read("dashboard-phase-3/BUILD-INFO.json"));
+  for (const route of info.routes) assert.ok(existsSync(join(ROOT, "dashboard-phase-3", route, "index.html")), `route /${route} needs its own page`);
+  const index = read("dashboard-phase-3/index.html");
+  assert.match(index, /noindex/);
+  assert.match(index, /src="\/dashboard-phase-3\/assets\//);
+  for (const file of readdirSync(join(ROOT, "dashboard-phase-3/assets")).filter(f => f.endsWith(".js"))) {
+    assert.doesNotMatch(read(`dashboard-phase-3/assets/${file}`), /"\/(graphs|logo)\//, `${file} loads images from the site root instead of the sub-folder`);
   }
 });
 
@@ -99,7 +122,17 @@ test("lesson content inside the course player is never recolored", () => {
   assert.deepEqual(built, saved, "lesson HTML must stay exactly as saved (only the image path may change)");
 });
 
-test("built dashboard pages follow the color code", () => {
+test("with no theme, the dashboard keeps the platform's original colors exactly", { skip: DASHBOARD_THEME !== null }, () => {
+  const colorClasses = html => (html.replace(/<article\b[\s\S]*?<\/article>/g, "").match(/(?<![\w-])(?:[a-z-]+:)*(?:bg|text|border|ring|from|via|to)-(?:ap-)?[a-z]+-\d{2,3}(?:\/\d+)?(?![\w-])/g) || []).join(" ");
+  for (const [id, entry] of Object.entries(DASHBOARD_PAGES)) {
+    if (typeof entry !== "string") continue; // template-built courses have no saved page of their own
+    const saved = read(`student-dashboard/phase-1/platform-snapshots/${entry}`);
+    assert.equal(colorClasses(read(outputFile(id))), colorClasses(saved), `${outputFile(id)} colors differ from the saved platform page`);
+    assert.doesNotMatch(read(outputFile(id)), /color-code\.css|color-preview-switch/, `${outputFile(id)} should not load recolor CSS or the preview switch`);
+  }
+});
+
+test("built dashboard pages follow the color code", { skip: DASHBOARD_THEME !== "code" }, () => {
   const OLD = /(?<![\w-])(?:[a-z-]+:)*(?:bg|text|border|ring|from|via|to|divide|fill|stroke|outline|placeholder)(?:-[trblxy])?-(?:ap-)?(?:gray|blue|purple|teal|cyan|green|red|yellow|orange|violet)-\d{2,3}(?![\w-])/g;
   const SUBJECT = new Set(Object.values(TOKENS.subjects).map(s => s.tailwind));
   for (const id of Object.keys(DASHBOARD_PAGES)) {
@@ -121,4 +154,18 @@ test("course pages built from a template keep none of the template course's cont
     assert.equal(leftover, null, `${slug} still mentions "${leftover?.[0]}" from ${variant.template}`);
   }
   assert.match(read("dashboard/courses/index.html"), /href="ap-physics-1\/"/, "My Courses should open AP Physics 1");
+});
+
+test("each color preview is a full, private copy of the dashboard with a switch back", () => {
+  for (const slug of Object.keys(PREVIEWS)) {
+    for (const id of Object.keys(DASHBOARD_PAGES)) {
+      const previewFile = outputFile(id.replace(/^dashboard\//, `dashboard/${slug}/`));
+      const html = read(previewFile);
+      assert.match(html, /noindex, nofollow/, `${previewFile} must be noindex`);
+      assert.match(html, /id="dashboard-guard"/, `${previewFile} must require sign-in`);
+      assert.match(html, /id="color-preview-switch"/, `${previewFile} needs the switch back to current colors`);
+      assert.match(read(outputFile(id)), new RegExp(`id="color-preview-switch" href="[^"]*${slug}/`), `${outputFile(id)} needs the switch to the preview`);
+    }
+  }
+  assert.equal(PREVIEW_PAGES.length, Object.keys(PREVIEWS).length * Object.keys(DASHBOARD_PAGES).length);
 });

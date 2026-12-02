@@ -34,14 +34,25 @@ The snapshots in `platform-snapshots/` are kept exactly as saved. They load the 
 | Logout | Signs out and goes to the homepage |
 | — | Sign-in check: signed-out visitors go to `/login/` and come back |
 | — | `noindex`, so search engines skip these pages |
-| Platform colors (blue, purple, teal, gray, red, green…) | The [color code](../COLOR-CODE.md), via `recolor.mjs`: brand buttons and links, subject-colored course cards, slate grays, status colors. The CSS for the new classes is generated into `dashboard/assets/color-code.css`. |
+| Colors | Unchanged (see [Colors](#colors)) |
+
+## Colors
+
+The dashboard shows the **platform's original colors**, exactly as your developer built them (`DASHBOARD_THEME = null` in `build.mjs`; a test checks every page against its saved copy).
+
+Two other color systems are ready but switched off:
+
+| Setting in `build.mjs` | Result |
+|---|---|
+| `DASHBOARD_THEME = "code"` | The dashboard color code ([../COLOR-CODE.md](../COLOR-CODE.md)) |
+| `DASHBOARD_THEME = "phase3"` | The Phase 3 colors (`myc-dashboard-colors.css`) with indigo as the main color |
+| An entry in `PREVIEWS` | A second copy of the dashboard in another color system, with a switch on every page to compare |
 
 ## Known gaps
 
 - **Messages** has no page yet, so it does nothing.
 - **AP Physics 1** has no saved platform page yet, so it is built from the AP Biology course page with Physics names (units and lessons from `Content/AP Physics 1`). Replace it with a real snapshot once the course exists on the platform: save it as `course-ap-physics-1.html` and point its entry in `build.mjs` at that file.
 - **Quiz buttons** (`/quiz/start/…`) need the platform; they do nothing on the site.
-- **A few colors set in inline styles** (about 30 hex values in the calendar and course pages) keep their original colors; only Tailwind classes are recolored.
 - **Data** is sample data from the snapshots (courses, sessions, invoices), not the signed-in student's.
 
 ## Updating a page

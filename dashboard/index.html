@@ -26,7 +26,6 @@
         }
     </style>
   <meta name="robots" content="noindex, nofollow">
-  <link rel="stylesheet" href="assets/color-code.css" type="text/css">
   <!-- account-head -->
   <style id="account-menu-css">
     html:not([data-auth="in"]) [data-auth-in], html[data-auth="in"] [data-auth-out] { display: none !important; }
@@ -198,7 +197,7 @@
         <div class="container mx-auto px-4 h-16 flex items-center justify-between">
             <div class="flex items-center gap-2">
                 <div onclick="navigateHome()" class="cursor-pointer">
-                    <span class="text-lg sm:text-xl md:text-2xl font-bold text-indigo-600">
+                    <span class="text-lg sm:text-xl md:text-2xl font-bold text-blue-800">
                         Master Your Courses
                     </span>
                 </div>
@@ -214,7 +213,7 @@
 
                 <div class="relative">
                     <a href="#" class="flex items-center gap-2 rounded-full bg-slate-100 hover:bg-slate-200/90 px-3 py-2 transition-colors">
-                        <div class="h-8 w-8 rounded-full bg-indigo-50 flex items-center justify-center text-indigo-700 font-medium"><span data-acct-initials>S</span></div>
+                        <div class="h-8 w-8 rounded-full bg-gradient-to-br from-ap-teal-500 to-ap-purple-600 flex items-center justify-center text-white font-medium"><span data-acct-initials>S</span></div>
                         <span class="hidden md:block text-sm font-medium"><span data-acct-first>Sarah</span></span>
                     </a>
                 </div>
@@ -230,7 +229,7 @@
         <button
             type="button"
             onclick="toggleSidebar()"
-            class="fixed bottom-4 right-4 md:hidden z-50 bg-indigo-600 text-white p-3 rounded-full shadow-lg"
+            class="fixed bottom-4 right-4 md:hidden z-50 bg-ap-purple-600 text-white p-3 rounded-full shadow-lg"
             id="mobile-menu-btn-profile"
             aria-label="Toggle menu"
         >
@@ -246,7 +245,7 @@
         <aside id="sidebar" class="fixed md:sticky md:top-16 h-screen md:h-[calc(100vh-4rem)] bg-white border-r border-slate-200 transition-all duration-300 ease-in-out z-40 -translate-x-full w-64 md:translate-x-0">
             <nav class="px-3 py-4 h-full flex flex-col">
                 <div class="space-y-1 flex-1">
-                    <a href="./" class="flex items-center p-2 rounded-md transition-colors bg-indigo-50 text-indigo-700 font-medium">
+                    <a href="./" class="flex items-center p-2 rounded-md transition-colors bg-ap-purple-50 text-ap-purple-700 font-medium">
                         <span class="h-8 w-8 flex items-center justify-center">
                             <svg class="icon-lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                                 <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
@@ -276,7 +275,7 @@
                             id="programs-toggle"
                         >
                             <div class="flex items-center">
-                                <span class="h-8 w-8 flex items-center justify-center text-indigo-700">
+                                <span class="h-8 w-8 flex items-center justify-center text-ap-purple-700">
                                     <svg class="icon-lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                                         <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/>
                                         <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/>
@@ -324,7 +323,7 @@
                         <span class="ml-2 text-sm">Settings</span>
                     </a>
 
-                    <a href="../" data-dash-signout class="flex items-center p-2 rounded-md transition-colors text-slate-700 hover:bg-slate-100">
+                    <a href="../" data-dash-signout class="flex items-center p-2 rounded-md transition-colors text-red-500 hover:bg-red-50">
                         <span class="h-8 w-8 flex items-center justify-center">
                             <svg class="icon-lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                                 <path d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 0 1-3 3H6a3 3 0 0 1-3-3V7a3 3 0 0 1 3-3h4a3 3 0 0 1 3 3v1"/>
@@ -365,16 +364,16 @@
                             <div>
                                 <div class="flex items-center justify-between mb-3">
                                     <h2 class="text-xl font-semibold text-slate-800">Bootcamp Courses</h2>
-                                    <a href="courses/" class="text-sm text-indigo-600 hover:text-indigo-700 font-medium">View All</a>
+                                    <a href="courses/" class="text-sm text-ap-purple-600 hover:text-ap-purple-700 font-medium">View All</a>
                                 </div>
 
                                 <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
                                     <!-- Course 1 -->
-                                    <div class="bg-white rounded-lg border border-slate-200 overflow-hidden hover:shadow-md transition-all duration-300 hover:border-lime-300">
-                                        <div class="h-2 bg-lime-600"></div>
+                                    <div class="bg-white rounded-lg border border-slate-200 overflow-hidden hover:shadow-md transition-all duration-300 hover:border-ap-teal-300">
+                                        <div class="h-2 bg-ap-teal-500"></div>
                                         <div class="p-4">
                                             <div class="flex items-center mb-3">
-                                                <div class="h-10 w-10 rounded-full bg-lime-100 flex items-center justify-center text-lime-700 mr-3">
+                                                <div class="h-10 w-10 rounded-full bg-ap-teal-100 flex items-center justify-center text-ap-teal-700 mr-3">
                                                     <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                                                         <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/>
                                                         <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/>
@@ -388,19 +387,19 @@
                                             <div class="bg-slate-50 p-3 rounded-md mb-4">
                                                 <p class="text-sm text-slate-600"><span class="font-medium">End Date:</span> May 15, 2026</p>
                                                 <div class="flex items-center mt-1">
-                                                    <span class="text-xs bg-emerald-100 text-emerald-700 px-2 py-0.5 rounded-full font-medium">Active</span>
+                                                    <span class="text-xs bg-green-100 text-green-700 px-2 py-0.5 rounded-full font-medium">Active</span>
                                                 </div>
                                             </div>
-                                            <a href="courses/ap-biology/" class="block w-full bg-indigo-600 hover:bg-indigo-700 text-white font-medium py-2 px-4 rounded-md transition-colors text-center">Go to Course</a>
+                                            <a href="courses/ap-biology/" class="block w-full bg-ap-teal-600 hover:bg-ap-teal-700 text-white font-medium py-2 px-4 rounded-md transition-colors text-center">Go to Course</a>
                                         </div>
                                     </div>
 
                                     <!-- Course 2 -->
-                                    <div class="bg-white rounded-lg border border-slate-200 overflow-hidden hover:shadow-md transition-all duration-300 hover:border-orange-300">
-                                        <div class="h-2 bg-orange-600"></div>
+                                    <div class="bg-white rounded-lg border border-slate-200 overflow-hidden hover:shadow-md transition-all duration-300 hover:border-ap-teal-300">
+                                        <div class="h-2 bg-ap-teal-500"></div>
                                         <div class="p-4">
                                             <div class="flex items-center mb-3">
-                                                <div class="h-10 w-10 rounded-full bg-orange-100 flex items-center justify-center text-orange-700 mr-3">
+                                                <div class="h-10 w-10 rounded-full bg-ap-teal-100 flex items-center justify-center text-ap-teal-700 mr-3">
                                                     <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                                                         <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/>
                                                         <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/>
@@ -414,10 +413,10 @@
                                             <div class="bg-slate-50 p-3 rounded-md mb-4">
                                                 <p class="text-sm text-slate-600"><span class="font-medium">End Date:</span> Jun 30, 2026</p>
                                                 <div class="flex items-center mt-1">
-                                                    <span class="text-xs bg-emerald-100 text-emerald-700 px-2 py-0.5 rounded-full font-medium">Active</span>
+                                                    <span class="text-xs bg-green-100 text-green-700 px-2 py-0.5 rounded-full font-medium">Active</span>
                                                 </div>
                                             </div>
-                                            <a href="courses/ap-chemistry/" class="block w-full bg-indigo-600 hover:bg-indigo-700 text-white font-medium py-2 px-4 rounded-md transition-colors text-center">Go to Course</a>
+                                            <a href="courses/ap-chemistry/" class="block w-full bg-ap-teal-600 hover:bg-ap-teal-700 text-white font-medium py-2 px-4 rounded-md transition-colors text-center">Go to Course</a>
                                         </div>
                                     </div>
 
@@ -428,16 +427,16 @@
                             <div>
                                 <div class="flex items-center justify-between mb-3">
                                     <h2 class="text-xl font-semibold text-slate-800">Upcoming Online Sessions</h2>
-                                    <a href="calendar/" class="text-sm text-indigo-600 hover:text-indigo-700 font-medium">View Calendar</a>
+                                    <a href="calendar/" class="text-sm text-ap-purple-600 hover:text-ap-purple-700 font-medium">View Calendar</a>
                                 </div>
 
                                 <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
                                     <!-- Live session -->
-                                    <div class="bg-white rounded-lg border border-slate-200 overflow-hidden hover:shadow-md transition-all duration-300 hover:border-indigo-300">
-                                        <div class="h-2 bg-emerald-500"></div>
+                                    <div class="bg-white rounded-lg border border-slate-200 overflow-hidden hover:shadow-md transition-all duration-300 hover:border-blue-300">
+                                        <div class="h-2 bg-green-500"></div>
                                         <div class="p-4">
                                             <div class="flex items-center mb-3">
-                                                <div class="h-10 w-10 rounded-full bg-emerald-100 text-emerald-700 flex items-center justify-center mr-3">
+                                                <div class="h-10 w-10 rounded-full bg-green-100 text-green-700 flex items-center justify-center mr-3">
                                                     <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                                                         <polygon points="23 7 16 12 23 17 23 7"/>
                                                         <rect x="1" y="5" width="15" height="14" rx="2" ry="2"/>
@@ -447,7 +446,7 @@
                                                     <div class="flex items-center justify-between gap-2 flex-wrap">
                                                         <h3 class="font-medium text-slate-800">Unit 3 Review — Cell Division</h3>
                                                         <div class="flex items-center gap-2 shrink-0">
-                                                            <span class="inline-flex items-center px-2 py-1 text-xs bg-emerald-500 text-white rounded-full font-medium animate-pulse">🔴 Live</span>
+                                                            <span class="inline-flex items-center px-2 py-1 text-xs bg-green-500 text-white rounded-full font-medium animate-pulse">🔴 Live</span>
                                                         </div>
                                                     </div>
                                                     <p class="text-sm text-slate-500">AP Biology Bootcamp — Weekly Class</p>
@@ -457,16 +456,16 @@
                                                 <p class="text-sm text-slate-600"><span class="font-medium">Date &amp; Time:</span> Oct 1, 2026, 4:00 PM PDT</p>
                                                 <p class="text-sm text-slate-600"><span class="font-medium">Duration:</span> 90 minutes</p>
                                             </div>
-                                            <a href="#" class="block w-full bg-indigo-600 hover:bg-indigo-700 text-white font-medium py-2 px-4 rounded-md transition-colors text-center">Join Live</a>
+                                            <a href="#" class="block w-full bg-red-600 hover:bg-red-700 text-white font-medium py-2 px-4 rounded-md transition-colors text-center">Join Live</a>
                                         </div>
                                     </div>
 
                                     <!-- Upcoming online session -->
-                                    <div class="bg-white rounded-lg border border-slate-200 overflow-hidden hover:shadow-md transition-all duration-300 hover:border-indigo-300">
-                                        <div class="h-2 bg-indigo-500"></div>
+                                    <div class="bg-white rounded-lg border border-slate-200 overflow-hidden hover:shadow-md transition-all duration-300 hover:border-blue-300">
+                                        <div class="h-2 bg-blue-500"></div>
                                         <div class="p-4">
                                             <div class="flex items-center mb-3">
-                                                <div class="h-10 w-10 rounded-full bg-indigo-100 text-indigo-700 flex items-center justify-center mr-3">
+                                                <div class="h-10 w-10 rounded-full bg-blue-100 text-blue-700 flex items-center justify-center mr-3">
                                                     <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                                                         <polygon points="23 7 16 12 23 17 23 7"/>
                                                         <rect x="1" y="5" width="15" height="14" rx="2" ry="2"/>
@@ -476,7 +475,7 @@
                                                     <div class="flex items-center justify-between gap-2 flex-wrap">
                                                         <h3 class="font-medium text-slate-800">Weekly Live Session</h3>
                                                         <div class="flex items-center gap-2 shrink-0">
-                                                            <span class="inline-flex items-center px-2 py-1 text-xs border border-indigo-500 text-indigo-700 rounded-full bg-indigo-50 font-medium">Upcoming</span>
+                                                            <span class="inline-flex items-center px-2 py-1 text-xs border border-blue-500 text-blue-700 rounded-full bg-blue-50 font-medium">Upcoming</span>
                                                         </div>
                                                     </div>
                                                     <p class="text-sm text-slate-500">AP Biology Bootcamp</p>
@@ -486,7 +485,7 @@
                                                 <p class="text-sm text-slate-600"><span class="font-medium">Date &amp; Time:</span> Oct 8, 2026, 4:00 PM PDT</p>
                                                 <p class="text-sm text-slate-600"><span class="font-medium">Duration:</span> 90 minutes</p>
                                             </div>
-                                            <button type="button" disabled class="block w-full cursor-not-allowed border border-slate-200 bg-gradient-to-r from-indigo-50 to-indigo-50 text-slate-500 font-medium py-2 px-4 rounded-md text-center">Join Session</button>
+                                            <button type="button" disabled class="block w-full cursor-not-allowed border border-gray-200 bg-gradient-to-r from-purple-50 to-blue-50 text-gray-500 font-medium py-2 px-4 rounded-md text-center">Join Session</button>
                                         </div>
                                     </div>
                                 </div>
@@ -496,24 +495,24 @@
                             <div>
                                 <div class="flex items-center justify-between mb-3">
                                     <h2 class="text-xl font-semibold text-slate-800">Tutoring &amp; Coaching</h2>
-                                    <a href="one-on-one/" class="text-sm text-indigo-600 hover:text-indigo-700 font-medium">View All</a>
+                                    <a href="one-on-one/" class="text-sm text-ap-purple-600 hover:text-ap-purple-700 font-medium">View All</a>
                                 </div>
 
                                 <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
                                     <!-- Coaching -->
-                                    <div class="bg-white rounded-lg border border-slate-200 overflow-hidden hover:shadow-md transition-all duration-300 hover:border-indigo-300">
-                                        <div class="h-2 bg-indigo-500"></div>
+                                    <div class="bg-white rounded-lg border border-slate-200 overflow-hidden hover:shadow-md transition-all duration-300 hover:border-teal-300">
+                                        <div class="h-2 bg-teal-500"></div>
                                         <div class="p-4">
                                             <div class="flex items-center mb-3">
-                                                <div class="h-10 w-10 rounded-full bg-indigo-100 text-indigo-700 flex items-center justify-center mr-3 ring-2 ring-indigo-50">
+                                                <div class="h-10 w-10 rounded-full bg-teal-100 text-teal-700 flex items-center justify-center mr-3 ring-2 ring-teal-50">
                                                     <span class="text-sm font-semibold">MJ</span>
                                                 </div>
                                                 <div class="flex-1">
                                                     <div class="flex items-center justify-between gap-2 flex-wrap">
                                                         <h3 class="font-medium text-slate-800">Study Plan Check-in</h3>
                                                         <div class="flex items-center gap-2 shrink-0">
-                                                            <span class="inline-flex items-center px-2 py-1 text-xs font-medium rounded-full bg-indigo-100 text-indigo-800 border border-indigo-200">Coaching</span>
-                                                            <span class="inline-flex items-center px-2 py-1 text-xs border border-indigo-500 text-indigo-700 rounded-full bg-indigo-50 font-medium">Upcoming</span>
+                                                            <span class="inline-flex items-center px-2 py-1 text-xs font-medium rounded-full bg-teal-100 text-teal-800 border border-teal-200">Coaching</span>
+                                                            <span class="inline-flex items-center px-2 py-1 text-xs border border-blue-500 text-blue-700 rounded-full bg-blue-50 font-medium">Upcoming</span>
                                                         </div>
                                                     </div>
                                                     <p class="text-sm text-slate-500">Maria Johnson · Coach</p>
@@ -523,23 +522,23 @@
                                                 <p class="text-sm text-slate-600"><span class="font-medium">Date &amp; Time:</span> Oct 2, 2026, 5:00 PM PDT</p>
                                                 <p class="text-sm text-slate-600"><span class="font-medium">Duration:</span> 60 min</p>
                                             </div>
-                                            <a href="#" class="block w-full bg-indigo-600 hover:bg-indigo-700 text-white font-medium py-2 px-4 rounded-md transition-colors text-center">View Details</a>
+                                            <a href="#" class="block w-full bg-teal-600 hover:bg-teal-700 text-white font-medium py-2 px-4 rounded-md transition-colors text-center">View Details</a>
                                         </div>
                                     </div>
 
                                     <!-- Tutoring live -->
-                                    <div class="bg-white rounded-lg border border-slate-200 overflow-hidden hover:shadow-md transition-all duration-300 hover:border-indigo-300">
-                                        <div class="h-2 bg-emerald-500"></div>
+                                    <div class="bg-white rounded-lg border border-slate-200 overflow-hidden hover:shadow-md transition-all duration-300 hover:border-purple-300">
+                                        <div class="h-2 bg-green-500"></div>
                                         <div class="p-4">
                                             <div class="flex items-center mb-3">
-                                                <div class="h-10 w-10 rounded-full bg-emerald-100 text-emerald-700 flex items-center justify-center mr-3 ring-2 ring-emerald-50">
+                                                <div class="h-10 w-10 rounded-full bg-green-100 text-green-700 flex items-center justify-center mr-3 ring-2 ring-green-50">
                                                     <span class="text-sm font-semibold">AK</span>
                                                 </div>
                                                 <div class="flex-1">
                                                     <div class="flex items-center justify-between gap-2 flex-wrap">
                                                         <h3 class="font-medium text-slate-800">Organic Chemistry Problem Set</h3>
                                                         <div class="flex items-center gap-2 shrink-0">
-                                                            <span class="inline-flex items-center px-2 py-1 text-xs bg-emerald-500 text-white rounded-full font-medium animate-pulse">🔴 Live</span>
+                                                            <span class="inline-flex items-center px-2 py-1 text-xs bg-green-500 text-white rounded-full font-medium animate-pulse">🔴 Live</span>
                                                         </div>
                                                     </div>
                                                     <p class="text-sm text-slate-500">Alex Kim</p>
@@ -549,7 +548,7 @@
                                                 <p class="text-sm text-slate-600"><span class="font-medium">Date &amp; Time:</span> Oct 1, 2026, 3:00 PM PDT</p>
                                                 <p class="text-sm text-slate-600"><span class="font-medium">Duration:</span> 45 min</p>
                                             </div>
-                                            <a href="#" class="block w-full bg-indigo-600 hover:bg-indigo-700 text-white font-medium py-2 px-4 rounded-md transition-colors text-center">🔴 Join Live</a>
+                                            <a href="#" class="block w-full bg-green-600 hover:bg-green-700 text-white font-medium py-2 px-4 rounded-md transition-colors text-center">🔴 Join Live</a>
                                         </div>
                                     </div>
                                 </div>
@@ -645,6 +644,7 @@
             });
         });
     </script>
+
 <script id="dashboard-wiring">
     window.navigateHome = function () { location.href = window.MYC_LOCAL_URL ? window.MYC_LOCAL_URL("../") : "../"; };
     document.addEventListener("click", function (e) {
