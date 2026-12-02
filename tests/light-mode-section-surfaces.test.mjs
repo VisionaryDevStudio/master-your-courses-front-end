@@ -4138,7 +4138,8 @@ test("header swaps Sign In for the account menu when signed in, on every page", 
     assert.match(header, /<a href="[^"]*login\.html" data-auth-out/, `${p}: Sign In marked signed-out only`);
     assert.match(header, /class="acct" data-acct data-auth-in/, `${p}: desktop account menu`);
     assert.match(header, /class="acct-m" data-auth-in/, `${p}: mobile account card`);
-    assert.match(header, /class="acct-menu-btn" data-auth-in/, `${p}: initials on the phone menu button`);
+    assert.match(header, /aria-controls="mobile-sub-account"/, `${p}: phone account row expands like the program rows`);
+    assert.doesNotMatch(header, /acct-menu-btn/, `${p}: phone menu button stays a plain menu icon`);
     for (const label of ["Dashboard", "My Courses", "Calendar", "Billing &amp; Subscription", "Settings", "Sign Out"]) {
       assert.ok(header.includes(`<span>${label}</span>`), `${p}: ${label}`);
     }

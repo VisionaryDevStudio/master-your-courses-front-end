@@ -53,13 +53,6 @@ const CSS = `
       font-size: 0.75rem; font-weight: 800; letter-spacing: 0.02em; line-height: 1;
     }
     .acct-trigger .acct-avatar { width: 1.75rem; height: 1.75rem; font-size: 0.6875rem; }
-    .acct-menu-btn { position: relative; display: block; width: 1.25rem; height: 1.25rem; }
-    .acct-menu-btn .acct-avatar { position: absolute; inset: -0.3rem; width: auto; height: auto; font-size: 0.6875rem; }
-    .acct-menu-badge {
-      position: absolute; right: -0.5rem; bottom: -0.5rem; display: grid; place-items: center; width: 1rem; height: 1rem; border-radius: 999px;
-      background: hsl(var(--background)); border: 1px solid hsl(var(--border)); color: hsl(var(--foreground));
-    }
-    .acct-menu-badge svg { width: 0.625rem; height: 0.625rem; stroke-width: 2.6; }
     .acct-avatar-lg { width: 2.5rem; height: 2.5rem; font-size: 0.875rem; }
     .acct-panel {
       position: absolute; top: calc(100% + 0.6rem); right: 0; z-index: 60; width: 17.5rem; padding: 0.5rem;
@@ -85,9 +78,7 @@ const CSS = `
     .acct-sep { height: 1px; margin: 0.35rem 0; background: hsl(var(--border)); }
     .acct-out, .acct-out .acct-ico { color: hsl(var(--muted-foreground)); }
     @media (hover: hover) { .acct-out:hover, .acct-out:hover .acct-ico { color: hsl(var(--foreground)); } }
-    .acct-m { margin-bottom: 0.25rem; padding: 0.35rem; border-radius: 1rem; background: hsl(var(--muted) / 0.5); }
-    .acct-m .acct-who { padding: 0.35rem 0.35rem 0.6rem; }
-    .acct-m .acct-item { min-height: 2.5rem; padding: 0 0.5rem; }
+    .acct-m-trigger .acct-avatar { width: 2.25rem; height: 2.25rem; }
 `;
 
 /* Runs in <head>, before the body paints. No template literals inside (kept literal). */
@@ -223,16 +214,28 @@ export function renderAccountMenu() {
         <!-- /account-menu -->`;
 }
 
-/** Mobile menu: account card at the top of the menu. Shown only when signed in. */
+/** Mobile menu: one compact row at the top that expands like the program rows. Shown only when signed in. */
 export function renderAccountMobile() {
+  const sub = "block px-2.5 py-1 rounded-lg text-foreground hover:bg-muted";
+  const links = APP_LINKS.map((l, i) => i === 0
+    ? `<li><a href="${esc(appHref(l))}" data-app-link="${l.key}" class="block px-2.5 py-1.5 rounded-lg font-bold text-brand hover:bg-muted">Go to ${esc(l.label)} &rarr;</a></li>`
+    : `<li><a href="${esc(appHref(l))}" data-app-link="${l.key}" class="${sub}">${esc(l.label)}</a></li>`).join("\n                ");
   return `<!-- account-mobile -->
             <li class="acct-m" data-auth-in>
-              ${whoBlock("")}
-              <ul class="acct-list">
-              ${linkItems()}
-              <li><button type="button" class="acct-item acct-out" data-acct-signout>${svg(ICON_OUT)}<span>Sign Out</span></button></li>
+              <button type="button" class="mobile-submenu-trigger acct-m-trigger w-full flex items-center justify-between gap-2 px-3 py-2 rounded-xl hover:bg-muted transition-colors text-left" aria-expanded="false" aria-controls="mobile-sub-account">
+                <span class="flex items-center gap-2.5 min-w-0">
+                  <span class="acct-avatar" data-acct-initials aria-hidden="true"></span>
+                  <span class="min-w-0"><span class="block text-sm font-bold text-foreground truncate" data-acct-name></span><span class="block text-[11px] text-muted-foreground truncate" data-acct-email></span></span>
+                </span>
+                <span class="sr-only">, account</span>
+                <svg aria-hidden="true" class="lucide mobile-submenu-chevron w-4 h-4 shrink-0 text-muted-foreground transition-transform" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg>
+              </button>
+              <ul id="mobile-sub-account" hidden class="pl-3 pr-1 py-1 space-y-1 border-l-2 border-indigo-500/30 ml-3 my-1 text-xs">
+                ${links}
+                <li><button type="button" data-acct-signout class="block w-full px-2.5 py-1 rounded-lg text-left text-muted-foreground hover:bg-muted">Sign Out</button></li>
               </ul>
             </li>
+            <li data-auth-in aria-hidden="true" class="my-1 border-t border-border"></li>
             <!-- /account-mobile -->`;
 }
 

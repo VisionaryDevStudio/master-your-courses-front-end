@@ -973,13 +973,6 @@
       font-size: 0.75rem; font-weight: 800; letter-spacing: 0.02em; line-height: 1;
     }
     .acct-trigger .acct-avatar { width: 1.75rem; height: 1.75rem; font-size: 0.6875rem; }
-    .acct-menu-btn { position: relative; display: block; width: 1.25rem; height: 1.25rem; }
-    .acct-menu-btn .acct-avatar { position: absolute; inset: -0.3rem; width: auto; height: auto; font-size: 0.6875rem; }
-    .acct-menu-badge {
-      position: absolute; right: -0.5rem; bottom: -0.5rem; display: grid; place-items: center; width: 1rem; height: 1rem; border-radius: 999px;
-      background: hsl(var(--background)); border: 1px solid hsl(var(--border)); color: hsl(var(--foreground));
-    }
-    .acct-menu-badge svg { width: 0.625rem; height: 0.625rem; stroke-width: 2.6; }
     .acct-avatar-lg { width: 2.5rem; height: 2.5rem; font-size: 0.875rem; }
     .acct-panel {
       position: absolute; top: calc(100% + 0.6rem); right: 0; z-index: 60; width: 17.5rem; padding: 0.5rem;
@@ -1005,9 +998,7 @@
     .acct-sep { height: 1px; margin: 0.35rem 0; background: hsl(var(--border)); }
     .acct-out, .acct-out .acct-ico { color: hsl(var(--muted-foreground)); }
     @media (hover: hover) { .acct-out:hover, .acct-out:hover .acct-ico { color: hsl(var(--foreground)); } }
-    .acct-m { margin-bottom: 0.25rem; padding: 0.35rem; border-radius: 1rem; background: hsl(var(--muted) / 0.5); }
-    .acct-m .acct-who { padding: 0.35rem 0.35rem 0.6rem; }
-    .acct-m .acct-item { min-height: 2.5rem; padding: 0 0.5rem; }
+    .acct-m-trigger .acct-avatar { width: 2.25rem; height: 2.25rem; }
   </style>
   <script id="account-menu-script">
 (function () {
@@ -2071,26 +2062,30 @@
             popovertargetaction="toggle"
             aria-controls="mobile-nav-menu"
           >
-            <svg aria-hidden="true" data-auth-out class="lucide w-5 h-5" viewBox="0 0 24 24"><line x1="4" x2="20" y1="6" y2="6"/><line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="18" y2="18"/></svg>
-            <span class="acct-menu-btn" data-auth-in aria-hidden="true"><span class="acct-avatar" data-acct-initials></span><span class="acct-menu-badge"><svg class="lucide" viewBox="0 0 24 24"><line x1="5" x2="19" y1="7" y2="7"/><line x1="5" x2="19" y1="12" y2="12"/><line x1="5" x2="19" y1="17" y2="17"/></svg></span></span>
+            <svg aria-hidden="true" class="lucide w-5 h-5" viewBox="0 0 24 24"><line x1="4" x2="20" y1="6" y2="6"/><line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="18" y2="18"/></svg>
             <span class="sr-only">Menu</span>
           </button>
           <ul id="mobile-nav-menu" class="mobile-nav-popover" popover="auto">
             <!-- account-mobile -->
             <li class="acct-m" data-auth-in>
-              <div class="acct-who">
-              <span class="acct-avatar " data-acct-initials aria-hidden="true"></span>
-              <span class="acct-who-text"><span class="acct-name" data-acct-name></span><span class="acct-email" data-acct-email></span><span class="acct-role" data-acct-role></span></span>
-            </div>
-              <ul class="acct-list">
-              <li><a class="acct-item" href="https://app.masteryourcourses.com/dashboard" data-app-link="dashboard"><svg aria-hidden="true" class="lucide acct-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="7" height="9" x="3" y="3" rx="1"/><rect width="7" height="5" x="14" y="3" rx="1"/><rect width="7" height="9" x="14" y="12" rx="1"/><rect width="7" height="5" x="3" y="16" rx="1"/></svg><span>Dashboard</span></a></li>
-              <li><a class="acct-item" href="https://app.masteryourcourses.com/courses" data-app-link="courses"><svg aria-hidden="true" class="lucide acct-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 7v14"/><path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"/></svg><span>My Courses</span></a></li>
-              <li><a class="acct-item" href="https://app.masteryourcourses.com/calendar" data-app-link="calendar"><svg aria-hidden="true" class="lucide acct-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 2v4"/><path d="M16 2v4"/><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M3 10h18"/></svg><span>Calendar</span></a></li>
-              <li><a class="acct-item" href="https://app.masteryourcourses.com/billing" data-app-link="billing"><svg aria-hidden="true" class="lucide acct-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="14" x="2" y="5" rx="2"/><path d="M2 10h20"/></svg><span>Billing &amp; Subscription</span></a></li>
-              <li><a class="acct-item" href="https://app.masteryourcourses.com/settings" data-app-link="settings"><svg aria-hidden="true" class="lucide acct-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 7h-9"/><path d="M14 17H5"/><circle cx="17" cy="17" r="3"/><circle cx="7" cy="7" r="3"/></svg><span>Settings</span></a></li>
-              <li><button type="button" class="acct-item acct-out" data-acct-signout><svg aria-hidden="true" class="lucide acct-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m16 17 5-5-5-5"/><path d="M21 12H9"/><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/></svg><span>Sign Out</span></button></li>
+              <button type="button" class="mobile-submenu-trigger acct-m-trigger w-full flex items-center justify-between gap-2 px-3 py-2 rounded-xl hover:bg-muted transition-colors text-left" aria-expanded="false" aria-controls="mobile-sub-account">
+                <span class="flex items-center gap-2.5 min-w-0">
+                  <span class="acct-avatar" data-acct-initials aria-hidden="true"></span>
+                  <span class="min-w-0"><span class="block text-sm font-bold text-foreground truncate" data-acct-name></span><span class="block text-[11px] text-muted-foreground truncate" data-acct-email></span></span>
+                </span>
+                <span class="sr-only">, account</span>
+                <svg aria-hidden="true" class="lucide mobile-submenu-chevron w-4 h-4 shrink-0 text-muted-foreground transition-transform" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg>
+              </button>
+              <ul id="mobile-sub-account" hidden class="pl-3 pr-1 py-1 space-y-1 border-l-2 border-indigo-500/30 ml-3 my-1 text-xs">
+                <li><a href="https://app.masteryourcourses.com/dashboard" data-app-link="dashboard" class="block px-2.5 py-1.5 rounded-lg font-bold text-brand hover:bg-muted">Go to Dashboard &rarr;</a></li>
+                <li><a href="https://app.masteryourcourses.com/courses" data-app-link="courses" class="block px-2.5 py-1 rounded-lg text-foreground hover:bg-muted">My Courses</a></li>
+                <li><a href="https://app.masteryourcourses.com/calendar" data-app-link="calendar" class="block px-2.5 py-1 rounded-lg text-foreground hover:bg-muted">Calendar</a></li>
+                <li><a href="https://app.masteryourcourses.com/billing" data-app-link="billing" class="block px-2.5 py-1 rounded-lg text-foreground hover:bg-muted">Billing &amp; Subscription</a></li>
+                <li><a href="https://app.masteryourcourses.com/settings" data-app-link="settings" class="block px-2.5 py-1 rounded-lg text-foreground hover:bg-muted">Settings</a></li>
+                <li><button type="button" data-acct-signout class="block w-full px-2.5 py-1 rounded-lg text-left text-muted-foreground hover:bg-muted">Sign Out</button></li>
               </ul>
             </li>
+            <li data-auth-in aria-hidden="true" class="my-1 border-t border-border"></li>
             <!-- /account-mobile -->
             <li class="px-3 pt-2 pb-1 flex items-center justify-between">
               <span class="text-[10px] font-extrabold uppercase tracking-widest text-muted-foreground font-display">Programs</span>
@@ -2231,7 +2226,7 @@
             <li data-phase="3"><a href="./schools.html" class="block px-3 py-2 rounded-xl text-sm font-bold text-foreground hover:bg-muted transition-colors">For Schools &amp; Educators</a></li>
             <li><a href="./faq.html" class="block px-3 py-2 rounded-xl text-sm font-bold text-foreground hover:bg-muted transition-colors">FAQ</a></li>
             <li><a href="./contact.html" aria-current="page" class="block px-3 py-2 rounded-xl text-sm font-bold text-foreground hover:bg-muted transition-colors">Contact Us</a></li>
-            <li aria-hidden="true" class="my-1 border-t border-border"></li>
+            <li aria-hidden="true" data-auth-out class="my-1 border-t border-border"></li>
             <li data-auth-out class="flex items-center justify-between gap-2 px-3 py-2.5 rounded-xl bg-muted/50">
               <a href="./login.html" class="text-sm font-bold text-brand hover:underline">Sign In &rarr;</a>
               <a href="./signup.html" class="text-xs font-bold text-muted-foreground hover:text-foreground transition-colors">New? Create Account</a>
