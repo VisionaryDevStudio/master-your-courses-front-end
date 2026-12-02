@@ -91,12 +91,20 @@ test("colors.json uses real steps of its Tailwind families", () => {
   }
 });
 
+test("lesson content inside the course player is never recolored", () => {
+  const lessons = html => html.match(/<article\b[\s\S]*?<\/article>/g) || [];
+  const saved = lessons(read("student-dashboard/phase-1/platform-snapshots/course-ap-chemistry.html"));
+  assert.ok(saved.length, "the AP Chemistry course page should contain its lesson");
+  const built = lessons(read("dashboard/courses/ap-chemistry/index.html").replace(/\.\.\/\.\.\/assets\/ap-chemistry-unit-1-mole-concept\.png/g, "unit1img1.png"));
+  assert.deepEqual(built, saved, "lesson HTML must stay exactly as saved (only the image path may change)");
+});
+
 test("built dashboard pages follow the color code", () => {
   const OLD = /(?<![\w-])(?:[a-z-]+:)*(?:bg|text|border|ring|from|via|to|divide|fill|stroke|outline|placeholder)(?:-[trblxy])?-(?:ap-)?(?:gray|blue|purple|teal|cyan|green|red|yellow|orange|violet)-\d{2,3}(?![\w-])/g;
   const SUBJECT = new Set(Object.values(TOKENS.subjects).map(s => s.tailwind));
   for (const id of Object.keys(DASHBOARD_PAGES)) {
     const file = outputFile(id);
-    const html = read(file);
+    const html = read(file).replace(/<article\b[\s\S]*?<\/article>/g, ""); // lesson content keeps its own colors
     // Subject families (orange, violet, teal...) are allowed only as course colors; everything listed here is a leftover.
     const leftovers = [...new Set(html.match(OLD) || [])].filter(c => !SUBJECT.has(c.replace(/^.*?-(?:[trblxy]-)?([a-z]+)-\d+$/, "$1")));
     assert.deepEqual(leftovers, [], `${file} still uses platform colors`);

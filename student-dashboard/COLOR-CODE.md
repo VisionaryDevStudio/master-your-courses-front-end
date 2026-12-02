@@ -6,6 +6,12 @@ The dashboard uses the website's brand, so a student moving from the site to the
 - **Values:** [design-tokens/colors.json](design-tokens/colors.json) is the single source of truth. `colors.css`, `tailwind-preset.cjs` and `color-palette.html` are generated from it. Never edit those three by hand.
 - **Website colors:** [../COLORS.md](../COLORS.md). Brand, success and danger here are the same values.
 
+## What this covers (and what it doesn't)
+
+This color code is for the **dashboard screens only**: header, sidebar, cards, buttons, badges, calendar, billing, settings and the course player around a lesson.
+
+It does **not** cover course content. Lessons, lesson HTML, PDFs, slides, diagrams and question banks keep their own colors, and must not use the classes or variables from this code. That way the dashboard colors can change at any time without changing any content. The build leaves lesson content inside the course player untouched.
+
 ## The six rules
 
 1. **Brand indigo is for anything clickable.** Buttons, links, the selected sidebar item and focus rings look the same in every course.
@@ -13,7 +19,7 @@ The dashboard uses the website's brand, so a student moving from the site to the
 3. **Subject colors only label which course something belongs to.** Use them for the card stripe, course icon, subject tag, calendar event and progress bar. Never put them on a button, and never put text on top of a subject color.
 4. **A new course takes its family's color.** Never invent a new one. The test suite fails if a program on the site has no family.
 5. **Formats get a label, not a color.** 1-on-1, Cohort and On-Demand are words or icons.
-6. **Color never stands alone.** The course name or status word always sits next to it, for colorblind students and for printing.
+6. **Color never stands alone.** The course name or status word always sits next to it, for colorblind students.
 
 ## Role colors
 
@@ -93,7 +99,7 @@ The exact program list for each family is the `courses` array in `colors.json`.
 presets: [require("./tailwind-preset.cjs")]
 ```
 
-That gives `bg-brand`, `bg-brand-tint`, `text-success-text`, `bg-danger/10`, `bg-subject-math`, `bg-subject-physics-tint`, `text-subject-chemistry-text` and so on. Lesson HTML stored in the database isn't scanned by Tailwind, so safelist any of these classes it uses.
+That gives `bg-brand`, `bg-brand-tint`, `text-success-text`, `bg-danger/10`, `bg-subject-math`, `bg-subject-physics-tint`, `text-subject-chemistry-text` and so on. These classes are for dashboard templates only. Don't use them in lesson content (see [What this covers](#what-this-covers-and-what-it-doesnt)).
 
 ## Moving the phase 1 platform onto the code
 

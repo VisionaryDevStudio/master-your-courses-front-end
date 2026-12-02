@@ -6,7 +6,7 @@
  *
  * Gives classes such as bg-brand, text-brand, bg-brand-tint, text-success-text, bg-danger/10,
  * bg-subject-math, bg-subject-physics-tint, text-subject-chemistry-text.
- * Lesson HTML stored in the database is not scanned by Tailwind: safelist any of these it uses.
+ * For dashboard templates only. Lesson content keeps its own colors and must not use these classes.
  */
 module.exports = {
   theme: {

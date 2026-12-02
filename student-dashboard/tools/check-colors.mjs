@@ -7,7 +7,7 @@
  *   node student-dashboard/tools/check-colors.mjs --strict ...    # exit 1 if anything is off-code (for CI)
  *
  * It reads class names only (bg-blue-600, text-ap-purple-700, hover:bg-red-50 ...), so it works
- * on saved pages, Django templates and lesson HTML alike.
+ * on saved pages and Django templates alike. Lesson content is outside the color code; don't run it on lessons.
  */
 import { readdirSync, readFileSync, statSync } from "node:fs";
 import { basename, dirname, join } from "node:path";

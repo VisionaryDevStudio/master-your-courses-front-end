@@ -11,6 +11,9 @@
  *     Small status text is darkened to its AA text shade.
  *  5. Two-color gradients become solid brand (no blue-to-purple gradients).
  *
+ * Lesson content (<article> blocks, e.g. the AP Chemistry lesson inside its course page) is left
+ * exactly as it is: course content is outside the dashboard color code.
+ *
  * The platform's tailwind.css only has the classes the platform already uses, so
  * colorCodeCss() writes the CSS for every new color class the pages end up with.
  */
@@ -92,7 +95,11 @@ function gradients(html) {
 }
 
 export function recolor(html) {
-  return gradients(families(buttons(courseCards(oneOffs(html))))).replace(new RegExp(`${HOLD}(${NEW_FAMILIES})`, "g"), "$1");
+  // Set lesson content aside, recolor the dashboard around it, then put the lessons back unchanged.
+  const lessons = [];
+  const shell = html.replace(/<article\b[\s\S]*?<\/article>/g, lesson => `\u0000lesson${lessons.push(lesson) - 1}\u0000`);
+  const recolored = gradients(families(buttons(courseCards(oneOffs(shell))))).replace(new RegExp(`${HOLD}(${NEW_FAMILIES})`, "g"), "$1");
+  return recolored.replace(/\u0000lesson(\d+)\u0000/g, (_, i) => lessons[Number(i)]);
 }
 
 /* ---------- CSS for the color classes the recolored pages use ---------- */
