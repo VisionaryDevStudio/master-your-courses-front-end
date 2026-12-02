@@ -619,7 +619,7 @@ function renderMinimalAuthShell({
           const ref = document.referrer ? new URL(document.referrer) : null;
           if (ref && ref.origin === location.origin && !/\\/(login|signup)(\\.html|\\/)?$/.test(ref.pathname)) back = ref.href;
         } catch (_) {}
-        location.href = back;
+        location.href = window.MYC_LOCAL_URL ? window.MYC_LOCAL_URL(back) : back;
       });
     })();
   </script>

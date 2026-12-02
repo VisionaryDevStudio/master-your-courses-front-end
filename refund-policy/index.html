@@ -9,6 +9,23 @@
   <meta http-equiv="refresh" content="0; url=../terms/#refunds-and-cancellations" />
   <script>location.replace("../terms/#refunds-and-cancellations");</script>
   <style>body{font-family:system-ui,sans-serif;background:#fff;color:#0f172a;padding:2rem}@media (prefers-color-scheme:dark){body{background:#060b17;color:#f8fafc}}a{color:#6366f1}</style>
+  <script id="local-preview-links">
+    if (location.protocol === "file:") {
+      window.MYC_LOCAL_URL = function (href) {
+        var url = new URL(href, location.href);
+        if (url.protocol === "file:" && url.pathname.slice(-1) === "/") url.pathname += "index.html";
+        return url.href;
+      };
+      document.addEventListener("click", function (e) {
+        var a = e.target.closest && e.target.closest("a[href]");
+        if (!a || e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+        var href = window.MYC_LOCAL_URL(a.getAttribute("href"));
+        if (href === a.href) return;
+        e.preventDefault();
+        if (a.target === "_blank") window.open(href, "_blank", "noopener"); else location.href = href;
+      });
+    }
+  </script>
 </head>
 <body>
   <p>Our refund and cancellation terms are now part of our <a href="../terms/#refunds-and-cancellations">Terms of Service</a>.</p>

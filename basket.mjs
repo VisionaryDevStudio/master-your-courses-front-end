@@ -113,7 +113,7 @@ const HEAD_SCRIPT = String.raw`
       if (label) label.textContent = found ? "In Basket · View" : "Add to Basket";
     });
   }
-  function basketHref() { var a = document.querySelector("[data-basket-link]"); return a ? a.href : "basket/"; }
+  function basketHref() { var a = document.querySelector("[data-basket-link]"), h = a ? a.href : "basket/"; return window.MYC_LOCAL_URL ? window.MYC_LOCAL_URL(h) : h; }
   var toastTimer;
   function toast(title, note) {
     var t = document.getElementById("bk-toast");

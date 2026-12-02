@@ -98,3 +98,10 @@ test("the 404 page uses root-absolute links because it is shown at any URL", () 
   const relative = [...html.matchAll(/\b(?:href|src)="([^"]+)"/g)].map(m => m[1]).filter(h => !/^([a-z][a-z0-9+.-]*:|#|\/)/i.test(h));
   assert.deepEqual(relative, [], "404.html relative links");
 });
+
+test("pages opened straight from disk can still follow folder links", () => {
+  for (const file of BUILT) {
+    const html = readFileSync(join(ROOT, file), "utf8");
+    assert.match(html, /<script id="local-preview-links">\s*if \(location\.protocol === "file:"\)/, `${file} needs the local preview link helper`);
+  }
+});

@@ -89,6 +89,29 @@ const ROOT_ABS = /(["'])\/(?!\/)([\w@%./-]*\.html)(?=[?#"'])/g;
 const ORIGIN_URL = new RegExp(`${SITE_ORIGIN.replace(/[.]/g, "\\.")}/([^"'\\s<>)\\\\]*)`, "g");
 
 /**
+ * Opening a page straight from disk (file://) can't open a folder's index.html, so folder links
+ * would show a file listing. This only runs on file:// and sends those clicks to folder/index.html.
+ * It does nothing on a real web server.
+ */
+export const LOCAL_PREVIEW_SCRIPT = `<script id="local-preview-links">
+    if (location.protocol === "file:") {
+      window.MYC_LOCAL_URL = function (href) {
+        var url = new URL(href, location.href);
+        if (url.protocol === "file:" && url.pathname.slice(-1) === "/") url.pathname += "index.html";
+        return url.href;
+      };
+      document.addEventListener("click", function (e) {
+        var a = e.target.closest && e.target.closest("a[href]");
+        if (!a || e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+        var href = window.MYC_LOCAL_URL(a.getAttribute("href"));
+        if (href === a.href) return;
+        e.preventDefault();
+        if (a.target === "_blank") window.open(href, "_blank", "noopener"); else location.href = href;
+      });
+    }
+  </script>`;
+
+/**
  * Rewrites every internal reference in a page that was generated for `oldPath` so it works at
  * the page's new public location. `pages` is the set of internal page IDs; `rootDir` is used to
  * check that asset files exist. `absolute` makes links root-absolute (used for 404.html, which
@@ -125,6 +148,10 @@ export function rewriteForCleanUrls(html, oldPath, { pages, rootDir, absolute = 
 
   // Root-absolute links ("/programs/ap-prep.html") keep their root-absolute style.
   out = out.replace(ROOT_ABS, (whole, quote, path) => (isPage(path) ? `${quote}/${publicPath(path)}` : whole));
+
+  if (!oldPath.startsWith("Webinar sales pages/") && !out.includes('id="local-preview-links"')) {
+    out = out.replace("</head>", `  ${LOCAL_PREVIEW_SCRIPT}\n</head>`);
+  }
 
   out = out.replace(ORIGIN_URL, (whole, rest) => {
     const [path, tail = ""] = rest.split(/(?=[?#])/);

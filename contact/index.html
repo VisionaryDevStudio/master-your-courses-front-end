@@ -999,7 +999,7 @@
       if (label) label.textContent = found ? "In Basket · View" : "Add to Basket";
     });
   }
-  function basketHref() { var a = document.querySelector("[data-basket-link]"); return a ? a.href : "../basket/"; }
+  function basketHref() { var a = document.querySelector("[data-basket-link]"), h = a ? a.href : "../basket/"; return window.MYC_LOCAL_URL ? window.MYC_LOCAL_URL(h) : h; }
   var toastTimer;
   function toast(title, note) {
     var t = document.getElementById("bk-toast");
@@ -1187,6 +1187,23 @@
 })();
 </script>
   <!-- /account-head -->
+  <script id="local-preview-links">
+    if (location.protocol === "file:") {
+      window.MYC_LOCAL_URL = function (href) {
+        var url = new URL(href, location.href);
+        if (url.protocol === "file:" && url.pathname.slice(-1) === "/") url.pathname += "index.html";
+        return url.href;
+      };
+      document.addEventListener("click", function (e) {
+        var a = e.target.closest && e.target.closest("a[href]");
+        if (!a || e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+        var href = window.MYC_LOCAL_URL(a.getAttribute("href"));
+        if (href === a.href) return;
+        e.preventDefault();
+        if (a.target === "_blank") window.open(href, "_blank", "noopener"); else location.href = href;
+      });
+    }
+  </script>
 </head>
 <body class="antialiased min-h-screen flex flex-col font-sans text-foreground overflow-x-clip">
   <a href="#main-heading" class="skip-link visually-hidden">Skip to main content</a>
