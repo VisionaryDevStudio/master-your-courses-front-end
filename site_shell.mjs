@@ -10,6 +10,7 @@ import {
 } from "./seo_schemas.mjs";
 import { renderConsultationFlow, renderConsultDefault } from "./consultation_flow.mjs";
 import { renderAccountHead, syncAccountBlocks } from "./account_menu.mjs";
+import { publicPath } from "./clean_urls.mjs";
 
 const rootDir = dirname(fileURLToPath(import.meta.url));
 const indexHtml = readFileSync(join(rootDir, "index.html"), "utf8");
@@ -130,9 +131,10 @@ export function renderSharedShell({
     ? `\n  <script type="application/ld+json">${JSON.stringify(jsonLd)}</script>`
     : "";
 
-  const targetCurrentHref = canonicalPath ? `${prefix}${canonicalPath}` : "";
-  const currentLinkRe = targetCurrentHref
-    ? new RegExp(`(<a\\s+href="${targetCurrentHref.replace(/[.*+?^${}()|[\\]\\\\]/g, "\\\\$&")}")(?![^>]*aria-current=)`, "g")
+  const escRe = s => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+  const currentHrefs = canonicalPath ? [`${prefix}${canonicalPath}`, `${prefix}${publicPath(canonicalPath)}` || "./"] : [];
+  const currentLinkRe = currentHrefs.length
+    ? new RegExp(`(<a\\s+href="(?:${currentHrefs.map(escRe).join("|")})")(?![^>]*aria-current=)`, "g")
     : null;
   const headerHtml = currentLinkRe
     ? rewriteRelativePaths(rawHeader, prefix).replace(currentLinkRe, '$1 aria-current="page"')

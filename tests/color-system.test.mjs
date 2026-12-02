@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { readFileSync } from "node:fs";
+import { readFileSync } from "./clean-url-fs.mjs";
 import { COLOR_ROLE_CSS, COLOR_TOKENS_TAILWIND } from "../site_shell.mjs";
 
 const read = path => readFileSync(new URL(`../${path}`, import.meta.url), "utf8");

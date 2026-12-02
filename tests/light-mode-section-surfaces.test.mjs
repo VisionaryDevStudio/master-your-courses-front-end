@@ -1,6 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { existsSync, readFileSync } from "node:fs";
+import { existsSync, readFileSync } from "./clean-url-fs.mjs";
+import { publicPath, toPublicUrl } from "../clean_urls.mjs";
 import { runInNewContext } from "node:vm";
 
 const html = readFileSync(new URL("../index.html", import.meta.url), "utf8");
@@ -1161,10 +1162,10 @@ test("drives Elite Programs from one guarded four-category data model", () => {
   const dataSource = programs.match(/const PROGRAMS_DATA = (\[[\s\S]*?\n\s*\]);/)?.[1];
   assert.ok(dataSource, "PROGRAMS_DATA declaration is missing");
   assert.deepEqual(JSON.parse(dataSource), [
-    { title: "AP Prep", coverage: "22 AP courses — Sciences, Math, CS, Econ, English & History", formats: ["1-on-1 Mentorship", "Live Group Cohort", "On-Demand Practice Course"], desc: "Unit-by-unit practice courses, live exam cohorts, and private 1-on-1 mentorship engineered to turn tough AP classes into 5s.", iconColor: "text-emerald-600 dark:text-emerald-400", glowColor: "rgba(16, 185, 129, 0.12)", cta: "Explore AP Prep", href: "programs/ap-prep.html", proof: "22 High-Demand AP Courses" },
-    { title: "SAT Prep", coverage: "Full Digital SAT — Reading & Writing + Math", formats: ["1-on-1 Mentorship", "Live Group Cohort", "On-Demand Practice Course"], desc: "Diagnostic-driven strategy, high-yield verbal and math drills, and full-length practice courses to break 1500+.", iconColor: "text-blue-600 dark:text-blue-400", glowColor: "rgba(59, 130, 246, 0.12)", cta: "Explore SAT Prep", href: "programs/sat-prep.html", proof: "Reading & Writing + Math" },
-    { title: "Competition Prep", coverage: "AMC 8/10/12, AIME, USAMO, F=ma & Olympiads", formats: ["1-on-1 Mentorship", "Live Group Cohort", "On-Demand Practice Course"], desc: "Proof-level problem sets, live Olympiad cohorts, and 1-on-1 coaching that teach students to crack unfamiliar competition questions.", iconColor: "text-rose-600 dark:text-rose-400", glowColor: "rgba(244, 63, 94, 0.12)", cta: "Explore Competition Prep", href: "programs/competition-prep.html", proof: "Olympiad & AMC Training" },
-    { title: "Course Tutoring", coverage: "High-school Honors/AP & university STEM courses", formats: ["1-on-1 Mentorship"], desc: "Private 1-on-1 mentorship matched to your exact school or university syllabus—turning Cs and Bs into confident As.", iconColor: "text-violet-600 dark:text-violet-400", glowColor: "rgba(139, 92, 246, 0.12)", cta: "Find Your Tutor", href: "programs/course-tutoring.html", proof: "High School & University" },
+    { title: "AP Prep", coverage: "22 AP courses — Sciences, Math, CS, Econ, English & History", formats: ["1-on-1 Mentorship", "Live Group Cohort", "On-Demand Practice Course"], desc: "Unit-by-unit practice courses, live exam cohorts, and private 1-on-1 mentorship engineered to turn tough AP classes into 5s.", iconColor: "text-emerald-600 dark:text-emerald-400", glowColor: "rgba(16, 185, 129, 0.12)", cta: "Explore AP Prep", href: "programs/ap-prep/", proof: "22 High-Demand AP Courses" },
+    { title: "SAT Prep", coverage: "Full Digital SAT — Reading & Writing + Math", formats: ["1-on-1 Mentorship", "Live Group Cohort", "On-Demand Practice Course"], desc: "Diagnostic-driven strategy, high-yield verbal and math drills, and full-length practice courses to break 1500+.", iconColor: "text-blue-600 dark:text-blue-400", glowColor: "rgba(59, 130, 246, 0.12)", cta: "Explore SAT Prep", href: "programs/sat-prep/", proof: "Reading & Writing + Math" },
+    { title: "Competition Prep", coverage: "AMC 8/10/12, AIME, USAMO, F=ma & Olympiads", formats: ["1-on-1 Mentorship", "Live Group Cohort", "On-Demand Practice Course"], desc: "Proof-level problem sets, live Olympiad cohorts, and 1-on-1 coaching that teach students to crack unfamiliar competition questions.", iconColor: "text-rose-600 dark:text-rose-400", glowColor: "rgba(244, 63, 94, 0.12)", cta: "Explore Competition Prep", href: "programs/competition-prep/", proof: "Olympiad & AMC Training" },
+    { title: "Course Tutoring", coverage: "High-school Honors/AP & university STEM courses", formats: ["1-on-1 Mentorship"], desc: "Private 1-on-1 mentorship matched to your exact school or university syllabus—turning Cs and Bs into confident As.", iconColor: "text-violet-600 dark:text-violet-400", glowColor: "rgba(139, 92, 246, 0.12)", cta: "Find Your Tutor", href: "programs/course-tutoring/", proof: "High School & University" },
   ]);
   assert.match(programs, /if \(!Number\.isInteger\(idx\) \|\| idx < 0 \|\| idx >= PROGRAMS_DATA\.length\) return;/);
   assert.match(programs, /mobile-program-coverage['"]\)\.innerText = activeData\.coverage/);
@@ -2903,7 +2904,7 @@ test("opens one site-wide booking flow: native dialog, one question per step, co
   assert.equal(data.tracks[0].courses.length, 22);
   assert.ok(!("mcat" in data.courses) && !("medical-dental-admissions" in data.courses), "Phase 3 programs stay out of the booking flow");
   assert.equal(data.apFrom, "$1,490");
-  assert.equal(data.courses["ap-biology"].trial, "programs/ap-biology-practice-course.html#course-pricing");
+  assert.equal(data.courses["ap-biology"].trial, "programs/ap-biology/on-demand-course/#course-pricing");
   assert.equal(data.courses["ib-diploma-prep"].oneOnOneOnly, true);
 
   // Pages preset their course
@@ -3034,12 +3035,12 @@ test("enforces EdTech SEO metadata, connected Schema.org graphs, and Coming Soon
   const sitemapXml = readFileSync(new URL("../sitemap.xml", import.meta.url), "utf8");
   assert.match(sitemapXml, /<loc>https:\/\/masteryourcourses\.com\/<\/loc>/);
   assert.match(sitemapXml, /<loc>https:\/\/masteryourcourses\.com\/programs\/<\/loc>/);
-  assert.match(sitemapXml, /<loc>https:\/\/masteryourcourses\.com\/programs\/ap-biology\.html<\/loc>/);
-  assert.match(sitemapXml, /<loc>https:\/\/masteryourcourses\.com\/programs\/ap-biology-cohort\.html<\/loc>/);
-  assert.match(sitemapXml, /<loc>https:\/\/masteryourcourses\.com\/programs\/ap-biology-1-on-1\.html<\/loc>/);
+  assert.match(sitemapXml, /<loc>https:\/\/masteryourcourses\.com\/programs\/ap-biology\/<\/loc>/);
+  assert.match(sitemapXml, /<loc>https:\/\/masteryourcourses\.com\/programs\/ap-biology\/cohort\/<\/loc>/);
+  assert.match(sitemapXml, /<loc>https:\/\/masteryourcourses\.com\/programs\/ap-biology\/1-on-1\/<\/loc>/);
   assert.doesNotMatch(sitemapXml, /ap-chemistry-(1-on-1|cohort|practice-course)\.html/, "Unfinished Coming Soon pages must not bloat sitemap.xml");
-  assert.match(sitemapXml, /<loc>https:\/\/masteryourcourses\.com\/programs\/ap-chemistry\.html<\/loc>/, "Advisor course pages belong in sitemap.xml");
-  assert.match(sitemapXml, /<loc>https:\/\/masteryourcourses\.com\/programs\/ap-biology-practice-course\.html<\/loc>/, "Launched AP Biology On-Demand course must be in sitemap.xml");
+  assert.match(sitemapXml, /<loc>https:\/\/masteryourcourses\.com\/programs\/ap-chemistry\/<\/loc>/, "Advisor course pages belong in sitemap.xml");
+  assert.match(sitemapXml, /<loc>https:\/\/masteryourcourses\.com\/programs\/ap-biology\/on-demand-course\/<\/loc>/, "Launched AP Biology On-Demand course must be in sitemap.xml");
 
   // Validate reusable EdTech schema builders for upcoming Course, Book, Tool, Guide & Event pages
   const schemas = await import("../seo_schemas.mjs");
@@ -3074,7 +3075,7 @@ test("renders live Student & Parent Sign In and Create Account pages with Masume
     assert.match(pageHtml, /Masumeh Rajaie/, `${name} must feature Masumeh Rajaie`);
     assert.match(pageHtml, /U of T &bull; Astronomy and Astrophysics Student/, `${name} must show U of T attribution`);
     assert.match(pageHtml, /Sumit one of the tutors helped me a lot with my work/, `${name} must include Masumeh quote`);
-    assert.match(pageHtml, /src="\.\/testimonies\/Masumeh_Rajaie\.jpeg"/, `${name} must wire Masumeh portrait slot`);
+    assert.match(pageHtml, /src="(?:\.\/)?testimonies\/Masumeh_Rajaie\.jpeg"/, `${name} must wire Masumeh portrait slot`);
     assert.match(pageHtml, /data-toggle-password=/, `${name} must include Show/Hide password toggle`);
     assert.match(pageHtml, /:is\(:user-invalid, \.user-invalid-fallback\)/, `${name} must defer validation until interaction`);
   }
@@ -3119,10 +3120,10 @@ function assertCourseHub(hubHtml, hubFile, subFile, sitemapXml, isFull, phase = 
   // Advisor course page: indexed, one request pop-up tied to the course, no links to unbuilt format pages
   if (phase === 1) {
     assert.match(hubHtml, /<meta name="robots" content="index, follow/, `${hubFile} must be indexed`);
-    assert.match(sitemapXml, new RegExp(`/programs/${hubFile.replace(".", "\\.")}<`), `${hubFile} must be in sitemap.xml`);
+    assert.match(sitemapXml, new RegExp(`/${publicPath(`programs/${hubFile}`)}<`), `${hubFile} must be in sitemap.xml`);
   } else {
     assert.match(hubHtml, /<meta name="robots" content="noindex, follow"/, `Phase ${phase} ${hubFile} must stay out of search`);
-    assert.doesNotMatch(sitemapXml, new RegExp(`/programs/${hubFile.replace(".", "\\.")}<`), `Phase ${phase} ${hubFile} must stay out of sitemap.xml`);
+    assert.doesNotMatch(sitemapXml, new RegExp(`/${publicPath(`programs/${hubFile}`)}<`), `Phase ${phase} ${hubFile} must stay out of sitemap.xml`);
   }
   assert.match(hubHtml, /<dialog id="consultation-modal"/, `${hubFile} must include the booking flow`);
   assert.match(hubHtml, /window\.MYC_CONSULT_DEFAULT = \{"course":"[a-z0-9-]+"\}/, `${hubFile} must preset its course in the booking flow`);
@@ -3153,9 +3154,9 @@ test("generates 22 AP Subject Comparison Hubs and 66 dedicated AP delivery place
       const isLiveApBioDelivery = course.slug === "ap-biology";
       if (isLiveApBioDelivery) {
         assert.match(subHtml, /<meta name="robots" content="index, follow/);
-        assert.match(sitemapXml, new RegExp(subFile));
+        assert.match(sitemapXml, new RegExp(`/${publicPath(`programs/${subFile}`)}<`));
       } else {
-        assert.doesNotMatch(sitemapXml, new RegExp(subFile), `Coming Soon ${subFile} must stay out of sitemap.xml`);
+        assert.doesNotMatch(sitemapXml, new RegExp(`/${publicPath(`programs/${subFile}`)}<`), `Coming Soon ${subFile} must stay out of sitemap.xml`);
         assert.match(subHtml, /<meta name="robots" content="noindex, follow"\s*\/?>/);
       }
       assert.ok(subHtml.includes(`href="../programs/${course.slug}.html"`), `${subFile} must link back to ${course.slug} comparison hub`);
@@ -3170,7 +3171,7 @@ test("generates 22 AP Subject Comparison Hubs and 66 dedicated AP delivery place
       assert.ok(ldMatch, `${subFile} must include BreadcrumbList JSON-LD`);
       const crumbs = JSON.parse(ldMatch[1])["@graph"].find(n => n["@type"] === "BreadcrumbList").itemListElement;
       assert.equal(crumbs.length, 5, `${subFile} should have 5-level BreadcrumbList (Home > Programs > AP Prep > Subject > Format)`);
-      assert.equal(crumbs[3].item, `https://masteryourcourses.com/programs/${course.slug}.html`);
+      assert.equal(crumbs[3].item, toPublicUrl(`programs/${course.slug}.html`));
     }
   }
 });
@@ -3228,7 +3229,7 @@ test("structures Competition Prep into 1 track overview, 12 contest comparison h
       assert.equal(existsSync(subUrl), true, `Missing programs/${subFile}`);
       assertCourseHub(hubHtml, contest.hubFile, subFile, sitemapXml, false);
       assert.ok(!programsDirHtml.includes(`href="./${subFile}"`), `programs/index.html must not link unbuilt ./${subFile}`);
-      assert.doesNotMatch(sitemapXml, new RegExp(subFile), `Coming Soon ${subFile} must stay out of sitemap.xml`);
+      assert.doesNotMatch(sitemapXml, new RegExp(`/${publicPath(`programs/${subFile}`)}<`), `Coming Soon ${subFile} must stay out of sitemap.xml`);
 
       const subHtml = readFileSync(subUrl, "utf8");
       assert.match(subHtml, /<meta name="robots" content="noindex, follow"\s*\/?>/);
@@ -3239,8 +3240,8 @@ test("structures Competition Prep into 1 track overview, 12 contest comparison h
       assert.ok(ldMatch, `${subFile} must include BreadcrumbList JSON-LD`);
       const crumbs = JSON.parse(ldMatch[1])["@graph"].find(n => n["@type"] === "BreadcrumbList").itemListElement;
       assert.equal(crumbs.length, 5, `${subFile} should have 5-level BreadcrumbList (Home > Programs > Competition Prep > Contest > Format)`);
-      assert.equal(crumbs[2].item, "https://masteryourcourses.com/programs/competition-prep.html");
-      assert.equal(crumbs[3].item, `https://masteryourcourses.com/programs/${contest.hubFile}`);
+      assert.equal(crumbs[2].item, "https://masteryourcourses.com/programs/competition-prep/");
+      assert.equal(crumbs[3].item, toPublicUrl(`programs/${contest.hubFile}`));
     }
   }
 });
@@ -3267,7 +3268,7 @@ test("structures MCAT & DAT Prep into 1 track overview, 2 exam comparison hubs, 
       assert.equal(existsSync(subUrl), true, `Missing programs/${subFile}`);
       assertCourseHub(hubHtml, exam.hubFile, subFile, sitemapXml, false, 3);
       assert.ok(!programsDirHtml.includes(`href="./${subFile}"`), `programs/index.html must not link unbuilt ./${subFile}`);
-      assert.doesNotMatch(sitemapXml, new RegExp(subFile), `Coming Soon ${subFile} must stay out of sitemap.xml`);
+      assert.doesNotMatch(sitemapXml, new RegExp(`/${publicPath(`programs/${subFile}`)}<`), `Coming Soon ${subFile} must stay out of sitemap.xml`);
 
       const subHtml = readFileSync(subUrl, "utf8");
       assert.match(subHtml, /<meta name="robots" content="noindex, follow"\s*\/?>/);
@@ -3278,8 +3279,8 @@ test("structures MCAT & DAT Prep into 1 track overview, 2 exam comparison hubs, 
       assert.ok(ldMatch, `${subFile} must include BreadcrumbList JSON-LD`);
       const crumbs = JSON.parse(ldMatch[1])["@graph"].find(n => n["@type"] === "BreadcrumbList").itemListElement;
       assert.equal(crumbs.length, 5, `${subFile} should have 5-level BreadcrumbList (Home > Programs > MCAT & DAT Prep > Exam > Format)`);
-      assert.equal(crumbs[2].item, "https://masteryourcourses.com/programs/mcat-dat-prep.html");
-      assert.equal(crumbs[3].item, `https://masteryourcourses.com/programs/${exam.hubFile}`);
+      assert.equal(crumbs[2].item, toPublicUrl("programs/mcat-dat-prep.html"));
+      assert.equal(crumbs[3].item, toPublicUrl(`programs/${exam.hubFile}`));
     }
   }
 });
@@ -3310,7 +3311,7 @@ test("structures Research & Admissions into 1 overview and 5 distinct 1-on-1 res
     "medical-dental-admissions.html"
   ]) {
     assert.ok(overviewHtml.includes(`href="../programs/${file}"`), `research-admissions.html must link to ${file}`);
-    assert.ok(programsDirHtml.includes(`href="./${file}"`), `programs/index.html must include ${file}`);
+    assert.ok(programsDirHtml.includes(`href="../programs/${file}"`), `programs/index.html must include ${file}`);
     const pageHtml = readFileSync(new URL(`../programs/${file}`, import.meta.url), "utf8");
     const pageMain = pageHtml.slice(pageHtml.indexOf("<main"), pageHtml.indexOf("</main>"));
     assert.match(pageMain, /1-on-1 Mentorship/, `${file} must show 1-on-1 Mentorship format badge`);
@@ -3395,8 +3396,8 @@ test("Phase 1 shows every course and 1-on-1 program page except MCAT/DAT and med
   for (const secId of ["mcat-dat"]) {
     assert.match(programsDirHtml, new RegExp(`data-directory-section="${secId}" data-phase="3"`), `Directory section ${secId} must be Phase 3`);
   }
-  assert.match(programsDirHtml, /href="\.\/ap-biology-practice-course\.html" class="program-format-sublink/, "AP Biology format pills link to the live pages");
-  assert.doesNotMatch(programsDirHtml, /href="\.\/ap-chemistry-(1-on-1|cohort|practice-course)\.html"/, "Advisor course format pills must not link to unbuilt pages");
+  assert.match(programsDirHtml, /href="\.\.\/programs\/ap-biology-practice-course\.html" class="program-format-sublink/, "AP Biology format pills link to the live pages");
+  assert.doesNotMatch(programsDirHtml, /href="(?:\.\/|\.\.\/programs\/)ap-chemistry-(1-on-1|cohort|practice-course)\.html"/, "Advisor course format pills must not link to unbuilt pages");
 
   const apChemOverview = readFileSync(new URL("../programs/ap-prep.html", import.meta.url), "utf8");
   assert.match(apChemOverview, /<meta name="robots" content="index, follow/, "AP Prep overview is a real page");
@@ -3453,10 +3454,10 @@ test("moves Free Resources, How It Works and Meet Our Mentors to Phase 3", () =>
 
   const sitemapHtml = readFileSync(new URL("../sitemap.html", import.meta.url), "utf8");
   for (const path of ["mentors.html", "methodology.html", "resources/index.html", "practice/ap-practice-questions.html", "tools/ap-score-calculators.html"]) {
-    assert.match(sitemapHtml, new RegExp(`<li data-phase="3">\\s*<a href="\\./${path.replace(/[./]/g, m => "\\" + m)}"`), `${path} must be Phase 3 in the sitemap`);
+    assert.match(sitemapHtml, new RegExp(`<li data-phase="3">\\s*<a href="(?:\\./)?${path.replace(/[./]/g, m => "\\" + m)}"`), `${path} must be Phase 3 in the sitemap`);
   }
   for (const path of ["programs/ap-biology-practice-course.html", "about.html", "privacy.html"]) {
-    assert.match(sitemapHtml, new RegExp(`<li>\\s*<a href="\\./${path.replace(/[./]/g, m => "\\" + m)}"`), `${path} must be Phase 1 in the sitemap`);
+    assert.match(sitemapHtml, new RegExp(`<li>\\s*<a href="(?:\\./)?${path.replace(/[./]/g, m => "\\" + m)}"`), `${path} must be Phase 1 in the sitemap`);
   }
 
   const contactHtml = readFileSync(new URL("../contact.html", import.meta.url), "utf8");
@@ -3470,7 +3471,7 @@ test("renders live parent-focused Student Results page at results.html with vide
 
   assert.doesNotMatch(resultsHtml, /Coming Soon/, "results.html must be a live page, not Coming Soon");
   assert.match(resultsHtml, /<meta name="robots" content="index, follow/);
-  assert.match(resultsHtml, /<link rel="canonical" href="https:\/\/masteryourcourses\.com\/results\.html"\s*\/?>/);
+  assert.match(resultsHtml, /<link rel="canonical" href="https:\/\/masteryourcourses\.com\/results\/"\s*\/?>/);
   assert.match(resultsHtml, /<a href="\.\/results\.html" aria-current="page"/, "Header link to Results must carry aria-current=page");
   assert.match(resultsHtml, /Outcome figures are based on 1,200\+ students who completed Master Your Courses programs/);
 
@@ -3568,7 +3569,7 @@ test("renders live parent-focused Student Results page at results.html with vide
   assert.match(resultsHtml, /src="\.\/testimonies\/maulishah\.png"/);
   assert.match(resultsHtml, /src="\.\/testimonies\/miranda\.jpg"/);
   assert.match(resultsHtml, /src="\.\/testimonies\/velma\.jpg"/);
-  assert.match(resultsHtml, /src="\.\/testimonies\/Masumeh_Rajaie\.jpeg"/);
+  assert.match(resultsHtml, /src="(?:\.\/)?testimonies\/Masumeh_Rajaie\.jpeg"/);
   assert.match(resultsHtml, /src="\.\/testimonies\/shivamfacebookphoto\.jpg"/);
   assert.match(resultsHtml, /Shivam Maji/);
   assert.match(resultsHtml, /Miranda Blacksmith/);
@@ -3595,7 +3596,7 @@ test("renders live parent-focused Student Results page at results.html with vide
 
   // sitemap.xml must now index live results.html
   const sitemapXml = readFileSync(new URL("../sitemap.xml", import.meta.url), "utf8");
-  assert.match(sitemapXml, /<loc>https:\/\/masteryourcourses\.com\/results\.html<\/loc>/);
+  assert.match(sitemapXml, /<loc>https:\/\/masteryourcourses\.com\/results\/<\/loc>/);
 });
 
 test("renders live Contact Us page at contact.html with email, 888 toll-free placeholder, accessible inquiry form, and Calgary office map", () => {
@@ -3605,7 +3606,7 @@ test("renders live Contact Us page at contact.html with email, 888 toll-free pla
 
   assert.doesNotMatch(contactHtml, /Coming Soon/, "contact.html must be a live page, not Coming Soon");
   assert.match(contactHtml, /<meta name="robots" content="index, follow/);
-  assert.match(contactHtml, /<link rel="canonical" href="https:\/\/masteryourcourses\.com\/contact\.html"\s*\/?>/);
+  assert.match(contactHtml, /<link rel="canonical" href="https:\/\/masteryourcourses\.com\/contact\/"\s*\/?>/);
   assert.match(contactHtml, /<h1 id="main-heading" tabindex="-1"/);
 
   // Direct contact channels: email, 888 placeholder phone, and Calgary office address (Suite 3016, Canada Trust Centre)
@@ -3672,7 +3673,7 @@ test("renders live Contact Us page at contact.html with email, 888 toll-free pla
   assert.ok(ld["@graph"].some(n => n["@type"] === "FAQPage" && n.mainEntity.length === 4), "contact.html JSON-LD must include 4-item FAQPage");
 
   const sitemapXml = readFileSync(new URL("../sitemap.xml", import.meta.url), "utf8");
-  assert.match(sitemapXml, /<loc>https:\/\/masteryourcourses\.com\/contact\.html<\/loc>/);
+  assert.match(sitemapXml, /<loc>https:\/\/masteryourcourses\.com\/contact\/<\/loc>/);
 });
 
 test("renders live Become a Mentor page at careers.html with specialty, certification, location, YouTube demo instructions, and live YouTube link verifier", () => {
@@ -3682,7 +3683,7 @@ test("renders live Become a Mentor page at careers.html with specialty, certific
 
   assert.doesNotMatch(careersHtml, /Coming Soon/, "careers.html must be a live page, not Coming Soon");
   assert.match(careersHtml, /<meta name="robots" content="index, follow/);
-  assert.match(careersHtml, /<link rel="canonical" href="https:\/\/masteryourcourses\.com\/careers\.html"\s*\/?>/);
+  assert.match(careersHtml, /<link rel="canonical" href="https:\/\/masteryourcourses\.com\/careers\/"\s*\/?>/);
   assert.match(careersHtml, /<h1 id="main-heading" tabindex="-1"/);
 
   const careersMain = careersHtml.slice(careersHtml.indexOf("<main"), careersHtml.indexOf("</main>"));
@@ -3769,7 +3770,7 @@ test("renders live Become a Mentor page at careers.html with specialty, certific
   assert.ok(ld["@graph"].some(n => n["@type"] === "FAQPage" && n.mainEntity.length === 5), "careers.html JSON-LD must include 5-item FAQPage");
 
   const sitemapXml = readFileSync(new URL("../sitemap.xml", import.meta.url), "utf8");
-  assert.match(sitemapXml, /<loc>https:\/\/masteryourcourses\.com\/careers\.html<\/loc>/);
+  assert.match(sitemapXml, /<loc>https:\/\/masteryourcourses\.com\/careers\/<\/loc>/);
 });
 
 test("renders live About Us page at about.html with big-picture hero, vision section, founder story, three pillars, formats, mentors, and verified reviews", () => {
@@ -3779,7 +3780,7 @@ test("renders live About Us page at about.html with big-picture hero, vision sec
 
   assert.doesNotMatch(aboutHtml, /Coming Soon/, "about.html must be a live page, not Coming Soon");
   assert.match(aboutHtml, /<meta name="robots" content="index, follow/);
-  assert.match(aboutHtml, /<link rel="canonical" href="https:\/\/masteryourcourses\.com\/about\.html"\s*\/?>/);
+  assert.match(aboutHtml, /<link rel="canonical" href="https:\/\/masteryourcourses\.com\/about\/"\s*\/?>/);
   assert.match(aboutHtml, /<h1 id="main-heading" tabindex="-1"/);
   assert.match(aboutHtml, /<a href="\.\/about\.html" aria-current="page"/, "Header About Us link must set aria-current=page");
   assert.match(aboutHtml, /#phase-switcher-dock\s*\{\s*display:\s*none\s*!important;/);
@@ -3882,7 +3883,7 @@ test("renders live About Us page at about.html with big-picture hero, vision sec
   assert.ok(ld["@graph"].some(n => n["@type"] === "FAQPage" && n.mainEntity.length === 4));
 
   const sitemapXml = readFileSync(new URL("../sitemap.xml", import.meta.url), "utf8");
-  assert.match(sitemapXml, /<loc>https:\/\/masteryourcourses\.com\/about\.html<\/loc>/);
+  assert.match(sitemapXml, /<loc>https:\/\/masteryourcourses\.com\/about\/<\/loc>/);
 });
 
 test("renders live Frequently Asked Questions page at faq.html with searchable 6-category directory, scrollspy rail, format comparison table, and 28-item FAQPage JSON-LD", () => {
@@ -3892,7 +3893,7 @@ test("renders live Frequently Asked Questions page at faq.html with searchable 6
 
   assert.doesNotMatch(faqHtml, /Coming Soon/, "faq.html must be a live page, not Coming Soon");
   assert.match(faqHtml, /<meta name="robots" content="index, follow/);
-  assert.match(faqHtml, /<link rel="canonical" href="https:\/\/masteryourcourses\.com\/faq\.html"\s*\/?>/);
+  assert.match(faqHtml, /<link rel="canonical" href="https:\/\/masteryourcourses\.com\/faq\/"\s*\/?>/);
   assert.match(faqHtml, /<h1 id="main-heading" tabindex="-1"/);
   assert.match(faqHtml, /<a href="\.\/faq\.html" aria-current="page"/, "Footer FAQ link must carry aria-current=page");
   assert.match(faqHtml, /#phase-switcher-dock\s*\{\s*display:\s*none\s*!important;/);
@@ -3941,7 +3942,7 @@ test("renders live Frequently Asked Questions page at faq.html with searchable 6
   assert.ok(ld["@graph"].some(n => n["@type"] === "BreadcrumbList"));
 
   const sitemapXml = readFileSync(new URL("../sitemap.xml", import.meta.url), "utf8");
-  assert.match(sitemapXml, /<loc>https:\/\/masteryourcourses\.com\/faq\.html<\/loc>/);
+  assert.match(sitemapXml, /<loc>https:\/\/masteryourcourses\.com\/faq\/<\/loc>/);
 });
 
 test("renders live AP Biology Hub, Live Group Cohort overview with 4 program pages, and 1-on-1 Mentorship pages with public pricing, syllabi, and Course JSON-LD", async () => {
@@ -4049,7 +4050,7 @@ test("renders live AP Biology Hub, Live Group Cohort overview with 4 program pag
     const main = html.slice(html.indexOf("<main"), html.indexOf("</main>"));
     programMain[key] = main;
     assert.match(html, /<meta name="robots" content="index, follow/, `${file} is a live, indexable page`);
-    assert.match(sitemapXmlLive, new RegExp(file), `${file} must be in sitemap.xml`);
+    assert.match(sitemapXmlLive, new RegExp(`/${publicPath(`programs/${file}`)}<`), `${file} must be in sitemap.xml`);
     assert.doesNotMatch(main, /\bonclick=/i, `${file} must not use inline onclick`);
     assert.doesNotMatch(main, /—/, `${file} must stay free of em-dashes`);
     assert.doesNotMatch(main, /thousands of|Small (?:live|group|, interactive)|free consultation|no-obligation/i, `${file} copy rules`);
@@ -4061,7 +4062,7 @@ test("renders live AP Biology Hub, Live Group Cohort overview with 4 program pag
       assert.ok(ld["@graph"].some(n => n["@type"] === type), `${file} JSON-LD must include ${type}`);
     }
     const crumbs = ld["@graph"].find(n => n["@type"] === "BreadcrumbList").itemListElement;
-    assert.equal(crumbs[4].item, "https://masteryourcourses.com/programs/ap-biology-cohort.html", `${file} breadcrumb goes through the cohort overview`);
+    assert.equal(crumbs[4].item, "https://masteryourcourses.com/programs/ap-biology/cohort/", `${file} breadcrumb goes through the cohort overview`);
     // Public website program pages lead with cohort dates & weekly structure in the hero (no upfront price before value is explained)
     const hero = main.slice(0, main.indexOf('<nav aria-label="On this page"'));
     assert.doesNotMatch(hero, /\$\d/, `${file}: hero must not display tuition right at the top`);
