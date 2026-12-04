@@ -2,8 +2,7 @@
  * Signed-in account menu for the site header.
  *
  * Signed out, the header shows "Sign In". Signed in, that spot becomes an account button
- * (initials + first name) that opens a menu: Dashboard, My Courses, Calendar,
- * Billing & Subscription, Settings and Sign Out. The mobile menu and the footer switch the same way.
+ * (initials + first name) that opens a menu: Dashboard, Calendar and Sign Out. The mobile menu and the footer switch the same way.
  *
  * How it works:
  * - renderAccountHead() goes in every page's <head>. It reads the session before the page paints
@@ -16,30 +15,24 @@
  * (e.g. a /me call or the auth provider's SDK), and point APP_LINKS at the dashboard app.
  */
 
-/* Release phases 1 and 2: the menu opens the student dashboard pages built into this site
- * (student-dashboard/), class "phase-before-3". Phase 3 opens the Phase 3 React dashboard instead
- * (data-phase="3"), built into PHASE3_DASHBOARD_DIR by student-dashboard/phase-3/build.mjs. It has
- * no Billing/Settings pages yet, so only the links with a p3 route show in phase 3.
- * Paths are page IDs from the site root; the build turns them into clean folder links.
- * DEV: at launch, point these at the platform (e.g. https://app.masteryourcourses.com/student/dashboard/). */
+/* The student dashboard is the React app (student-dashboard/react-app/), built into DASHBOARD_DIR. Its
+ * phases (the Dashboard switcher) are stages of that one app, so these links are the same in every phase;
+ * mark later-phase items with data-dash-phase="2" or "3" (hidden until that phase is picked).
+ * The app has no My Courses, Billing or Settings pages yet: add them here when it does.
+ * Paths are from the site root; the build turns them into links that work at every folder depth.
+ * DEV: at launch, point DASHBOARD_DIR at the dashboard's own address. */
+
+/** Where the React dashboard is built, from the site root. DEV: when it has its own address, use that. */
+export const DASHBOARD_DIR = "dashboard/";
 
 export const APP_LINKS = [
-  { key: "dashboard", label: "Dashboard", path: "dashboard/index.html", p3: "dashboard/", icon: '<rect width="7" height="9" x="3" y="3" rx="1"/><rect width="7" height="5" x="14" y="3" rx="1"/><rect width="7" height="9" x="14" y="12" rx="1"/><rect width="7" height="5" x="3" y="16" rx="1"/>' },
-  { key: "courses", label: "My Courses", path: "dashboard/courses.html", icon: '<path d="M12 7v14"/><path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"/>' },
-  { key: "calendar", label: "Calendar", path: "dashboard/calendar.html", p3: "calendar/", icon: '<path d="M8 2v4"/><path d="M16 2v4"/><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M3 10h18"/>' },
-  { key: "billing", label: "Billing & Subscription", path: "dashboard/billing.html", icon: '<rect width="20" height="14" x="2" y="5" rx="2"/><path d="M2 10h20"/>' },
-  { key: "settings", label: "Settings", path: "dashboard/settings.html", icon: '<path d="M20 7h-9"/><path d="M14 17H5"/><circle cx="17" cy="17" r="3"/><circle cx="7" cy="7" r="3"/>' }
+  { key: "dashboard", label: "Dashboard", path: `${DASHBOARD_DIR}dashboard/`, icon: '<rect width="7" height="9" x="3" y="3" rx="1"/><rect width="7" height="5" x="14" y="3" rx="1"/><rect width="7" height="9" x="14" y="12" rx="1"/><rect width="7" height="5" x="3" y="16" rx="1"/>' },
+  { key: "calendar", label: "Calendar", path: `${DASHBOARD_DIR}calendar/`, icon: '<path d="M8 2v4"/><path d="M16 2v4"/><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M3 10h18"/>' }
 ];
 
 const ICON_OUT = '<path d="m16 17 5-5-5-5"/><path d="M21 12H9"/><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/>';
 const svg = (paths, cls = "acct-ico") => `<svg aria-hidden="true" class="lucide ${cls}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${paths}</svg>`;
 const esc = s => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/"/g, "&quot;");
-const appHref = l => l.path;
-/** The phase 1-2 dashboard is not part of phase 3: the release-phase styles hide this class when P3 is selected. */
-export const DASHBOARD_PHASES_CLASS = "phase-before-3";
-/** Where the Phase 3 dashboard is built, from the site root. DEV: when it has its own address, use that. */
-export const PHASE3_DASHBOARD_DIR = "dashboard-phase-3/";
-const P3_LINKS = APP_LINKS.filter(l => l.p3).map(l => ({ ...l, p3: PHASE3_DASHBOARD_DIR + l.p3 }));
 
 const CSS = `
     html:not([data-auth="in"]) [data-auth-in], html[data-auth="in"] [data-auth-out] { display: none !important; }
@@ -198,9 +191,7 @@ function whoBlock(avatarCls) {
 }
 
 function linkItems(itemAttrs = "") {
-  const item = (l, li, href) => `<li ${li}><a class="acct-item" href="${esc(href)}" data-app-link="${l.key}"${itemAttrs}>${svg(l.icon)}<span>${esc(l.label)}</span></a></li>`;
-  return [...APP_LINKS.map(l => item(l, `class="${DASHBOARD_PHASES_CLASS}"`, appHref(l))),
-    ...P3_LINKS.map(l => item(l, 'data-phase="3"', l.p3))].join("\n              ");
+  return APP_LINKS.map(l => `<li><a class="acct-item" href="${esc(l.path)}" data-app-link="${l.key}"${itemAttrs}>${svg(l.icon)}<span>${esc(l.label)}</span></a></li>`).join("\n              ");
 }
 
 /** Desktop header: sits where "Sign In" is. Shown only when signed in. */
@@ -229,9 +220,8 @@ export function renderAccountMenu() {
 export function renderAccountMobile() {
   const sub = "block px-2.5 py-1 rounded-lg text-foreground hover:bg-muted";
   const links = APP_LINKS.map((l, i) => i === 0
-    ? `<li class="${DASHBOARD_PHASES_CLASS}"><a href="${esc(appHref(l))}" data-app-link="${l.key}" class="block px-2.5 py-1.5 rounded-lg font-bold text-brand hover:bg-muted">Go to ${esc(l.label)} &rarr;</a></li>`
-    : `<li class="${DASHBOARD_PHASES_CLASS}"><a href="${esc(appHref(l))}" data-app-link="${l.key}" class="${sub}">${esc(l.label)}</a></li>`)
-    .concat(P3_LINKS.map((l, i) => `<li data-phase="3"><a href="${esc(l.p3)}" data-app-link="${l.key}" class="${i === 0 ? "block px-2.5 py-1.5 rounded-lg font-bold text-brand hover:bg-muted" : sub}">${i === 0 ? "Go to " : ""}${esc(l.label)}${i === 0 ? " &rarr;" : ""}</a></li>`)).join("\n                ");
+    ? `<li><a href="${esc(l.path)}" data-app-link="${l.key}" class="block px-2.5 py-1.5 rounded-lg font-bold text-brand hover:bg-muted">Go to ${esc(l.label)} &rarr;</a></li>`
+    : `<li><a href="${esc(l.path)}" data-app-link="${l.key}" class="${sub}">${esc(l.label)}</a></li>`).join("\n                ");
   return `<!-- account-mobile -->
             <li class="acct-m" data-auth-in>
               <button type="button" class="mobile-submenu-trigger acct-m-trigger w-full flex items-center justify-between gap-2 px-3 py-2 rounded-xl hover:bg-muted transition-colors text-left" aria-expanded="false" aria-controls="mobile-sub-account">

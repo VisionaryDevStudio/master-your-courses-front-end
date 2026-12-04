@@ -3327,14 +3327,15 @@ test("renders accessible floating 3-phase release switcher toolbar across homepa
   ]) {
     assert.match(pageHtml, /id="release-phase-init"/, `${name} must run synchronous FOUC-free phase initializer in <head>`);
     assert.match(pageHtml, /id="phase-switcher-toolbar"[^>]*role="toolbar"[^>]*focusgroup="toolbar wrap"[^>]*aria-label="Release phase preview"/, `${name} must render WAI-ARIA toolbar with focusgroup`);
-    assert.match(pageHtml, /role="group" aria-label="Select release phase"/, `${name} must group phase buttons`);
+    assert.match(pageHtml, /role="group" aria-label="Select public pages phase"/, `${name} must group phase buttons`);
     assert.match(pageHtml, /role="separator" aria-orientation="vertical"/, `${name} must divide toolbar groups with vertical separator`);
     assert.equal((pageHtml.match(/data-set-phase="[123]"/g) ?? []).length, 3, `${name} must expose P1, P2, and P3 toggle buttons`);
     assert.match(pageHtml, /id="phase-xray-toggle"[^>]*aria-pressed="false"/, `${name} must include X-Ray toggle button`);
     assert.match(pageHtml, /id="phase-minimize-btn"[^>]*aria-label="Minimize phase switcher"/, `${name} must include minimize button without aria-pressed`);
     assert.doesNotMatch(pageHtml.match(/<button[^>]*id="phase-minimize-btn"[^>]*>/)?.[0] ?? "", /aria-pressed/, "Action button must not set aria-pressed");
     assert.match(pageHtml, /<p id="phase-switcher-status" role="status" class="visually-hidden"><\/p>\s*<div id="phase-switcher-toolbar"/, `${name} must place live status region outside role=toolbar`);
-    assert.match(pageHtml, /if \(toolbar && !?\("focusGroup" in HTMLElement\.prototype\)\)/, `${name} must provide roving-tabindex fallback when focusgroup is unsupported`);
+    assert.match(pageHtml, /if \(!\("focusGroup" in HTMLElement\.prototype\)\)/, `${name} must provide roving-tabindex fallback when focusgroup is unsupported`);
+    assert.match(pageHtml, /id="dashboard-phase-toolbar"[^>]*role="toolbar"[^>]*aria-label="Dashboard phase preview"/, `${name} must render a separate Dashboard phase switcher`);
   }
 });
 
@@ -4141,7 +4142,7 @@ test("header swaps Sign In for the account menu when signed in, on every page", 
     assert.match(header, /class="acct-m" data-auth-in/, `${p}: mobile account card`);
     assert.match(header, /aria-controls="mobile-sub-account"/, `${p}: phone account row expands like the program rows`);
     assert.doesNotMatch(header, /acct-menu-btn/, `${p}: phone menu button stays a plain menu icon`);
-    for (const label of ["Dashboard", "My Courses", "Calendar", "Billing &amp; Subscription", "Settings", "Sign Out"]) {
+    for (const label of ["Dashboard", "Calendar", "Sign Out"]) {
       assert.ok(header.includes(`<span>${label}</span>`), `${p}: ${label}`);
     }
     const head = src.slice(0, src.indexOf("</head>"));

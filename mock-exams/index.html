@@ -466,6 +466,7 @@
     (function () {
       var phase = "1";
       var xray = false;
+      var dashPhase = "1";
       try {
         var params = new URLSearchParams(window.location.search);
         var urlPhase = params.get("phase");
@@ -483,12 +484,30 @@
         } else {
           xray = localStorage.getItem("myc_phase_xray") === "true";
         }
+        // The student dashboard has its own phase, separate from the public pages.
+        var urlDashPhase = params.get("dashboard-phase");
+        if (urlDashPhase === "1" || urlDashPhase === "2" || urlDashPhase === "3") {
+          dashPhase = urlDashPhase;
+          localStorage.setItem("myc_dashboard_phase", dashPhase);
+        } else {
+          var savedDash = localStorage.getItem("myc_dashboard_phase");
+          if (savedDash === "1" || savedDash === "2" || savedDash === "3") dashPhase = savedDash;
+        }
       } catch (_) {}
       document.documentElement.dataset.releasePhase = phase;
       document.documentElement.dataset.phaseXray = String(xray);
+      document.documentElement.dataset.dashboardPhase = dashPhase;
     })();
   </script>
   <style id="release-phase-styles">
+    /* Dashboard phase (its own switcher): stages of the React student dashboard. Dashboard items on these
+       pages marked data-dash-phase="2" / "3" wait for that phase (the dashboard itself uses the same rules). */
+    html[data-dashboard-phase="1"] :is([data-dash-phase="2"], [data-dash-phase="3"]),
+    html[data-dashboard-phase="2"] [data-dash-phase="3"],
+    html[data-dashboard-phase="3"] .dash-phase-before-3 {
+      display: none !important;
+    }
+
     /* Customer Preview gating: cleanly hide items scheduled for a later phase */
     html[data-release-phase="1"]:not([data-phase-xray="true"]) :is([data-phase="2"], [data-phase="3"]),
     html[data-release-phase="2"]:not([data-phase-xray="true"]) [data-phase="3"],
@@ -589,11 +608,37 @@
       z-index: 60;
       pointer-events: none;
       font-family: Inter, system-ui, sans-serif;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 0.5rem;
     }
     @media (min-width: 640px) {
       #phase-switcher-dock {
         inset-inline-start: 1.5rem;
       }
+    }
+    /* Two switchers: Public Pages (top) and Dashboard (bottom); the badges keep the same width so the buttons line up */
+    .phase-switcher-dock-bars {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 0.5rem;
+    }
+    .phase-switcher-dock-bars[hidden] {
+      display: none !important;
+    }
+    #phase-switcher-status {
+      position: absolute;
+      inline-size: 1px;
+      block-size: 1px;
+      margin: -1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+      white-space: nowrap;
+    }
+    .phase-toolbar-badge {
+      min-inline-size: 7.25rem;
     }
     .phase-switcher-surface {
       pointer-events: auto;
@@ -624,7 +669,8 @@
         0 22px 48px -10px rgb(0 0 0 / 0.72);
     }
     .phase-switcher-surface[hidden],
-    #phase-expand-btn[hidden] {
+    #phase-expand-btn[hidden],
+    #dashboard-phase-expand-btn[hidden] {
       display: none !important;
     }
     .phase-toolbar-badge {
@@ -644,11 +690,29 @@
     .dark .phase-toolbar-badge {
       color: #94a3b8;
     }
+    .phase-toolbar-short {
+      display: none;
+    }
     @media (max-width: 639px) {
       .phase-toolbar-badge,
       .phase-sub,
       .phase-xray-label {
         display: none;
+      }
+      /* Phones: a one-word label still tells the two switchers apart */
+      .phase-toolbar-short {
+        display: inline-flex;
+        padding-inline: 0.45rem 0.2rem;
+        font-family: Outfit, Inter, sans-serif;
+        font-size: 0.625rem;
+        font-weight: 800;
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+        color: #475569;
+        user-select: none;
+      }
+      .dark .phase-toolbar-short {
+        color: #94a3b8;
       }
     }
     .phase-toolbar-group {
@@ -1953,13 +2017,8 @@
               <span class="acct-who-text"><span class="acct-name" data-acct-name></span><span class="acct-email" data-acct-email></span><span class="acct-role" data-acct-role></span></span>
             </div>
             <ul class="acct-list">
-              <li class="phase-before-3"><a class="acct-item" href="../dashboard/" data-app-link="dashboard"><svg aria-hidden="true" class="lucide acct-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="7" height="9" x="3" y="3" rx="1"/><rect width="7" height="5" x="14" y="3" rx="1"/><rect width="7" height="9" x="14" y="12" rx="1"/><rect width="7" height="5" x="3" y="16" rx="1"/></svg><span>Dashboard</span></a></li>
-              <li class="phase-before-3"><a class="acct-item" href="../dashboard/courses/" data-app-link="courses"><svg aria-hidden="true" class="lucide acct-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 7v14"/><path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"/></svg><span>My Courses</span></a></li>
-              <li class="phase-before-3"><a class="acct-item" href="../dashboard/calendar/" data-app-link="calendar"><svg aria-hidden="true" class="lucide acct-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 2v4"/><path d="M16 2v4"/><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M3 10h18"/></svg><span>Calendar</span></a></li>
-              <li class="phase-before-3"><a class="acct-item" href="../dashboard/billing/" data-app-link="billing"><svg aria-hidden="true" class="lucide acct-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="14" x="2" y="5" rx="2"/><path d="M2 10h20"/></svg><span>Billing &amp; Subscription</span></a></li>
-              <li class="phase-before-3"><a class="acct-item" href="../dashboard/settings/" data-app-link="settings"><svg aria-hidden="true" class="lucide acct-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 7h-9"/><path d="M14 17H5"/><circle cx="17" cy="17" r="3"/><circle cx="7" cy="7" r="3"/></svg><span>Settings</span></a></li>
-              <li data-phase="3"><a class="acct-item" href="../dashboard-phase-3/dashboard/" data-app-link="dashboard"><svg aria-hidden="true" class="lucide acct-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="7" height="9" x="3" y="3" rx="1"/><rect width="7" height="5" x="14" y="3" rx="1"/><rect width="7" height="9" x="14" y="12" rx="1"/><rect width="7" height="5" x="3" y="16" rx="1"/></svg><span>Dashboard</span></a></li>
-              <li data-phase="3"><a class="acct-item" href="../dashboard-phase-3/calendar/" data-app-link="calendar"><svg aria-hidden="true" class="lucide acct-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 2v4"/><path d="M16 2v4"/><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M3 10h18"/></svg><span>Calendar</span></a></li>
+              <li><a class="acct-item" href="../dashboard/dashboard/" data-app-link="dashboard"><svg aria-hidden="true" class="lucide acct-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="7" height="9" x="3" y="3" rx="1"/><rect width="7" height="5" x="14" y="3" rx="1"/><rect width="7" height="9" x="14" y="12" rx="1"/><rect width="7" height="5" x="3" y="16" rx="1"/></svg><span>Dashboard</span></a></li>
+              <li><a class="acct-item" href="../dashboard/calendar/" data-app-link="calendar"><svg aria-hidden="true" class="lucide acct-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 2v4"/><path d="M16 2v4"/><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M3 10h18"/></svg><span>Calendar</span></a></li>
             </ul>
             <div class="acct-sep" aria-hidden="true"></div>
             <button type="button" class="acct-item acct-out" data-acct-signout><svg aria-hidden="true" class="lucide acct-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m16 17 5-5-5-5"/><path d="M21 12H9"/><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/></svg><span>Sign Out</span></button>
@@ -2017,13 +2076,8 @@
                 <svg aria-hidden="true" class="lucide mobile-submenu-chevron w-4 h-4 shrink-0 text-muted-foreground transition-transform" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg>
               </button>
               <ul id="mobile-sub-account" hidden class="pl-3 pr-1 py-1 space-y-1 border-l-2 border-indigo-500/30 ml-3 my-1 text-xs">
-                <li class="phase-before-3"><a href="../dashboard/" data-app-link="dashboard" class="block px-2.5 py-1.5 rounded-lg font-bold text-brand hover:bg-muted">Go to Dashboard &rarr;</a></li>
-                <li class="phase-before-3"><a href="../dashboard/courses/" data-app-link="courses" class="block px-2.5 py-1 rounded-lg text-foreground hover:bg-muted">My Courses</a></li>
-                <li class="phase-before-3"><a href="../dashboard/calendar/" data-app-link="calendar" class="block px-2.5 py-1 rounded-lg text-foreground hover:bg-muted">Calendar</a></li>
-                <li class="phase-before-3"><a href="../dashboard/billing/" data-app-link="billing" class="block px-2.5 py-1 rounded-lg text-foreground hover:bg-muted">Billing &amp; Subscription</a></li>
-                <li class="phase-before-3"><a href="../dashboard/settings/" data-app-link="settings" class="block px-2.5 py-1 rounded-lg text-foreground hover:bg-muted">Settings</a></li>
-                <li data-phase="3"><a href="../dashboard-phase-3/dashboard/" data-app-link="dashboard" class="block px-2.5 py-1.5 rounded-lg font-bold text-brand hover:bg-muted">Go to Dashboard &rarr;</a></li>
-                <li data-phase="3"><a href="../dashboard-phase-3/calendar/" data-app-link="calendar" class="block px-2.5 py-1 rounded-lg text-foreground hover:bg-muted">Calendar</a></li>
+                <li><a href="../dashboard/dashboard/" data-app-link="dashboard" class="block px-2.5 py-1.5 rounded-lg font-bold text-brand hover:bg-muted">Go to Dashboard &rarr;</a></li>
+                <li><a href="../dashboard/calendar/" data-app-link="calendar" class="block px-2.5 py-1 rounded-lg text-foreground hover:bg-muted">Calendar</a></li>
                 <li><button type="button" data-acct-signout class="block w-full px-2.5 py-1 rounded-lg text-left text-muted-foreground hover:bg-muted">Sign Out</button></li>
               </ul>
             </li>
@@ -3196,21 +3250,23 @@
 
   <!-- Release Phase Switcher -->
   <div id="phase-switcher-dock">
+    <div id="phase-switcher-bars" class="phase-switcher-dock-bars">
     <p id="phase-switcher-status" role="status" class="visually-hidden"></p>
     <div id="phase-switcher-toolbar" role="toolbar" focusgroup="toolbar wrap" aria-label="Release phase preview" class="phase-switcher-surface">
-      <span class="phase-toolbar-badge">Build Phase</span>
-      <div role="group" aria-label="Select release phase" class="phase-toolbar-group">
-        <button type="button" class="phase-btn" data-set-phase="1" aria-pressed="true" title="Phase 1 — Launch MVP (Right Now)">
+      <span class="phase-toolbar-badge">Public Pages</span>
+      <span class="phase-toolbar-short" aria-hidden="true">Site</span>
+      <div role="group" aria-label="Select public pages phase" class="phase-toolbar-group">
+        <button type="button" class="phase-btn" data-set-phase="1" aria-pressed="true" title="Public pages: Phase 1 — Launch MVP (Right Now)">
           <span class="phase-dot phase-dot-1" aria-hidden="true"></span>
           <span>P1</span>
           <span class="phase-sub">&middot; Now</span>
         </button>
-        <button type="button" class="phase-btn" data-set-phase="2" aria-pressed="false" title="Phase 2 — What’s Next">
+        <button type="button" class="phase-btn" data-set-phase="2" aria-pressed="false" title="Public pages: Phase 2 — What’s Next">
           <span class="phase-dot phase-dot-2" aria-hidden="true"></span>
           <span>P2</span>
           <span class="phase-sub">&middot; Next</span>
         </button>
-        <button type="button" class="phase-btn" data-set-phase="3" aria-pressed="false" title="Phase 3 — Final Full Vision">
+        <button type="button" class="phase-btn" data-set-phase="3" aria-pressed="false" title="Public pages: Phase 3 — Final Full Vision">
           <span class="phase-dot phase-dot-3" aria-hidden="true"></span>
           <span>P3</span>
           <span class="phase-sub">&middot; Final</span>
@@ -3221,15 +3277,46 @@
         <svg aria-hidden="true" class="lucide w-3.5 h-3.5" viewBox="0 0 24 24"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>
         <span class="phase-xray-label">X-Ray</span>
       </button>
-      <button type="button" id="phase-minimize-btn" class="phase-btn phase-icon-btn" aria-label="Minimize phase switcher" title="Minimize phase switcher">
+      <button type="button" id="phase-minimize-btn" class="phase-btn phase-icon-btn" aria-label="Minimize phase switcher" title="Minimize public pages phase switcher">
         <svg aria-hidden="true" class="lucide w-3.5 h-3.5" viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></svg>
       </button>
     </div>
-    <button type="button" id="phase-expand-btn" hidden class="phase-switcher-surface phase-btn" aria-label="Expand release phase switcher" title="Expand release phase switcher">
-      <span id="phase-collapsed-dot" class="phase-dot phase-dot-3" aria-hidden="true"></span>
-      <span id="phase-collapsed-label">P3 &middot; Final</span>
+    <button type="button" id="phase-expand-btn" hidden class="phase-switcher-surface phase-btn" aria-label="Expand public pages phase switcher" title="Expand public pages phase switcher">
+      <span id="phase-collapsed-dot" class="phase-dot phase-dot-1" aria-hidden="true"></span>
+      <span id="phase-collapsed-label">Public Pages P1</span>
       <svg aria-hidden="true" class="lucide w-3.5 h-3.5 opacity-70" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></svg>
     </button>
+    <div id="dashboard-phase-toolbar" role="toolbar" focusgroup="toolbar wrap" aria-label="Dashboard phase preview" class="phase-switcher-surface">
+      <span class="phase-toolbar-badge">Dashboard</span>
+      <span class="phase-toolbar-short" aria-hidden="true">Dash</span>
+      <div role="group" aria-label="Select dashboard phase" class="phase-toolbar-group">
+        <button type="button" class="phase-btn" data-set-dash-phase="1" aria-pressed="true" title="Dashboard: Phase 1 — launch">
+          <span class="phase-dot phase-dot-1" aria-hidden="true"></span>
+          <span>P1</span>
+          <span class="phase-sub">&middot; Now</span>
+        </button>
+        <button type="button" class="phase-btn" data-set-dash-phase="2" aria-pressed="false" title="Dashboard: Phase 2 — what’s next">
+          <span class="phase-dot phase-dot-2" aria-hidden="true"></span>
+          <span>P2</span>
+          <span class="phase-sub">&middot; Next</span>
+        </button>
+        <button type="button" class="phase-btn" data-set-dash-phase="3" aria-pressed="false" title="Dashboard: Phase 3 — final full vision">
+          <span class="phase-dot phase-dot-3" aria-hidden="true"></span>
+          <span>P3</span>
+          <span class="phase-sub">&middot; Final</span>
+        </button>
+      </div>
+      <span role="separator" aria-orientation="vertical" class="phase-toolbar-sep"></span>
+      <button type="button" id="dashboard-phase-minimize-btn" class="phase-btn phase-icon-btn" aria-label="Minimize dashboard phase switcher" title="Minimize dashboard phase switcher">
+        <svg aria-hidden="true" class="lucide w-3.5 h-3.5" viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></svg>
+      </button>
+    </div>
+    <button type="button" id="dashboard-phase-expand-btn" hidden class="phase-switcher-surface phase-btn" aria-label="Expand dashboard phase switcher" title="Expand dashboard phase switcher">
+      <span id="phase-collapsed-dash-dot" class="phase-dot phase-dot-1" aria-hidden="true"></span>
+      <span id="phase-collapsed-dash-label">Dashboard P1</span>
+      <svg aria-hidden="true" class="lucide w-3.5 h-3.5 opacity-70" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></svg>
+    </button>
+    </div>
   </div>
   <script id="release-phase-script">
     (function () {
@@ -3240,20 +3327,28 @@
         return;
       }
 
-      var toolbar = document.getElementById("phase-switcher-toolbar");
+      var root = document.documentElement;
+      var siteToolbar = document.getElementById("phase-switcher-toolbar");
+      var dashToolbar = document.getElementById("dashboard-phase-toolbar");
       var expandBtn = document.getElementById("phase-expand-btn");
       var minimizeBtn = document.getElementById("phase-minimize-btn");
+      var dashExpandBtn = document.getElementById("dashboard-phase-expand-btn");
+      var dashMinimizeBtn = document.getElementById("dashboard-phase-minimize-btn");
       var xrayBtn = document.getElementById("phase-xray-toggle");
       var statusNode = document.getElementById("phase-switcher-status");
       var collapsedLabel = document.getElementById("phase-collapsed-label");
       var collapsedDot = document.getElementById("phase-collapsed-dot");
+      var collapsedDashLabel = document.getElementById("phase-collapsed-dash-label");
+      var collapsedDashDot = document.getElementById("phase-collapsed-dash-dot");
       var phaseButtons = Array.prototype.slice.call(dock.querySelectorAll("[data-set-phase]"));
-      var PHASE_LABELS = { "1": "P1 \u00b7 Now", "2": "P2 \u00b7 Next", "3": "P3 \u00b7 Final" };
-      var PHASE_NAMES = { "1": "Phase 1 (Launch Now)", "2": "Phase 2 (What\u2019s Next)", "3": "Phase 3 (Final Vision)" };
+      var dashButtons = Array.prototype.slice.call(dock.querySelectorAll("[data-set-dash-phase]"));
+      var PHASE_NAMES = { "1": "Phase 1 (Launch Now)", "2": "Phase 2 (What’s Next)", "3": "Phase 3 (Final Vision)" };
+      function validPhase(p) { return p === "1" || p === "2" || p === "3"; }
 
       function syncPhaseUI(announceText) {
-        var currentPhase = document.documentElement.dataset.releasePhase || "1";
-        var isXray = document.documentElement.dataset.phaseXray === "true";
+        var currentPhase = root.dataset.releasePhase || "1";
+        var dashPhase = root.dataset.dashboardPhase || "1";
+        var isXray = root.dataset.phaseXray === "true";
 
         if (currentPhase === "1" && !isXray && typeof setMegaTrack === "function") {
           setMegaTrack(0);
@@ -3268,121 +3363,169 @@
         phaseButtons.forEach(function (btn) {
           btn.setAttribute("aria-pressed", String(btn.getAttribute("data-set-phase") === currentPhase));
         });
+        dashButtons.forEach(function (btn) {
+          btn.setAttribute("aria-pressed", String(btn.getAttribute("data-set-dash-phase") === dashPhase));
+        });
         if (xrayBtn) {
           xrayBtn.setAttribute("aria-pressed", String(isXray));
         }
         if (collapsedLabel) {
-          collapsedLabel.textContent = (PHASE_LABELS[currentPhase] || "P3 \u00b7 Final") + (isXray ? " \u00b7 X-Ray" : "");
+          collapsedLabel.textContent = "Public Pages P" + currentPhase + (isXray ? " · X-Ray" : "");
         }
         if (collapsedDot) {
           collapsedDot.className = "phase-dot phase-dot-" + currentPhase;
+        }
+        if (collapsedDashLabel) {
+          collapsedDashLabel.textContent = "Dashboard P" + dashPhase;
+        }
+        if (collapsedDashDot) {
+          collapsedDashDot.className = "phase-dot phase-dot-" + dashPhase;
         }
         if (announceText && statusNode) {
           statusNode.textContent = announceText;
         }
       }
 
-      function setPhase(nextPhase, persist) {
-        if (nextPhase !== "1" && nextPhase !== "2" && nextPhase !== "3") return;
-        document.documentElement.dataset.releasePhase = nextPhase;
-        if (persist !== false) {
-          try { localStorage.setItem("myc_release_phase", nextPhase); } catch (_) {}
-          try {
-            var url = new URL(window.location.href);
-            if (url.searchParams.has("phase")) {
-              url.searchParams.set("phase", nextPhase);
-              window.history.replaceState(null, "", url.toString());
-            }
-          } catch (_) {}
-        }
-        syncPhaseUI("Viewing " + PHASE_NAMES[nextPhase]);
+      function announceChange() {
         window.dispatchEvent(new CustomEvent("myc:phasechange", {
-          detail: { phase: nextPhase, xray: document.documentElement.dataset.phaseXray === "true" }
+          detail: {
+            phase: root.dataset.releasePhase || "1",
+            dashboardPhase: root.dataset.dashboardPhase || "1",
+            xray: root.dataset.phaseXray === "true"
+          }
         }));
       }
 
-      function setMinimized(minimized, moveFocus) {
-        if (!toolbar || !expandBtn) return;
+      function setUrlParam(name, value) {
+        try {
+          var url = new URL(window.location.href);
+          if (url.searchParams.has(name)) {
+            url.searchParams.set(name, value);
+            window.history.replaceState(null, "", url.toString());
+          }
+        } catch (_) {}
+      }
+
+      function setPhase(nextPhase) {
+        if (!validPhase(nextPhase)) return;
+        root.dataset.releasePhase = nextPhase;
+        try { localStorage.setItem("myc_release_phase", nextPhase); } catch (_) {}
+        setUrlParam("phase", nextPhase);
+        syncPhaseUI("Public pages: viewing " + PHASE_NAMES[nextPhase]);
+        announceChange();
+      }
+
+      // Dashboard phases are stages of the React dashboard; the app reads the same setting.
+      function setDashboardPhase(nextPhase) {
+        if (!validPhase(nextPhase)) return;
+        root.dataset.dashboardPhase = nextPhase;
+        try { localStorage.setItem("myc_dashboard_phase", nextPhase); } catch (_) {}
+        setUrlParam("dashboard-phase", nextPhase);
+        syncPhaseUI("Dashboard: viewing " + PHASE_NAMES[nextPhase]);
+        announceChange();
+      }
+
+      // Each switcher minimizes on its own into a small pill.
+      function setMinimized(which, minimized, moveFocus) {
+        var isDash = which === "dashboard";
+        var toolbar = isDash ? dashToolbar : siteToolbar;
+        var pill = isDash ? dashExpandBtn : expandBtn;
+        var buttons = isDash ? dashButtons : phaseButtons;
+        var name = isDash ? "Dashboard" : "Public pages";
+        if (!toolbar || !pill) return;
         toolbar.hidden = minimized;
-        expandBtn.hidden = !minimized;
-        try { localStorage.setItem("myc_phase_minimized", String(minimized)); } catch (_) {}
+        pill.hidden = !minimized;
+        try { localStorage.setItem(isDash ? "myc_dashboard_switcher_minimized" : "myc_phase_minimized", String(minimized)); } catch (_) {}
         if (moveFocus) {
           if (minimized) {
-            expandBtn.focus();
-            if (statusNode) statusNode.textContent = "Phase switcher minimized";
+            pill.focus();
+            if (statusNode) statusNode.textContent = name + " phase switcher minimized";
           } else {
-            var activeBtn = phaseButtons.find(function (b) { return b.getAttribute("aria-pressed") === "true"; }) || phaseButtons[0];
+            var activeBtn = buttons.find(function (b) { return b.getAttribute("aria-pressed") === "true"; }) || buttons[0];
             if (activeBtn) activeBtn.focus();
-            if (statusNode) statusNode.textContent = "Phase switcher expanded";
+            if (statusNode) statusNode.textContent = name + " phase switcher expanded";
           }
         }
       }
 
       phaseButtons.forEach(function (btn) {
-        btn.addEventListener("click", function () {
-          setPhase(btn.getAttribute("data-set-phase"), true);
-        });
+        btn.addEventListener("click", function () { setPhase(btn.getAttribute("data-set-phase")); });
+      });
+      dashButtons.forEach(function (btn) {
+        btn.addEventListener("click", function () { setDashboardPhase(btn.getAttribute("data-set-dash-phase")); });
       });
 
       if (xrayBtn) {
         xrayBtn.addEventListener("click", function () {
-          var nextXray = document.documentElement.dataset.phaseXray !== "true";
-          document.documentElement.dataset.phaseXray = String(nextXray);
+          var nextXray = root.dataset.phaseXray !== "true";
+          root.dataset.phaseXray = String(nextXray);
           try { localStorage.setItem("myc_phase_xray", String(nextXray)); } catch (_) {}
           syncPhaseUI(nextXray ? "X-Ray mode on: future phases highlighted" : "X-Ray mode off: customer preview");
-          window.dispatchEvent(new CustomEvent("myc:phasechange", {
-            detail: { phase: document.documentElement.dataset.releasePhase || "3", xray: nextXray }
-          }));
+          announceChange();
         });
       }
 
       if (minimizeBtn) {
-        minimizeBtn.addEventListener("click", function () { setMinimized(true, true); });
+        minimizeBtn.addEventListener("click", function () { setMinimized("site", true, true); });
       }
       if (expandBtn) {
-        expandBtn.addEventListener("click", function () { setMinimized(false, true); });
+        expandBtn.addEventListener("click", function () { setMinimized("site", false, true); });
+      }
+      if (dashMinimizeBtn) {
+        dashMinimizeBtn.addEventListener("click", function () { setMinimized("dashboard", true, true); });
+      }
+      if (dashExpandBtn) {
+        dashExpandBtn.addEventListener("click", function () { setMinimized("dashboard", false, true); });
       }
 
-      // Roving-tabindex fallback when native focusgroup is unsupported
-      if (toolbar && !("focusGroup" in HTMLElement.prototype)) {
-        var items = Array.prototype.slice.call(toolbar.querySelectorAll("button"));
-        var activeIdx = items.findIndex(function (b) { return b.getAttribute("aria-pressed") === "true"; });
-        if (activeIdx < 0) activeIdx = 0;
-        items.forEach(function (b, idx) { b.tabIndex = idx === activeIdx ? 0 : -1; });
-        toolbar.addEventListener("focusin", function (event) {
-          if (items.indexOf(event.target) !== -1) {
-            items.forEach(function (b) { b.tabIndex = b === event.target ? 0 : -1; });
-          }
-        });
-        toolbar.addEventListener("keydown", function (event) {
-          var current = items.indexOf(document.activeElement);
-          if (current === -1) return;
-          var rtl = getComputedStyle(toolbar).direction === "rtl";
-          var next = -1;
-          if (event.key === "ArrowRight") next = (current + (rtl ? -1 : 1) + items.length) % items.length;
-          else if (event.key === "ArrowLeft") next = (current + (rtl ? 1 : -1) + items.length) % items.length;
-          else if (event.key === "Home") next = 0;
-          else if (event.key === "End") next = items.length - 1;
-          if (next !== -1) {
-            event.preventDefault();
-            items[next].focus();
-          }
+      // Roving-tabindex fallback when native focusgroup is unsupported (each switcher is its own toolbar)
+      if (!("focusGroup" in HTMLElement.prototype)) {
+        Array.prototype.slice.call(dock.querySelectorAll('[role="toolbar"]')).forEach(function (toolbar) {
+          var items = Array.prototype.slice.call(toolbar.querySelectorAll("button"));
+          var activeIdx = items.findIndex(function (b) { return b.getAttribute("aria-pressed") === "true"; });
+          if (activeIdx < 0) activeIdx = 0;
+          items.forEach(function (b, idx) { b.tabIndex = idx === activeIdx ? 0 : -1; });
+          toolbar.addEventListener("focusin", function (event) {
+            if (items.indexOf(event.target) !== -1) {
+              items.forEach(function (b) { b.tabIndex = b === event.target ? 0 : -1; });
+            }
+          });
+          toolbar.addEventListener("keydown", function (event) {
+            var current = items.indexOf(document.activeElement);
+            if (current === -1) return;
+            var rtl = getComputedStyle(toolbar).direction === "rtl";
+            var next = -1;
+            if (event.key === "ArrowRight") next = (current + (rtl ? -1 : 1) + items.length) % items.length;
+            else if (event.key === "ArrowLeft") next = (current + (rtl ? 1 : -1) + items.length) % items.length;
+            else if (event.key === "Home") next = 0;
+            else if (event.key === "End") next = items.length - 1;
+            if (next !== -1) {
+              event.preventDefault();
+              items[next].focus();
+            }
+          });
         });
       }
 
       window.addEventListener("storage", function (event) {
-        if (event.key === "myc_release_phase" && (event.newValue === "1" || event.newValue === "2" || event.newValue === "3")) {
-          document.documentElement.dataset.releasePhase = event.newValue;
+        if (event.key === "myc_release_phase" && validPhase(event.newValue)) {
+          root.dataset.releasePhase = event.newValue;
+          syncPhaseUI();
+        } else if (event.key === "myc_dashboard_phase" && validPhase(event.newValue)) {
+          root.dataset.dashboardPhase = event.newValue;
           syncPhaseUI();
         } else if (event.key === "myc_phase_xray") {
-          document.documentElement.dataset.phaseXray = String(event.newValue === "true");
+          root.dataset.phaseXray = String(event.newValue === "true");
           syncPhaseUI();
         }
       });
 
       try {
         if (localStorage.getItem("myc_phase_minimized") === "true") {
-          setMinimized(true, false);
+          setMinimized("site", true, false);
+        }
+        if (localStorage.getItem("myc_dashboard_switcher_minimized") === "true") {
+          setMinimized("dashboard", true, false);
         }
       } catch (_) {}
       syncPhaseUI();

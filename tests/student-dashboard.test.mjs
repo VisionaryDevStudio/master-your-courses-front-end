@@ -4,10 +4,7 @@ import { existsSync, readFileSync, readdirSync } from "node:fs";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { OUTPUTS, TOKENS, contrast } from "../student-dashboard/design-tokens/build-tokens.mjs";
-import { DASHBOARD_PAGES, DASHBOARD_THEME, PREVIEWS, PREVIEW_PAGES } from "../student-dashboard/phase-1/build.mjs";
 import { PALETTE } from "../student-dashboard/design-tokens/tailwind-palette.mjs";
-import { COURSE_VARIANTS } from "../student-dashboard/phase-1/course-variants.mjs";
-import { outputFile } from "../clean_urls.mjs";
 
 const ROOT = fileURLToPath(new URL("../", import.meta.url));
 const read = rel => readFileSync(join(ROOT, rel), "utf8");
@@ -59,50 +56,44 @@ test("COLOR-CODE.md lists every color in colors.json", () => {
   assert.ok(doc.includes(`v${TOKENS.version}`), "COLOR-CODE.md title should carry the colors.json version");
 });
 
-test("dashboard pages are built, private and wired to the site", () => {
-  for (const id of Object.keys(DASHBOARD_PAGES)) {
-    const file = outputFile(id);
-    assert.ok(existsSync(join(ROOT, file)), `${file} should be built`);
-    const html = read(file);
-    assert.match(html, /<meta name="robots" content="noindex, nofollow">/, `${file} must be noindex`);
-    assert.match(html, /id="dashboard-guard"/, `${file} must send signed-out visitors to login`);
-    assert.match(html, /id="dashboard-wiring"/, `${file} needs the logo and logout wiring`);
-    assert.doesNotMatch(html, /href="\/(student|quiz)\//, `${file} still links to platform-only routes`);
-    for (const label of ["Dashboard", "Calendar", "Settings"]) {
-      assert.doesNotMatch(html, new RegExp(`<a href="#"[^>]*>(?:(?!</a>)[\\s\\S])*?>${label}</span>`), `${file}: sidebar "${label}" is not linked`);
-    }
-  }
-});
+const BUILT = existsSync(join(ROOT, "dashboard/BUILD-INFO.json"));
+const NOT_BUILT = !BUILT && "not built (node student-dashboard/react-app/build.mjs)";
 
-test("phases 1-2 open this site's dashboard; phase 3 opens the Phase 3 React dashboard", () => {
+test("sign-in, the account menu and the basket open the React dashboard in every dashboard phase", () => {
   for (const page of ["login/index.html", "signup/index.html"]) {
-    const html = read(page);
-    assert.match(html, /const phase3 = document\.documentElement\.dataset\.releasePhase === "3";/, `${page} should check the release phase`);
-    assert.match(html, /let back = phase3 \? "\.\.\/dashboard-phase-3\/dashboard\/" : "\.\.\/dashboard\/";/, `${page}: P1-2 land on this dashboard, P3 on the Phase 3 one`);
+    assert.match(read(page), /let back = "\.\.\/dashboard\/dashboard\/";/, `${page}: signing in lands on the React dashboard`);
   }
   const home = read("index.html");
-  for (const [key, path] of [["dashboard", "dashboard/"], ["courses", "dashboard/courses/"], ["calendar", "dashboard/calendar/"], ["billing", "dashboard/billing/"], ["settings", "dashboard/settings/"]]) {
-    assert.ok(home.includes(`<li class="phase-before-3"><a class="acct-item" href="${path}" data-app-link="${key}"`), `account menu ${key} should open ${path} in P1-2 only`);
+  for (const [key, path] of [["dashboard", "dashboard/dashboard/"], ["calendar", "dashboard/calendar/"]]) {
+    assert.ok(home.includes(`<li><a class="acct-item" href="${path}" data-app-link="${key}"`), `account menu ${key} should open ${path}`);
   }
-  for (const [key, path] of [["dashboard", "dashboard-phase-3/dashboard/"], ["calendar", "dashboard-phase-3/calendar/"]]) {
-    assert.ok(home.includes(`<li data-phase="3"><a class="acct-item" href="${path}" data-app-link="${key}"`), `account menu ${key} should open ${path} in P3 only`);
-  }
-  assert.ok(!/<li><a[^>]*data-app-link=/.test(home), "every dashboard link in the menus belongs to a phase");
-  assert.match(read("about/index.html"), /href="\.\.\/dashboard-phase-3\/dashboard\/"/, "links to the Phase 3 dashboard follow the page's folder depth");
-  const basket = read("basket/index.html");
-  assert.match(basket, /data-bk-done-primary href="\.\.\/dashboard\/" class="phase-before-3 /, "basket's Go to My Dashboard: P1-2");
-  assert.match(basket, /data-bk-done-primary href="\.\.\/dashboard-phase-3\/dashboard\/" data-phase="3"/, "basket's Go to My Dashboard: P3");
-  assert.match(home, /html\[data-release-phase="3"\] \.phase-before-3/, "the release-phase styles must hide phase-before-3 in P3");
+  assert.doesNotMatch(home, /data-app-link="(courses|billing|settings)"/, "the React dashboard has no My Courses, Billing or Settings pages yet");
+  assert.doesNotMatch(home, /dashboard-phase-3\//, "nothing links to the old Phase 3 address");
+  assert.match(read("about/index.html"), /href="\.\.\/dashboard\/dashboard\/" data-app-link="dashboard"/, "dashboard links follow the page's folder depth");
+  assert.match(read("basket/index.html"), /data-bk-done-primary href="\.\.\/dashboard\/dashboard\/"/, "basket's Go to My Dashboard opens the React dashboard");
+  assert.equal((home.match(/data-set-dash-phase="[123]"/g) ?? []).length, 3, "the Dashboard switcher has its own P1, P2 and P3 buttons");
+  assert.match(home, /html\[data-dashboard-phase="1"\] :is\(\[data-dash-phase="2"\], \[data-dash-phase="3"\]\)/, "dashboard P1 hides items for dashboard P2 and P3");
+  assert.match(home, /html\[data-dashboard-phase="2"\] \[data-dash-phase="3"\]/, "dashboard P2 hides items for dashboard P3");
 });
 
-test("the Phase 3 dashboard build works from its sub-folder", { skip: !existsSync(join(ROOT, "dashboard-phase-3/index.html")) && "not built (node student-dashboard/phase-3/build.mjs)" }, () => {
-  const info = JSON.parse(read("dashboard-phase-3/BUILD-INFO.json"));
-  for (const route of info.routes) assert.ok(existsSync(join(ROOT, "dashboard-phase-3", route, "index.html")), `route /${route} needs its own page`);
-  const index = read("dashboard-phase-3/index.html");
+test("the React dashboard build works from /dashboard/", { skip: NOT_BUILT }, () => {
+  const info = JSON.parse(read("dashboard/BUILD-INFO.json"));
+  assert.equal(info.base, "/dashboard/");
+  for (const route of info.routes) assert.ok(existsSync(join(ROOT, "dashboard", route, "index.html")), `route /${route} needs its own page`);
+  const index = read("dashboard/index.html");
   assert.match(index, /noindex/);
-  assert.match(index, /src="\/dashboard-phase-3\/assets\//);
-  for (const file of readdirSync(join(ROOT, "dashboard-phase-3/assets")).filter(f => f.endsWith(".js"))) {
-    assert.doesNotMatch(read(`dashboard-phase-3/assets/${file}`), /"\/(graphs|logo)\//, `${file} loads images from the site root instead of the sub-folder`);
+  assert.match(index, /src="\/dashboard\/assets\//);
+  for (const file of readdirSync(join(ROOT, "dashboard/assets")).filter(f => f.endsWith(".js"))) {
+    assert.doesNotMatch(read(`dashboard/assets/${file}`), /"\/(graphs|logo)\//, `${file} loads images from the site root instead of /dashboard/`);
+  }
+});
+
+test("every React dashboard page has the Dashboard phase switcher once", { skip: NOT_BUILT }, () => {
+  for (const route of JSON.parse(read("dashboard/BUILD-INFO.json")).routes) {
+    const html = read(join("dashboard", route, "index.html"));
+    assert.equal(html.split('<div id="mdps">').length, 2, `/dashboard/${route} needs the switcher once`);
+    assert.equal(html.split('<script id="mdps-init">').length, 2, `/dashboard/${route} sets the phase before the app paints`);
+    assert.ok(html.indexOf('id="mdps-init"') < html.indexOf("</head>"), `/dashboard/${route}: the phase is set in <head>`);
   }
 });
 
@@ -112,60 +103,4 @@ test("colors.json uses real steps of its Tailwind families", () => {
   for (const [name, s] of Object.entries(TOKENS.subjects)) {
     for (const key of ["color", "text", "tint", "dark"]) assert.ok(find(s[key]).some(c => c.startsWith(`${s.tailwind}-`)), `${name} ${key} ${s[key]} is not ${s.tailwind}`);
   }
-});
-
-test("lesson content inside the course player is never recolored", () => {
-  const lessons = html => html.match(/<article\b[\s\S]*?<\/article>/g) || [];
-  const saved = lessons(read("student-dashboard/phase-1/platform-snapshots/course-ap-chemistry.html"));
-  assert.ok(saved.length, "the AP Chemistry course page should contain its lesson");
-  const built = lessons(read("dashboard/courses/ap-chemistry/index.html").replace(/\.\.\/\.\.\/assets\/ap-chemistry-unit-1-mole-concept\.png/g, "unit1img1.png"));
-  assert.deepEqual(built, saved, "lesson HTML must stay exactly as saved (only the image path may change)");
-});
-
-test("with no theme, the dashboard keeps the platform's original colors exactly", { skip: DASHBOARD_THEME !== null }, () => {
-  const colorClasses = html => (html.replace(/<article\b[\s\S]*?<\/article>/g, "").match(/(?<![\w-])(?:[a-z-]+:)*(?:bg|text|border|ring|from|via|to)-(?:ap-)?[a-z]+-\d{2,3}(?:\/\d+)?(?![\w-])/g) || []).join(" ");
-  for (const [id, entry] of Object.entries(DASHBOARD_PAGES)) {
-    if (typeof entry !== "string") continue; // template-built courses have no saved page of their own
-    const saved = read(`student-dashboard/phase-1/platform-snapshots/${entry}`);
-    assert.equal(colorClasses(read(outputFile(id))), colorClasses(saved), `${outputFile(id)} colors differ from the saved platform page`);
-    assert.doesNotMatch(read(outputFile(id)), /color-code\.css|color-preview-switch/, `${outputFile(id)} should not load recolor CSS or the preview switch`);
-  }
-});
-
-test("built dashboard pages follow the color code", { skip: DASHBOARD_THEME !== "code" }, () => {
-  const OLD = /(?<![\w-])(?:[a-z-]+:)*(?:bg|text|border|ring|from|via|to|divide|fill|stroke|outline|placeholder)(?:-[trblxy])?-(?:ap-)?(?:gray|blue|purple|teal|cyan|green|red|yellow|orange|violet)-\d{2,3}(?![\w-])/g;
-  const SUBJECT = new Set(Object.values(TOKENS.subjects).map(s => s.tailwind));
-  for (const id of Object.keys(DASHBOARD_PAGES)) {
-    const file = outputFile(id);
-    const html = read(file).replace(/<article\b[\s\S]*?<\/article>/g, ""); // lesson content keeps its own colors
-    // Subject families (orange, violet, teal...) are allowed only as course colors; everything listed here is a leftover.
-    const leftovers = [...new Set(html.match(OLD) || [])].filter(c => !SUBJECT.has(c.replace(/^.*?-(?:[trblxy]-)?([a-z]+)-\d+$/, "$1")));
-    assert.deepEqual(leftovers, [], `${file} still uses platform colors`);
-    assert.doesNotMatch(html, /from-(?!slate)([a-z]+)-\d+(?:\/\d+)? (?:via-\S+ )?to-(?!\1-)(?!slate)[a-z]+-\d+/, `${file} has a two-color gradient`);
-    assert.match(html, /assets\/color-code\.css/, `${file} must load the color-code CSS`);
-  }
-  assert.ok(existsSync(join(ROOT, "dashboard/assets/color-code.css")));
-});
-
-test("course pages built from a template keep none of the template course's content", () => {
-  for (const [slug, variant] of Object.entries(COURSE_VARIANTS)) {
-    const html = read(`dashboard/courses/${slug}/index.html`);
-    const leftover = html.match(variant.leftovers);
-    assert.equal(leftover, null, `${slug} still mentions "${leftover?.[0]}" from ${variant.template}`);
-  }
-  assert.match(read("dashboard/courses/index.html"), /href="ap-physics-1\/"/, "My Courses should open AP Physics 1");
-});
-
-test("each color preview is a full, private copy of the dashboard with a switch back", () => {
-  for (const slug of Object.keys(PREVIEWS)) {
-    for (const id of Object.keys(DASHBOARD_PAGES)) {
-      const previewFile = outputFile(id.replace(/^dashboard\//, `dashboard/${slug}/`));
-      const html = read(previewFile);
-      assert.match(html, /noindex, nofollow/, `${previewFile} must be noindex`);
-      assert.match(html, /id="dashboard-guard"/, `${previewFile} must require sign-in`);
-      assert.match(html, /id="color-preview-switch"/, `${previewFile} needs the switch back to current colors`);
-      assert.match(read(outputFile(id)), new RegExp(`id="color-preview-switch" href="[^"]*${slug}/`), `${outputFile(id)} needs the switch to the preview`);
-    }
-  }
-  assert.equal(PREVIEW_PAGES.length, Object.keys(PREVIEWS).length * Object.keys(DASHBOARD_PAGES).length);
 });
