@@ -1,659 +1,118 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Dashboard - MasterYourCourses</title>
-    <link rel="stylesheet" href="https://myc.nyc3.cdn.digitaloceanspaces.com/static/css/tailwind.css" type="text/css">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-    <style>
-        body { font-family: Inter, system-ui, -apple-system, sans-serif; }
-        .icon {
-            width: 1.25rem;
-            height: 1.25rem;
-            stroke: currentColor;
-            fill: none;
-            stroke-width: 2;
-        }
-        .icon-lg {
-            width: 1.125rem;
-            height: 1.125rem;
-            stroke: currentColor;
-            fill: none;
-            stroke-width: 2;
-        }
-    </style>
-  <meta name="robots" content="noindex, nofollow">
-  <!-- account-head -->
-  <style id="account-menu-css">
-    html:not([data-auth="in"]) [data-auth-in], html[data-auth="in"] [data-auth-out] { display: none !important; }
-    .acct { position: relative; }
-    .acct-trigger {
-      display: inline-flex; align-items: center; gap: 0.45rem; min-height: 2.5rem; padding: 0.375rem 0.25rem;
-      border: 0; border-radius: 999px; background: none;
-      color: hsl(var(--muted-foreground)); font: inherit; font-size: 0.875rem; font-weight: 700; white-space: nowrap; cursor: pointer;
-      transition: color 150ms ease;
-    }
-    @media (hover: hover) { .acct-trigger:hover { color: hsl(var(--foreground)); } }
-    .acct-trigger[aria-expanded="true"] { color: hsl(var(--foreground)); }
-    .acct-trigger:focus-visible, .acct-item:focus-visible { outline: 2px solid rgb(var(--color-brand)); outline-offset: 2px; }
-    .acct-first { max-width: 7.5rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-    .acct-chev { width: 0.875rem; height: 0.875rem; margin-left: -0.1rem; transition: transform 150ms ease; }
-    .acct-trigger[aria-expanded="true"] .acct-chev { transform: rotate(180deg); }
-    .acct-avatar {
-      flex: none; display: grid; place-items: center; width: 2rem; height: 2rem; border-radius: 999px;
-      background: rgb(var(--color-brand) / 0.12); color: rgb(var(--color-brand));
-      font-size: 0.75rem; font-weight: 800; letter-spacing: 0.02em; line-height: 1;
-    }
-    .acct-trigger .acct-avatar { width: 1.75rem; height: 1.75rem; font-size: 0.6875rem; }
-    .acct-avatar-lg { width: 2.5rem; height: 2.5rem; font-size: 0.875rem; }
-    .acct-panel {
-      position: absolute; top: calc(100% + 0.6rem); right: 0; z-index: 60; width: 17.5rem; padding: 0.5rem;
-      border: 1px solid hsl(var(--border)); border-radius: 1.25rem; background: hsl(var(--background));
-      color: hsl(var(--foreground)); box-shadow: 0 24px 60px rgb(15 23 42 / 0.18); text-align: left;
-    }
-    .dark .acct-panel { box-shadow: 0 24px 60px rgb(0 0 0 / 0.5); }
-    .acct-panel[hidden] { display: none; }
-    .acct-who { display: flex; align-items: center; gap: 0.75rem; padding: 0.6rem 0.6rem 0.85rem; margin-bottom: 0.35rem; border-bottom: 1px solid hsl(var(--border)); }
-    .acct-who-text { min-width: 0; }
-    .acct-name { display: block; font-size: 0.9rem; font-weight: 800; line-height: 1.25; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-    .acct-email { display: block; margin-top: 0.1rem; font-size: 0.8rem; color: hsl(var(--muted-foreground)); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-    .acct-role { display: inline-block; margin-top: 0.35rem; padding: 0.1rem 0.5rem; border-radius: 999px; background: rgb(var(--color-brand) / 0.1); color: rgb(var(--color-brand)); font-size: 0.7rem; font-weight: 800; }
-    .acct-role:empty { display: none; }
-    .acct-list { list-style: none; margin: 0; padding: 0; }
-    .acct-item {
-      display: flex; align-items: center; gap: 0.75rem; width: 100%; min-height: 2.75rem; padding: 0 0.6rem; border: 0; border-radius: 0.75rem;
-      background: none; color: hsl(var(--foreground)); font: inherit; font-size: 0.875rem; font-weight: 700; text-align: left; text-decoration: none; cursor: pointer;
-    }
-    @media (hover: hover) { .acct-item:hover { background: hsl(var(--muted)); } }
-    .acct-item:focus-visible { outline-offset: -2px; }
-    .acct-ico { flex: none; width: 1.1rem; height: 1.1rem; color: hsl(var(--muted-foreground)); }
-    .acct-sep { height: 1px; margin: 0.35rem 0; background: hsl(var(--border)); }
-    .acct-out, .acct-out .acct-ico { color: hsl(var(--muted-foreground)); }
-    @media (hover: hover) { .acct-out:hover, .acct-out:hover .acct-ico { color: hsl(var(--foreground)); } }
-    .acct-m-trigger .acct-avatar { width: 2.25rem; height: 2.25rem; }
-  </style>
-  <script id="account-menu-script">
+  <head>
+    <meta name="robots" content="noindex, nofollow">
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Master Your Courses — Student Dashboard</title>
+    <meta name="description" content="Master Your Courses Phase 3 Student Dashboard" />
+    <meta name="author" content="Master Your Courses" />
+    <script type="module" crossorigin src="/dashboard/assets/index-BQZzp_40.js"></script>
+    <link rel="stylesheet" crossorigin href="/dashboard/assets/index-oe88yPFM.css">
+  <!-- Dashboard Phase Head -->
+<script id="mdps-init">
 (function () {
-  var KEY = "myc_account";
-  function read() {
-    try { var u = JSON.parse(localStorage.getItem(KEY) || "null"); return u && u.email ? u : null; } catch (_) { return null; }
-  }
-  function nameFromEmail(email) {
-    return String(email).split("@")[0].split(/[._-]+/).filter(Boolean).slice(0, 2)
-      .map(function (w) { return w.charAt(0).toUpperCase() + w.slice(1).toLowerCase(); }).join(" ");
-  }
-  function initials(name) {
-    var p = String(name).trim().split(/\s+/);
-    return ((p[0] || "").charAt(0) + (p.length > 1 ? p[p.length - 1].charAt(0) : "")).toUpperCase() || "?";
-  }
-  function paint() {
-    var u = read();
-    document.documentElement.dataset.auth = u ? "in" : "out";
-    window.MYC_USER = u;
-    if (!u || !document.body) return;
-    var name = u.name || nameFromEmail(u.email);
-    var role = u.role === "parent" ? "Parent account" : u.role === "student" ? "Student account" : "";
-    document.querySelectorAll("[data-acct-name]").forEach(function (el) { el.textContent = name; });
-    document.querySelectorAll("[data-acct-first]").forEach(function (el) { el.textContent = name.split(" ")[0]; });
-    document.querySelectorAll("[data-acct-email]").forEach(function (el) { el.textContent = u.email; });
-    document.querySelectorAll("[data-acct-initials]").forEach(function (el) { el.textContent = initials(name); });
-    document.querySelectorAll("[data-acct-role]").forEach(function (el) { el.textContent = role; });
-  }
-  window.MYC_AUTH = {
-    // DEV: replace with the real auth provider. Called by the login, signup and trial forms.
-    signIn: function (user) {
-      if (!user || !user.email) return;
-      var prev = read() || {};
-      var next = { email: String(user.email).trim(), name: String(user.name || (prev.email === user.email ? prev.name : "") || "").trim(), role: user.role || (prev.email === user.email ? prev.role : "") || "" };
-      try { localStorage.setItem(KEY, JSON.stringify(next)); } catch (_) {}
-      paint();
-    },
-    signOut: function () {
-      try { localStorage.removeItem(KEY); } catch (_) {}
-      paint();
-    },
-    user: read
-  };
-  paint();
-
-  function setup() {
-    paint();
-    document.querySelectorAll("[data-acct]").forEach(function (root) {
-      var btn = root.querySelector("[data-acct-trigger]");
-      var panel = root.querySelector("[data-acct-panel]");
-      if (!btn || !panel) return;
-      var items = function () { return Array.prototype.slice.call(panel.querySelectorAll(".acct-item")); };
-      function open(focusFirst) {
-        panel.hidden = false; btn.setAttribute("aria-expanded", "true");
-        if (focusFirst) items()[0].focus();
-      }
-      function close(returnFocus) {
-        if (panel.hidden) return;
-        panel.hidden = true; btn.setAttribute("aria-expanded", "false");
-        if (returnFocus) btn.focus();
-      }
-      btn.addEventListener("click", function () { panel.hidden ? open(false) : close(false); });
-      btn.addEventListener("keydown", function (e) {
-        if (e.key === "ArrowDown" || e.key === "ArrowUp") { e.preventDefault(); open(true); }
-      });
-      panel.addEventListener("keydown", function (e) {
-        var list = items(), i = list.indexOf(document.activeElement);
-        if (e.key === "ArrowDown") { e.preventDefault(); list[(i + 1) % list.length].focus(); }
-        else if (e.key === "ArrowUp") { e.preventDefault(); list[(i - 1 + list.length) % list.length].focus(); }
-        else if (e.key === "Home") { e.preventDefault(); list[0].focus(); }
-        else if (e.key === "End") { e.preventDefault(); list[list.length - 1].focus(); }
-        else if (e.key === "Tab") { close(false); }
-      });
-      document.addEventListener("click", function (e) { if (!root.contains(e.target)) close(false); });
-      document.addEventListener("keydown", function (e) { if (e.key === "Escape" && !panel.hidden) { e.preventDefault(); close(true); } });
-    });
-    document.addEventListener("click", function (e) {
-      var out = e.target.closest && e.target.closest("[data-acct-signout]");
-      if (!out) return;
-      e.preventDefault();
-      window.MYC_AUTH.signOut();
-      var menu = document.getElementById("mobile-nav-menu");
-      if (menu && menu.hidePopover) { try { menu.hidePopover(); } catch (_) {} }
-      document.querySelectorAll("[data-acct-panel]").forEach(function (p) { p.hidden = true; });
-      document.querySelectorAll("[data-acct-trigger]").forEach(function (b) { b.setAttribute("aria-expanded", "false"); });
-    });
-    window.addEventListener("storage", function (e) { if (e.key === KEY) paint(); });
-  }
-  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", setup); else setup();
+  var p = "1";
+  try {
+    var url = new URLSearchParams(location.search).get("dashboard-phase");
+    if (url === "1" || url === "2" || url === "3") { p = url; localStorage.setItem("myc_dashboard_phase", p); }
+    else { var s = localStorage.getItem("myc_dashboard_phase"); if (s === "1" || s === "2" || s === "3") p = s; }
+  } catch (_) {}
+  document.documentElement.dataset.dashboardPhase = p;
 })();
 </script>
-  <!-- /account-head -->
-  <script id="dashboard-guard">
-    // Prototype sign-in gate. DEV: the platform's own session check replaces this.
-    if (!window.MYC_USER) {
-      location.replace("../login/?next=" + encodeURIComponent(location.href));
-    }
-  </script>
-  <script id="local-preview-links">
-    if (location.protocol === "file:") {
-      window.MYC_LOCAL_URL = function (href) {
-        var url = new URL(href, location.href);
-        if (url.protocol === "file:" && url.pathname.slice(-1) === "/") url.pathname += "index.html";
-        return url.href;
-      };
-      document.addEventListener("click", function (e) {
-        var a = e.target.closest && e.target.closest("a[href]");
-        if (!a || e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
-        var href = window.MYC_LOCAL_URL(a.getAttribute("href"));
-        if (href === a.href) return;
-        e.preventDefault();
-        if (a.target === "_blank") window.open(href, "_blank", "noopener"); else location.href = href;
-      });
-    }
-  </script>
+<style id="mdps-gate">
+  html[data-dashboard-phase="1"] :is([data-dash-phase="2"], [data-dash-phase="3"]),
+  html[data-dashboard-phase="2"] [data-dash-phase="3"],
+  html[data-dashboard-phase="3"] .dash-phase-before-3 { display: none !important; }
+</style>
+<!-- /Dashboard Phase Head -->
 </head>
-<body class="min-h-screen bg-slate-50">
 
-    <!-- Top Navigation Header -->
-    <header class="sticky top-0 z-50 bg-white border-b border-slate-200 shadow-sm">
-        <div class="container mx-auto px-4 h-16 flex items-center justify-between">
-            <div class="flex items-center gap-2">
-                <div onclick="navigateHome()" class="cursor-pointer">
-                    <span class="text-lg sm:text-xl md:text-2xl font-bold text-blue-800">
-                        Master Your Courses
-                    </span>
-                </div>
-            </div>
-
-            <div class="flex items-center gap-3">
-                <a href="#" class="relative p-2 rounded-full hover:bg-slate-100 transition-colors" aria-label="Messages">
-                    <svg class="icon text-slate-700" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                        <polyline points="22,12 16,12 14,15 10,15 8,12 2,12"/>
-                        <path d="M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z"/>
-                    </svg>
-                </a>
-
-                <div class="relative">
-                    <a href="#" class="flex items-center gap-2 rounded-full bg-slate-100 hover:bg-slate-200/90 px-3 py-2 transition-colors">
-                        <div class="h-8 w-8 rounded-full bg-gradient-to-br from-ap-teal-500 to-ap-purple-600 flex items-center justify-center text-white font-medium"><span data-acct-initials>S</span></div>
-                        <span class="hidden md:block text-sm font-medium"><span data-acct-first>Sarah</span></span>
-                    </a>
-                </div>
-            </div>
-        </div>
-    </header>
-
-    <div class="flex">
-        <!-- Sidebar overlay (mobile) -->
-        <div id="sidebar-overlay" class="fixed inset-0 bg-black/20 backdrop-blur-sm z-30 md:hidden hidden" onclick="toggleSidebar()"></div>
-
-        <!-- Mobile menu button -->
-        <button
-            type="button"
-            onclick="toggleSidebar()"
-            class="fixed bottom-4 right-4 md:hidden z-50 bg-ap-purple-600 text-white p-3 rounded-full shadow-lg"
-            id="mobile-menu-btn-profile"
-            aria-label="Toggle menu"
-        >
-            <span class="sr-only">Toggle Menu</span>
-            <div class="w-5 h-5 flex flex-col justify-center items-center gap-1.5">
-                <span class="block h-0.5 w-5 bg-current transform transition" id="hamburger-line-1"></span>
-                <span class="block h-0.5 w-5 bg-current transition" id="hamburger-line-2"></span>
-                <span class="block h-0.5 w-5 bg-current transform transition" id="hamburger-line-3"></span>
-            </div>
-        </button>
-
-        <!-- Sidebar -->
-        <aside id="sidebar" class="fixed md:sticky md:top-16 h-screen md:h-[calc(100vh-4rem)] bg-white border-r border-slate-200 transition-all duration-300 ease-in-out z-40 -translate-x-full w-64 md:translate-x-0">
-            <nav class="px-3 py-4 h-full flex flex-col">
-                <div class="space-y-1 flex-1">
-                    <a href="./" class="flex items-center p-2 rounded-md transition-colors bg-ap-purple-50 text-ap-purple-700 font-medium">
-                        <span class="h-8 w-8 flex items-center justify-center">
-                            <svg class="icon-lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                                <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
-                                <circle cx="12" cy="7" r="4"/>
-                            </svg>
-                        </span>
-                        <span class="ml-2 text-sm">Dashboard</span>
-                    </a>
-
-                    <a href="calendar/" class="flex items-center p-2 rounded-md transition-colors text-slate-700 hover:bg-slate-100">
-                        <span class="h-8 w-8 flex items-center justify-center">
-                            <svg class="icon-lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                                <rect x="3" y="4" width="18" height="18" rx="2" ry="2"/>
-                                <line x1="16" y1="2" x2="16" y2="6"/>
-                                <line x1="8" y1="2" x2="8" y2="6"/>
-                                <line x1="3" y1="10" x2="21" y2="10"/>
-                            </svg>
-                        </span>
-                        <span class="ml-2 text-sm">Calendar</span>
-                    </a>
-
-                    <div class="pt-2">
-                        <button
-                            type="button"
-                            onclick="togglePrograms()"
-                            class="w-full flex items-center justify-between p-2 rounded-md text-slate-700 hover:bg-slate-100 transition-colors"
-                            id="programs-toggle"
-                        >
-                            <div class="flex items-center">
-                                <span class="h-8 w-8 flex items-center justify-center text-ap-purple-700">
-                                    <svg class="icon-lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                                        <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/>
-                                        <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/>
-                                    </svg>
-                                </span>
-                                <span class="ml-2 text-sm font-medium">My Programs</span>
-                            </div>
-                            <svg class="w-4 h-4 transform transition-transform rotate-180" id="programs-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                                <polyline points="6,9 12,15 18,9"/>
-                            </svg>
-                        </button>
-
-                        <div class="mt-1 ml-9 space-y-1" id="programs-submenu">
-                            <a href="courses/" class="block rounded-md py-2 px-3 text-sm transition-colors text-slate-600 hover:bg-slate-100">Bootcamp Courses</a>
-                            <a href="one-on-one/" class="block rounded-md py-2 px-3 text-sm transition-colors text-slate-600 hover:bg-slate-100">One-on-One Tutoring</a>
-                        </div>
-                    </div>
-
-                    <a href="#" class="flex items-center p-2 rounded-md transition-colors text-slate-700 hover:bg-slate-100">
-                        <span class="h-8 w-8 flex items-center justify-center">
-                            <svg class="icon-lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                                <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
-                            </svg>
-                        </span>
-                        <span class="ml-2 text-sm">Messages</span>
-                    </a>
-
-                    <a href="billing/" class="flex items-center p-2 rounded-md transition-colors text-slate-700 hover:bg-slate-100">
-                        <span class="h-8 w-8 flex items-center justify-center">
-                            <svg class="icon-lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                                <rect x="1" y="4" width="22" height="16" rx="2" ry="2"/>
-                                <line x1="1" y1="10" x2="23" y2="10"/>
-                            </svg>
-                        </span>
-                        <span class="ml-2 text-sm">Billing &amp; Subscriptions</span>
-                    </a>
-
-                    <a href="settings/" class="flex items-center p-2 rounded-md transition-colors text-slate-700 hover:bg-slate-100">
-                        <span class="h-8 w-8 flex items-center justify-center">
-                            <svg class="icon-lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                                <path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/>
-                                <circle cx="12" cy="12" r="3"/>
-                            </svg>
-                        </span>
-                        <span class="ml-2 text-sm">Settings</span>
-                    </a>
-
-                    <a href="../" data-dash-signout class="flex items-center p-2 rounded-md transition-colors text-red-500 hover:bg-red-50">
-                        <span class="h-8 w-8 flex items-center justify-center">
-                            <svg class="icon-lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                                <path d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 0 1-3 3H6a3 3 0 0 1-3-3V7a3 3 0 0 1 3-3h4a3 3 0 0 1 3 3v1"/>
-                            </svg>
-                        </span>
-                        <span class="ml-2 text-sm">Logout</span>
-                    </a>
-                </div>
-            </nav>
-        </aside>
-
-        <!-- Main dashboard content -->
-        <main class="flex-1 p-4 md:p-6 pb-20">
-            <div class="max-w-7xl mx-auto">
-                <div class="flex flex-col sm:flex-row sm:items-center justify-between py-4">
-                    <div>
-                        <h1 class="text-2xl md:text-3xl font-heading font-bold text-slate-800">
-                            Hi, <span data-acct-first>Sarah</span>!
-                        </h1>
-                        <p class="text-slate-600 mt-1 text-lg">
-                            Welcome to your learning dashboard
-                        </p>
-                    </div>
-
-                    <div class="mt-4 sm:mt-0">
-                        <div class="bg-white p-2 rounded-lg shadow-sm border border-slate-100 text-sm text-slate-600 flex items-center gap-2">
-                            <span class="text-xl">⏱️</span>
-                            <span id="current-date">Wed, Sep 17</span>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="grid grid-cols-1 xl:grid-cols-3 gap-6 mt-6">
-                    <div class="xl:col-span-2">
-                        <div class="space-y-6">
-
-                            <!-- Bootcamp Courses -->
-                            <div>
-                                <div class="flex items-center justify-between mb-3">
-                                    <h2 class="text-xl font-semibold text-slate-800">Bootcamp Courses</h2>
-                                    <a href="courses/" class="text-sm text-ap-purple-600 hover:text-ap-purple-700 font-medium">View All</a>
-                                </div>
-
-                                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-                                    <!-- Course 1 -->
-                                    <div class="bg-white rounded-lg border border-slate-200 overflow-hidden hover:shadow-md transition-all duration-300 hover:border-ap-teal-300">
-                                        <div class="h-2 bg-ap-teal-500"></div>
-                                        <div class="p-4">
-                                            <div class="flex items-center mb-3">
-                                                <div class="h-10 w-10 rounded-full bg-ap-teal-100 flex items-center justify-center text-ap-teal-700 mr-3">
-                                                    <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                                                        <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/>
-                                                        <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/>
-                                                    </svg>
-                                                </div>
-                                                <div>
-                                                    <h3 class="font-medium text-slate-800">AP Biology Bootcamp</h3>
-                                                    <p class="text-sm text-slate-500">Bootcamp Course</p>
-                                                </div>
-                                            </div>
-                                            <div class="bg-slate-50 p-3 rounded-md mb-4">
-                                                <p class="text-sm text-slate-600"><span class="font-medium">End Date:</span> May 15, 2026</p>
-                                                <div class="flex items-center mt-1">
-                                                    <span class="text-xs bg-green-100 text-green-700 px-2 py-0.5 rounded-full font-medium">Active</span>
-                                                </div>
-                                            </div>
-                                            <a href="courses/ap-biology/" class="block w-full bg-ap-teal-600 hover:bg-ap-teal-700 text-white font-medium py-2 px-4 rounded-md transition-colors text-center">Go to Course</a>
-                                        </div>
-                                    </div>
-
-                                    <!-- Course 2 -->
-                                    <div class="bg-white rounded-lg border border-slate-200 overflow-hidden hover:shadow-md transition-all duration-300 hover:border-ap-teal-300">
-                                        <div class="h-2 bg-ap-teal-500"></div>
-                                        <div class="p-4">
-                                            <div class="flex items-center mb-3">
-                                                <div class="h-10 w-10 rounded-full bg-ap-teal-100 flex items-center justify-center text-ap-teal-700 mr-3">
-                                                    <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                                                        <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/>
-                                                        <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/>
-                                                    </svg>
-                                                </div>
-                                                <div>
-                                                    <h3 class="font-medium text-slate-800">AP Chemistry Intensive</h3>
-                                                    <p class="text-sm text-slate-500">Bootcamp Course</p>
-                                                </div>
-                                            </div>
-                                            <div class="bg-slate-50 p-3 rounded-md mb-4">
-                                                <p class="text-sm text-slate-600"><span class="font-medium">End Date:</span> Jun 30, 2026</p>
-                                                <div class="flex items-center mt-1">
-                                                    <span class="text-xs bg-green-100 text-green-700 px-2 py-0.5 rounded-full font-medium">Active</span>
-                                                </div>
-                                            </div>
-                                            <a href="courses/ap-chemistry/" class="block w-full bg-ap-teal-600 hover:bg-ap-teal-700 text-white font-medium py-2 px-4 rounded-md transition-colors text-center">Go to Course</a>
-                                        </div>
-                                    </div>
-
-                                </div>
-                            </div>
-
-                            <!-- Online Sessions -->
-                            <div>
-                                <div class="flex items-center justify-between mb-3">
-                                    <h2 class="text-xl font-semibold text-slate-800">Upcoming Online Sessions</h2>
-                                    <a href="calendar/" class="text-sm text-ap-purple-600 hover:text-ap-purple-700 font-medium">View Calendar</a>
-                                </div>
-
-                                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-                                    <!-- Live session -->
-                                    <div class="bg-white rounded-lg border border-slate-200 overflow-hidden hover:shadow-md transition-all duration-300 hover:border-blue-300">
-                                        <div class="h-2 bg-green-500"></div>
-                                        <div class="p-4">
-                                            <div class="flex items-center mb-3">
-                                                <div class="h-10 w-10 rounded-full bg-green-100 text-green-700 flex items-center justify-center mr-3">
-                                                    <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                                                        <polygon points="23 7 16 12 23 17 23 7"/>
-                                                        <rect x="1" y="5" width="15" height="14" rx="2" ry="2"/>
-                                                    </svg>
-                                                </div>
-                                                <div class="flex-1">
-                                                    <div class="flex items-center justify-between gap-2 flex-wrap">
-                                                        <h3 class="font-medium text-slate-800">Unit 3 Review — Cell Division</h3>
-                                                        <div class="flex items-center gap-2 shrink-0">
-                                                            <span class="inline-flex items-center px-2 py-1 text-xs bg-green-500 text-white rounded-full font-medium animate-pulse">🔴 Live</span>
-                                                        </div>
-                                                    </div>
-                                                    <p class="text-sm text-slate-500">AP Biology Bootcamp — Weekly Class</p>
-                                                </div>
-                                            </div>
-                                            <div class="bg-slate-50 p-3 rounded-md mb-4">
-                                                <p class="text-sm text-slate-600"><span class="font-medium">Date &amp; Time:</span> Oct 1, 2026, 4:00 PM PDT</p>
-                                                <p class="text-sm text-slate-600"><span class="font-medium">Duration:</span> 90 minutes</p>
-                                            </div>
-                                            <a href="#" class="block w-full bg-red-600 hover:bg-red-700 text-white font-medium py-2 px-4 rounded-md transition-colors text-center">Join Live</a>
-                                        </div>
-                                    </div>
-
-                                    <!-- Upcoming online session -->
-                                    <div class="bg-white rounded-lg border border-slate-200 overflow-hidden hover:shadow-md transition-all duration-300 hover:border-blue-300">
-                                        <div class="h-2 bg-blue-500"></div>
-                                        <div class="p-4">
-                                            <div class="flex items-center mb-3">
-                                                <div class="h-10 w-10 rounded-full bg-blue-100 text-blue-700 flex items-center justify-center mr-3">
-                                                    <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                                                        <polygon points="23 7 16 12 23 17 23 7"/>
-                                                        <rect x="1" y="5" width="15" height="14" rx="2" ry="2"/>
-                                                    </svg>
-                                                </div>
-                                                <div class="flex-1">
-                                                    <div class="flex items-center justify-between gap-2 flex-wrap">
-                                                        <h3 class="font-medium text-slate-800">Weekly Live Session</h3>
-                                                        <div class="flex items-center gap-2 shrink-0">
-                                                            <span class="inline-flex items-center px-2 py-1 text-xs border border-blue-500 text-blue-700 rounded-full bg-blue-50 font-medium">Upcoming</span>
-                                                        </div>
-                                                    </div>
-                                                    <p class="text-sm text-slate-500">AP Biology Bootcamp</p>
-                                                </div>
-                                            </div>
-                                            <div class="bg-slate-50 p-3 rounded-md mb-4">
-                                                <p class="text-sm text-slate-600"><span class="font-medium">Date &amp; Time:</span> Oct 8, 2026, 4:00 PM PDT</p>
-                                                <p class="text-sm text-slate-600"><span class="font-medium">Duration:</span> 90 minutes</p>
-                                            </div>
-                                            <button type="button" disabled class="block w-full cursor-not-allowed border border-gray-200 bg-gradient-to-r from-purple-50 to-blue-50 text-gray-500 font-medium py-2 px-4 rounded-md text-center">Join Session</button>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-
-                            <!-- Tutoring & Coaching -->
-                            <div>
-                                <div class="flex items-center justify-between mb-3">
-                                    <h2 class="text-xl font-semibold text-slate-800">Tutoring &amp; Coaching</h2>
-                                    <a href="one-on-one/" class="text-sm text-ap-purple-600 hover:text-ap-purple-700 font-medium">View All</a>
-                                </div>
-
-                                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-                                    <!-- Coaching -->
-                                    <div class="bg-white rounded-lg border border-slate-200 overflow-hidden hover:shadow-md transition-all duration-300 hover:border-teal-300">
-                                        <div class="h-2 bg-teal-500"></div>
-                                        <div class="p-4">
-                                            <div class="flex items-center mb-3">
-                                                <div class="h-10 w-10 rounded-full bg-teal-100 text-teal-700 flex items-center justify-center mr-3 ring-2 ring-teal-50">
-                                                    <span class="text-sm font-semibold">MJ</span>
-                                                </div>
-                                                <div class="flex-1">
-                                                    <div class="flex items-center justify-between gap-2 flex-wrap">
-                                                        <h3 class="font-medium text-slate-800">Study Plan Check-in</h3>
-                                                        <div class="flex items-center gap-2 shrink-0">
-                                                            <span class="inline-flex items-center px-2 py-1 text-xs font-medium rounded-full bg-teal-100 text-teal-800 border border-teal-200">Coaching</span>
-                                                            <span class="inline-flex items-center px-2 py-1 text-xs border border-blue-500 text-blue-700 rounded-full bg-blue-50 font-medium">Upcoming</span>
-                                                        </div>
-                                                    </div>
-                                                    <p class="text-sm text-slate-500">Maria Johnson · Coach</p>
-                                                </div>
-                                            </div>
-                                            <div class="bg-slate-50 p-3 rounded-md mb-4">
-                                                <p class="text-sm text-slate-600"><span class="font-medium">Date &amp; Time:</span> Oct 2, 2026, 5:00 PM PDT</p>
-                                                <p class="text-sm text-slate-600"><span class="font-medium">Duration:</span> 60 min</p>
-                                            </div>
-                                            <a href="#" class="block w-full bg-teal-600 hover:bg-teal-700 text-white font-medium py-2 px-4 rounded-md transition-colors text-center">View Details</a>
-                                        </div>
-                                    </div>
-
-                                    <!-- Tutoring live -->
-                                    <div class="bg-white rounded-lg border border-slate-200 overflow-hidden hover:shadow-md transition-all duration-300 hover:border-purple-300">
-                                        <div class="h-2 bg-green-500"></div>
-                                        <div class="p-4">
-                                            <div class="flex items-center mb-3">
-                                                <div class="h-10 w-10 rounded-full bg-green-100 text-green-700 flex items-center justify-center mr-3 ring-2 ring-green-50">
-                                                    <span class="text-sm font-semibold">AK</span>
-                                                </div>
-                                                <div class="flex-1">
-                                                    <div class="flex items-center justify-between gap-2 flex-wrap">
-                                                        <h3 class="font-medium text-slate-800">Organic Chemistry Problem Set</h3>
-                                                        <div class="flex items-center gap-2 shrink-0">
-                                                            <span class="inline-flex items-center px-2 py-1 text-xs bg-green-500 text-white rounded-full font-medium animate-pulse">🔴 Live</span>
-                                                        </div>
-                                                    </div>
-                                                    <p class="text-sm text-slate-500">Alex Kim</p>
-                                                </div>
-                                            </div>
-                                            <div class="bg-slate-50 p-3 rounded-md mb-4">
-                                                <p class="text-sm text-slate-600"><span class="font-medium">Date &amp; Time:</span> Oct 1, 2026, 3:00 PM PDT</p>
-                                                <p class="text-sm text-slate-600"><span class="font-medium">Duration:</span> 45 min</p>
-                                            </div>
-                                            <a href="#" class="block w-full bg-green-600 hover:bg-green-700 text-white font-medium py-2 px-4 rounded-md transition-colors text-center">🔴 Join Live</a>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </main>
+  <body>
+    <div id="root"></div>
+  <!-- Dashboard Phase Switcher -->
+<style id="mdps-style">
+  #mdps{position:fixed;left:16px;bottom:20px;z-index:2147483000;font-family:Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+  #mdps .mdps-bar{display:inline-flex;align-items:center;gap:4px;padding:5px;border-radius:9999px;background:rgb(255 255 255/.96);border:1px solid rgb(203 213 225/.95);box-shadow:0 4px 12px -2px rgb(15 23 42/.08),0 20px 44px -10px rgb(15 23 42/.2);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+  #mdps .mdps-bar[hidden]{display:none}
+  #mdps .mdps-badge{padding:0 7px 0 10px;font:800 11px/1 Outfit,Inter,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#475569;white-space:nowrap;user-select:none}
+  #mdps .mdps-sep{align-self:stretch;margin:5px 2px;border-left:1px solid rgb(203 213 225/.95)}
+  #mdps .mdps-btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-width:32px;min-height:32px;padding:6px 11px;margin:0;border-radius:9999px;border:1px solid transparent;background:transparent;color:#475569;font:700 12px/1 Outfit,Inter,sans-serif;white-space:nowrap;cursor:pointer;transition:background-color 150ms ease,color 150ms ease}
+  #mdps .mdps-icon{padding:6px 7px}
+  #mdps .mdps-btn:hover:not([aria-pressed="true"]){background:rgb(148 163 184/.14);color:#0f172a}
+  #mdps .mdps-btn:focus-visible{outline:2.5px solid #6366f1;outline-offset:2px}
+  #mdps .mdps-btn[aria-pressed="true"]{background:#4f46e5;border-color:#4338ca;color:#fff;box-shadow:0 2px 10px -1px rgb(79 70 229/.45)}
+  #mdps .mdps-sub{font-size:11px;font-weight:600;opacity:.78}
+  #mdps .mdps-dot{width:7px;height:7px;border-radius:9999px;flex-shrink:0}
+  #mdps .mdps-dot-1{background:#10b981}#mdps .mdps-dot-2{background:#f59e0b}#mdps .mdps-dot-3{background:#8b5cf6}
+  #mdps .mdps-btn[aria-pressed="true"] .mdps-dot{background:#fff}
+  #mdps svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+  #mdps .mdps-status{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+  @media (max-width:639px){#mdps{left:12px;bottom:12px}#mdps .mdps-sub{display:none}#mdps .mdps-badge{padding:0 3px 0 8px;font-size:10px}}
+  @media (prefers-reduced-motion:reduce){#mdps .mdps-btn{transition:none}}
+</style>
+<div id="mdps">
+  <p class="mdps-status" role="status"></p>
+  <div class="mdps-bar" data-mdps-bar role="toolbar" aria-label="Dashboard phase preview">
+    <span class="mdps-badge">Dashboard</span>
+    <div role="group" aria-label="Select dashboard phase" style="display:inline-flex;gap:3px">
+      <button type="button" class="mdps-btn" data-mdps-phase="1" aria-pressed="false" title="Dashboard: Phase 1 — launch"><span class="mdps-dot mdps-dot-1" aria-hidden="true"></span><span>P1</span><span class="mdps-sub">&middot; Now</span></button>
+      <button type="button" class="mdps-btn" data-mdps-phase="2" aria-pressed="false" title="Dashboard: Phase 2 — what’s next"><span class="mdps-dot mdps-dot-2" aria-hidden="true"></span><span>P2</span><span class="mdps-sub">&middot; Next</span></button>
+      <button type="button" class="mdps-btn" data-mdps-phase="3" aria-pressed="false" title="Dashboard: Phase 3 — final full vision"><span class="mdps-dot mdps-dot-3" aria-hidden="true"></span><span>P3</span><span class="mdps-sub">&middot; Final</span></button>
     </div>
+    <span class="mdps-sep" aria-hidden="true"></span>
+    <button type="button" class="mdps-btn mdps-icon" data-mdps-min aria-label="Minimize dashboard phase switcher" title="Minimize dashboard phase switcher"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg></button>
+  </div>
+  <button type="button" class="mdps-bar mdps-btn" data-mdps-pill hidden aria-label="Expand dashboard phase switcher" title="Expand dashboard phase switcher"><span class="mdps-dot" data-mdps-pill-dot aria-hidden="true"></span><span data-mdps-pill-label>Dashboard</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></button>
+</div>
+<script id="mdps-script">
+(function () {
+  var root = document.getElementById("mdps");
+  if (!root) return;
+  var html = document.documentElement;
+  var KEY = "myc_dashboard_phase", MIN_KEY = "myc_dashboard_switcher_minimized";
+  var bar = root.querySelector("[data-mdps-bar]"), pill = root.querySelector("[data-mdps-pill]");
+  var status = root.querySelector(".mdps-status");
+  var buttons = Array.prototype.slice.call(root.querySelectorAll("[data-mdps-phase]"));
+  function valid(p) { return p === "1" || p === "2" || p === "3"; }
+  function get(k) { try { return localStorage.getItem(k); } catch (_) { return null; } }
+  function set(k, v) { try { localStorage.setItem(k, v); } catch (_) {} }
 
-    <script>
-        function updateCurrentDate() {
-            var dateElement = document.getElementById('current-date');
-            if (!dateElement) return;
-            var now = new Date();
-            var options = { weekday: 'short', month: 'short', day: 'numeric' };
-            dateElement.textContent = now.toLocaleDateString('en-US', options);
-        }
+  function sync() {
+    var phase = html.dataset.dashboardPhase || "1";
+    buttons.forEach(function (b) { b.setAttribute("aria-pressed", String(b.getAttribute("data-mdps-phase") === phase)); });
+    root.querySelector("[data-mdps-pill-dot]").className = "mdps-dot mdps-dot-" + phase;
+    root.querySelector("[data-mdps-pill-label]").textContent = "Dashboard P" + phase;
+  }
+  function setPhase(phase, save) {
+    if (!valid(phase)) return;
+    html.dataset.dashboardPhase = phase;
+    if (save) set(KEY, phase);
+    sync();
+    window.dispatchEvent(new CustomEvent("myc:dashboardphasechange", { detail: { phase: phase } }));
+  }
 
-        function navigateHome() {
-            /* standalone mockup — no navigation */
-        }
-
-        var sidebarOpen = false;
-        var programsExpanded = true;
-
-        function toggleSidebar() {
-            var sidebar = document.getElementById('sidebar');
-            var overlay = document.getElementById('sidebar-overlay');
-            var line1 = document.getElementById('hamburger-line-1');
-            var line2 = document.getElementById('hamburger-line-2');
-            var line3 = document.getElementById('hamburger-line-3');
-            if (!sidebar || !overlay) return;
-
-            sidebarOpen = !sidebarOpen;
-
-            if (sidebarOpen) {
-                sidebar.classList.remove('-translate-x-full');
-                sidebar.classList.add('translate-x-0');
-                overlay.classList.remove('hidden');
-                if (line1) line1.style.transform = 'rotate(45deg) translateY(4px)';
-                if (line2) line2.style.opacity = '0';
-                if (line3) line3.style.transform = 'rotate(-45deg) translateY(-4px)';
-            } else {
-                sidebar.classList.add('-translate-x-full');
-                sidebar.classList.remove('translate-x-0');
-                overlay.classList.add('hidden');
-                if (line1) line1.style.transform = 'rotate(0) translateY(0)';
-                if (line2) line2.style.opacity = '1';
-                if (line3) line3.style.transform = 'rotate(0) translateY(0)';
-            }
-        }
-
-        function togglePrograms() {
-            var submenu = document.getElementById('programs-submenu');
-            var chevron = document.getElementById('programs-chevron');
-            if (!submenu || !chevron) return;
-
-            programsExpanded = !programsExpanded;
-
-            if (programsExpanded) {
-                submenu.style.display = 'block';
-                chevron.classList.add('rotate-180');
-            } else {
-                submenu.style.display = 'none';
-                chevron.classList.remove('rotate-180');
-            }
-        }
-
-        document.addEventListener('DOMContentLoaded', function () {
-            updateCurrentDate();
-
-            document.addEventListener('click', function (event) {
-                var sidebar = document.getElementById('sidebar');
-                var menuBtn = document.getElementById('mobile-menu-btn-profile');
-                if (sidebarOpen && sidebar && menuBtn &&
-                    !sidebar.contains(event.target) &&
-                    !menuBtn.contains(event.target)) {
-                    toggleSidebar();
-                }
-            });
-
-            window.addEventListener('resize', function () {
-                if (window.innerWidth >= 768) {
-                    var overlay = document.getElementById('sidebar-overlay');
-                    if (overlay) {
-                        overlay.classList.add('hidden');
-                        sidebarOpen = false;
-                    }
-                }
-            });
-        });
-    </script>
-
-<script id="dashboard-wiring">
-    window.navigateHome = function () { location.href = window.MYC_LOCAL_URL ? window.MYC_LOCAL_URL("../") : "../"; };
-    document.addEventListener("click", function (e) {
-      var out = e.target.closest && e.target.closest("[data-dash-signout]");
-      if (!out) return;
-      e.preventDefault();
-      window.MYC_AUTH && window.MYC_AUTH.signOut();
-      location.href = window.MYC_LOCAL_URL ? window.MYC_LOCAL_URL(out.href) : out.href;
+  buttons.forEach(function (b) {
+    b.addEventListener("click", function () {
+      setPhase(b.getAttribute("data-mdps-phase"), true);
+      if (status) status.textContent = "Dashboard: Phase " + b.getAttribute("data-mdps-phase");
     });
-  </script>
+  });
+  // Another tab (or the public pages) changed it.
+  window.addEventListener("storage", function (e) { if (e.key === KEY && valid(e.newValue)) setPhase(e.newValue, false); });
+
+  function setMin(min, focus) {
+    bar.hidden = min; pill.hidden = !min;
+    set(MIN_KEY, String(min));
+    if (focus) (min ? pill : (buttons.filter(function (b) { return b.getAttribute("aria-pressed") === "true"; })[0] || buttons[0])).focus();
+  }
+  root.querySelector("[data-mdps-min]").addEventListener("click", function () { setMin(true, true); });
+  pill.addEventListener("click", function () { setMin(false, true); });
+  if (get(MIN_KEY) === "true") setMin(true, false);
+  sync();
+})();
+</script>
+<!-- /Dashboard Phase Switcher -->
 </body>
 </html>

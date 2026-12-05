@@ -1,0 +1,21 @@
+{
+  "repo": "VisionaryDevStudio/masteryourcoursesreactdashboard-reactversion",
+  "branch": "main",
+  "folder": "masteryourcoursesphase3reactdashboard",
+  "commit": "f6af42e",
+  "base": "/dashboard/",
+  "routes": [
+    "",
+    "dashboard",
+    "calendar",
+    "course/ap-biology",
+    "course/ap-chemistry",
+    "course/ap-computer-science",
+    "course/ap-calculus",
+    "course/ap-physics",
+    "course/ap-statistics",
+    "course/ap-environmental-science",
+    "course/sat",
+    "course/act"
+  ]
+}

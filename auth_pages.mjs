@@ -1,5 +1,5 @@
 import { COLOR_ROLE_CSS, COLOR_TOKENS_TAILWIND, escapeHtml, rawPhaseDock, rawPhaseHead } from "./site_shell.mjs";
-import { PHASE3_DASHBOARD_DIR, renderAccountHead } from "./account_menu.mjs";
+import { DASHBOARD_DIR, renderAccountHead } from "./account_menu.mjs";
 import { renderBasketHead } from "./basket.mjs";
 import {
   DEFAULT_SOCIAL_IMAGE,
@@ -614,10 +614,8 @@ function renderMinimalAuthShell({
           name: mode === "signup" ? (form.elements.namedItem("fullname")?.value || "") : "",
           role: selectedRole
         });
-        // The student lands on their dashboard (phases 1-2: the one built into this site; phase 3: the
-        // Phase 3 React dashboard in ${PHASE3_DASHBOARD_DIR}), or on the dashboard page that sent them here.
-        const phase3 = document.documentElement.dataset.releasePhase === "3";
-        let back = phase3 ? "${PHASE3_DASHBOARD_DIR}dashboard/" : "dashboard/index.html";
+        // The student lands on the React dashboard (every dashboard phase), or on the page that sent them here.
+        let back = "${DASHBOARD_DIR}dashboard/";
         try {
           const next = new URLSearchParams(location.search).get("next");
           const url = next ? new URL(next, location.href) : null;

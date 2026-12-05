@@ -45,7 +45,7 @@ function scan(file) {
 const args = process.argv.slice(2);
 const strict = args.includes("--strict");
 const inputs = args.filter(a => a !== "--strict");
-const files = inputs.length ? inputs : readdirSync(join(HERE, "../phase-1/platform-snapshots")).filter(f => f.endsWith(".html")).map(f => join(HERE, "../phase-1/platform-snapshots", f));
+const files = inputs.length ? inputs : readdirSync(join(HERE, "../old-platform-pages/platform-snapshots")).filter(f => f.endsWith(".html")).map(f => join(HERE, "../old-platform-pages/platform-snapshots", f));
 
 let total = 0;
 const byFamily = new Map();

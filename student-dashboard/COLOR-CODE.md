@@ -1,6 +1,6 @@
 # Student Dashboard Color Code (v1.0.0)
 
-> **Status (2026-12-02): not applied.** The dashboard currently shows the platform's original colors. This code is kept for later; to apply it, set `DASHBOARD_THEME = "code"` in `phase-1/build.mjs` and rebuild.
+> **Status (2026-12-04): not applied.** The dashboard is now the React app ([react-app/](react-app/README.md)), which uses its own colors. This code is kept for later; to apply it there, add `design-tokens/tailwind-preset.cjs` to the app's Tailwind config and load `design-tokens/colors.css`.
 
 The dashboard uses the website's brand, so a student moving from the site to their dashboard sees one product. Every color has one job.
 
@@ -105,7 +105,7 @@ That gives `bg-brand`, `bg-brand-tint`, `text-success-text`, `bg-danger/10`, `bg
 
 ## Moving the phase 1 platform onto the code
 
-`node student-dashboard/tools/check-colors.mjs` lists every off-code color in the phase 1 snapshots with its replacement (last run: 2,239 uses in the saved platform pages). The site's `/dashboard/` preview already has these swaps applied at build time by `phase-1/recolor.mjs`, so it shows what the platform will look like; checking the built pages reports 0. The big swaps:
+`node student-dashboard/tools/check-colors.mjs` lists every off-code color in the old platform pages (`old-platform-pages/platform-snapshots/`) with its replacement (last run: 2,239 uses in the saved platform pages). `old-platform-pages/recolor.mjs` can apply these swaps to those pages. The big swaps:
 
 | Today | Becomes |
 |---|---|
