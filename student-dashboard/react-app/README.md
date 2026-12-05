@@ -29,7 +29,7 @@ node build_sitemap_pages.mjs
 | `"/graphs/…"` and `"/logo/…"` image paths point into `/dashboard/` | Otherwise they would load the website's own folders |
 | Each route (`dashboard/`, `calendar/`, `course/<id>/`) gets its own `index.html` | So a plain static server can open those addresses directly |
 | The Dashboard phase switcher is added to every page | See [Phases](#phases) |
-| `npm install` without the lock file | The app's `package-lock.json` has entries with no version, which `npm ci` rejects |
+| Course pages come from `src/config/courses.ts` | One page per course in the app's course list (older versions: every `/course/<id>` link) |
 
 ## Routes
 
@@ -56,22 +56,18 @@ Marking a feature for a later phase, no code needed:
 <p class="dash-phase-before-3">…</p>       <!-- shown in P1 and P2, replaced in P3 -->
 ```
 
-In React (`data-dash-phase={2}` works too), or read the phase in code:
+In the React app, use its own helpers (see the app's README, "Phases"):
 
 ```tsx
-const [phase, setPhase] = useState(() => Number(document.documentElement.dataset.dashboardPhase || 1));
-useEffect(() => {
-  const on = (e: Event) => setPhase(Number((e as CustomEvent).detail.phase));
-  window.addEventListener("myc:dashboardphasechange", on);
-  return () => window.removeEventListener("myc:dashboardphasechange", on);
-}, []);
+<PhaseGate from={2}><StudyPlanner /></PhaseGate>
+const phase = useDashboardPhase(); // 1 | 2 | 3
 ```
+
+The calendar follows the phase (live schedule in P1, the full planner from P2) from the app's `brand-action-colors` branch on.
 
 The switcher is a preview tool for reviewing the site; remove it before launch (it lives in `../dashboard_phase_switcher.mjs` and is added by `switcher.mjs`).
 
 ## For the developer
 
-- Please regenerate `package-lock.json` (`rm package-lock.json && npm install`): `npm ci` currently fails with "Invalid Version".
 - If the app will live under a sub-path when hosted, keep `basename={import.meta.env.BASE_URL.replace(/\/$/, "")}` on `<BrowserRouter>`, and load public images with `` `${import.meta.env.BASE_URL}graphs/…` `` instead of `"/graphs/…"`.
 - When the app has its own address, point `DASHBOARD_DIR` in `account_menu.mjs` at it and delete `dashboard/`.
-- The app's own "Dev Toggle" (bottom-right, on the calendar) is separate from these phases.

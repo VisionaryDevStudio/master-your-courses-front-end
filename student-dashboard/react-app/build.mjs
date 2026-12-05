@@ -46,9 +46,14 @@ try {
     app = join(work, "repo", SOURCE.folder);
   }
 
-  // 2. Install. The app's package-lock.json has entries without versions, which npm ci rejects,
-  //    so install from package.json. DEV: regenerate the lock file in the dashboard repo.
-  run("npm", ["install", "--no-package-lock", "--no-audit", "--no-fund", "--loglevel=error"], app);
+  // 2. Install the exact versions in the app's package-lock.json. Older versions of the app have a
+  //    lock file npm ci rejects ("Invalid Version"); for those, install from package.json.
+  const quiet = ["--no-audit", "--no-fund", "--loglevel=error"];
+  try {
+    execFileSync("npm", ["ci", ...quiet], { cwd: app, stdio: ["ignore", "ignore", "pipe"] });
+  } catch {
+    run("npm", ["install", "--no-package-lock", ...quiet], app);
+  }
 
   // 3. Let the router work under the sub-folder.
   const appFile = join(app, "src/App.tsx");
@@ -72,8 +77,7 @@ try {
   const index = readFileSync(join(OUT, "index.html"), "utf8")
     .replace("<head>", '<head>\n    <meta name="robots" content="noindex, nofollow">');
   writeFileSync(join(OUT, "index.html"), index);
-  const sources = execFileSync("grep", ["-rhoE", String.raw`"/course/[a-z0-9-]+"`, join(app, "src")]).toString();
-  const courses = [...new Set(sources.match(/\/course\/[a-z0-9-]+/g))].map(p => p.slice(1));
+  const courses = courseRoutes(app);
   for (const route of ["dashboard", "calendar", ...courses]) {
     mkdirSync(join(OUT, route), { recursive: true });
     writeFileSync(join(OUT, route, "index.html"), index);
@@ -84,4 +88,16 @@ try {
   console.log(`React dashboard (${commit}) built into ${BASE} with ${courses.length + 3} routes.`);
 } finally {
   rmSync(work, { recursive: true, force: true });
+}
+
+// Course pages: the ids in the app's course registry (src/config/courses.ts), or, for
+// older versions of the app without one, every literal "/course/<id>" link in its source.
+function courseRoutes(app) {
+  const registry = join(app, "src", "config", "courses.ts");
+  if (existsSync(registry)) {
+    const ids = [...readFileSync(registry, "utf8").matchAll(/^\s*\{?\s*id:\s*"([a-z0-9-]+)"/gm)].map(m => m[1]);
+    if (ids.length) return ids.map(id => `course/${id}`);
+  }
+  const sources = execFileSync("grep", ["-rhoE", String.raw`"/course/[a-z0-9-]+"`, join(app, "src")]).toString();
+  return [...new Set(sources.match(/\/course\/[a-z0-9-]+/g))].map(p => p.slice(1));
 }
